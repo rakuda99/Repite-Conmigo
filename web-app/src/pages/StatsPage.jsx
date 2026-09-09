@@ -1,5 +1,5 @@
 import React from 'react';
-import { BarChart2, Flame, Award, Clock } from 'lucide-react';
+import { Flame, Award, Clock } from 'lucide-react';
 
 export const StatsPage = () => {
   return (

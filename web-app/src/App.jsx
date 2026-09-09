@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, NavLink, Outlet } from 'react-router-dom';
+import { HashRouter, Routes, Route, NavLink, Outlet } from 'react-router-dom';
 import { BookOpen, MessageSquare, Layers, BarChart2, Settings, List } from 'lucide-react';
 import './index.css';
 
@@ -49,7 +49,7 @@ const Layout = () => {
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<WordsPage />} />
@@ -60,7 +60,7 @@ function App() {
           <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 

@@ -1,332 +1,648 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ArrowLeft, Volume2, ArrowRight, Square, Settings2, Save, BookmarkPlus } from 'lucide-react';
-import { playTTS, stopTTS } from '../logic/speech';
-import { saveToCustomDeck } from '../logic/storage';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import { 
+  ArrowRight, 
+  Play, 
+  Pause, 
+  RotateCcw, 
+  Square, 
+  Eye, 
+  EyeOff, 
+  SkipForward,
+  Trash2
+} from 'lucide-react';
+import { playTTS, playSentenceWithKaraoke, stopTTS } from '../logic/speech';
+import verbsData from '../verbs.json';
+import { WordTranslationModal } from '../components/WordTranslationModal';
+import { saveWordToDeck, saveWordToCustomWords } from '../logic/storage';
+import { translateSpanishWord, cleanSpanishWord } from '../logic/wordTranslator';
 
-export const StoryReadingPage = ({ story, onBack }) => {
+const ComprehensiveGlossMap = {
+  // Pronouns & Articles
+  "yo": "أنا", "tú": "أنت", "él": "هو", "ella": "هي", "usted": "حضرتك",
+  "nosotros": "نحن", "nosotras": "نحن", "ellos": "هم", "ellas": "هن", "ustedes": "أنتم",
+  "me": "لي / إياي", "te": "لك", "se": "نفسه / له", "nos": "لنا / إيانا", "le": "له / لها", "les": "لهم",
+  "mi": "لي", "mis": "لي", "tu": "لك", "tus": "لك", "su": "له / لها / لك", "sus": "لهم / لكم",
+  "nuestro": "لنا", "nuestra": "لنا", "nuestros": "لنا", "nuestras": "لنا",
+  "el": "الـ", "la": "الـ", "los": "الـ", "las": "الـ", "un": "ـ", "una": "ـ", "unos": "بعض", "unas": "بعض",
+  "del": "من الـ", "al": "إلى الـ", "lo": "الـ / ما",
+  
+  // Prepositions & Conjunctions & Adverbs
+  "de": "من", "en": "في", "a": "إلى / عند", "por": "لأجل / عن طريق", "para": "لأجل / لـ", "con": "مع", "sin": "بدون",
+  "sobre": "عن / فوق", "entre": "بين", "hacia": "نحو", "hasta": "حتى", "desde": "منذ",
+  "y": "و", "e": "و", "o": "أو", "u": "أو", "pero": "لكن", "aunque": "رغم أن", "porque": "لأن", "como": "مثل / كما / آكل",
+  "cuando": "عندما", "donde": "حيث / أين", "que": "الذي / أن", "qué": "ماذا", "quien": "من", "quién": "من",
+  "si": "إذا / لو", "sí": "نعم", "no": "لا", "ni": "ولا", "también": "أيضاً", "tampoco": "ولا أيضاً",
+  "aquí": "هنا", "allí": "هناك", "ahí": "هناك", "ahora": "الآن", "después": "بعد", "luego": "ثم", "antes": "قبل",
+  "siempre": "دائماً", "nunca": "أبداً", "jamás": "أبداً", "a veces": "أحياناً", "cada": "كل", "todo": "كل",
+  "toda": "كل", "todos": "جميع", "todas": "جميع", "mucho": "كثيراً", "mucha": "كثير", "muchos": "كثير",
+  "muchas": "كثير", "poco": "قليل", "pocos": "قليل", "muy": "جداً", "tan": "جداً", "más": "أكثر",
+  "menos": "أقل", "bien": "جيداً", "mal": "سيئاً", "hoy": "اليوم", "ayer": "أمس", "mañana": "غداً / صباح",
+  "tarde": "عصر / متأخر", "noche": "الليل", "noches": "ليالٍ", "temprano": "مبكراً",
+  
+  // Demonstratives
+  "este": "هذا", "esta": "هذه", "estos": "هؤلاء", "estas": "هؤلاء", "ese": "ذلك", "esa": "تلك", "esos": "أولئك",
+  "aquel": "ذلك", "aquella": "تلك", "esto": "هذا", "eso": "ذلك",
+  
+  // Common Nouns (Restaurant, Food, Daily)
+  "nombre": "اسم", "país": "البلد", "países": "بلدان", "ciudad": "مدينة", "casa": "منزل", "hogar": "بيت",
+  "familia": "عائلة", "esposo": "زوج", "esposa": "زوجة", "hijo": "ابن", "hija": "ابنة", "padre": "أب", "madre": "أم",
+  "amigo": "صديق", "amiga": "صديقة", "amigos": "أصدقاء", "persona": "شخص", "personas": "أشخاص", "gente": "ناس",
+  "tiempo": "وقت", "día": "يوم", "días": "أيام", "año": "سنة", "años": "سنوات", "mes": "شهر", "hora": "ساعة",
+  "trabajo": "عمل", "vida": "حياة", "mundo": "عالم", "lugar": "مكان", "cosa": "شيء", "cosas": "أشياء",
+  "playa": "الشاطئ", "mar": "البحر", "arena": "الرمال", "sol": "شمس", "luna": "قمر", "cielo": "سماء",
+  "agua": "ماء", "comida": "طعام", "pan": "خبز", "panadería": "مخبز", "medianoche": "منتصف الليل",
+  "helado": "آيس كريم", "café": "قهوة", "té": "شاي", "leche": "حليب", "galletas": "بسكويت",
+  "animal": "حيوان", "animales": "حيوانات", "mascota": "حيوان أليف", "perro": "كلب", "gato": "قط",
+  "paisaje": "منظر", "calle": "شارع", "camino": "طريق", "puerta": "باب", "ventana": "نافذة",
+  "sueño": "حلم", "sueños": "أحلام", "ojos": "عيون", "manos": "أيدي", "corazón": "قلب", "cabeza": "رأس",
+  "pastel": "كعكة", "oscuridad": "الظلام", "estrellas": "النجوم", "niña": "فتاة", "niño": "ولد", "sabor": "طعم",
+  "restaurante": "مطعم", "mesa": "طاولة", "vaso": "كوب", "copa": "كأس", "plato": "طبق",
+  "sándwich": "ساندويتش", "bocadillo": "ساندويتش", "carne": "لحم", "pollo": "دجاج", "pescado": "سمك",
+  "tomate": "طماطم", "ensalada": "سلطة", "fruta": "فاكهة", "queso": "جبن", "arroz": "أرز",
+  "cuenta": "حساب", "almuerzo": "الغداء", "cena": "العشاء", "desayuno": "الإفطار",
+  "favor": "معروف / فضل", "señor": "سيدي", "señora": "سيدتي", "nada": "لا شيء / الرحب",
+  
+  // Adjectives
+  "grande": "كبير", "grandes": "كبار", "pequeño": "صغير", "pequeña": "صغيرة", "pequeños": "صغار",
+  "bueno": "جيد", "buena": "جيدة", "buenos": "طيبون", "buenas": "طيبات", "malo": "سيء",
+  "hermoso": "جميل", "hermosa": "جميلة", "hermosos": "رائع", "bonito": "جميل", "bonita": "جميلة",
+  "perfecto": "مثالي", "perfecta": "مثالية", "nuevo": "جديد", "nueva": "جديدة", "viejo": "قديم",
+  "feliz": "سعيد", "felices": "سعيدة", "triste": "حزين", "rápido": "سريع", "lento": "بطيء",
+  "calor": "حر", "frío": "برد", "fácil": "سهل", "difícil": "صعب", "importante": "مهم",
+  "despierto": "مستيقظ", "despierta": "مستيقظة", "despiertos": "مستيقظون", "despiertas": "مستيقظات",
+  "brillaba": "تتوهج", "regaló": "أهداها", "vainilla": "الفانيليا",
+  "limpio": "نظيف", "limpia": "نظيفة", "limpios": "نظيفون", "limpias": "نظيفات",
+  "fresco": "طازج", "fresca": "طازجة", "frescos": "طازجة", "frescas": "طازجة",
+  "español": "إسباني", "española": "إسبانية", "españoles": "إسبان",
+  
+  // Verbs & Conjugations
+  "hay": "يوجد", "es": "هو", "son": "هم", "soy": "أنا", "eres": "أنت", "somos": "نحن",
+  "era": "كان", "eran": "كانوا", "fue": "كان / ذهب", "fueron": "كانوا / ذهبوا",
+  "está": "موجود", "están": "موجودون", "estoy": "أنا أكون", "estaba": "كان", "estamos": "نحن نكون",
+  "tiene": "لديه", "tienen": "لديهم", "tengo": "عندي", "tenía": "كان لديه", "tenemos": "لدينا",
+  "hace": "يصنع", "hacen": "يصنعون", "hago": "أصنع", "hacía": "كان يصنع", "hizo": "صنع",
+  "va": "يذهب", "van": "يذهبون", "voy": "أذهب", "iba": "كان يذهب", "vamos": "نذهب",
+  "gusta": "يعجبه", "gustan": "تعجبه", "gustaba": "كان يعجبني",
+  "vive": "يعيش", "viven": "يعيشون", "vivo": "أعيش", "vivía": "كان يعيش",
+  "espera": "تنتظر", "esperan": "ينتظرون", "espero": "أنتظر", "esperaba": "كانت تنتظر",
+  "sabe": "يعرف", "saben": "يعرفون", "sé": "أعرف", "sabía": "كانت بطعم",
+  "quiere": "يريد", "queremos": "نريد", "quiero": "أريد", "quieren": "يريدون",
+  "puede": "يستطيع", "pueden": "يستطيعون", "puedo": "أستطيع", "podemos": "نستطيع",
+  "dice": "يقول", "dicen": "يقولون", "digo": "أقول", "dijo": "قال",
+  "ve": "يرى", "ven": "يرون", "veo": "أرى", "veía": "كان يرى", "vio": "رأته",
+  "comer": "الأكل / نأكل", "come": "يأكل", "comen": "يأكلون", "comió": "أكل", "comemos": "نأكل",
+  "beber": "الشرب", "bebe": "يشرب", "beben": "يشربون", "bebo": "أشرب",
+  "pedir": "الطلب", "pido": "أطلب", "pide": "يطلب", "piden": "يطلبون", "pedimos": "نطلب",
+  "preferir": "التفضيل", "prefiero": "أفضل", "prefiere": "تفضل / يفضل", "prefieren": "يفضلون", "preferimos": "نفضل",
+  "disfrutar": "الاستمتاع", "disfruta": "يستمتع", "disfrute": "استمتع", "disfruten": "استمتعوا", "disfruto": "أستمتع",
+  "vende": "يبيع", "venden": "يبيعون", "abre": "يفتح", "abren": "يفتحون", "abrió": "فتح",
+  "solo": "فقط", "sólo": "فقط"
+};
+
+function cleanArabicGloss(raw) {
+  if (!raw) return '';
+  let s = String(raw).trim();
+  if (s.includes('كما في') || s.includes('(') || s.includes(')')) {
+    s = s.replace(/\(.*?\)/g, '').replace(/.*?-/g, '').trim();
+  }
+  s = s.replace(/🔴/g, '').trim();
+  const parts = s.split(/[،,]/).map(p => p.trim()).filter(Boolean);
+  if (parts.length > 0) s = parts[0];
+  const slashParts = s.split('/').map(p => p.trim()).filter(Boolean);
+  if (slashParts.length > 0) s = slashParts[0];
+  return s.trim();
+}
+
+function getWordTranslation(rawWord, sentenceText, sentenceAr, dynamicDict = {}) {
+  const clean = rawWord.toLowerCase().replace(/[.,?!¿¡;:()"']/g, '').trim();
+  if (!clean) return '';
+  if (!isNaN(clean)) return clean;
+
+  if (dynamicDict[clean]) {
+    return cleanArabicGloss(dynamicDict[clean]);
+  }
+
+  if (ComprehensiveGlossMap[clean]) {
+    return cleanArabicGloss(ComprehensiveGlossMap[clean]);
+  }
+
+  // Plural/singular fallback
+  if (clean.endsWith('es') && clean.length > 3) {
+    const base = clean.slice(0, -2);
+    if (dynamicDict[base]) return cleanArabicGloss(dynamicDict[base]);
+    if (ComprehensiveGlossMap[base]) return cleanArabicGloss(ComprehensiveGlossMap[base]);
+  } else if (clean.endsWith('s') && clean.length > 3) {
+    const base = clean.slice(0, -1);
+    if (dynamicDict[base]) return cleanArabicGloss(dynamicDict[base]);
+    if (ComprehensiveGlossMap[base]) return cleanArabicGloss(ComprehensiveGlossMap[base]);
+  } else if (clean.endsWith('a') && clean.length > 3) {
+    const base = clean.slice(0, -1) + 'o';
+    if (dynamicDict[base]) return cleanArabicGloss(dynamicDict[base]);
+    if (ComprehensiveGlossMap[base]) return cleanArabicGloss(ComprehensiveGlossMap[base]);
+  }
+
+  return '';
+}
+
+export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
+  const sentences = story?.sentences || [];
+  const [activeSentenceIndex, setActiveSentenceIndex] = useState(0);
+  const [activeKaraokeWordIndex, setActiveKaraokeWordIndex] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [activeIndex, setActiveIndex] = useState(null);
-  const [playbackRate, setPlaybackRate] = useState(0.9);
-  const [toastMessage, setToastMessage] = useState(null);
-  const [activeItem, setActiveItem] = useState(null); // { word: string, sentence: string }
+  const [currentSpeed, setCurrentSpeed] = useState(1.0);
+  const [showWordGloss, setShowWordGloss] = useState(true);
+  
+  // 3 Modes: CONTINUOUS (♾️ قراءة مستمرة), PAUSE_AFTER_EACH (⏸️ وقوف بعد كل جملة), LOOP_CURRENT (🔂 تكرار الجملة)
+  const [playMode, setPlayMode] = useState('CONTINUOUS');
+  
   const isPlayingRef = useRef(false);
+  const playModeRef = useRef('CONTINUOUS');
+  const activeIndexRef = useRef(0);
+  const currentSpeedRef = useRef(1.0);
+  const cancelPlaybackRef = useRef(null);
+  
+  const sentenceRefs = useRef([]);
 
-  const showToast = (msg) => {
-    setToastMessage(msg);
-    setTimeout(() => setToastMessage(null), 2500);
+  // Word translation & saving modal states
+  const [selectedWord, setSelectedWord] = useState(null);
+  const [selectedWordTranslation, setSelectedWordTranslation] = useState('');
+  const [isWordTranslating, setIsWordTranslating] = useState(false);
+  const [showWordModal, setShowWordModal] = useState(false);
+
+  const handleWordClick = async (rawWord, directTrans = '') => {
+    stopAllPlayback();
+    const clean = cleanSpanishWord(rawWord);
+    if (!clean) return;
+
+    setSelectedWord(clean);
+    setSelectedWordTranslation(directTrans || '');
+    setIsWordTranslating(!directTrans);
+    setShowWordModal(true);
+
+    playTTS(clean, 'es-ES', null, 0.9);
+
+    if (!directTrans) {
+      try {
+        const trans = await translateSpanishWord(clean);
+        setSelectedWordTranslation(trans);
+      } catch (e) {
+        setSelectedWordTranslation('ترجمة غير متوفرة');
+      } finally {
+        setIsWordTranslating(false);
+      }
+    }
   };
+
+  const handleSaveWordForReview = () => {
+    if (!selectedWord) return;
+    saveWordToCustomWords(selectedWord, selectedWordTranslation);
+    setShowWordModal(false);
+    alert(`تم حفظ الكلمة "${selectedWord}" في (مجموعة الكلمات) بنجاح ⭐`);
+  };
+
+  // Build full vocabulary dictionary including verbs.json
+  const fullDict = useMemo(() => {
+    const dict = { ...ComprehensiveGlossMap };
+    if (Array.isArray(verbsData)) {
+      verbsData.forEach(v => {
+        if (v.infinitive) dict[v.infinitive.toLowerCase()] = cleanArabicGloss(v.meaning);
+        if (v.present) dict[v.present.toLowerCase()] = cleanArabicGloss(v.present_meaning || v.meaning);
+        if (v.past) dict[v.past.toLowerCase()] = cleanArabicGloss(v.past_meaning || v.meaning);
+        if (v.future) dict[v.future.toLowerCase()] = cleanArabicGloss(v.future_meaning || v.meaning);
+      });
+    }
+    return dict;
+  }, []);
+
+  useEffect(() => {
+    playModeRef.current = playMode;
+  }, [playMode]);
+
+  useEffect(() => {
+    activeIndexRef.current = activeSentenceIndex;
+  }, [activeSentenceIndex]);
+
+  useEffect(() => {
+    currentSpeedRef.current = currentSpeed;
+  }, [currentSpeed]);
 
   useEffect(() => {
     return () => {
-      stopTTS();
-      isPlayingRef.current = false;
+      stopAllPlayback();
     };
   }, []);
 
-  const handleTogglePlay = async () => {
-    if (isPlaying) {
-      isPlayingRef.current = false;
-      setIsPlaying(false);
-      setActiveIndex(null);
-      stopTTS();
-      return;
+  const stopAllPlayback = () => {
+    isPlayingRef.current = false;
+    setIsPlaying(false);
+    setActiveKaraokeWordIndex(-1);
+    if (cancelPlaybackRef.current) {
+      cancelPlaybackRef.current();
+      cancelPlaybackRef.current = null;
     }
+    stopTTS();
+  };
 
+  const startPlaybackFrom = async (startIdx) => {
+    stopAllPlayback();
     isPlayingRef.current = true;
     setIsPlaying(true);
-    setActiveItem(null); // hide action bar while playing
+    let currentIdx = startIdx;
 
-    for (let i = 0; i < story.sentences.length; i++) {
-      if (!isPlayingRef.current) break;
-      setActiveIndex(i);
-      
-      const esText = story.sentences[i].es || story.sentences[i].translation;
-      
-      await new Promise(resolve => {
-        playTTS(esText, 'es-ES', () => resolve(), playbackRate);
-        setTimeout(resolve, (esText.length * 90) / playbackRate + 500);
+    while (isPlayingRef.current && currentIdx < sentences.length) {
+      setActiveSentenceIndex(currentIdx);
+      activeIndexRef.current = currentIdx;
+
+      // Scroll smoothly into view
+      if (sentenceRefs.current[currentIdx]) {
+        sentenceRefs.current[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      const sentence = sentences[currentIdx];
+      const esText = sentence.es || sentence.text || sentence.translation || '';
+
+      // Play full sentence naturally with high quality audio and real-time word boundary karaoke
+      await new Promise((resolve) => {
+        const cancelFn = playSentenceWithKaraoke(
+          esText,
+          'es-ES',
+          currentSpeedRef.current,
+          (wIdx) => {
+            if (isPlayingRef.current) {
+              setActiveKaraokeWordIndex(wIdx);
+            }
+          },
+          () => {
+            resolve();
+          }
+        );
+        cancelPlaybackRef.current = cancelFn;
       });
-    }
 
-    if (isPlayingRef.current) {
-      setIsPlaying(false);
-      setActiveIndex(null);
-      isPlayingRef.current = false;
-    }
-  };
+      setActiveKaraokeWordIndex(-1);
+      if (!isPlayingRef.current) break;
 
-  const handleWordClick = (word, sentenceIndex) => {
-    if (isPlaying) {
-      isPlayingRef.current = false;
-      setIsPlaying(false);
-      setActiveIndex(null);
-    }
-    const cleanWord = word.replace(/[.,!?¡¿]/g, '');
-    const sentenceText = story.sentences[sentenceIndex].es || story.sentences[sentenceIndex].translation;
-    
-    // Set active item to show in the action bar
-    setActiveItem({ type: 'click', word: cleanWord, sentence: sentenceText, index: sentenceIndex });
-    
-    // Play the word
-    playTTS(cleanWord, 'es-ES', null, playbackRate);
-  };
-
-  const handleSelection = () => {
-    setTimeout(() => {
-      const selection = window.getSelection();
-      const text = selection.toString().trim();
-      
-      if (text.length > 0) {
-        // Stop playing if it's playing
-        if (isPlaying) {
+      const mode = playModeRef.current;
+      if (mode === 'LOOP_CURRENT') {
+        await new Promise(r => setTimeout(r, 450 / currentSpeedRef.current));
+        continue;
+      } else if (mode === 'PAUSE_AFTER_EACH') {
+        isPlayingRef.current = false;
+        setIsPlaying(false);
+        break;
+      } else {
+        // CONTINUOUS
+        if (currentIdx < sentences.length - 1) {
+          await new Promise(r => setTimeout(r, 400 / currentSpeedRef.current));
+          currentIdx++;
+        } else {
           isPlayingRef.current = false;
           setIsPlaying(false);
-          setActiveIndex(null);
+          break;
         }
-        
-        // Show the action bar for the custom selection
-        setActiveItem({ type: 'selection', text: text });
       }
-    }, 10);
+    }
+
+    setActiveKaraokeWordIndex(-1);
+    setIsPlaying(false);
+    isPlayingRef.current = false;
   };
 
-  const saveWord = () => {
-    if (activeItem && activeItem.type === 'click') {
-      saveToCustomDeck('custom_saved_words', 'الكلمات المختارة', { es: activeItem.word, ar: 'ترجمة الكلمة (انقر لتعديلها)' });
-      showToast(`تم حفظ الكلمة: "${activeItem.word}" 🔖`);
+  const handleTogglePlay = () => {
+    if (isPlaying) {
+      stopAllPlayback();
+    } else {
+      startPlaybackFrom(activeSentenceIndex);
     }
   };
 
-  const saveSentence = () => {
-    if (activeItem && activeItem.type === 'click') {
-      saveToCustomDeck('custom_saved_sentences', 'الجمل المختارة', { es: activeItem.sentence, ar: 'ترجمة الجملة (انقر لتعديلها)' });
-      showToast(`تم حفظ الجملة بنجاح 🔖`);
-    }
+  const handleReplaySentence = () => {
+    startPlaybackFrom(activeSentenceIndex);
   };
 
-  const saveCustomSelection = () => {
-    if (activeItem && activeItem.type === 'selection') {
-      // Decide if it's a word or sentence based on spaces
-      if (activeItem.text.includes(' ') && activeItem.text.length > 10) {
-        saveToCustomDeck('custom_saved_sentences', 'الجمل المختارة', { es: activeItem.text, ar: 'ترجمة الجملة (انقر لتعديلها)' });
-        showToast(`تم حفظ الجملة المحددة 🔖`);
-      } else {
-        const cleanWord = activeItem.text.replace(/[.,!?¡¿]/g, '');
-        saveToCustomDeck('custom_saved_words', 'الكلمات المختارة', { es: cleanWord, ar: 'ترجمة الكلمة (انقر لتعديلها)' });
-        showToast(`تم حفظ الكلمة: "${cleanWord}" 🔖`);
-      }
-      window.getSelection().removeAllRanges();
-      setActiveItem(null); // hide bar after saving
-    }
+  const handleCycleMode = () => {
+    setPlayMode((prev) => {
+      if (prev === 'CONTINUOUS') return 'PAUSE_AFTER_EACH';
+      if (prev === 'PAUSE_AFTER_EACH') return 'LOOP_CURRENT';
+      return 'CONTINUOUS';
+    });
   };
 
-  const highlightStyle = {
-    backgroundColor: 'rgba(88, 204, 2, 0.3)',
-    borderRadius: '4px',
-    padding: '2px 4px',
-    transition: 'background-color 0.3s ease'
-  };
+  const storyTitle = story?.title?.['ar-SA'] || story?.title?.['en-US'] || story?.name || 'The Midnight Bakery';
 
-  const wordStyle = {
-    cursor: 'pointer',
-    borderRadius: '4px',
-    transition: 'background-color 0.2s ease',
-    padding: '0 2px'
-  };
+  const modeBadge = {
+    CONTINUOUS: { label: '♾️ قراءة مستمرة', bg: '#dcfce7', text: '#15803d' },
+    PAUSE_AFTER_EACH: { label: '⏸️ وقوف بعد كل جملة', bg: '#fef3c7', text: '#b45309' },
+    LOOP_CURRENT: { label: '🔂 تكرار الجملة', bg: '#dbeafe', text: '#1d4ed8' }
+  }[playMode];
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: 'var(--background)', color: 'var(--text-main)', paddingBottom: activeItem ? '140px' : '0' }}>
-      {/* Header */}
-      <div dir="rtl" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 24px', backgroundColor: '#131f24', position: 'sticky', top: 0, zIndex: 10 }}>
-        <button onClick={onBack} style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.1rem', fontWeight: 'bold' }}>
-          <ArrowRight size={28} />
-          رجوع
-        </button>
-        <h2 style={{ margin: 0, fontSize: '1.3rem', color: 'white', flex: 1, textAlign: 'center' }}>{story.title['ar-SA']}</h2>
-        <div style={{ width: 70 }} />
-      </div>
+    <div style={{ 
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      right: 0,
+      bottom: 0,
+      zIndex: 1000,
+      backgroundColor: '#fafbfd', 
+      color: '#1e293b', 
+      overflowY: 'auto',
+      display: 'flex',
+      flexDirection: 'column'
+    }}>
+      {/* Top Header Bar */}
+      <div style={{
+        position: 'sticky',
+        top: 0,
+        zIndex: 50,
+        backgroundColor: '#ffffff',
+        borderBottom: '1px solid #e5e7eb',
+        padding: '10px 16px',
+        boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
+      }}>
+        {/* Top Row: Back, Title, Delete, Eye Toggle */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+          <button 
+            onClick={() => { stopAllPlayback(); onBack(); }}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#374151', display: 'flex', alignItems: 'center', padding: '4px' }}
+          >
+            <ArrowRight size={26} />
+          </button>
 
-      <div style={{ padding: '24px', maxWidth: '800px', margin: '0 auto' }} dir="rtl" onMouseUp={handleSelection} onTouchEnd={handleSelection}>
-        {/* Speed Controls */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px', justifyContent: 'flex-start' }}>
-          <Settings2 size={20} color="#9ca3af" />
-          <span style={{ color: '#9ca3af', fontSize: '0.9rem' }}>سرعة القراءة:</span>
-          <div style={{ display: 'flex', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '20px', padding: '4px' }}>
-            <button 
-              onClick={() => setPlaybackRate(0.6)}
-              style={{ background: playbackRate === 0.6 ? '#58cc02' : 'transparent', color: 'white', border: 'none', padding: '4px 12px', borderRadius: '16px', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 'bold' }}>
-              بطيء
-            </button>
-            <button 
-              onClick={() => setPlaybackRate(0.9)}
-              style={{ background: playbackRate === 0.9 ? '#58cc02' : 'transparent', color: 'white', border: 'none', padding: '4px 12px', borderRadius: '16px', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 'bold' }}>
-              عادي
-            </button>
-            <button 
-              onClick={() => setPlaybackRate(1.2)}
-              style={{ background: playbackRate === 1.2 ? '#58cc02' : 'transparent', color: 'white', border: 'none', padding: '4px 12px', borderRadius: '16px', cursor: 'pointer', fontSize: '0.9rem', fontWeight: 'bold' }}>
-              سريع
-            </button>
-          </div>
-        </div>
+          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 'bold', color: '#1e293b', textAlign: 'center', flex: 1, padding: '0 8px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            {storyTitle}
+          </h2>
 
-        <div style={{ 
-          backgroundColor: 'rgba(255,255,255,0.05)', 
-          padding: '32px', 
-          borderRadius: '16px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
-          marginBottom: '24px'
-        }}>
-          <div dir="ltr" style={{ marginBottom: '32px', lineHeight: '2' }}>
-            <p style={{ fontSize: '1.6rem', margin: 0, fontWeight: 'bold', color: 'var(--text-main)', textAlign: 'left' }}>
-              {story.sentences.map((sentence, idx) => {
-                const esText = sentence.es || sentence.translation;
-                const words = esText.split(' ');
-                
-                return (
-                  <span key={idx} style={activeIndex === idx || (activeItem?.type === 'click' && activeItem?.index === idx) ? highlightStyle : {}}>
-                    {words.map((word, wIdx) => (
-                      <span 
-                        key={wIdx} 
-                        style={{...wordStyle, backgroundColor: (activeItem?.type === 'click' && activeItem?.word === word.replace(/[.,!?¡¿]/g, '')) ? 'rgba(28, 176, 246, 0.4)' : 'transparent'}} 
-                        onClick={() => handleWordClick(word, idx)}
-                        onMouseOver={(e) => { if(activeItem?.word !== word.replace(/[.,!?¡¿]/g, '')) e.currentTarget.style.backgroundColor = 'rgba(28, 176, 246, 0.2)'}}
-                        onMouseOut={(e) => { if(activeItem?.word !== word.replace(/[.,!?¡¿]/g, '')) e.currentTarget.style.backgroundColor = 'transparent'}}
-                      >
-                        {word}
-                      </span>
-                    )).reduce((prev, curr) => [prev, ' ', curr])}
-                  </span>
-                );
-              })}
-            </p>
-          </div>
-          
-          <div style={{ height: '1px', backgroundColor: 'var(--border)', margin: '24px 0' }} />
-
-          <div dir="rtl" style={{ lineHeight: '2' }}>
-            <p style={{ fontSize: '1.3rem', margin: 0, color: '#9ca3af', textAlign: 'right' }}>
-              {story.sentences.map((sentence, idx) => {
-                const arText = sentence.ar || sentence.text;
-                return (
-                  <span key={idx} style={activeIndex === idx || (activeItem?.type === 'click' && activeItem?.index === idx) ? highlightStyle : {}}>
-                    {arText}{' '}
-                  </span>
-                );
-              })}
-            </p>
-          </div>
-        </div>
-
-        <button 
-          onClick={handleTogglePlay}
-          style={{ 
-            width: '100%', 
-            padding: '16px', 
-            backgroundColor: isPlaying ? '#ef4444' : '#58cc02', 
-            color: 'white', 
-            border: 'none', 
-            borderRadius: '12px', 
-            fontSize: '1.2rem', 
-            fontWeight: 'bold', 
-            display: 'flex', 
-            alignItems: 'center', 
-            justifyContent: 'center', 
-            gap: '12px', 
-            cursor: 'pointer', 
-            boxShadow: isPlaying ? '0 4px 0 #b91c1c' : '0 4px 0 #58a700',
-            transform: 'none',
-            transition: 'all 0.1s'
-          }}
-        >
-          {isPlaying ? <Square size={24} fill="white" /> : <Volume2 size={28} />}
-          {isPlaying ? 'إيقاف القراءة' : 'استماع للقصة'}
-        </button>
-      </div>
-
-      {/* Floating Action Bar for Saving */}
-      {activeItem && (
-        <div style={{
-          position: 'fixed',
-          bottom: '100px', // moved up to clear the bottom nav
-          left: '50%',
-          transform: 'translateX(-50%)',
-          backgroundColor: '#131f24',
-          border: '2px solid #2a3f4a',
-          borderRadius: '16px',
-          padding: '16px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '12px',
-          boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
-          zIndex: 100,
-          width: '90%',
-          maxWidth: '500px',
-          direction: 'rtl'
-        }}>
-          {activeItem.type === 'click' ? (
-            <>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#9ca3af' }}>الكلمة:</span>
-                  <strong style={{ fontSize: '1.2rem', color: '#1cb0f6' }}>{activeItem.word}</strong>
-                </div>
-                <button onClick={saveWord} style={{ backgroundColor: '#1cb0f6', color: 'white', border: 'none', borderRadius: '12px', padding: '8px 16px', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 'bold' }}>
-                  <BookmarkPlus size={20} />
-                  حفظ الكلمة
-                </button>
-              </div>
-              
-              <div style={{ height: '1px', backgroundColor: '#2a3f4a' }} />
-              
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', paddingLeft: '12px' }}>
-                  <span style={{ fontSize: '0.85rem', color: '#9ca3af' }}>الجملة:</span>
-                  <strong style={{ fontSize: '1rem', color: '#58cc02', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeItem.sentence}</strong>
-                </div>
-                <button onClick={saveSentence} style={{ backgroundColor: '#58cc02', color: 'white', border: 'none', borderRadius: '12px', padding: '8px 16px', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 'bold' }}>
-                  <BookmarkPlus size={20} />
-                  حفظ الجملة
-                </button>
-              </div>
-            </>
-          ) : (
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', flex: 1, overflow: 'hidden', paddingLeft: '12px' }}>
-                <span style={{ fontSize: '0.85rem', color: '#9ca3af' }}>النص المحدد:</span>
-                <strong style={{ fontSize: '1.1rem', color: '#a855f7', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{activeItem.text}</strong>
-              </div>
-              <button onClick={saveCustomSelection} style={{ backgroundColor: '#a855f7', color: 'white', border: 'none', borderRadius: '12px', padding: '8px 16px', display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 'bold' }}>
-                <BookmarkPlus size={20} />
-                حفظ التحديد
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {onDeleteDeck && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm(`هل أنت متأكد من حذف «${storyTitle}» نهائياً؟`)) {
+                    stopAllPlayback();
+                    onDeleteDeck(story);
+                  }
+                }}
+                style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', color: '#ef4444', borderRadius: '8px', padding: '6px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', fontWeight: 'bold' }}
+                title="حذف هذه المجموعة / القصة نهائياً"
+              >
+                <Trash2 size={16} />
+                حذف
               </button>
-            </div>
-          )}
-        </div>
-      )}
+            )}
 
-      {/* Toast Notification */}
+            <button
+              onClick={() => setShowWordGloss(!showWordGloss)}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: showWordGloss ? '#58cc02' : '#9ca3af', padding: '4px' }}
+              title="تبديل إظهار الترجمة"
+            >
+              {showWordGloss ? <Eye size={26} /> : <EyeOff size={26} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Second Row: Mode Pill & Translation Status */}
+        <div dir="rtl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+          <button
+            onClick={handleCycleMode}
+            style={{
+              backgroundColor: modeBadge.bg,
+              color: modeBadge.text,
+              border: `1px solid ${modeBadge.text}40`,
+              borderRadius: '8px',
+              padding: '6px 12px',
+              fontSize: '0.85rem',
+              fontWeight: 'bold',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            الوضع: {modeBadge.label} 🔄
+          </button>
+
+          <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: showWordGloss ? '#dc2626' : '#9ca3af' }}>
+            {showWordGloss ? 'الترجمة: مفعلة 🔴' : 'الترجمة: مخفية ⚪'}
+          </span>
+        </div>
+      </div>
+
+      {/* Story Sentence Cards List */}
+      <div style={{ maxWidth: '680px', width: '100%', margin: '0 auto', padding: '16px 12px 140px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+        {sentences.map((sentence, sIdx) => {
+          const isSentenceActive = sIdx === activeSentenceIndex;
+          const esText = sentence.es || sentence.text || sentence.translation || '';
+          const arText = sentence.ar || sentence.translation || sentence.text || '';
+          const words = esText.split(' ').filter(Boolean);
+
+          return (
+            <div
+              key={sIdx}
+              ref={el => sentenceRefs.current[sIdx] = el}
+              onClick={() => startPlaybackFrom(sIdx)}
+              style={{
+                backgroundColor: isSentenceActive ? '#f0fdf4' : '#ffffff',
+                border: `2px solid ${isSentenceActive ? '#58cc02' : '#e2e8f0'}`,
+                borderRadius: '14px',
+                padding: '10px 14px',
+                boxShadow: isSentenceActive ? '0 4px 14px rgba(88,204,2,0.18)' : '0 1px 3px rgba(0,0,0,0.03)',
+                cursor: 'pointer',
+                transition: 'all 0.2s ease'
+              }}
+            >
+              {/* Spanish & Red Arabic Interlinear Words Flow */}
+              <div dir="ltr" style={{ display: 'flex', flexWrap: 'wrap', gap: '3px 4px', alignItems: 'flex-start' }}>
+                {words.map((rawWord, wIdx) => {
+                  const isWordHighlighted = isSentenceActive && activeKaraokeWordIndex === wIdx;
+                  const wordTrans = getWordTranslation(rawWord, esText, arText, fullDict);
+
+                  return (
+                    <div
+                      key={wIdx}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        stopAllPlayback();
+                        setActiveSentenceIndex(sIdx);
+                        setActiveKaraokeWordIndex(wIdx);
+                        handleWordClick(rawWord, wordTrans);
+                      }}
+                      style={{
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '1px 3px',
+                        borderRadius: '4px',
+                        backgroundColor: isWordHighlighted ? '#fef08a' : 'transparent',
+                        cursor: 'pointer',
+                        transition: 'background-color 0.15s ease'
+                      }}
+                    >
+                      {/* Spanish Word on Top */}
+                      <span style={{
+                        fontSize: '16px',
+                        fontWeight: 'bold',
+                        color: isWordHighlighted ? '#1e3a8a' : '#0f172a',
+                        lineHeight: '1.2'
+                      }}>
+                        {rawWord}
+                      </span>
+
+                      {/* Red Arabic Translation Below */}
+                      {showWordGloss && wordTrans && (
+                        <span dir="rtl" style={{
+                          fontSize: '11px',
+                          fontWeight: 'bold',
+                          color: '#dc2626',
+                          lineHeight: '1.2',
+                          marginTop: '1px'
+                        }}>
+                          {wordTrans}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Floating Bottom Player Bar (Above All Content, High Z-Index) */}
       <div style={{
         position: 'fixed',
-        top: toastMessage ? '24px' : '-100px',
-        left: '50%',
-        transform: 'translateX(-50%)',
-        backgroundColor: '#4cc0ea',
-        color: 'white',
-        padding: '12px 24px',
-        borderRadius: '24px',
-        fontWeight: 'bold',
-        fontSize: '1.1rem',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
-        transition: 'top 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
-        zIndex: 100,
-        pointerEvents: 'none',
-        display: 'flex',
-        alignItems: 'center',
-        gap: '8px'
+        bottom: 0,
+        left: 0,
+        right: 0,
+        backgroundColor: '#ffffff',
+        borderTop: '1px solid #e5e7eb',
+        boxShadow: '0 -4px 20px rgba(0,0,0,0.12)',
+        padding: '12px 20px 16px',
+        zIndex: 1100
       }}>
-        {toastMessage}
+        <div style={{ maxWidth: '680px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-around' }}>
+          {/* 1. Speed Button */}
+          <button
+            onClick={() => {
+              const nextSpeed = currentSpeed === 1.0 ? 0.65 : currentSpeed === 0.65 ? 1.3 : 1.0;
+              setCurrentSpeed(nextSpeed);
+              if (isPlaying) startPlaybackFrom(activeSentenceIndex);
+            }}
+            style={{
+              backgroundColor: '#f1f5f9',
+              border: 'none',
+              borderRadius: '10px',
+              padding: '8px 12px',
+              fontSize: '0.85rem',
+              fontWeight: 'bold',
+              color: '#334155',
+              cursor: 'pointer'
+            }}
+          >
+            {currentSpeed === 0.65 ? '🐌 0.6x' : currentSpeed === 1.3 ? '⚡ 1.3x' : '🚶 1.0x'}
+          </button>
+
+          {/* 2. Repeat Paragraph Button */}
+          <button
+            onClick={handleReplaySentence}
+            style={{
+              backgroundColor: '#fef3c7',
+              border: 'none',
+              borderRadius: '10px',
+              padding: '8px 14px',
+              fontSize: '0.9rem',
+              fontWeight: 'bold',
+              color: '#b45309',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px'
+            }}
+          >
+            <RotateCcw size={17} color="#b45309" />
+            كرر المقطع
+          </button>
+
+          {/* 3. Stop Audio Button */}
+          <button
+            onClick={stopAllPlayback}
+            style={{
+              backgroundColor: '#f1f5f9',
+              border: '1px solid #cbd5e1',
+              borderRadius: '10px',
+              padding: '8px 12px',
+              cursor: 'pointer',
+              color: '#475569',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '0.85rem',
+              fontWeight: 'bold'
+            }}
+            title="إيقاف قراءة الصوت"
+          >
+            <Square size={16} fill="#475569" color="#475569" />
+            <span>إيقاف الصوت</span>
+          </button>
+
+          {/* 4. Main Play/Pause Button (Click to start reading!) */}
+          <button
+            onClick={handleTogglePlay}
+            style={{
+              backgroundColor: '#58cc02',
+              color: 'white',
+              border: 'none',
+              borderRadius: '50%',
+              width: '54px',
+              height: '54px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: 'pointer',
+              boxShadow: '0 4px 0 #46a302',
+              transition: 'transform 0.1s'
+            }}
+            title="تشغيل / إيقاف مؤقت"
+          >
+            {isPlaying ? <Pause size={28} fill="white" /> : <Play size={28} fill="white" style={{ marginLeft: '3px' }} />}
+          </button>
+
+          {/* 5. Next Sentence Button */}
+          <button
+            onClick={() => {
+              if (activeSentenceIndex < sentences.length - 1) {
+                startPlaybackFrom(activeSentenceIndex + 1);
+              }
+            }}
+            disabled={activeSentenceIndex >= sentences.length - 1}
+            style={{
+              background: 'none',
+              border: 'none',
+              cursor: activeSentenceIndex < sentences.length - 1 ? 'pointer' : 'default',
+              color: activeSentenceIndex < sentences.length - 1 ? '#1cb0f6' : '#cbd5e1',
+              padding: '6px'
+            }}
+            title="التالي"
+          >
+            <SkipForward size={28} />
+          </button>
+        </div>
       </div>
+
+      <WordTranslationModal
+        isOpen={showWordModal}
+        word={selectedWord}
+        translation={selectedWordTranslation}
+        isLoading={isWordTranslating}
+        deckTitle={story?.title}
+        onClose={() => setShowWordModal(false)}
+        onPlayNormal={() => playTTS(selectedWord, 'es-ES', null, 0.9)}
+        onPlaySlow={() => playTTS(selectedWord, 'es-ES', null, 0.5)}
+        onSaveWord={handleSaveWordForReview}
+      />
     </div>
   );
 };
+

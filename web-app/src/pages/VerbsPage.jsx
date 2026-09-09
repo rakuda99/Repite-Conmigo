@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
-import { Search, Volume2, Mic, Plus, Loader } from 'lucide-react';
+import { Search, Volume2, Mic, Plus, Loader, ChevronDown, ChevronUp, BookOpen, RefreshCw, Wand2, Loader2, Sparkles, X } from 'lucide-react';
 import { playTTS, startSTT } from '../logic/speech';
 import { calculateSimilarity } from '../logic/levenshtein';
 import { useVerbs } from '../logic/useVerbs';
 import { useDecks } from '../logic/useDecks';
 import { generateVerbDetails } from '../logic/aiGenerator';
 import { useNavigate } from 'react-router-dom';
+import { getVerbExamples } from '../data/verbExamples';
+import { WordTranslationModal } from '../components/WordTranslationModal';
+import { translateSpanishWord, cleanSpanishWord } from '../logic/wordTranslator';
+import { saveWordToCustomWords } from '../logic/storage';
 
-const PronounceablePhrase = ({ phrase, meanings }) => {
+const PronounceablePhrase = ({ phrase, meanings, onWordClick }) => {
   const [isRecording, setIsRecording] = useState(false);
   const [score, setScore] = useState(null);
 
@@ -53,7 +57,16 @@ const PronounceablePhrase = ({ phrase, meanings }) => {
     <div className="phrase-container">
       <div className="phrase-words">
         {words.map((w, i) => (
-          <div key={i} className="word-column">
+          <div 
+            key={i} 
+            className="word-column"
+            style={{ cursor: 'pointer' }}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onWordClick) onWordClick(w);
+            }}
+            title="انقر لترجمة وحفظ الكلمة في مجموعة الكلمات ⭐"
+          >
             <span className={`phrase-word word-${i}`}>{w}</span>
             {meanings && meanings[i] && (
               <span className={`word-meaning-small meaning-${i}`}>{meanings[i]}</span>
@@ -79,12 +92,369 @@ const PronounceablePhrase = ({ phrase, meanings }) => {
   );
 };
 
+const VerbExampleItem = ({ tenseLabel, tenseClass, verbForm, sentence, onRefresh, onWordClick }) => {
+  const [isRecording, setIsRecording] = useState(false);
+  const [score, setScore] = useState(null);
+  const [isRotating, setIsRotating] = useState(false);
+
+  if (!sentence || !sentence.es) return null;
+
+  const handleListen = (e) => {
+    e.stopPropagation();
+    playTTS(sentence.es, 'es-ES');
+  };
+
+  const handleSpeak = (e) => {
+    e.stopPropagation();
+    if (isRecording) return;
+    setIsRecording(true);
+    setScore(null);
+
+    startSTT('es-ES',
+      (text, isFinal) => {
+        if (isFinal) {
+          const sim = calculateSimilarity(sentence.es, text);
+          setScore(sim);
+        }
+      },
+      (err) => {
+        console.error("STT Error:", err);
+        setIsRecording(false);
+      },
+      () => {
+        setIsRecording(false);
+      }
+    );
+  };
+
+  const handleItemRefresh = (e) => {
+    e.stopPropagation();
+    setIsRotating(true);
+    setTimeout(() => setIsRotating(false), 400);
+    if (onRefresh) onRefresh();
+  };
+
+  const handleMouseUp = (e) => {
+    const selection = window.getSelection();
+    const selText = selection?.toString().trim();
+    if (selText && selText.length >= 2 && selText.length <= 40 && onWordClick) {
+      onWordClick(selText);
+    }
+  };
+
+  const renderClickableSpanish = (text) => {
+    if (!text) return null;
+    const words = text.split(/\s+/).filter(Boolean);
+    return (
+      <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '3px 6px', alignItems: 'center' }}>
+        {words.map((w, idx) => (
+          <span
+            key={idx}
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onWordClick) onWordClick(w);
+            }}
+            style={{
+              cursor: 'pointer',
+              padding: '1px 6px',
+              borderRadius: '6px',
+              transition: 'all 0.15s ease',
+              backgroundColor: 'rgba(56, 189, 248, 0.08)',
+              border: '1px solid rgba(56, 189, 248, 0.2)',
+              display: 'inline-block'
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = 'rgba(56, 189, 248, 0.25)';
+              e.currentTarget.style.borderColor = '#38bdf8';
+              e.currentTarget.style.transform = 'translateY(-1px)';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = 'rgba(56, 189, 248, 0.08)';
+              e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.2)';
+              e.currentTarget.style.transform = 'none';
+            }}
+            title="انقر لترجمة وحفظ الكلمة في مجموعة الكلمات ⭐"
+          >
+            {w}
+          </span>
+        ))}
+      </span>
+    );
+  };
+
+  let scoreClass = '';
+  if (score !== null) {
+    if (score >= 80) scoreClass = 'score-good';
+    else if (score >= 50) scoreClass = 'score-ok';
+    else scoreClass = 'score-bad';
+  }
+
+  return (
+    <div className={`verb-example-row tense-${tenseClass}`}>
+      <div className="example-badge-col">
+        <span className={`tense-badge badge-${tenseClass}`}>{tenseLabel}</span>
+        <span 
+          className="verb-form-highlight"
+          style={{ cursor: 'pointer' }}
+          onClick={(e) => {
+            e.stopPropagation();
+            if (onWordClick) onWordClick(verbForm);
+          }}
+          title="انقر لترجمة وحفظ هذا الفعل في مجموعة الكلمات ⭐"
+        >
+          {verbForm}
+        </span>
+      </div>
+
+      <div className="example-content-col" onMouseUp={handleMouseUp}>
+        <div className="example-es" dir="ltr">{renderClickableSpanish(sentence.es)}</div>
+        <div className="example-ar" dir="rtl">{sentence.ar}</div>
+      </div>
+
+      <div className="example-actions-col">
+        <button 
+          type="button"
+          className="icon-btn" 
+          onClick={handleListen} 
+          title="استمع للجملة"
+        >
+          <Volume2 size={18} />
+        </button>
+        <button 
+          type="button"
+          className={`icon-btn ${isRecording ? 'recording' : ''}`} 
+          onClick={handleSpeak} 
+          title="انطق الجملة وتدرب"
+        >
+          <Mic size={18} />
+        </button>
+        {onRefresh && (
+          <button 
+            type="button"
+            className={`icon-btn btn-refresh-single ${isRotating ? 'spinning' : ''}`} 
+            onClick={handleItemRefresh} 
+            title="تغيير هذا المثال (مثال آخر لهذا الزمن)"
+          >
+            <RefreshCw size={16} />
+          </button>
+        )}
+        {score !== null && (
+          <div className={`example-score-badge ${scoreClass}`}>
+            {score}%
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const VerbCard = ({ verb, onWordClick }) => {
+  const [showExamples, setShowExamples] = useState(false);
+  const [globalIndex, setGlobalIndex] = useState(0);
+  const [infinitiveOffset, setInfinitiveOffset] = useState(0);
+  const [pastOffset, setPastOffset] = useState(0);
+  const [presentOffset, setPresentOffset] = useState(0);
+  const [futureOffset, setFutureOffset] = useState(0);
+  const [isRotating, setIsRotating] = useState(false);
+
+  const handleNextAll = (e) => {
+    e.stopPropagation();
+    setIsRotating(true);
+    setTimeout(() => setIsRotating(false), 400);
+    setGlobalIndex(prev => prev + 1);
+    setInfinitiveOffset(0);
+    setPastOffset(0);
+    setPresentOffset(0);
+    setFutureOffset(0);
+  };
+
+  const total = getVerbExamples(verb, 0)?.totalVariations || 3;
+  const currentSetNum = (globalIndex % total) + 1;
+
+  const infinitiveExample = getVerbExamples(verb, globalIndex + infinitiveOffset)?.infinitive;
+  const pastExample = getVerbExamples(verb, globalIndex + pastOffset)?.past;
+  const presentExample = getVerbExamples(verb, globalIndex + presentOffset)?.present;
+  const futureExample = getVerbExamples(verb, globalIndex + futureOffset)?.future;
+
+  const phrase = `${verb.infinitive} ${verb.past} ${verb.present} ${verb.future}`;
+
+  return (
+    <div className="verb-card sequence-card">
+      <div className="verb-header sequence-header">
+        <span className="verb-number">#{verb.id}</span>
+        <span className="verb-meaning">{verb.meaning}</span>
+      </div>
+      
+      <div className="verb-sequence">
+        <PronounceablePhrase 
+          phrase={phrase} 
+          meanings={[verb.meaning, verb.past_meaning, verb.present_meaning, verb.future_meaning]}
+          onWordClick={onWordClick}
+        />
+      </div>
+
+      <div className="verb-examples-wrapper">
+        <div className="verb-examples-bar">
+          <button 
+            type="button"
+            className={`verb-examples-toggle ${showExamples ? 'active' : ''}`}
+            onClick={() => setShowExamples(!showExamples)}
+          >
+            <BookOpen size={16} />
+            <span>{showExamples ? 'إخفاء أمثلة الجمل' : 'أمثلة الجمل وتدريب النطق 💡'}</span>
+            {showExamples ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+          </button>
+
+          {showExamples && (
+            <button
+              type="button"
+              className={`verb-refresh-btn ${isRotating ? 'spinning' : ''}`}
+              onClick={handleNextAll}
+              title="تغيير جميع الأمثلة لمجموعة أخرى"
+            >
+              <RefreshCw size={15} />
+              <span>أمثلة أخرى ({currentSetNum}/{total})</span>
+            </button>
+          )}
+        </div>
+
+        {showExamples && (
+          <div className="verb-examples-container">
+            <VerbExampleItem 
+              tenseLabel="المصدر" 
+              tenseClass="infinitive"
+              verbForm={verb.infinitive} 
+              sentence={infinitiveExample} 
+              onRefresh={() => setInfinitiveOffset(prev => prev + 1)}
+              onWordClick={onWordClick}
+            />
+            <VerbExampleItem 
+              tenseLabel="الماضي" 
+              tenseClass="past"
+              verbForm={verb.past} 
+              sentence={pastExample} 
+              onRefresh={() => setPastOffset(prev => prev + 1)}
+              onWordClick={onWordClick}
+            />
+            <VerbExampleItem 
+              tenseLabel="الحاضر" 
+              tenseClass="present"
+              verbForm={verb.present} 
+              sentence={presentExample} 
+              onRefresh={() => setPresentOffset(prev => prev + 1)}
+              onWordClick={onWordClick}
+            />
+            <VerbExampleItem 
+              tenseLabel="المستقبل" 
+              tenseClass="future"
+              verbForm={verb.future} 
+              sentence={futureExample} 
+              onRefresh={() => setFutureOffset(prev => prev + 1)}
+              onWordClick={onWordClick}
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
 export const VerbsPage = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
   const [verbsInput, setVerbsInput] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
   const [progressMsg, setProgressMsg] = useState('');
+
+  // Word Translation Modal State (when clicking any word in examples/cards)
+  const [selectedWord, setSelectedWord] = useState('');
+  const [selectedWordTranslation, setSelectedWordTranslation] = useState('');
+  const [isWordTranslating, setIsWordTranslating] = useState(false);
+  const [showWordModal, setShowWordModal] = useState(false);
+
+  // Manual word addition tab state in FAB modal
+  const [addModalTab, setAddModalTab] = useState('word'); // 'word' | 'verb'
+  const [manualWordEs, setManualWordEs] = useState('');
+  const [manualWordAr, setManualWordAr] = useState('');
+  const [isTranslatingManual, setIsTranslatingManual] = useState(false);
+
+  const handleWordClick = async (rawWord) => {
+    const clean = cleanSpanishWord(rawWord);
+    if (!clean) return;
+
+    setSelectedWord(clean);
+    setSelectedWordTranslation('');
+    setIsWordTranslating(true);
+    setShowWordModal(true);
+
+    playTTS(clean, 'es-ES', null, 0.9);
+
+    try {
+      const trans = await translateSpanishWord(clean);
+      setSelectedWordTranslation(trans);
+    } catch (e) {
+      setSelectedWordTranslation('ترجمة غير متوفرة');
+    } finally {
+      setIsWordTranslating(false);
+    }
+  };
+
+  const handleSaveWordForReview = () => {
+    if (!selectedWord) return;
+    saveWordToCustomWords(selectedWord, selectedWordTranslation);
+    setShowWordModal(false);
+    alert(`تم حفظ الكلمة "${selectedWord}" في (مجموعة الكلمات) بنجاح ⭐`);
+  };
+
+  const handleQuickTranslateManual = async () => {
+    const cleanEs = manualWordEs.trim();
+    if (!cleanEs) {
+      alert('يرجى كتابة الكلمة بالإسبانية أولاً.');
+      return;
+    }
+    setIsTranslatingManual(true);
+    try {
+      const trans = await translateSpanishWord(cleanEs);
+      if (trans && trans !== 'ترجمة غير متوفرة') {
+        setManualWordAr(trans);
+      } else {
+        alert('تعذر جلب الترجمة تلقائياً، يرجى كتابتها يدوياً.');
+      }
+    } catch (e) {
+      alert('خطأ أثناء جلب الترجمة.');
+    } finally {
+      setIsTranslatingManual(false);
+    }
+  };
+
+  const handleSaveManualWord = async (e) => {
+    e?.preventDefault();
+    const cleanEs = manualWordEs.trim();
+    let cleanAr = manualWordAr.trim();
+
+    if (!cleanEs) {
+      alert('الرجاء إدخال الكلمة بالإسبانية.');
+      return;
+    }
+
+    if (!cleanAr) {
+      setIsTranslatingManual(true);
+      try {
+        const trans = await translateSpanishWord(cleanEs);
+        if (trans && trans !== 'ترجمة غير متوفرة') {
+          cleanAr = trans;
+          setManualWordAr(trans);
+        }
+      } catch (e) {}
+      setIsTranslatingManual(false);
+    }
+
+    saveWordToCustomWords(cleanEs, cleanAr || cleanEs);
+    alert(`تم حفظ الكلمة "${cleanEs}" في (مجموعة الكلمات) بنجاح ⭐`);
+    setManualWordEs('');
+    setManualWordAr('');
+    setShowAddModal(false);
+  };
   
   const { allVerbs, addCustomVerbs } = useVerbs();
   const { addCustomDeck } = useDecks([]);
@@ -93,7 +463,7 @@ export const VerbsPage = () => {
   const handleGenerate = async () => {
     const apiKey = localStorage.getItem('repite_gemini_api_key');
     if (!apiKey) {
-      alert("الرجاء إضافة مفتاح Gemini API في شاشة الإعدادات أولاً.");
+      alert("الرجاء إضافة مفتاح Groq API في شاشة الإعدادات أولاً.");
       navigate('/settings');
       return;
     }
@@ -169,10 +539,22 @@ export const VerbsPage = () => {
     }
   };
 
-  const filteredVerbs = allVerbs.filter(v => 
-    v.infinitive.toLowerCase().includes(searchTerm.toLowerCase()) || 
-    v.meaning.includes(searchTerm)
-  );
+  const filteredVerbs = allVerbs.filter(v => {
+    const term = searchTerm.toLowerCase().trim();
+    if (!term) return true;
+    if (v.infinitive.toLowerCase().includes(term) || v.meaning.includes(term)) return true;
+    if (v.past && v.past.toLowerCase().includes(term)) return true;
+    if (v.present && v.present.toLowerCase().includes(term)) return true;
+    if (v.future && v.future.toLowerCase().includes(term)) return true;
+    const examples = getVerbExamples(v);
+    if (examples) {
+      if (examples.infinitive && (examples.infinitive.es.toLowerCase().includes(term) || examples.infinitive.ar.includes(term))) return true;
+      if (examples.past && (examples.past.es.toLowerCase().includes(term) || examples.past.ar.includes(term))) return true;
+      if (examples.present && (examples.present.es.toLowerCase().includes(term) || examples.present.ar.includes(term))) return true;
+      if (examples.future && (examples.future.es.toLowerCase().includes(term) || examples.future.ar.includes(term))) return true;
+    }
+    return false;
+  });
 
   return (
     <div className="page-container verbs-page">
@@ -195,24 +577,9 @@ export const VerbsPage = () => {
       </div>
 
       <div className="verbs-grid">
-        {filteredVerbs.map(verb => {
-          const phrase = `${verb.infinitive} ${verb.past} ${verb.present} ${verb.future}`;
-          return (
-            <div key={verb.id} className="verb-card sequence-card">
-              <div className="verb-header sequence-header">
-                <span className="verb-number">#{verb.id}</span>
-                <span className="verb-meaning">{verb.meaning}</span>
-              </div>
-              
-              <div className="verb-sequence">
-                <PronounceablePhrase 
-                  phrase={phrase} 
-                  meanings={[verb.meaning, verb.past_meaning, verb.present_meaning, verb.future_meaning]}
-                />
-              </div>
-            </div>
-          );
-        })}
+        {filteredVerbs.map(verb => (
+          <VerbCard key={verb.id} verb={verb} onWordClick={handleWordClick} />
+        ))}
         {filteredVerbs.length === 0 && (
           <div className="no-results">
             لم يتم العثور على أفعال مطابقة لبحثك.
@@ -245,46 +612,203 @@ export const VerbsPage = () => {
         <Plus size={30} />
       </button>
 
-      {/* Add Verb Modal */}
+      {/* Word Translation Modal (Clickable Word in Examples/Cards) */}
+      {showWordModal && (
+        <WordTranslationModal
+          isOpen={showWordModal}
+          onClose={() => setShowWordModal(false)}
+          word={selectedWord}
+          translation={selectedWordTranslation}
+          isLoading={isWordTranslating}
+          deckTitle="تصريف الأفعال"
+          onPlayNormal={() => playTTS(selectedWord, 'es-ES', null, 1.0)}
+          onPlaySlow={() => playTTS(selectedWord, 'es-ES', null, 0.6)}
+          onSaveWord={handleSaveWordForReview}
+        />
+      )}
+
+      {/* Add Modal (Words or Verbs) */}
       {showAddModal && (
         <div className="modal-overlay" onClick={() => setShowAddModal(false)}>
-          <div className="modal-content" onClick={e => e.stopPropagation()}>
-            <h2 style={{ marginBottom: '16px', color: 'var(--text-main)' }}>إضافة أفعال جديدة</h2>
-            <p style={{ marginBottom: '12px', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-              أدخل الأفعال الإسبانية مفصولة بفاصلة أو كل فعل في سطر جديد.
-            </p>
-            <textarea 
-              value={verbsInput}
-              onChange={(e) => setVerbsInput(e.target.value)}
-              placeholder="مثال: comer, vivir, hablar"
-              style={{
-                width: '100%',
-                height: '150px',
-                padding: '12px',
-                borderRadius: '8px',
-                border: '1px solid var(--border)',
-                backgroundColor: 'var(--background)',
-                color: 'var(--text-main)',
-                fontSize: '1rem',
-                marginBottom: '16px',
-                resize: 'vertical',
-                direction: 'ltr'
-              }}
-            />
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
-              <button 
-                onClick={() => setShowAddModal(false)}
-                style={{ padding: '10px 16px', borderRadius: '8px', border: '1px solid var(--border)', backgroundColor: 'transparent', color: 'var(--text-main)', cursor: 'pointer' }}
+          <div className="modal-content" onClick={e => e.stopPropagation()} style={{ maxWidth: '460px', width: '92%', borderRadius: '20px' }} dir="rtl">
+            
+            {/* Tabs Selector */}
+            <div style={{ display: 'flex', gap: '8px', marginBottom: '20px', backgroundColor: 'rgba(0,0,0,0.2)', padding: '4px', borderRadius: '12px' }}>
+              <button
+                type="button"
+                onClick={() => setAddModalTab('word')}
+                style={{
+                  flex: 1,
+                  padding: '10px 12px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  backgroundColor: addModalTab === 'word' ? '#10b981' : 'transparent',
+                  color: addModalTab === 'word' ? 'white' : 'var(--text-muted)',
+                  fontWeight: 'bold',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s'
+                }}
               >
-                إلغاء
+                📚 إضافة كلمة للمجموعة
               </button>
-              <button 
-                onClick={handleGenerate}
-                style={{ padding: '10px 16px', borderRadius: '8px', border: 'none', backgroundColor: '#1cb0f6', color: 'white', cursor: 'pointer', fontWeight: 'bold' }}
+              <button
+                type="button"
+                onClick={() => setAddModalTab('verb')}
+                style={{
+                  flex: 1,
+                  padding: '10px 12px',
+                  borderRadius: '10px',
+                  border: 'none',
+                  backgroundColor: addModalTab === 'verb' ? '#1cb0f6' : 'transparent',
+                  color: addModalTab === 'verb' ? 'white' : 'var(--text-muted)',
+                  fontWeight: 'bold',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s'
+                }}
               >
-                توليد بالذكاء الاصطناعي
+                🤖 توليد أفعال بالذكاء
               </button>
             </div>
+
+            {addModalTab === 'word' ? (
+              <form onSubmit={handleSaveManualWord}>
+                <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-main)', fontSize: '1.2rem' }}>
+                  إضافة كلمة إلى مجموعة الكلمات ⭐
+                </h3>
+                <p style={{ margin: '0 0 16px 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                  سيتم حفظ هذه الكلمة وترجمتها في تبويب الكلمات لمراجعتها كبطاقة فلاش كارد.
+                </p>
+
+                <div style={{ marginBottom: '14px' }}>
+                  <label style={{ display: 'block', marginBottom: '6px', fontSize: '0.9rem', fontWeight: 'bold', color: 'var(--text-main)' }}>
+                    الكلمة بالإسبانية:
+                  </label>
+                  <input
+                    type="text"
+                    dir="ltr"
+                    value={manualWordEs}
+                    onChange={e => setManualWordEs(e.target.value)}
+                    placeholder="مثال: familia, escuela, amigo"
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      borderRadius: '12px',
+                      border: '1px solid var(--border)',
+                      backgroundColor: 'var(--background)',
+                      color: 'var(--text-main)',
+                      fontSize: '1rem',
+                      boxSizing: 'border-box'
+                    }}
+                    autoFocus
+                  />
+                </div>
+
+                <div style={{ marginBottom: '14px', display: 'flex', justifyContent: 'flex-start' }}>
+                  <button
+                    type="button"
+                    onClick={handleQuickTranslateManual}
+                    disabled={isTranslatingManual || !manualWordEs.trim()}
+                    style={{
+                      padding: '7px 12px',
+                      borderRadius: '10px',
+                      border: '1px solid rgba(56, 189, 248, 0.3)',
+                      backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                      color: '#38bdf8',
+                      cursor: (isTranslatingManual || !manualWordEs.trim()) ? 'not-allowed' : 'pointer',
+                      fontSize: '0.85rem',
+                      fontWeight: 'bold',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px'
+                    }}
+                  >
+                    {isTranslatingManual ? <Loader2 size={15} className="animate-spin" /> : <Wand2 size={15} />}
+                    <span>ترجمة سحرية تلقائية</span>
+                  </button>
+                </div>
+
+                <div style={{ marginBottom: '20px' }}>
+                  <label style={{ display: 'block', marginBottom: '6px', fontSize: '0.9rem', fontWeight: 'bold', color: 'var(--text-main)' }}>
+                    الترجمة بالعربية:
+                  </label>
+                  <input
+                    type="text"
+                    dir="rtl"
+                    value={manualWordAr}
+                    onChange={e => setManualWordAr(e.target.value)}
+                    placeholder="مثال: عائلة، مدرسة، صديق"
+                    style={{
+                      width: '100%',
+                      padding: '12px',
+                      borderRadius: '12px',
+                      border: '1px solid var(--border)',
+                      backgroundColor: 'var(--background)',
+                      color: 'var(--text-main)',
+                      fontSize: '1rem',
+                      boxSizing: 'border-box'
+                    }}
+                  />
+                </div>
+
+                <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+                  <button 
+                    type="button"
+                    onClick={() => setShowAddModal(false)}
+                    style={{ padding: '10px 16px', borderRadius: '12px', border: '1px solid var(--border)', backgroundColor: 'transparent', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold' }}
+                  >
+                    إلغاء
+                  </button>
+                  <button 
+                    type="submit"
+                    style={{ padding: '10px 20px', borderRadius: '12px', border: 'none', backgroundColor: '#10b981', color: 'white', cursor: 'pointer', fontWeight: 'bold', boxShadow: '0 3px 0 #059669' }}
+                  >
+                    حفظ في مجموعة الكلمات ⭐
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <div>
+                <h3 style={{ margin: '0 0 8px 0', color: 'var(--text-main)' }}>إضافة وتوليد أفعال جديدة</h3>
+                <p style={{ margin: '0 0 12px 0', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+                  أدخل الأفعال الإسبانية مفصولة بفاصلة أو كل فعل في سطر جديد.
+                </p>
+                <textarea 
+                  value={verbsInput}
+                  onChange={(e) => setVerbsInput(e.target.value)}
+                  placeholder="مثال: comer, vivir, hablar"
+                  style={{
+                    width: '100%',
+                    height: '140px',
+                    padding: '12px',
+                    borderRadius: '12px',
+                    border: '1px solid var(--border)',
+                    backgroundColor: 'var(--background)',
+                    color: 'var(--text-main)',
+                    fontSize: '1rem',
+                    marginBottom: '16px',
+                    resize: 'vertical',
+                    direction: 'ltr',
+                    boxSizing: 'border-box'
+                  }}
+                />
+                <div style={{ display: 'flex', gap: '10px', justifyContent: 'flex-end' }}>
+                  <button 
+                    type="button"
+                    onClick={() => setShowAddModal(false)}
+                    style={{ padding: '10px 16px', borderRadius: '12px', border: '1px solid var(--border)', backgroundColor: 'transparent', color: 'var(--text-main)', cursor: 'pointer', fontWeight: 'bold' }}
+                  >
+                    إلغاء
+                  </button>
+                  <button 
+                    type="button"
+                    onClick={handleGenerate}
+                    style={{ padding: '10px 18px', borderRadius: '12px', border: 'none', backgroundColor: '#1cb0f6', color: 'white', cursor: 'pointer', fontWeight: 'bold' }}
+                  >
+                    توليد بالذكاء الاصطناعي
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

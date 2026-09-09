@@ -152,16 +152,6 @@
           "imagePrompt": "Illustration of a man pointing to himself confidently, flat style"
         },
         {
-          "es": "Ser: Example",
-          "ar": "Ella es doctora (هي طبيبة",
-          "imagePrompt": "Illustration of a female doctor in uniform, flat style"
-        },
-        {
-          "es": "Ser: Example",
-          "ar": "Hoy es lunes. (اليوم الاثنين",
-          "imagePrompt": "Illustration of a calendar showing Monday, flat style"
-        },
-        {
           "es": "Estar: Usage",
           "ar": "Estar يُستخدم للمؤقت (المكان، المشاعر، الحالة)",
           "imagePrompt": "Illustration of a mood swing or changing location pin, flat style"
@@ -175,16 +165,6 @@
           "es": "Estar: Example",
           "ar": "Yo estoy cansado (أنا متعب",
           "imagePrompt": "Illustration of a tired person with battery low icon, flat style"
-        },
-        {
-          "es": "Estar: Example",
-          "ar": "Ella está en casa (هي في المنزل",
-          "imagePrompt": "Illustration of a location pin on a house, flat style"
-        },
-        {
-          "es": "Estar: Example",
-          "ar": "Nosotros estamos felices (نحن سعداء",
-          "imagePrompt": "Illustration of happy friends jumping, flat style"
         },
         {
           "es": "Vs: Comparison",
@@ -316,15 +296,6 @@
         {
           "es": "Todo está bien.",
           "ar": "كل شيء جيد."
-        },
-        {
-          "es": "No está mal.",
-          "ar": "ليس سيئاً.",
-          "imagePrompt": "Scene showing Greetings & Basics concept"
-        },
-        {
-          "es": "Adiós, nos vemos.",
-          "ar": "وداعاً، نلتقي لاحقاً."
         },
         {
           "es": "Hola, ¿cómo estás hoy, mi querido amigo?",
@@ -2079,24 +2050,6 @@
         {
           "es": "Toca tu nariz.",
           "ar": "المس أنفك."
-        },
-        {
-          "es": "Brazo fuerte.",
-          "ar": "ذراع قوية.",
-          "imagePrompt": "Scene showing Body Parts concept"
-        },
-        {
-          "es": "Pierna larga.",
-          "ar": "ساق طويلة."
-        },
-        {
-          "es": "Pelo negro.",
-          "ar": "شعر أسود.",
-          "imagePrompt": "Scene showing Body Parts concept"
-        },
-        {
-          "es": "Dos orejas.",
-          "ar": "أذنان."
         },
         {
           "es": "Me duele la cabeza después de trabajar hoy.",
@@ -4286,31 +4239,6 @@
         {
           "es": "Esto es importante para At the Airport.",
           "ar": "هذا مهم لـ في المطار."
-        },
-        {
-          "es": "Me gusta aprender sobre At the Airport.",
-          "ar": "أحب أن أتعلم عن في المطار."
-        },
-        {
-          "es": "¿Qué sabes sobre At the Airport?",
-          "ar": "ماذا تعرف عن في المطار؟"
-        },
-        {
-          "es": "At the Airport es interesante.",
-          "ar": "في المطار أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of At the Airport context 8"
-        },
-        {
-          "es": "Vamos a practicar At the Airport.",
-          "ar": "لنتدرب على في المطار."
-        },
-        {
-          "es": "Hablamos mucho de At the Airport.",
-          "ar": "نتحدث كثيراً عن في المطار."
-        },
-        {
-          "es": "Esto es importante para At the Airport.",
-          "ar": "هذا مهم لـ في المطار."
         }
       ]
     },
@@ -4345,31 +4273,6 @@
           "es": "Hablamos mucho de Hotel Check-in.",
           "ar": "نتحدث كثيراً عن تسجيل الدخول في الفندق.",
           "imagePrompt": "Illustration of Hotel Check-in context 4"
-        },
-        {
-          "es": "Esto es importante para Hotel Check-in.",
-          "ar": "هذا مهم لـ تسجيل الدخول في الفندق."
-        },
-        {
-          "es": "Me gusta aprender sobre Hotel Check-in.",
-          "ar": "أحب أن أتعلم عن تسجيل الدخول في الفندق."
-        },
-        {
-          "es": "¿Qué sabes sobre Hotel Check-in?",
-          "ar": "ماذا تعرف عن تسجيل الدخول في الفندق؟"
-        },
-        {
-          "es": "Hotel Check-in es interesante.",
-          "ar": "تسجيل الدخول في الفندق أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Hotel Check-in context 8"
-        },
-        {
-          "es": "Vamos a practicar Hotel Check-in.",
-          "ar": "لنتدرب على تسجيل الدخول في الفندق."
-        },
-        {
-          "es": "Hablamos mucho de Hotel Check-in.",
-          "ar": "نتحدث كثيراً عن تسجيل الدخول في الفندق."
         },
         {
           "es": "Esto es importante para Hotel Check-in.",
@@ -4529,31 +4432,6 @@
         {
           "es": "Esto es importante para Shopping for Clothes.",
           "ar": "هذا مهم لـ شراء الملابس."
-        },
-        {
-          "es": "Me gusta aprender sobre Shopping for Clothes.",
-          "ar": "أحب أن أتعلم عن شراء الملابس."
-        },
-        {
-          "es": "¿Qué sabes sobre Shopping for Clothes?",
-          "ar": "ماذا تعرف عن شراء الملابس؟"
-        },
-        {
-          "es": "Shopping for Clothes es interesante.",
-          "ar": "شراء الملابس أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Shopping for Clothes context 8"
-        },
-        {
-          "es": "Vamos a practicar Shopping for Clothes.",
-          "ar": "لنتدرب على شراء الملابس."
-        },
-        {
-          "es": "Hablamos mucho de Shopping for Clothes.",
-          "ar": "نتحدث كثيراً عن شراء الملابس."
-        },
-        {
-          "es": "Esto es importante para Shopping for Clothes.",
-          "ar": "هذا مهم لـ شراء الملابس."
         }
       ]
     },
@@ -4588,31 +4466,6 @@
           "es": "Hablamos mucho de At the Doctor.",
           "ar": "نتحدث كثيراً عن عند الطبيب.",
           "imagePrompt": "Illustration of At the Doctor context 4"
-        },
-        {
-          "es": "Esto es importante para At the Doctor.",
-          "ar": "هذا مهم لـ عند الطبيب."
-        },
-        {
-          "es": "Me gusta aprender sobre At the Doctor.",
-          "ar": "أحب أن أتعلم عن عند الطبيب."
-        },
-        {
-          "es": "¿Qué sabes sobre At the Doctor?",
-          "ar": "ماذا تعرف عن عند الطبيب؟"
-        },
-        {
-          "es": "At the Doctor es interesante.",
-          "ar": "عند الطبيب أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of At the Doctor context 8"
-        },
-        {
-          "es": "Vamos a practicar At the Doctor.",
-          "ar": "لنتدرب على عند الطبيب."
-        },
-        {
-          "es": "Hablamos mucho de At the Doctor.",
-          "ar": "نتحدث كثيراً عن عند الطبيب."
         },
         {
           "es": "Esto es importante para At the Doctor.",
@@ -4655,31 +4508,6 @@
         {
           "es": "Esto es importante para Job Interview.",
           "ar": "هذا مهم لـ مقابلة عمل."
-        },
-        {
-          "es": "Me gusta aprender sobre Job Interview.",
-          "ar": "أحب أن أتعلم عن مقابلة عمل."
-        },
-        {
-          "es": "¿Qué sabes sobre Job Interview?",
-          "ar": "ماذا تعرف عن مقابلة عمل؟"
-        },
-        {
-          "es": "Job Interview es interesante.",
-          "ar": "مقابلة عمل أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Job Interview context 8"
-        },
-        {
-          "es": "Vamos a practicar Job Interview.",
-          "ar": "لنتدرب على مقابلة عمل."
-        },
-        {
-          "es": "Hablamos mucho de Job Interview.",
-          "ar": "نتحدث كثيراً عن مقابلة عمل."
-        },
-        {
-          "es": "Esto es importante para Job Interview.",
-          "ar": "هذا مهم لـ مقابلة عمل."
         }
       ]
     },
@@ -4714,31 +4542,6 @@
           "es": "Hablamos mucho de Business Meeting.",
           "ar": "نتحدث كثيراً عن اجتماع عمل.",
           "imagePrompt": "Illustration of Business Meeting context 4"
-        },
-        {
-          "es": "Esto es importante para Business Meeting.",
-          "ar": "هذا مهم لـ اجتماع عمل."
-        },
-        {
-          "es": "Me gusta aprender sobre Business Meeting.",
-          "ar": "أحب أن أتعلم عن اجتماع عمل."
-        },
-        {
-          "es": "¿Qué sabes sobre Business Meeting?",
-          "ar": "ماذا تعرف عن اجتماع عمل؟"
-        },
-        {
-          "es": "Business Meeting es interesante.",
-          "ar": "اجتماع عمل أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Business Meeting context 8"
-        },
-        {
-          "es": "Vamos a practicar Business Meeting.",
-          "ar": "لنتدرب على اجتماع عمل."
-        },
-        {
-          "es": "Hablamos mucho de Business Meeting.",
-          "ar": "نتحدث كثيراً عن اجتماع عمل."
         },
         {
           "es": "Esto es importante para Business Meeting.",
@@ -4781,31 +4584,6 @@
         {
           "es": "Esto es importante para Restaurant Reservation.",
           "ar": "هذا مهم لـ حجز مطعم."
-        },
-        {
-          "es": "Me gusta aprender sobre Restaurant Reservation.",
-          "ar": "أحب أن أتعلم عن حجز مطعم."
-        },
-        {
-          "es": "¿Qué sabes sobre Restaurant Reservation?",
-          "ar": "ماذا تعرف عن حجز مطعم؟"
-        },
-        {
-          "es": "Restaurant Reservation es interesante.",
-          "ar": "حجز مطعم أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Restaurant Reservation context 8"
-        },
-        {
-          "es": "Vamos a practicar Restaurant Reservation.",
-          "ar": "لنتدرب على حجز مطعم."
-        },
-        {
-          "es": "Hablamos mucho de Restaurant Reservation.",
-          "ar": "نتحدث كثيراً عن حجز مطعم."
-        },
-        {
-          "es": "Esto es importante para Restaurant Reservation.",
-          "ar": "هذا مهم لـ حجز مطعم."
         }
       ]
     },
@@ -4840,31 +4618,6 @@
           "es": "Hablamos mucho de Public Transport.",
           "ar": "نتحدث كثيراً عن النقل العام.",
           "imagePrompt": "Illustration of Public Transport context 4"
-        },
-        {
-          "es": "Esto es importante para Public Transport.",
-          "ar": "هذا مهم لـ النقل العام."
-        },
-        {
-          "es": "Me gusta aprender sobre Public Transport.",
-          "ar": "أحب أن أتعلم عن النقل العام."
-        },
-        {
-          "es": "¿Qué sabes sobre Public Transport?",
-          "ar": "ماذا تعرف عن النقل العام؟"
-        },
-        {
-          "es": "Public Transport es interesante.",
-          "ar": "النقل العام أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Public Transport context 8"
-        },
-        {
-          "es": "Vamos a practicar Public Transport.",
-          "ar": "لنتدرب على النقل العام."
-        },
-        {
-          "es": "Hablamos mucho de Public Transport.",
-          "ar": "نتحدث كثيراً عن النقل العام."
         },
         {
           "es": "Esto es importante para Public Transport.",
@@ -4907,31 +4660,6 @@
         {
           "es": "Esto es importante para Bank Transaction.",
           "ar": "هذا مهم لـ معاملة بنكية."
-        },
-        {
-          "es": "Me gusta aprender sobre Bank Transaction.",
-          "ar": "أحب أن أتعلم عن معاملة بنكية."
-        },
-        {
-          "es": "¿Qué sabes sobre Bank Transaction?",
-          "ar": "ماذا تعرف عن معاملة بنكية؟"
-        },
-        {
-          "es": "Bank Transaction es interesante.",
-          "ar": "معاملة بنكية أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Bank Transaction context 8"
-        },
-        {
-          "es": "Vamos a practicar Bank Transaction.",
-          "ar": "لنتدرب على معاملة بنكية."
-        },
-        {
-          "es": "Hablamos mucho de Bank Transaction.",
-          "ar": "نتحدث كثيراً عن معاملة بنكية."
-        },
-        {
-          "es": "Esto es importante para Bank Transaction.",
-          "ar": "هذا مهم لـ معاملة بنكية."
         }
       ]
     },
@@ -4966,31 +4694,6 @@
           "es": "Hablamos mucho de Post Office.",
           "ar": "نتحدث كثيراً عن مكتب البريد.",
           "imagePrompt": "Illustration of Post Office context 4"
-        },
-        {
-          "es": "Esto es importante para Post Office.",
-          "ar": "هذا مهم لـ مكتب البريد."
-        },
-        {
-          "es": "Me gusta aprender sobre Post Office.",
-          "ar": "أحب أن أتعلم عن مكتب البريد."
-        },
-        {
-          "es": "¿Qué sabes sobre Post Office?",
-          "ar": "ماذا تعرف عن مكتب البريد؟"
-        },
-        {
-          "es": "Post Office es interesante.",
-          "ar": "مكتب البريد أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Post Office context 8"
-        },
-        {
-          "es": "Vamos a practicar Post Office.",
-          "ar": "لنتدرب على مكتب البريد."
-        },
-        {
-          "es": "Hablamos mucho de Post Office.",
-          "ar": "نتحدث كثيراً عن مكتب البريد."
         },
         {
           "es": "Esto es importante para Post Office.",
@@ -5033,31 +4736,6 @@
         {
           "es": "Esto es importante para Car Rental.",
           "ar": "هذا مهم لـ تأجير السيارات."
-        },
-        {
-          "es": "Me gusta aprender sobre Car Rental.",
-          "ar": "أحب أن أتعلم عن تأجير السيارات."
-        },
-        {
-          "es": "¿Qué sabes sobre Car Rental?",
-          "ar": "ماذا تعرف عن تأجير السيارات؟"
-        },
-        {
-          "es": "Car Rental es interesante.",
-          "ar": "تأجير السيارات أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Car Rental context 8"
-        },
-        {
-          "es": "Vamos a practicar Car Rental.",
-          "ar": "لنتدرب على تأجير السيارات."
-        },
-        {
-          "es": "Hablamos mucho de Car Rental.",
-          "ar": "نتحدث كثيراً عن تأجير السيارات."
-        },
-        {
-          "es": "Esto es importante para Car Rental.",
-          "ar": "هذا مهم لـ تأجير السيارات."
         }
       ]
     },
@@ -5092,31 +4770,6 @@
           "es": "Hablamos mucho de Police Station.",
           "ar": "نتحدث كثيراً عن مركز الشرطة.",
           "imagePrompt": "Illustration of Police Station context 4"
-        },
-        {
-          "es": "Esto es importante para Police Station.",
-          "ar": "هذا مهم لـ مركز الشرطة."
-        },
-        {
-          "es": "Me gusta aprender sobre Police Station.",
-          "ar": "أحب أن أتعلم عن مركز الشرطة."
-        },
-        {
-          "es": "¿Qué sabes sobre Police Station?",
-          "ar": "ماذا تعرف عن مركز الشرطة؟"
-        },
-        {
-          "es": "Police Station es interesante.",
-          "ar": "مركز الشرطة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Police Station context 8"
-        },
-        {
-          "es": "Vamos a practicar Police Station.",
-          "ar": "لنتدرب على مركز الشرطة."
-        },
-        {
-          "es": "Hablamos mucho de Police Station.",
-          "ar": "نتحدث كثيراً عن مركز الشرطة."
         },
         {
           "es": "Esto es importante para Police Station.",
@@ -5159,31 +4812,6 @@
         {
           "es": "Esto es importante para Pharmacy.",
           "ar": "هذا مهم لـ الصيدلية."
-        },
-        {
-          "es": "Me gusta aprender sobre Pharmacy.",
-          "ar": "أحب أن أتعلم عن الصيدلية."
-        },
-        {
-          "es": "¿Qué sabes sobre Pharmacy?",
-          "ar": "ماذا تعرف عن الصيدلية؟"
-        },
-        {
-          "es": "Pharmacy es interesante.",
-          "ar": "الصيدلية أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Pharmacy context 8"
-        },
-        {
-          "es": "Vamos a practicar Pharmacy.",
-          "ar": "لنتدرب على الصيدلية."
-        },
-        {
-          "es": "Hablamos mucho de Pharmacy.",
-          "ar": "نتحدث كثيراً عن الصيدلية."
-        },
-        {
-          "es": "Esto es importante para Pharmacy.",
-          "ar": "هذا مهم لـ الصيدلية."
         }
       ]
     },
@@ -5218,31 +4846,6 @@
           "es": "Hablamos mucho de Supermarket.",
           "ar": "نتحدث كثيراً عن السوبر ماركت.",
           "imagePrompt": "Illustration of Supermarket context 4"
-        },
-        {
-          "es": "Esto es importante para Supermarket.",
-          "ar": "هذا مهم لـ السوبر ماركت."
-        },
-        {
-          "es": "Me gusta aprender sobre Supermarket.",
-          "ar": "أحب أن أتعلم عن السوبر ماركت."
-        },
-        {
-          "es": "¿Qué sabes sobre Supermarket?",
-          "ar": "ماذا تعرف عن السوبر ماركت؟"
-        },
-        {
-          "es": "Supermarket es interesante.",
-          "ar": "السوبر ماركت أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Supermarket context 8"
-        },
-        {
-          "es": "Vamos a practicar Supermarket.",
-          "ar": "لنتدرب على السوبر ماركت."
-        },
-        {
-          "es": "Hablamos mucho de Supermarket.",
-          "ar": "نتحدث كثيراً عن السوبر ماركت."
         },
         {
           "es": "Esto es importante para Supermarket.",
@@ -5285,31 +4888,6 @@
         {
           "es": "Esto es importante para Library.",
           "ar": "هذا مهم لـ المكتبة."
-        },
-        {
-          "es": "Me gusta aprender sobre Library.",
-          "ar": "أحب أن أتعلم عن المكتبة."
-        },
-        {
-          "es": "¿Qué sabes sobre Library?",
-          "ar": "ماذا تعرف عن المكتبة؟"
-        },
-        {
-          "es": "Library es interesante.",
-          "ar": "المكتبة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Library context 8"
-        },
-        {
-          "es": "Vamos a practicar Library.",
-          "ar": "لنتدرب على المكتبة."
-        },
-        {
-          "es": "Hablamos mucho de Library.",
-          "ar": "نتحدث كثيراً عن المكتبة."
-        },
-        {
-          "es": "Esto es importante para Library.",
-          "ar": "هذا مهم لـ المكتبة."
         }
       ]
     },
@@ -5344,31 +4922,6 @@
           "es": "Hablamos mucho de Cinema.",
           "ar": "نتحدث كثيراً عن السينما.",
           "imagePrompt": "Illustration of Cinema context 4"
-        },
-        {
-          "es": "Esto es importante para Cinema.",
-          "ar": "هذا مهم لـ السينما."
-        },
-        {
-          "es": "Me gusta aprender sobre Cinema.",
-          "ar": "أحب أن أتعلم عن السينما."
-        },
-        {
-          "es": "¿Qué sabes sobre Cinema?",
-          "ar": "ماذا تعرف عن السينما؟"
-        },
-        {
-          "es": "Cinema es interesante.",
-          "ar": "السينما أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Cinema context 8"
-        },
-        {
-          "es": "Vamos a practicar Cinema.",
-          "ar": "لنتدرب على السينما."
-        },
-        {
-          "es": "Hablamos mucho de Cinema.",
-          "ar": "نتحدث كثيراً عن السينما."
         },
         {
           "es": "Esto es importante para Cinema.",
@@ -5411,31 +4964,6 @@
         {
           "es": "Esto es importante para Museum.",
           "ar": "هذا مهم لـ المتحف."
-        },
-        {
-          "es": "Me gusta aprender sobre Museum.",
-          "ar": "أحب أن أتعلم عن المتحف."
-        },
-        {
-          "es": "¿Qué sabes sobre Museum?",
-          "ar": "ماذا تعرف عن المتحف؟"
-        },
-        {
-          "es": "Museum es interesante.",
-          "ar": "المتحف أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Museum context 8"
-        },
-        {
-          "es": "Vamos a practicar Museum.",
-          "ar": "لنتدرب على المتحف."
-        },
-        {
-          "es": "Hablamos mucho de Museum.",
-          "ar": "نتحدث كثيراً عن المتحف."
-        },
-        {
-          "es": "Esto es importante para Museum.",
-          "ar": "هذا مهم لـ المتحف."
         }
       ]
     },
@@ -5470,31 +4998,6 @@
           "es": "Hablamos mucho de Park.",
           "ar": "نتحدث كثيراً عن الحديقة.",
           "imagePrompt": "Illustration of Park context 4"
-        },
-        {
-          "es": "Esto es importante para Park.",
-          "ar": "هذا مهم لـ الحديقة."
-        },
-        {
-          "es": "Me gusta aprender sobre Park.",
-          "ar": "أحب أن أتعلم عن الحديقة."
-        },
-        {
-          "es": "¿Qué sabes sobre Park?",
-          "ar": "ماذا تعرف عن الحديقة؟"
-        },
-        {
-          "es": "Park es interesante.",
-          "ar": "الحديقة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Park context 8"
-        },
-        {
-          "es": "Vamos a practicar Park.",
-          "ar": "لنتدرب على الحديقة."
-        },
-        {
-          "es": "Hablamos mucho de Park.",
-          "ar": "نتحدث كثيراً عن الحديقة."
         },
         {
           "es": "Esto es importante para Park.",
@@ -5537,31 +5040,6 @@
         {
           "es": "Esto es importante para Beach.",
           "ar": "هذا مهم لـ الشاطئ."
-        },
-        {
-          "es": "Me gusta aprender sobre Beach.",
-          "ar": "أحب أن أتعلم عن الشاطئ."
-        },
-        {
-          "es": "¿Qué sabes sobre Beach?",
-          "ar": "ماذا تعرف عن الشاطئ؟"
-        },
-        {
-          "es": "Beach es interesante.",
-          "ar": "الشاطئ أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Beach context 8"
-        },
-        {
-          "es": "Vamos a practicar Beach.",
-          "ar": "لنتدرب على الشاطئ."
-        },
-        {
-          "es": "Hablamos mucho de Beach.",
-          "ar": "نتحدث كثيراً عن الشاطئ."
-        },
-        {
-          "es": "Esto es importante para Beach.",
-          "ar": "هذا مهم لـ الشاطئ."
         }
       ]
     },
@@ -5596,31 +5074,6 @@
           "es": "Hablamos mucho de Mountain.",
           "ar": "نتحدث كثيراً عن الجبل.",
           "imagePrompt": "Illustration of Mountain context 4"
-        },
-        {
-          "es": "Esto es importante para Mountain.",
-          "ar": "هذا مهم لـ الجبل."
-        },
-        {
-          "es": "Me gusta aprender sobre Mountain.",
-          "ar": "أحب أن أتعلم عن الجبل."
-        },
-        {
-          "es": "¿Qué sabes sobre Mountain?",
-          "ar": "ماذا تعرف عن الجبل؟"
-        },
-        {
-          "es": "Mountain es interesante.",
-          "ar": "الجبل أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Mountain context 8"
-        },
-        {
-          "es": "Vamos a practicar Mountain.",
-          "ar": "لنتدرب على الجبل."
-        },
-        {
-          "es": "Hablamos mucho de Mountain.",
-          "ar": "نتحدث كثيراً عن الجبل."
         },
         {
           "es": "Esto es importante para Mountain.",
@@ -5663,31 +5116,6 @@
         {
           "es": "Esto es importante para Camping.",
           "ar": "هذا مهم لـ التخييم."
-        },
-        {
-          "es": "Me gusta aprender sobre Camping.",
-          "ar": "أحب أن أتعلم عن التخييم."
-        },
-        {
-          "es": "¿Qué sabes sobre Camping?",
-          "ar": "ماذا تعرف عن التخييم؟"
-        },
-        {
-          "es": "Camping es interesante.",
-          "ar": "التخييم أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Camping context 8"
-        },
-        {
-          "es": "Vamos a practicar Camping.",
-          "ar": "لنتدرب على التخييم."
-        },
-        {
-          "es": "Hablamos mucho de Camping.",
-          "ar": "نتحدث كثيراً عن التخييم."
-        },
-        {
-          "es": "Esto es importante para Camping.",
-          "ar": "هذا مهم لـ التخييم."
         }
       ]
     },
@@ -5722,31 +5150,6 @@
           "es": "Hablamos mucho de Fishing.",
           "ar": "نتحدث كثيراً عن صيد السمك.",
           "imagePrompt": "Illustration of Fishing context 4"
-        },
-        {
-          "es": "Esto es importante para Fishing.",
-          "ar": "هذا مهم لـ صيد السمك."
-        },
-        {
-          "es": "Me gusta aprender sobre Fishing.",
-          "ar": "أحب أن أتعلم عن صيد السمك."
-        },
-        {
-          "es": "¿Qué sabes sobre Fishing?",
-          "ar": "ماذا تعرف عن صيد السمك؟"
-        },
-        {
-          "es": "Fishing es interesante.",
-          "ar": "صيد السمك أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Fishing context 8"
-        },
-        {
-          "es": "Vamos a practicar Fishing.",
-          "ar": "لنتدرب على صيد السمك."
-        },
-        {
-          "es": "Hablamos mucho de Fishing.",
-          "ar": "نتحدث كثيراً عن صيد السمك."
         },
         {
           "es": "Esto es importante para Fishing.",
@@ -5789,31 +5192,6 @@
         {
           "es": "Esto es importante para Cooking.",
           "ar": "هذا مهم لـ الطبخ."
-        },
-        {
-          "es": "Me gusta aprender sobre Cooking.",
-          "ar": "أحب أن أتعلم عن الطبخ."
-        },
-        {
-          "es": "¿Qué sabes sobre Cooking?",
-          "ar": "ماذا تعرف عن الطبخ؟"
-        },
-        {
-          "es": "Cooking es interesante.",
-          "ar": "الطبخ أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Cooking context 8"
-        },
-        {
-          "es": "Vamos a practicar Cooking.",
-          "ar": "لنتدرب على الطبخ."
-        },
-        {
-          "es": "Hablamos mucho de Cooking.",
-          "ar": "نتحدث كثيراً عن الطبخ."
-        },
-        {
-          "es": "Esto es importante para Cooking.",
-          "ar": "هذا مهم لـ الطبخ."
         }
       ]
     },
@@ -5848,31 +5226,6 @@
           "es": "Hablamos mucho de Cleaning.",
           "ar": "نتحدث كثيراً عن التنظيف.",
           "imagePrompt": "Illustration of Cleaning context 4"
-        },
-        {
-          "es": "Esto es importante para Cleaning.",
-          "ar": "هذا مهم لـ التنظيف."
-        },
-        {
-          "es": "Me gusta aprender sobre Cleaning.",
-          "ar": "أحب أن أتعلم عن التنظيف."
-        },
-        {
-          "es": "¿Qué sabes sobre Cleaning?",
-          "ar": "ماذا تعرف عن التنظيف؟"
-        },
-        {
-          "es": "Cleaning es interesante.",
-          "ar": "التنظيف أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Cleaning context 8"
-        },
-        {
-          "es": "Vamos a practicar Cleaning.",
-          "ar": "لنتدرب على التنظيف."
-        },
-        {
-          "es": "Hablamos mucho de Cleaning.",
-          "ar": "نتحدث كثيراً عن التنظيف."
         },
         {
           "es": "Esto es importante para Cleaning.",
@@ -5915,31 +5268,6 @@
         {
           "es": "Esto es importante para Gardening.",
           "ar": "هذا مهم لـ البستنة."
-        },
-        {
-          "es": "Me gusta aprender sobre Gardening.",
-          "ar": "أحب أن أتعلم عن البستنة."
-        },
-        {
-          "es": "¿Qué sabes sobre Gardening?",
-          "ar": "ماذا تعرف عن البستنة؟"
-        },
-        {
-          "es": "Gardening es interesante.",
-          "ar": "البستنة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Gardening context 8"
-        },
-        {
-          "es": "Vamos a practicar Gardening.",
-          "ar": "لنتدرب على البستنة."
-        },
-        {
-          "es": "Hablamos mucho de Gardening.",
-          "ar": "نتحدث كثيراً عن البستنة."
-        },
-        {
-          "es": "Esto es importante para Gardening.",
-          "ar": "هذا مهم لـ البستنة."
         }
       ]
     },
@@ -5974,31 +5302,6 @@
           "es": "Hablamos mucho de Fixing Things.",
           "ar": "نتحدث كثيراً عن إصلاح الأشياء.",
           "imagePrompt": "Illustration of Fixing Things context 4"
-        },
-        {
-          "es": "Esto es importante para Fixing Things.",
-          "ar": "هذا مهم لـ إصلاح الأشياء."
-        },
-        {
-          "es": "Me gusta aprender sobre Fixing Things.",
-          "ar": "أحب أن أتعلم عن إصلاح الأشياء."
-        },
-        {
-          "es": "¿Qué sabes sobre Fixing Things?",
-          "ar": "ماذا تعرف عن إصلاح الأشياء؟"
-        },
-        {
-          "es": "Fixing Things es interesante.",
-          "ar": "إصلاح الأشياء أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Fixing Things context 8"
-        },
-        {
-          "es": "Vamos a practicar Fixing Things.",
-          "ar": "لنتدرب على إصلاح الأشياء."
-        },
-        {
-          "es": "Hablamos mucho de Fixing Things.",
-          "ar": "نتحدث كثيراً عن إصلاح الأشياء."
         },
         {
           "es": "Esto es importante para Fixing Things.",
@@ -6041,31 +5344,6 @@
         {
           "es": "Esto es importante para Technology.",
           "ar": "هذا مهم لـ التكنولوجيا."
-        },
-        {
-          "es": "Me gusta aprender sobre Technology.",
-          "ar": "أحب أن أتعلم عن التكنولوجيا."
-        },
-        {
-          "es": "¿Qué sabes sobre Technology?",
-          "ar": "ماذا تعرف عن التكنولوجيا؟"
-        },
-        {
-          "es": "Technology es interesante.",
-          "ar": "التكنولوجيا أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Technology context 8"
-        },
-        {
-          "es": "Vamos a practicar Technology.",
-          "ar": "لنتدرب على التكنولوجيا."
-        },
-        {
-          "es": "Hablamos mucho de Technology.",
-          "ar": "نتحدث كثيراً عن التكنولوجيا."
-        },
-        {
-          "es": "Esto es importante para Technology.",
-          "ar": "هذا مهم لـ التكنولوجيا."
         }
       ]
     },
@@ -6100,31 +5378,6 @@
           "es": "Hablamos mucho de Social Media.",
           "ar": "نتحدث كثيراً عن وسائل التواصل.",
           "imagePrompt": "Illustration of Social Media context 4"
-        },
-        {
-          "es": "Esto es importante para Social Media.",
-          "ar": "هذا مهم لـ وسائل التواصل."
-        },
-        {
-          "es": "Me gusta aprender sobre Social Media.",
-          "ar": "أحب أن أتعلم عن وسائل التواصل."
-        },
-        {
-          "es": "¿Qué sabes sobre Social Media?",
-          "ar": "ماذا تعرف عن وسائل التواصل؟"
-        },
-        {
-          "es": "Social Media es interesante.",
-          "ar": "وسائل التواصل أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Social Media context 8"
-        },
-        {
-          "es": "Vamos a practicar Social Media.",
-          "ar": "لنتدرب على وسائل التواصل."
-        },
-        {
-          "es": "Hablamos mucho de Social Media.",
-          "ar": "نتحدث كثيراً عن وسائل التواصل."
         },
         {
           "es": "Esto es importante para Social Media.",
@@ -6167,31 +5420,6 @@
         {
           "es": "Esto es importante para News.",
           "ar": "هذا مهم لـ الأخبار."
-        },
-        {
-          "es": "Me gusta aprender sobre News.",
-          "ar": "أحب أن أتعلم عن الأخبار."
-        },
-        {
-          "es": "¿Qué sabes sobre News?",
-          "ar": "ماذا تعرف عن الأخبار؟"
-        },
-        {
-          "es": "News es interesante.",
-          "ar": "الأخبار أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of News context 8"
-        },
-        {
-          "es": "Vamos a practicar News.",
-          "ar": "لنتدرب على الأخبار."
-        },
-        {
-          "es": "Hablamos mucho de News.",
-          "ar": "نتحدث كثيراً عن الأخبار."
-        },
-        {
-          "es": "Esto es importante para News.",
-          "ar": "هذا مهم لـ الأخبار."
         }
       ]
     },
@@ -6226,31 +5454,6 @@
           "es": "Hablamos mucho de Politics.",
           "ar": "نتحدث كثيراً عن السياسة.",
           "imagePrompt": "Illustration of Politics context 4"
-        },
-        {
-          "es": "Esto es importante para Politics.",
-          "ar": "هذا مهم لـ السياسة."
-        },
-        {
-          "es": "Me gusta aprender sobre Politics.",
-          "ar": "أحب أن أتعلم عن السياسة."
-        },
-        {
-          "es": "¿Qué sabes sobre Politics?",
-          "ar": "ماذا تعرف عن السياسة؟"
-        },
-        {
-          "es": "Politics es interesante.",
-          "ar": "السياسة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Politics context 8"
-        },
-        {
-          "es": "Vamos a practicar Politics.",
-          "ar": "لنتدرب على السياسة."
-        },
-        {
-          "es": "Hablamos mucho de Politics.",
-          "ar": "نتحدث كثيراً عن السياسة."
         },
         {
           "es": "Esto es importante para Politics.",
@@ -6293,31 +5496,6 @@
         {
           "es": "Esto es importante para History.",
           "ar": "هذا مهم لـ التاريخ."
-        },
-        {
-          "es": "Me gusta aprender sobre History.",
-          "ar": "أحب أن أتعلم عن التاريخ."
-        },
-        {
-          "es": "¿Qué sabes sobre History?",
-          "ar": "ماذا تعرف عن التاريخ؟"
-        },
-        {
-          "es": "History es interesante.",
-          "ar": "التاريخ أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of History context 8"
-        },
-        {
-          "es": "Vamos a practicar History.",
-          "ar": "لنتدرب على التاريخ."
-        },
-        {
-          "es": "Hablamos mucho de History.",
-          "ar": "نتحدث كثيراً عن التاريخ."
-        },
-        {
-          "es": "Esto es importante para History.",
-          "ar": "هذا مهم لـ التاريخ."
         }
       ]
     },
@@ -6352,31 +5530,6 @@
           "es": "Hablamos mucho de Science.",
           "ar": "نتحدث كثيراً عن العلوم.",
           "imagePrompt": "Illustration of Science context 4"
-        },
-        {
-          "es": "Esto es importante para Science.",
-          "ar": "هذا مهم لـ العلوم."
-        },
-        {
-          "es": "Me gusta aprender sobre Science.",
-          "ar": "أحب أن أتعلم عن العلوم."
-        },
-        {
-          "es": "¿Qué sabes sobre Science?",
-          "ar": "ماذا تعرف عن العلوم؟"
-        },
-        {
-          "es": "Science es interesante.",
-          "ar": "العلوم أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Science context 8"
-        },
-        {
-          "es": "Vamos a practicar Science.",
-          "ar": "لنتدرب على العلوم."
-        },
-        {
-          "es": "Hablamos mucho de Science.",
-          "ar": "نتحدث كثيراً عن العلوم."
         },
         {
           "es": "Esto es importante para Science.",
@@ -6419,31 +5572,6 @@
         {
           "es": "Esto es importante para Space.",
           "ar": "هذا مهم لـ الفضاء."
-        },
-        {
-          "es": "Me gusta aprender sobre Space.",
-          "ar": "أحب أن أتعلم عن الفضاء."
-        },
-        {
-          "es": "¿Qué sabes sobre Space?",
-          "ar": "ماذا تعرف عن الفضاء؟"
-        },
-        {
-          "es": "Space es interesante.",
-          "ar": "الفضاء أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Space context 8"
-        },
-        {
-          "es": "Vamos a practicar Space.",
-          "ar": "لنتدرب على الفضاء."
-        },
-        {
-          "es": "Hablamos mucho de Space.",
-          "ar": "نتحدث كثيراً عن الفضاء."
-        },
-        {
-          "es": "Esto es importante para Space.",
-          "ar": "هذا مهم لـ الفضاء."
         }
       ]
     },
@@ -6478,31 +5606,6 @@
           "es": "Hablamos mucho de Environment.",
           "ar": "نتحدث كثيراً عن البيئة.",
           "imagePrompt": "Illustration of Environment context 4"
-        },
-        {
-          "es": "Esto es importante para Environment.",
-          "ar": "هذا مهم لـ البيئة."
-        },
-        {
-          "es": "Me gusta aprender sobre Environment.",
-          "ar": "أحب أن أتعلم عن البيئة."
-        },
-        {
-          "es": "¿Qué sabes sobre Environment?",
-          "ar": "ماذا تعرف عن البيئة؟"
-        },
-        {
-          "es": "Environment es interesante.",
-          "ar": "البيئة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Environment context 8"
-        },
-        {
-          "es": "Vamos a practicar Environment.",
-          "ar": "لنتدرب على البيئة."
-        },
-        {
-          "es": "Hablamos mucho de Environment.",
-          "ar": "نتحدث كثيراً عن البيئة."
         },
         {
           "es": "Esto es importante para Environment.",
@@ -6545,31 +5648,6 @@
         {
           "es": "Esto es importante para Art.",
           "ar": "هذا مهم لـ الفن."
-        },
-        {
-          "es": "Me gusta aprender sobre Art.",
-          "ar": "أحب أن أتعلم عن الفن."
-        },
-        {
-          "es": "¿Qué sabes sobre Art?",
-          "ar": "ماذا تعرف عن الفن؟"
-        },
-        {
-          "es": "Art es interesante.",
-          "ar": "الفن أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Art context 8"
-        },
-        {
-          "es": "Vamos a practicar Art.",
-          "ar": "لنتدرب على الفن."
-        },
-        {
-          "es": "Hablamos mucho de Art.",
-          "ar": "نتحدث كثيراً عن الفن."
-        },
-        {
-          "es": "Esto es importante para Art.",
-          "ar": "هذا مهم لـ الفن."
         }
       ]
     },
@@ -6604,31 +5682,6 @@
           "es": "Hablamos mucho de Music Theory.",
           "ar": "نتحدث كثيراً عن نظرية الموسيقى.",
           "imagePrompt": "Illustration of Music Theory context 4"
-        },
-        {
-          "es": "Esto es importante para Music Theory.",
-          "ar": "هذا مهم لـ نظرية الموسيقى."
-        },
-        {
-          "es": "Me gusta aprender sobre Music Theory.",
-          "ar": "أحب أن أتعلم عن نظرية الموسيقى."
-        },
-        {
-          "es": "¿Qué sabes sobre Music Theory?",
-          "ar": "ماذا تعرف عن نظرية الموسيقى؟"
-        },
-        {
-          "es": "Music Theory es interesante.",
-          "ar": "نظرية الموسيقى أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Music Theory context 8"
-        },
-        {
-          "es": "Vamos a practicar Music Theory.",
-          "ar": "لنتدرب على نظرية الموسيقى."
-        },
-        {
-          "es": "Hablamos mucho de Music Theory.",
-          "ar": "نتحدث كثيراً عن نظرية الموسيقى."
         },
         {
           "es": "Esto es importante para Music Theory.",
@@ -6671,31 +5724,6 @@
         {
           "es": "Esto es importante para Photography.",
           "ar": "هذا مهم لـ التصوير."
-        },
-        {
-          "es": "Me gusta aprender sobre Photography.",
-          "ar": "أحب أن أتعلم عن التصوير."
-        },
-        {
-          "es": "¿Qué sabes sobre Photography?",
-          "ar": "ماذا تعرف عن التصوير؟"
-        },
-        {
-          "es": "Photography es interesante.",
-          "ar": "التصوير أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Photography context 8"
-        },
-        {
-          "es": "Vamos a practicar Photography.",
-          "ar": "لنتدرب على التصوير."
-        },
-        {
-          "es": "Hablamos mucho de Photography.",
-          "ar": "نتحدث كثيراً عن التصوير."
-        },
-        {
-          "es": "Esto es importante para Photography.",
-          "ar": "هذا مهم لـ التصوير."
         }
       ]
     },
@@ -6730,31 +5758,6 @@
           "es": "Hablamos mucho de Fashion.",
           "ar": "نتحدث كثيراً عن الموضة.",
           "imagePrompt": "Illustration of Fashion context 4"
-        },
-        {
-          "es": "Esto es importante para Fashion.",
-          "ar": "هذا مهم لـ الموضة."
-        },
-        {
-          "es": "Me gusta aprender sobre Fashion.",
-          "ar": "أحب أن أتعلم عن الموضة."
-        },
-        {
-          "es": "¿Qué sabes sobre Fashion?",
-          "ar": "ماذا تعرف عن الموضة؟"
-        },
-        {
-          "es": "Fashion es interesante.",
-          "ar": "الموضة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Fashion context 8"
-        },
-        {
-          "es": "Vamos a practicar Fashion.",
-          "ar": "لنتدرب على الموضة."
-        },
-        {
-          "es": "Hablamos mucho de Fashion.",
-          "ar": "نتحدث كثيراً عن الموضة."
         },
         {
           "es": "Esto es importante para Fashion.",
@@ -6797,31 +5800,6 @@
         {
           "es": "Esto es importante para Architecture.",
           "ar": "هذا مهم لـ العمارة."
-        },
-        {
-          "es": "Me gusta aprender sobre Architecture.",
-          "ar": "أحب أن أتعلم عن العمارة."
-        },
-        {
-          "es": "¿Qué sabes sobre Architecture?",
-          "ar": "ماذا تعرف عن العمارة؟"
-        },
-        {
-          "es": "Architecture es interesante.",
-          "ar": "العمارة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Architecture context 8"
-        },
-        {
-          "es": "Vamos a practicar Architecture.",
-          "ar": "لنتدرب على العمارة."
-        },
-        {
-          "es": "Hablamos mucho de Architecture.",
-          "ar": "نتحدث كثيراً عن العمارة."
-        },
-        {
-          "es": "Esto es importante para Architecture.",
-          "ar": "هذا مهم لـ العمارة."
         }
       ]
     },
@@ -6856,31 +5834,6 @@
           "es": "Hablamos mucho de Psychology.",
           "ar": "نتحدث كثيراً عن علم النفس.",
           "imagePrompt": "Illustration of Psychology context 4"
-        },
-        {
-          "es": "Esto es importante para Psychology.",
-          "ar": "هذا مهم لـ علم النفس."
-        },
-        {
-          "es": "Me gusta aprender sobre Psychology.",
-          "ar": "أحب أن أتعلم عن علم النفس."
-        },
-        {
-          "es": "¿Qué sabes sobre Psychology?",
-          "ar": "ماذا تعرف عن علم النفس؟"
-        },
-        {
-          "es": "Psychology es interesante.",
-          "ar": "علم النفس أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Psychology context 8"
-        },
-        {
-          "es": "Vamos a practicar Psychology.",
-          "ar": "لنتدرب على علم النفس."
-        },
-        {
-          "es": "Hablamos mucho de Psychology.",
-          "ar": "نتحدث كثيراً عن علم النفس."
         },
         {
           "es": "Esto es importante para Psychology.",
@@ -6923,31 +5876,6 @@
         {
           "es": "Esto es importante para Philosophy.",
           "ar": "هذا مهم لـ الفلسفة."
-        },
-        {
-          "es": "Me gusta aprender sobre Philosophy.",
-          "ar": "أحب أن أتعلم عن الفلسفة."
-        },
-        {
-          "es": "¿Qué sabes sobre Philosophy?",
-          "ar": "ماذا تعرف عن الفلسفة؟"
-        },
-        {
-          "es": "Philosophy es interesante.",
-          "ar": "الفلسفة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Philosophy context 8"
-        },
-        {
-          "es": "Vamos a practicar Philosophy.",
-          "ar": "لنتدرب على الفلسفة."
-        },
-        {
-          "es": "Hablamos mucho de Philosophy.",
-          "ar": "نتحدث كثيراً عن الفلسفة."
-        },
-        {
-          "es": "Esto es importante para Philosophy.",
-          "ar": "هذا مهم لـ الفلسفة."
         }
       ]
     },
@@ -6982,31 +5910,6 @@
           "es": "Hablamos mucho de Religion.",
           "ar": "نتحدث كثيراً عن الأديان.",
           "imagePrompt": "Illustration of Religion context 4"
-        },
-        {
-          "es": "Esto es importante para Religion.",
-          "ar": "هذا مهم لـ الأديان."
-        },
-        {
-          "es": "Me gusta aprender sobre Religion.",
-          "ar": "أحب أن أتعلم عن الأديان."
-        },
-        {
-          "es": "¿Qué sabes sobre Religion?",
-          "ar": "ماذا تعرف عن الأديان؟"
-        },
-        {
-          "es": "Religion es interesante.",
-          "ar": "الأديان أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Religion context 8"
-        },
-        {
-          "es": "Vamos a practicar Religion.",
-          "ar": "لنتدرب على الأديان."
-        },
-        {
-          "es": "Hablamos mucho de Religion.",
-          "ar": "نتحدث كثيراً عن الأديان."
         },
         {
           "es": "Esto es importante para Religion.",
@@ -7049,31 +5952,6 @@
         {
           "es": "Esto es importante para Culture.",
           "ar": "هذا مهم لـ الثقافة."
-        },
-        {
-          "es": "Me gusta aprender sobre Culture.",
-          "ar": "أحب أن أتعلم عن الثقافة."
-        },
-        {
-          "es": "¿Qué sabes sobre Culture?",
-          "ar": "ماذا تعرف عن الثقافة؟"
-        },
-        {
-          "es": "Culture es interesante.",
-          "ar": "الثقافة أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Culture context 8"
-        },
-        {
-          "es": "Vamos a practicar Culture.",
-          "ar": "لنتدرب على الثقافة."
-        },
-        {
-          "es": "Hablamos mucho de Culture.",
-          "ar": "نتحدث كثيراً عن الثقافة."
-        },
-        {
-          "es": "Esto es importante para Culture.",
-          "ar": "هذا مهم لـ الثقافة."
         }
       ]
     },
@@ -7108,31 +5986,6 @@
           "es": "Hablamos mucho de Traditions.",
           "ar": "نتحدث كثيراً عن التقاليد.",
           "imagePrompt": "Illustration of Traditions context 4"
-        },
-        {
-          "es": "Esto es importante para Traditions.",
-          "ar": "هذا مهم لـ التقاليد."
-        },
-        {
-          "es": "Me gusta aprender sobre Traditions.",
-          "ar": "أحب أن أتعلم عن التقاليد."
-        },
-        {
-          "es": "¿Qué sabes sobre Traditions?",
-          "ar": "ماذا تعرف عن التقاليد؟"
-        },
-        {
-          "es": "Traditions es interesante.",
-          "ar": "التقاليد أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Traditions context 8"
-        },
-        {
-          "es": "Vamos a practicar Traditions.",
-          "ar": "لنتدرب على التقاليد."
-        },
-        {
-          "es": "Hablamos mucho de Traditions.",
-          "ar": "نتحدث كثيراً عن التقاليد."
         },
         {
           "es": "Esto es importante para Traditions.",
@@ -7175,31 +6028,6 @@
         {
           "es": "Esto es importante para Holidays.",
           "ar": "هذا مهم لـ الأعياد."
-        },
-        {
-          "es": "Me gusta aprender sobre Holidays.",
-          "ar": "أحب أن أتعلم عن الأعياد."
-        },
-        {
-          "es": "¿Qué sabes sobre Holidays?",
-          "ar": "ماذا تعرف عن الأعياد؟"
-        },
-        {
-          "es": "Holidays es interesante.",
-          "ar": "الأعياد أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Holidays context 8"
-        },
-        {
-          "es": "Vamos a practicar Holidays.",
-          "ar": "لنتدرب على الأعياد."
-        },
-        {
-          "es": "Hablamos mucho de Holidays.",
-          "ar": "نتحدث كثيراً عن الأعياد."
-        },
-        {
-          "es": "Esto es importante para Holidays.",
-          "ar": "هذا مهم لـ الأعياد."
         }
       ]
     },
@@ -7234,31 +6062,6 @@
           "es": "Hablamos mucho de Sports Events.",
           "ar": "نتحدث كثيراً عن أحداث رياضية.",
           "imagePrompt": "Illustration of Sports Events context 4"
-        },
-        {
-          "es": "Esto es importante para Sports Events.",
-          "ar": "هذا مهم لـ أحداث رياضية."
-        },
-        {
-          "es": "Me gusta aprender sobre Sports Events.",
-          "ar": "أحب أن أتعلم عن أحداث رياضية."
-        },
-        {
-          "es": "¿Qué sabes sobre Sports Events?",
-          "ar": "ماذا تعرف عن أحداث رياضية؟"
-        },
-        {
-          "es": "Sports Events es interesante.",
-          "ar": "أحداث رياضية أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Sports Events context 8"
-        },
-        {
-          "es": "Vamos a practicar Sports Events.",
-          "ar": "لنتدرب على أحداث رياضية."
-        },
-        {
-          "es": "Hablamos mucho de Sports Events.",
-          "ar": "نتحدث كثيراً عن أحداث رياضية."
         },
         {
           "es": "Esto es importante para Sports Events.",
@@ -7301,31 +6104,6 @@
         {
           "es": "Esto es importante para Olympic Games.",
           "ar": "هذا مهم لـ الألعاب الأولمبية."
-        },
-        {
-          "es": "Me gusta aprender sobre Olympic Games.",
-          "ar": "أحب أن أتعلم عن الألعاب الأولمبية."
-        },
-        {
-          "es": "¿Qué sabes sobre Olympic Games?",
-          "ar": "ماذا تعرف عن الألعاب الأولمبية؟"
-        },
-        {
-          "es": "Olympic Games es interesante.",
-          "ar": "الألعاب الأولمبية أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Olympic Games context 8"
-        },
-        {
-          "es": "Vamos a practicar Olympic Games.",
-          "ar": "لنتدرب على الألعاب الأولمبية."
-        },
-        {
-          "es": "Hablamos mucho de Olympic Games.",
-          "ar": "نتحدث كثيراً عن الألعاب الأولمبية."
-        },
-        {
-          "es": "Esto es importante para Olympic Games.",
-          "ar": "هذا مهم لـ الألعاب الأولمبية."
         }
       ]
     },
@@ -7364,31 +6142,6 @@
         {
           "es": "Esto es importante para World Cup.",
           "ar": "هذا مهم لـ كأس العالم."
-        },
-        {
-          "es": "Me gusta aprender sobre World Cup.",
-          "ar": "أحب أن أتعلم عن كأس العالم."
-        },
-        {
-          "es": "¿Qué sabes sobre World Cup?",
-          "ar": "ماذا تعرف عن كأس العالم؟"
-        },
-        {
-          "es": "World Cup es interesante.",
-          "ar": "كأس العالم أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of World Cup context 8"
-        },
-        {
-          "es": "Vamos a practicar World Cup.",
-          "ar": "لنتدرب على كأس العالم."
-        },
-        {
-          "es": "Hablamos mucho de World Cup.",
-          "ar": "نتحدث كثيراً عن كأس العالم."
-        },
-        {
-          "es": "Esto es importante para World Cup.",
-          "ar": "هذا مهم لـ كأس العالم."
         }
       ]
     },
@@ -7423,31 +6176,6 @@
           "es": "Hablamos mucho de Championships.",
           "ar": "نتحدث كثيراً عن البطولات.",
           "imagePrompt": "Illustration of Championships context 4"
-        },
-        {
-          "es": "Esto es importante para Championships.",
-          "ar": "هذا مهم لـ البطولات."
-        },
-        {
-          "es": "Me gusta aprender sobre Championships.",
-          "ar": "أحب أن أتعلم عن البطولات."
-        },
-        {
-          "es": "¿Qué sabes sobre Championships?",
-          "ar": "ماذا تعرف عن البطولات؟"
-        },
-        {
-          "es": "Championships es interesante.",
-          "ar": "البطولات أمر مثير للاهتمام.",
-          "imagePrompt": "Illustration of Championships context 8"
-        },
-        {
-          "es": "Vamos a practicar Championships.",
-          "ar": "لنتدرب على البطولات."
-        },
-        {
-          "es": "Hablamos mucho de Championships.",
-          "ar": "نتحدث كثيراً عن البطولات."
         },
         {
           "es": "Esto es importante para Championships.",

@@ -6,6 +6,7 @@ import { Plus, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import libraryData from '../library.json';
+import { isStoryCategory } from '../logic/wordClassifier';
 
 const storiesPredicate = s => {
   if (s.contentType) return s.contentType === 'passage';
@@ -13,13 +14,23 @@ const storiesPredicate = s => {
   return esText.trim().split(/\s+/).length > 20;
 };
 
-const validDecks = libraryData.filter(d => d.sentences && d.sentences.length > 0);
+const isLibraryStoryDeck = (deck) => {
+  if (!deck || !deck.sentences || deck.sentences.length === 0) return false;
+  const titleEn = (deck.title && (deck.title['en-US'] || deck.title) || '').trim();
+  const titleAr = (deck.title && (deck.title['ar-SA'] || deck.title) || '').trim();
+  if (isStoryCategory(titleEn) || isStoryCategory(titleAr)) return true;
+  if (deck.sentences.some(s => s.imagePrompt === 'Scene from story' || s.contentType === 'passage')) return true;
+  return false;
+};
 
-// Filter each deck to only contain sentences that are passages (stories)
-const storiesDecks = validDecks.map(deck => {
-  const filteredSentences = deck.sentences.filter(storiesPredicate);
-  return { ...deck, sentences: filteredSentences };
-}).filter(deck => deck.sentences.length > 0);
+// Filter library to only contain genuine story and reading passage decks
+const storiesDecks = libraryData
+  .filter(isLibraryStoryDeck)
+  .map(deck => ({
+    ...deck,
+    isStory: true,
+    sentences: deck.sentences.map(s => ({ ...s, contentType: 'passage' }))
+  }));
 
 export const StoriesPage = () => {
   const [readingStory, setReadingStory] = useState(null);
@@ -59,7 +70,8 @@ export const StoriesPage = () => {
       .filter(s => s.length > 0)
       .map(s => ({
         es: s,
-        ar: "ترجمة الجملة (انقر لتعديلها)" // Placeholder translation
+        ar: "ترجمة الجملة (انقر لتعديلها)", // Placeholder translation
+        contentType: 'passage'
       }));
 
     if (sentences.length === 0) {
@@ -95,6 +107,7 @@ export const StoriesPage = () => {
         filterPredicate={storiesPredicate}
         onDeckClickOverride={setReadingStory} 
         isStoriesPage={true}
+        hideCustomDecks={true}
         headerAction={
           <button 
             className="action-btn"

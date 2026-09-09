@@ -1,33 +1,355 @@
+import { determineContentType } from './wordClassifier';
+
 export const saveToCustomDeck = (deckId, title, newItem) => {
-  let customDecks = [];
+  saveBatchToCustomDeck(deckId, title, [newItem]);
+};
+
+export const saveBatchToCustomDeck = (deckId, title, itemsList) => {
   try {
+    if (!Array.isArray(itemsList) || itemsList.length === 0) return;
+    const validItems = itemsList
+      .map(item => {
+        const es = (item.es || '').trim();
+        const ar = (item.ar || item.es || '').trim();
+        return {
+          es,
+          ar,
+          text: es,
+          translation: ar,
+          category: title,
+          contentType: determineContentType(es, title)
+        };
+      })
+      .filter(item => Boolean(item.es));
+
+    if (validItems.length === 0) return;
+
+    let customDecks = [];
+    const saved = localStorage.getItem('repite_custom_decks');
+    if (saved) customDecks = JSON.parse(saved);
+
+    let deck = customDecks.find(d => d.id === deckId);
+    const newKeys = new Set(validItems.map(i => i.es.toLowerCase()));
+
+    if (deck) {
+      deck.sentences = deck.sentences.filter(s => !newKeys.has((s.es || '').toLowerCase()));
+      deck.sentences = [...validItems, ...deck.sentences];
+    } else {
+      deck = {
+        id: deckId,
+        title: { "ar-SA": title, "en-US": title },
+        sentences: validItems
+      };
+      customDecks.unshift(deck);
+    }
+
+    localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
+    window.dispatchEvent(new Event('repite_decks_updated'));
+  } catch (e) {
+    console.error('Error saving batch to custom deck', e);
+  }
+};
+
+
+export const saveWordToDeck = (deckTitle, word, translation) => {
+  try {
+    const cleanWord = (word || '').trim();
+    const cleanTrans = (translation || '').trim() || 'بدون ترجمة';
+    if (!cleanWord) return null;
+
+    let customDecks = [];
+    const saved = localStorage.getItem('repite_custom_decks');
+    if (saved) customDecks = JSON.parse(saved);
+
+    const titleStr = (typeof deckTitle === 'object' 
+      ? (deckTitle['ar-SA'] || deckTitle['en-US'] || 'الكلمات المختارة') 
+      : deckTitle) || 'الكلمات المختارة';
+    const cleanTitle = titleStr.trim();
+
+    // Look for existing custom deck with this title or id
+    let deck = customDecks.find(d => {
+      const ar = d.title?.['ar-SA'];
+      const en = d.title?.['en-US'];
+      const raw = typeof d.title === 'string' ? d.title : null;
+      return (ar && ar.trim().toLowerCase() === cleanTitle.toLowerCase()) ||
+             (en && en.trim().toLowerCase() === cleanTitle.toLowerCase()) ||
+             (raw && raw.trim().toLowerCase() === cleanTitle.toLowerCase()) ||
+             d.id === cleanTitle;
+    });
+
+    const newItem = {
+      es: cleanWord,
+      ar: cleanTrans,
+      text: cleanWord,
+      translation: cleanTrans,
+      category: cleanTitle,
+      contentType: determineContentType(cleanWord, cleanTitle)
+    };
+
+    if (deck) {
+      if (!deck.sentences) deck.sentences = [];
+      // Remove previous duplicate if exists, place newest at top
+      deck.sentences = deck.sentences.filter(s => (s.es || s.text || '').trim().toLowerCase() !== cleanWord.toLowerCase());
+      deck.sentences.unshift(newItem);
+    } else {
+      deck = {
+        id: 'custom_' + Date.now().toString(),
+        title: { 'ar-SA': cleanTitle, 'en-US': cleanTitle },
+        rawLevel: 'مجموعة الكلمات',
+        icon: '📖',
+        color: 'bg-emerald-700',
+        sentences: [newItem]
+      };
+      customDecks.unshift(deck);
+    }
+
+    localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
+    window.dispatchEvent(new Event('repite_decks_updated'));
+    return cleanTitle;
+  } catch (e) {
+    console.error('Error saving word to deck:', e);
+    return null;
+  }
+};
+
+export const saveWordToCustomWords = (word, translation) => {
+  try {
+    const cleanWord = (word || '').trim();
+    const cleanTrans = (translation || '').trim();
+    if (!cleanWord) return null;
+
+    let saved = localStorage.getItem('repite_saved_custom_words');
+    let wordsList = saved ? JSON.parse(saved) : [];
+
+    // Deduplicate: remove if already exists
+    wordsList = wordsList.filter(w => (w.es || w.text || '').trim().toLowerCase() !== cleanWord.toLowerCase());
+
+    const newItem = {
+      id: 'word_' + Date.now() + '_' + Math.random().toString(36).substring(7),
+      es: cleanWord,
+      ar: cleanTrans,
+      text: cleanWord,
+      translation: cleanTrans,
+      category: 'مجموعة الكلمات',
+      contentType: 'word'
+    };
+
+    wordsList.unshift(newItem);
+    localStorage.setItem('repite_saved_custom_words', JSON.stringify(wordsList));
+
+    // Also update or create 'custom_words_main' in repite_custom_decks
+    let customDecksSaved = localStorage.getItem('repite_custom_decks');
+    let customDecks = customDecksSaved ? JSON.parse(customDecksSaved) : [];
+    let mainWordDeck = customDecks.find(d => d.id === 'custom_words_main' || d.title?.['ar-SA'] === 'مجموعة الكلمات');
+
+    if (!mainWordDeck) {
+      mainWordDeck = {
+        id: 'custom_words_main',
+        title: { 'ar-SA': 'مجموعة الكلمات', 'en-US': 'My Words' },
+        rawLevel: 'الكلمات المحفوظة والمضافة',
+        icon: '📚',
+        color: 'bg-emerald-800',
+        isMainWordsDeck: true,
+        sentences: wordsList
+      };
+      customDecks.unshift(mainWordDeck);
+    } else {
+      mainWordDeck.sentences = wordsList;
+    }
+
+    localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
+    window.dispatchEvent(new Event('repite_decks_updated'));
+    window.dispatchEvent(new Event('repite_words_updated'));
+    return 'مجموعة الكلمات';
+  } catch (e) {
+    console.error('Error saving word to custom words:', e);
+    return null;
+  }
+};
+
+export const getSavedCustomWords = () => {
+  try {
+    const saved = localStorage.getItem('repite_saved_custom_words');
+    if (saved) {
+      return JSON.parse(saved);
+    }
+    const customDecksSaved = localStorage.getItem('repite_custom_decks');
+    if (customDecksSaved) {
+      const decks = JSON.parse(customDecksSaved);
+      const main = decks.find(d => d.id === 'custom_words_main' || d.title?.['ar-SA'] === 'مجموعة الكلمات');
+      if (main && Array.isArray(main.sentences)) return main.sentences;
+    }
+  } catch (e) {
+    console.error('Error getting saved custom words:', e);
+  }
+  return [];
+};
+
+export const saveCustomDailySentence = (es, ar) => {
+  saveBatchCustomDailySentences([{ es, ar }]);
+};
+
+export const saveBatchCustomDailySentences = (itemsList) => {
+  try {
+    if (!Array.isArray(itemsList) || itemsList.length === 0) return;
+
+    const validItems = itemsList
+      .map(item => ({
+        es: (item.es || '').trim(),
+        ar: (item.ar || item.es || '').trim()
+      }))
+      .filter(item => Boolean(item.es));
+
+    if (validItems.length === 0) return;
+
+    // 1. Unblock all new items from repite_removed_daily_sentences
+    const newKeys = new Set(validItems.map(i => i.es.toLowerCase()));
+    try {
+      const savedRemoved = localStorage.getItem('repite_removed_daily_sentences');
+      if (savedRemoved) {
+        let removed = JSON.parse(savedRemoved);
+        removed = removed.filter(key => !newKeys.has((key || '').toLowerCase()));
+        localStorage.setItem('repite_removed_daily_sentences', JSON.stringify(removed));
+      }
+    } catch (e) {}
+
+    // 2. Add to repite_custom_daily_sentences
+    const savedDaily = localStorage.getItem('repite_custom_daily_sentences');
+    let customDaily = savedDaily ? JSON.parse(savedDaily) : [];
+    customDaily = customDaily.filter(s => !newKeys.has((s.es || '').toLowerCase()));
+    customDaily = [...validItems, ...customDaily];
+    localStorage.setItem('repite_custom_daily_sentences', JSON.stringify(customDaily));
+
+    // 3. Add to custom_mix_deck
+    let customDecks = [];
+    const savedDecks = localStorage.getItem('repite_custom_decks');
+    if (savedDecks) customDecks = JSON.parse(savedDecks);
+
+    let mixDeck = customDecks.find(d => d.id === 'custom_mix_deck' || d.title?.['ar-SA'] === 'mix' || d.title?.['ar-SA'] === 'مجموعة mix');
+    if (!mixDeck) {
+      mixDeck = {
+        id: 'custom_mix_deck',
+        title: { 'ar-SA': 'مجموعة mix', 'en-US': 'mix' },
+        rawLevel: 'مجموعة الميكس',
+        icon: '🔀',
+        color: 'bg-purple-700',
+        sentences: []
+      };
+      customDecks.unshift(mixDeck);
+    }
+
+    mixDeck.sentences = mixDeck.sentences.filter(s => !newKeys.has((s.es || '').toLowerCase()));
+    mixDeck.sentences = [...validItems, ...mixDeck.sentences];
+
+    localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
+
+    // Trigger update once
+    window.dispatchEvent(new Event('repite_decks_updated'));
+  } catch (e) {
+    console.error('Error saving batch custom daily sentences', e);
+  }
+};
+
+export const removeDailySentence = (sentenceEs) => {
+  try {
+    const saved = localStorage.getItem('repite_removed_daily_sentences');
+    let removed = saved ? JSON.parse(saved) : [];
+    const textEs = (sentenceEs || '').trim().toLowerCase();
+    if (textEs && !removed.includes(textEs)) {
+      removed.push(textEs);
+      localStorage.setItem('repite_removed_daily_sentences', JSON.stringify(removed));
+      window.dispatchEvent(new Event('repite_decks_updated'));
+    }
+  } catch (e) {
+    console.error('Error removing daily sentence', e);
+  }
+};
+
+export const moveItemToMix = (sourceDeckId, item, itemIndexToRemove) => {
+  try {
+    let customDecks = [];
     const saved = localStorage.getItem('repite_custom_decks');
     if (saved) {
       customDecks = JSON.parse(saved);
     }
-  } catch (e) {
-    console.error('Error loading custom decks', e);
-  }
 
-  let deck = customDecks.find(d => d.id === deckId);
-  
-  if (deck) {
-    // Check for duplicates
-    if (!deck.sentences.some(s => s.es === newItem.es)) {
-      deck.sentences.push(newItem);
+    // 1. Find or create the "mix" deck
+    let mixDeck = customDecks.find(d => d.id === 'custom_mix_deck' || d.title?.['ar-SA'] === 'mix' || d.title?.['ar-SA'] === 'مجموعة mix');
+    
+    if (!mixDeck) {
+      mixDeck = {
+        id: 'custom_mix_deck',
+        title: { 'ar-SA': 'مجموعة mix', 'en-US': 'mix' },
+        rawLevel: 'مجموعة الميكس',
+        icon: '🔀',
+        color: 'bg-purple-700',
+        sentences: []
+      };
+      customDecks.unshift(mixDeck);
     }
-  } else {
-    // Create new deck
-    deck = {
-      id: deckId,
-      title: { "ar-SA": title, "en-US": title },
-      sentences: [newItem]
-    };
-    customDecks.push(deck);
-  }
 
-  localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
-  window.dispatchEvent(new Event('repite_decks_updated'));
+    // Deduplication check: verify item isn't already in mixDeck
+    const textEs = (item.es || item.translation || '').trim().toLowerCase();
+    
+    const isDuplicateInMix = mixDeck.sentences.some(s => {
+      const sEs = (s.es || s.translation || '').trim().toLowerCase();
+      return sEs === textEs && textEs !== '';
+    });
+
+    if (!isDuplicateInMix) {
+      mixDeck.sentences.unshift(item);
+    }
+
+    // 2. Remove duplicate items from mixDeck if any exist
+    const seenEs = new Set();
+    mixDeck.sentences = mixDeck.sentences.filter(s => {
+      const key = (s.es || s.translation || '').trim().toLowerCase();
+      if (!key) return true;
+      if (seenEs.has(key)) return false;
+      seenEs.add(key);
+      return true;
+    });
+
+    // 3. Always register sentence as removed from daily deck / built-in decks
+    if (textEs) {
+      const saved = localStorage.getItem('repite_removed_daily_sentences');
+      let removed = saved ? JSON.parse(saved) : [];
+      if (!removed.includes(textEs)) {
+        removed.push(textEs);
+        localStorage.setItem('repite_removed_daily_sentences', JSON.stringify(removed));
+      }
+    }
+
+    // 4. Delete item from source custom deck if sourceDeckId is custom
+    if (sourceDeckId && String(sourceDeckId).startsWith('custom_')) {
+      let srcDeck = customDecks.find(d => d.id === sourceDeckId);
+      if (srcDeck && srcDeck.sentences && itemIndexToRemove !== undefined && itemIndexToRemove !== null) {
+        srcDeck.sentences.splice(itemIndexToRemove, 1);
+      }
+    }
+
+    // 5. Deduplicate source deck as well
+    if (sourceDeckId) {
+      let srcDeck = customDecks.find(d => d.id === sourceDeckId);
+      if (srcDeck && srcDeck.sentences) {
+        const seenSrc = new Set();
+        srcDeck.sentences = srcDeck.sentences.filter(s => {
+          const key = (s.es || s.translation || '').trim().toLowerCase();
+          if (!key) return true;
+          if (seenSrc.has(key)) return false;
+          seenSrc.add(key);
+          return true;
+        });
+      }
+    }
+
+    localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
+    window.dispatchEvent(new Event('repite_decks_updated'));
+    return { success: true, isDuplicate: isDuplicateInMix };
+  } catch (e) {
+    console.error('Error moving item to mix deck', e);
+    return { success: false, error: e };
+  }
 };
 
 export const updateItemInCustomDeck = (deckId, itemIndex, newAr) => {
@@ -47,20 +369,180 @@ export const updateItemInCustomDeck = (deckId, itemIndex, newAr) => {
   }
 };
 
-export const deleteItemFromCustomDeck = (deckId, itemIndex) => {
+const protectedLanguageWords = new Set(['español', 'inglés', 'francés', 'alemán', 'italiano', 'portugués', 'japonés', 'chino']);
+
+export const getDeletedCards = () => {
   try {
-    const saved = localStorage.getItem('repite_custom_decks');
+    const saved = localStorage.getItem('repite_deleted_cards');
     if (saved) {
-      let customDecks = JSON.parse(saved);
-      let deck = customDecks.find(d => d.id === deckId);
-      if (deck && deck.sentences) {
-        deck.sentences.splice(itemIndex, 1);
-        localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
-        window.dispatchEvent(new Event('repite_decks_updated'));
+      const arr = JSON.parse(saved);
+      const filtered = (Array.isArray(arr) ? arr : []).filter(item => {
+        const lower = (item || '').toLowerCase().trim();
+        const word = lower.includes(':::') ? lower.split(':::')[1] : lower;
+        return !protectedLanguageWords.has(word);
+      });
+      return new Set(filtered);
+    }
+  } catch (e) {}
+  return new Set();
+};
+
+export const recordDeletedCard = (deckIdOrTitle, card) => {
+  try {
+    const es = (card?.es || card?.text || card?.translation || (typeof card === 'string' ? card : '')).trim().toLowerCase();
+    if (!es || protectedLanguageWords.has(es)) return;
+    const deletedSet = getDeletedCards();
+    deletedSet.add(es);
+    if (deckIdOrTitle) {
+      const titleKey = (typeof deckIdOrTitle === 'object' 
+        ? (deckIdOrTitle['ar-SA'] || deckIdOrTitle['en-US'] || '') 
+        : String(deckIdOrTitle)).trim().toLowerCase();
+      if (titleKey) {
+        deletedSet.add(`${titleKey}:::${es}`);
       }
     }
+    localStorage.setItem('repite_deleted_cards', JSON.stringify(Array.from(deletedSet)));
+  } catch (e) {
+    console.error('Error recording deleted card', e);
+  }
+};
+
+export const isCardDeleted = (card, deckIdOrTitle) => {
+  try {
+    const es = (card?.es || card?.text || card?.translation || (typeof card === 'string' ? card : '')).trim().toLowerCase();
+    if (!es || protectedLanguageWords.has(es)) return false;
+    const deletedSet = getDeletedCards();
+    if (deletedSet.has(es)) return true;
+    if (deckIdOrTitle) {
+      const titleKey = (typeof deckIdOrTitle === 'object' 
+        ? (deckIdOrTitle['ar-SA'] || deckIdOrTitle['en-US'] || '') 
+        : String(deckIdOrTitle)).trim().toLowerCase();
+      if (titleKey && deletedSet.has(`${titleKey}:::${es}`)) return true;
+    }
+  } catch (e) {}
+  return false;
+};
+
+export const deleteItemFromCustomDeck = (deckId, itemOrIndex, maybeIndex, deckObject) => {
+  try {
+    let customDecks = [];
+    const saved = localStorage.getItem('repite_custom_decks');
+    if (saved) customDecks = JSON.parse(saved);
+
+    const card = typeof itemOrIndex === 'object' ? itemOrIndex : (deckObject?.sentences?.[itemOrIndex] || null);
+    const index = typeof itemOrIndex === 'number' ? itemOrIndex : (typeof maybeIndex === 'number' ? maybeIndex : null);
+    
+    const targetEs = (card?.es || card?.text || card?.translation || '').trim().toLowerCase();
+
+    // 1. Record card as permanently deleted
+    if (targetEs) {
+      recordDeletedCard(deckId, card);
+      if (deckObject?.title) {
+        recordDeletedCard(deckObject.title, card);
+      }
+    }
+
+    // 2. Find deck in customDecks (by ID or by Title match)
+    let deck = customDecks.find(d => d.id === deckId);
+    if (!deck && deckObject) {
+      const targetTitle = (typeof deckObject.title === 'object' 
+        ? (deckObject.title['ar-SA'] || deckObject.title['en-US'] || '')
+        : String(deckObject.title || '')).trim().toLowerCase();
+      
+      deck = customDecks.find(d => {
+        const ar = (d.title?.['ar-SA'] || '').trim().toLowerCase();
+        const en = (d.title?.['en-US'] || '').trim().toLowerCase();
+        return (ar && ar === targetTitle) || (en && en === targetTitle);
+      });
+    }
+
+    if (deck && deck.sentences) {
+      if (targetEs) {
+        // Filter out all duplicate instances matching this Spanish text
+        deck.sentences = deck.sentences.filter(s => {
+          const sEs = (s.es || s.text || s.translation || '').trim().toLowerCase();
+          return sEs !== targetEs;
+        });
+      } else if (index !== null && index >= 0 && index < deck.sentences.length) {
+        deck.sentences.splice(index, 1);
+      }
+      // Deduplicate remaining sentences
+      const seen = new Set();
+      deck.sentences = deck.sentences.filter(s => {
+        const k = (s.es || s.text || s.translation || '').trim().toLowerCase();
+        if (!k || seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    } else if (deckObject && deckObject.sentences) {
+      // Deck wasn't in customDecks yet (it was built-in / library deck)
+      // Save it into customDecks with the card removed
+      const clonedSentences = [...deckObject.sentences];
+      const filtered = clonedSentences.filter((s, idx) => {
+        if (targetEs) {
+          const sEs = (s.es || s.text || s.translation || '').trim().toLowerCase();
+          return sEs !== targetEs;
+        }
+        return idx !== index;
+      });
+      // Deduplicate
+      const seen = new Set();
+      const deduped = filtered.filter(s => {
+        const k = (s.es || s.text || s.translation || '').trim().toLowerCase();
+        if (!k || seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+      
+      const newCustomDeck = {
+        ...deckObject,
+        id: deckId || ('custom_' + Date.now().toString()),
+        sentences: deduped
+      };
+      customDecks.unshift(newCustomDeck);
+    }
+
+    localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
+
+    // Also remove from repite_custom_daily_sentences if present
+    if (targetEs) {
+      const savedDaily = localStorage.getItem('repite_custom_daily_sentences');
+      if (savedDaily) {
+        let daily = JSON.parse(savedDaily);
+        daily = daily.filter(s => (s.es || s.text || '').trim().toLowerCase() !== targetEs);
+        localStorage.setItem('repite_custom_daily_sentences', JSON.stringify(daily));
+      }
+      // Also remove from repite_saved_custom_words if present
+      const savedWords = localStorage.getItem('repite_saved_custom_words');
+      if (savedWords) {
+        let words = JSON.parse(savedWords);
+        words = words.filter(w => (w.es || w.text || '').trim().toLowerCase() !== targetEs);
+        localStorage.setItem('repite_saved_custom_words', JSON.stringify(words));
+        window.dispatchEvent(new Event('repite_words_updated'));
+      }
+      // Also ensure it is recorded in repite_removed_daily_sentences
+      const savedRemoved = localStorage.getItem('repite_removed_daily_sentences');
+      let removedDaily = savedRemoved ? JSON.parse(savedRemoved) : [];
+      if (!removedDaily.includes(targetEs)) {
+        removedDaily.push(targetEs);
+        localStorage.setItem('repite_removed_daily_sentences', JSON.stringify(removedDaily));
+      }
+    }
+
+    window.dispatchEvent(new Event('repite_decks_updated'));
   } catch (e) {
     console.error('Error deleting from custom deck', e);
+  }
+};
+
+export const saveBatchToCustomWords = (itemsList) => {
+  try {
+    if (!Array.isArray(itemsList) || itemsList.length === 0) return;
+    itemsList.forEach(item => {
+      saveWordToCustomWords(item.es, item.ar || item.translation);
+    });
+  } catch (e) {
+    console.error('Error saving batch to custom words', e);
   }
 };
 
@@ -78,7 +560,8 @@ export const saveCustomStory = (title, sentences) => {
   const newStory = {
     id: `custom_story_${Date.now()}`,
     title: { "ar-SA": title, "en-US": title },
-    sentences: sentences
+    isStory: true,
+    sentences: (sentences || []).map(s => ({ ...s, contentType: 'passage' }))
   };
   
   customStories.push(newStory);
@@ -90,10 +573,42 @@ export const getCustomStories = () => {
   try {
     const saved = localStorage.getItem('repite_custom_stories');
     if (saved) {
-      return JSON.parse(saved);
+      const parsed = JSON.parse(saved);
+      return parsed.map(st => ({
+        ...st,
+        isStory: true,
+        sentences: (st.sentences || []).map(s => ({ ...s, contentType: 'passage' }))
+      }));
     }
   } catch (e) {
     console.error('Error loading custom stories', e);
   }
   return [];
+};
+
+export const hideItemTemporarily = (item) => {
+  try {
+    const textEs = (item.es || item.translation || '').trim().toLowerCase();
+    if (!textEs) return;
+    const saved = localStorage.getItem('repite_temporarily_hidden_sentences');
+    let hidden = saved ? JSON.parse(saved) : [];
+    if (!hidden.includes(textEs)) {
+      hidden.push(textEs);
+      localStorage.setItem('repite_temporarily_hidden_sentences', JSON.stringify(hidden));
+    }
+  } catch (e) {
+    console.error('Error hiding item temporarily', e);
+  }
+};
+
+export const unhideAllTemporarilyHidden = () => {
+  try {
+    const saved = localStorage.getItem('repite_temporarily_hidden_sentences');
+    const count = saved ? JSON.parse(saved).length : 0;
+    localStorage.removeItem('repite_temporarily_hidden_sentences');
+    return count;
+  } catch (e) {
+    console.error('Error unhiding items', e);
+    return 0;
+  }
 };

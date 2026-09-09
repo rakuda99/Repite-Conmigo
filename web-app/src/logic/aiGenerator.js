@@ -1,60 +1,75 @@
 export const generateVerbDetails = async (apiKey, verb) => {
-  if (!apiKey) {
+  if (!apiKey || !apiKey.trim()) {
     throw new Error("API Key is missing");
   }
+  const match = apiKey.match(/[\w.-]+/);
+  const cleanKey = match ? match[0] : apiKey.trim();
 
-  const prompt = `
-Generate detailed information for the Spanish verb '${verb}' and return it ONLY as a valid JSON object.
-Use the first-person singular (Yo - I) for all conjugations.
+  const url = "https://api.groq.com/openai/v1/chat/completions";
 
-Required JSON Structure:
+  const prompt = `أنت معلم لغة إسبانية خبير. أريد تصريف الفعل الإسباني "${verb}" أو ما يقابله بالإسبانية إذا كان باللغة العربية.
+استخدم ضمير المتكلم المفرد (Yo) لجميع التصريفات.
+قم بإرجاع النتيجة بصيغة JSON فقط بدون أي نصوص أخرى.
+يجب أن يكون الـ JSON بهذا التنسيق الدقيق:
 {
-  "infinitive_meaning": "meaning of the infinitive in Arabic",
-  "past": "preterite conjugation for 'Yo'",
-  "past_meaning": "meaning of the past conjugation in Arabic",
-  "present": "present conjugation for 'Yo'",
-  "present_meaning": "meaning of the present conjugation in Arabic",
-  "future": "future conjugation for 'Yo'",
-  "future_meaning": "meaning of the future conjugation in Arabic",
+  "infinitive_meaning": "معنى الفعل في المصدر بالعربية",
+  "past": "تصريف الفعل في الماضي (Yo)",
+  "past_meaning": "معنى تصريف الماضي بالعربية",
+  "present": "تصريف الفعل في الحاضر (Yo)",
+  "present_meaning": "معنى تصريف الحاضر بالعربية",
+  "future": "تصريف الفعل في المستقبل (Yo)",
+  "future_meaning": "معنى تصريف المستقبل بالعربية",
   "sentences": [
-    { "sentence": "simple example with infinitive", "translation": "Arabic translation" },
-    { "sentence": "simple example with past", "translation": "Arabic translation" },
-    { "sentence": "simple example with present", "translation": "Arabic translation" },
-    { "sentence": "simple example with future", "translation": "Arabic translation" }
+    { "sentence": "جملة بسيطة باستخدام المصدر", "translation": "ترجمة الجملة للعربية" },
+    { "sentence": "جملة بسيطة باستخدام الماضي", "translation": "ترجمة الجملة للعربية" },
+    { "sentence": "جملة بسيطة باستخدام الحاضر", "translation": "ترجمة الجملة للعربية" },
+    { "sentence": "جملة بسيطة باستخدام المستقبل", "translation": "ترجمة الجملة للعربية" }
   ]
-}
-
-CRITICAL INSTRUCTIONS:
-- The output MUST be a valid JSON object.
-- Do NOT wrap it in markdown code blocks (\`\`\`json).
-- Do NOT include any text outside the JSON object.
-- Ensure the sentences are simple and useful for everyday conversation.
-  `.trim();
+}`;
 
   try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`, {
+    const response = await fetch(url, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${cleanKey}`
       },
       body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }]
+        model: "llama-3.1-8b-instant",
+        messages: [
+          {
+            role: "system",
+            content: "You are a JSON generating Spanish tutor. Always return perfectly formatted JSON."
+          },
+          {
+            role: "user",
+            content: prompt
+          }
+        ],
+        response_format: { type: "json_object" },
+        temperature: 0.1
       })
     });
 
     if (!response.ok) {
-      throw new Error(`Gemini API Error: ${response.status}`);
+      const errorText = await response.text();
+      if (response.status === 401) {
+        throw new Error("مفتاح Groq API غير صحيح. يرجى التأكد من نسخه بالكامل.");
+      }
+      throw new Error(`Groq API Error: ${response.status} - Details: ${errorText}`);
     }
 
     const data = await response.json();
-    let text = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-    
-    // Clean up potential markdown formatting from Gemini response
-    text = text.replace(/^```json/i, '').replace(/^```/i, '').replace(/```$/i, '').trim();
+    let textResponse = data.choices[0].message.content;
 
-    return JSON.parse(text);
+    // Clean up markdown code blocks if any
+    textResponse = textResponse.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
+
+    const result = JSON.parse(textResponse);
+    return result;
+
   } catch (error) {
-    console.error("Error generating verb details:", error);
+    console.error("Error generating verb:", error);
     throw error;
   }
 };
