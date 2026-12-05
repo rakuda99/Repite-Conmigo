@@ -1,0 +1,387 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { X, Volume2, Check, RotateCcw, ChevronLeft, Flame, Star, Sparkles } from 'lucide-react';
+
+import { TopBar } from '../ui/TopBar';
+import { useToast } from '../ui/Toast';
+import { playTTS } from '../logic/speech';
+import { rate, readSrs } from '../logic/srs';
+import { buildLesson, buildTest, isCorrect, qualityFor, TYPES } from '../logic/lesson';
+import { awardXP, starsFor, XP, noteExercise, comboBonus } from '../logic/xp';
+import { recordLesson, recordTest, saveInProgress, clearInProgress, readPath } from '../logic/path';
+
+const shuffleWords = (words) => {
+  const a = [...words];
+  for (let i = a.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
+export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
+  const toast = useToast();
+  const isTest = lessonIndex === 'test';
+  const srs = useMemo(() => readSrs(), []);
+
+  const built = useMemo(() => {
+    if (!unit) return { exercises: [], seed: 0 };
+    return isTest ? buildTest(unit, srs, unit.test?.size || 12) : buildLesson(unit, lessonIndex, srs, 10);
+  }, [unit, lessonIndex, srs, isTest]);
+
+  const exercises = built.exercises;
+
+  const [cursor, setCursor] = useState(0);
+  const [phase, setPhase] = useState('run'); // run | result
+  const [picked, setPicked] = useState(null);
+  const [verdict, setVerdict] = useState(null); // correct | wrong
+  const [combo, setCombo] = useState(0);
+  const [bestCombo, setBestCombo] = useState(0);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [xpEarned, setXpEarned] = useState(0);
+  const [answerChips, setAnswerChips] = useState([]);
+  const startedAt = useRef(Date.now());
+  const timerRef = useRef(null);
+
+  const current = exercises[cursor];
+  const total = exercises.length;
+  const progress = total ? Math.round((cursor / total) * 100) : 0;
+
+  useEffect(() => {
+    if (unit) saveInProgress({ unitId: unit.id, lessonIndex, cursor, at: Date.now() });
+  }, [unit, lessonIndex, cursor]);
+
+  useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  /* focused surface: hide the tab bar while solving a lesson */
+  useEffect(() => {
+    document.body.classList.add('rc-studying');
+    return () => document.body.classList.remove('rc-studying');
+  }, []);
+
+  useEffect(() => {
+    if (current?.type === TYPES.LISTEN) playTTS(current.es, 'es-ES');
+  }, [current]);
+
+  const finish = useCallback(
+    (finalCorrect) => {
+      setPhase('result');
+      clearInProgress();
+      const accuracy = total ? Math.round((finalCorrect / total) * 100) : 0;
+      const stars = starsFor(accuracy);
+      const perfect = finalCorrect === total;
+
+      const bonus =
+        (isTest ? XP.unitTest : XP.lessonDone) +
+        (perfect ? XP.perfect : 0) +
+        (isTest ? 0 : XP.firstTime);
+
+      const gained = awardXP(bonus, { combo: bestCombo });
+      setXpEarned((prev) => prev + gained);
+
+      if (isTest) recordTest(unit.id, { accuracy });
+      else recordLesson(unit.id, lessonIndex, { accuracy, xp: xpEarned + bonus, stars });
+    },
+    [total, bestCombo, xpEarned, isTest, unit, lessonIndex]
+  );
+
+  const submit = useCallback(
+    (value) => {
+      if (!current || verdict) return;
+      const correct = isCorrect(current, value);
+      setPicked(value);
+      setVerdict(correct ? 'correct' : 'wrong');
+
+      const quality = qualityFor(current, correct);
+      rate(current.es, quality, { es: current.es, ar: current.ar, deckId: unit?.deckIds?.[0] });
+      noteExercise(correct);
+
+      const base = correct ? XP.correct : XP.wrong;
+      const nextCombo = correct ? combo + 1 : 0;
+      const bonus = correct ? comboBonus(nextCombo) : 0;
+      const gained = awardXP(base + bonus, { combo: nextCombo });
+      setXpEarned((v) => v + gained);
+      setCombo(nextCombo);
+      setBestCombo((b) => Math.max(b, nextCombo));
+      const finalCorrect = correctCount + (correct ? 1 : 0);
+      setCorrectCount(finalCorrect);
+
+      timerRef.current = setTimeout(() => {
+        setVerdict(null);
+        setPicked(null);
+        setAnswerChips([]);
+        if (cursor + 1 >= total) finish(finalCorrect);
+        else setCursor(cursor + 1);
+      }, correct ? 520 : 1050);
+    },
+    [current, verdict, unit, combo, correctCount, cursor, total, finish]
+  );
+
+  /* word-order exercise */
+  const orderTarget = current?.type === TYPES.ORDER ? current.es : '';
+  const orderWords = useMemo(
+    () => (current?.type === TYPES.ORDER ? shuffleWords(current.es.split(/\s+/)) : []),
+    [current]
+  );
+
+  const addChip = (word, idx) => {
+    if (verdict) return;
+    setAnswerChips((prev) => [...prev, { word, idx }]);
+  };
+  const removeChip = (pos) => {
+    if (verdict) return;
+    setAnswerChips((prev) => prev.filter((_, i) => i !== pos));
+  };
+
+  if (!total) {
+    return (
+      <div className="rc-screen">
+        <TopBar title="درس" onBack={onExit} />
+        <div className="rc-wrap" style={{ paddingTop: 40 }}>
+          <div className="rc-empty">
+            <div className="rc-empty__title">لا توجد بطاقات كافية لهذا الدرس</div>
+            <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={onExit}>
+              رجوع
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------------- result ---------------- */
+  if (phase === 'result') {
+    const accuracy = total ? Math.round((correctCount / total) * 100) : 0;
+    const stars = starsFor(accuracy);
+    return (
+      <div className="rc-screen">
+        <TopBar title={isTest ? 'اختبار الوحدة' : 'نتيجة الدرس'} onBack={onExit} />
+        <div className="rc-wrap" style={{ paddingTop: 16, textAlign: 'center' }}>
+          <div className="rc-card rc-slide-up" style={{ padding: 24 }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginBottom: 10 }}>
+              {[0, 1, 2].map((i) => (
+                <Star
+                  key={i}
+                  size={34}
+                  fill={i < stars ? 'var(--amber)' : 'transparent'}
+                  color={i < stars ? 'var(--amber)' : 'var(--line-2)'}
+                />
+              ))}
+            </div>
+
+            <div className="rc-h1" style={{ marginBottom: 4 }}>
+              {accuracy >= 100 ? 'ممتاز! 🎉' : accuracy >= 80 ? 'أحسنت!' : accuracy >= 60 ? 'جيد، واصل' : 'يحتاج مراجعة'}
+            </div>
+            <div className="rc-sub" style={{ marginBottom: 18 }}>
+              {isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`} · {unit?.title}
+            </div>
+
+            <div className="rc-statgrid" style={{ marginBottom: 16 }}>
+              <div className="rc-stat">
+                <div className="rc-stat__val rc-num">+{xpEarned}</div>
+                <div className="rc-stat__label">XP مكتسبة</div>
+              </div>
+              <div className="rc-stat">
+                <div className="rc-stat__val rc-num">{accuracy}%</div>
+                <div className="rc-stat__label">دقة</div>
+              </div>
+              <div className="rc-stat">
+                <div className="rc-stat__val rc-num">
+                  {correctCount}/{total}
+                </div>
+                <div className="rc-stat__label">إجابات صحيحة</div>
+              </div>
+              <div className="rc-stat">
+                <div className="rc-stat__val rc-num">
+                  <Flame size={16} style={{ color: 'var(--amber)', verticalAlign: '-2px' }} /> {bestCombo}
+                </div>
+                <div className="rc-stat__label">أفضل تتابع</div>
+              </div>
+            </div>
+
+            {accuracy < 60 && (
+              <div className="rc-card rc-card--tint" style={{ marginBottom: 14, textAlign: 'right' }}>
+                <div className="rc-sub">تحتاج 60% لإتمام الدرس. لا مشكلة — أعد المحاولة، البطاقات الصعبة ستُعاد عليك.</div>
+              </div>
+            )}
+
+            <button type="button" className="rc-btn rc-btn--primary rc-btn--block" onClick={() => (onNext ? onNext() : onExit())}>
+              {accuracy >= 60 ? 'متابعة' : 'إعادة المحاولة'}
+              <ChevronLeft size={18} />
+            </button>
+            <button type="button" className="rc-btn rc-btn--ghost rc-btn--block" style={{ marginTop: 8 }} onClick={onExit}>
+              العودة إلى المسار
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------------- runner ---------------- */
+  return (
+    <div className="rc-screen" style={{ paddingBottom: 20 }}>
+      <TopBar
+        title={isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`}
+        sub={`${cursor + 1} من ${total}`}
+        onBack={onExit}
+        action={
+          combo >= 3 ? (
+            <span className="rc-chip rc-chip--amber">
+              <Flame size={14} /> {combo}
+            </span>
+          ) : null
+        }
+      />
+
+      <div className="rc-wrap" style={{ paddingTop: 8 }}>
+        <div className="rc-progress" style={{ height: 7, marginBottom: 16 }}>
+          <div className="rc-progress__bar" style={{ width: `${progress}%` }} />
+        </div>
+
+        <div className="rc-card" style={{ minHeight: 300, display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <span className="rc-chip" style={{ alignSelf: 'center' }}>
+            {current.type === TYPES.LISTEN
+              ? 'استمع واختر المعنى'
+              : current.type === TYPES.MC_AR_ES
+                ? 'اختر بالإسبانية'
+                : current.type === TYPES.ORDER
+                  ? 'رتّب الجملة'
+                  : 'اختر المعنى بالعربية'}
+          </span>
+
+          {current.type === TYPES.LISTEN ? (
+            <button
+              type="button"
+              onClick={() => playTTS(current.es, 'es-ES')}
+              aria-label="إعادة الاستماع"
+              style={{
+                width: 92,
+                height: 92,
+                margin: '10px auto',
+                borderRadius: '50%',
+                border: 0,
+                background: 'var(--brand)',
+                color: '#fff',
+                display: 'grid',
+                placeItems: 'center',
+                boxShadow: '0 10px 26px var(--brand-ring)',
+                cursor: 'pointer',
+              }}
+            >
+              <Volume2 size={38} />
+            </button>
+          ) : (
+            <div
+              className={current.type === TYPES.MC_AR_ES ? '' : 'rc-es'}
+              style={{ fontSize: '1.7rem', fontWeight: 800, textAlign: 'center', lineHeight: 1.4, direction: current.type === TYPES.MC_AR_ES ? 'rtl' : 'ltr' }}
+            >
+              {current.prompt}
+            </div>
+          )}
+
+          {current.type === TYPES.ORDER ? (
+            <>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, minHeight: 54, padding: 8, border: '1px dashed var(--line-2)', borderRadius: 12 }} dir="ltr">
+                {answerChips.length === 0 && (
+                  <span className="rc-sub" style={{ margin: 'auto' }}>
+                    اضغط الكلمات بالترتيب
+                  </span>
+                )}
+                {answerChips.map((c, i) => (
+                  <button
+                    key={`${c.word}-${i}`}
+                    type="button"
+                    className="rc-word-chip"
+                    onClick={() => removeChip(i)}
+                    style={{ fontFamily: 'var(--font-es)' }}
+                  >
+                    {c.word}
+                  </button>
+                ))}
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} dir="ltr">
+                {orderWords.map((w, i) => {
+                  const used = answerChips.filter((c) => c.idx === i).length;
+                  return (
+                    <button
+                      key={`${w}-${i}`}
+                      type="button"
+                      className="rc-word-chip"
+                      disabled={used >= 1}
+                      onClick={() => addChip(w, i)}
+                      style={{ opacity: used >= 1 ? 0.35 : 1, fontFamily: 'var(--font-es)', minHeight: 40 }}
+                    >
+                      {w}
+                    </button>
+                  );
+                })}
+              </div>
+              <button
+                type="button"
+                className="rc-btn rc-btn--primary rc-btn--block"
+                style={{ marginTop: 'auto' }}
+                disabled={answerChips.length !== orderWords.length}
+                onClick={() => submit(answerChips.map((c) => c.word).join(' '))}
+              >
+                تحقق
+              </button>
+            </>
+          ) : (
+            <div className="rc-stack rc-gap-10" style={{ marginTop: 4 }}>
+              {current.options.map((opt) => {
+                const isAnswer = opt === current.answer;
+                const isPicked = picked === opt;
+                let style = { justifyContent: 'space-between', minHeight: 54 };
+                if (verdict) {
+                  if (isAnswer) style = { ...style, background: 'var(--brand-soft)', color: 'var(--brand-ink)', borderColor: 'transparent' };
+                  else if (isPicked) style = { ...style, background: 'var(--red-soft)', color: 'var(--red-ink)', borderColor: 'transparent' };
+                  else style = { ...style, opacity: 0.55 };
+                }
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    className="rc-btn rc-btn--ghost rc-btn--block"
+                    style={style}
+                    disabled={Boolean(verdict)}
+                    onClick={() => submit(opt)}
+                  >
+                    <span className={current.type === TYPES.MC_AR_ES ? 'rc-es' : undefined}>{opt}</span>
+                    {verdict && isAnswer && <Check size={18} />}
+                    {verdict && isPicked && !isAnswer && <X size={18} />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        {verdict === 'wrong' && (
+          <div className="rc-card rc-card--tint" style={{ marginTop: 10, borderInlineStart: '3px solid var(--red)' }}>
+            <div style={{ fontWeight: 800, color: 'var(--red-ink)', marginBottom: 2 }}>الإجابة الصحيحة</div>
+            <div className="rc-es" style={{ fontSize: '1.05rem', fontWeight: 700 }}>
+              {current.es}
+            </div>
+            <div className="rc-sub">{current.ar}</div>
+          </div>
+        )}
+
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 14 }}>
+          <span className="rc-chip">
+            <Sparkles size={13} /> +{xpEarned} XP
+          </span>
+          <button
+            type="button"
+            className="rc-btn rc-btn--plain rc-btn--sm"
+            onClick={() => {
+              clearInProgress();
+              onExit();
+            }}
+          >
+            <RotateCcw size={15} /> إنهاء مؤقت
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

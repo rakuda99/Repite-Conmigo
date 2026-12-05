@@ -8,6 +8,7 @@ import { ConfirmProvider } from './ui/Confirm';
 import { initTheme } from './logic/theme';
 import { repairMissingTranslationsInDecks } from './logic/storage';
 
+import { PathPage } from './pages/PathPage';
 import { HomePage } from './pages/HomePage';
 
 /* The deck tabs pull in the 1.6 MB content library and Firebase — load on demand. */
@@ -87,7 +88,8 @@ function App() {
         <HashRouter>
           <Routes>
             <Route path="/" element={<Shell />}>
-              <Route index element={<HomePage />} />
+              <Route index element={<PathPage />} />
+              <Route path="dashboard" element={<HomePage />} />
               <Route path="words" element={<WordsPage />} />
               <Route path="sentences" element={<SentencesPage />} />
               <Route path="stories" element={<StoriesPage />} />
