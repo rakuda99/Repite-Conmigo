@@ -27,6 +27,7 @@ import { translateSpanishWord, cleanSpanishWord } from '../logic/wordTranslator'
 import { saveWordToDeck } from '../logic/storage';
 import { getPrefs, setPref, patchPrefs, PREFS_EVENT, SPEEDS, PAUSES, enableBeginnerMode } from '../logic/prefs';
 import { getWordTranslation } from '../data/storyGloss';
+import { getCachedGloss, missingWords, resolveGlosses, normWord } from '../logic/glossCache';
 
 const SPEED_LABELS = { 0.5: '0.5x', 0.75: '0.75x', 1: '1.0x', 1.25: '1.25x', 1.5: '1.5x', 2: '2.0x' };
 const PAUSE_LABELS = { 0: 'بدون وقف', 1000: '1 ثانية', 2000: '2 ثانية', 3000: '3 ثوان', 5000: '5 ثوان' };
@@ -49,6 +50,8 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
   const [showMenu, setShowMenu] = useState(false);
   const [voices, setVoices] = useState([]);
   const [voicesLoading, setVoicesLoading] = useState(false);
+  const [glosses, setGlosses] = useState({});
+  const [pendingGlosses, setPendingGlosses] = useState(() => new Set());
 
   const [selectedWord, setSelectedWord] = useState(null);
   const [selectedWordTranslation, setSelectedWordTranslation] = useState('');
@@ -149,6 +152,55 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
   const esText = current.es || current.text || current.translation || '';
   const arText = current.ar || current.translation || current.text || '';
   const words = useMemo(() => esText.split(/\s+/).filter(Boolean), [esText]);
+
+  /* Interlinear glosses: dictionary first, then the permanent cache, then a
+     one-time automatic lookup for the words nobody knows yet. */
+  useEffect(() => {
+    if (!prefs.translationVisible || !words.length) {
+      setGlosses({});
+      setPendingGlosses(new Set());
+      return undefined;
+    }
+
+    const local = {};
+    words.forEach((w) => {
+      const fromDict = getWordTranslation(w, esText, arText, {});
+      const fromCache = fromDict || getCachedGloss(w);
+      if (fromCache) local[normWord(w)] = fromCache;
+    });
+    setGlosses(local);
+
+    const missing = missingWords(words, (w) => getWordTranslation(w, esText, arText, {}));
+    if (!missing.length) {
+      setPendingGlosses(new Set());
+      return undefined;
+    }
+
+    setPendingGlosses(new Set(missing.map(normWord)));
+    let cancelled = false;
+    resolveGlosses(missing, {
+      onResult: (word, translation) => {
+        if (cancelled) return;
+        setGlosses((prev) => (prev[word] ? prev : { ...prev, [word]: translation }));
+        setPendingGlosses((prev) => {
+          if (!prev.has(word)) return prev;
+          const next = new Set(prev);
+          next.delete(word);
+          return next;
+        });
+      },
+    })
+      .then(() => {
+        if (!cancelled) setPendingGlosses(new Set());
+      })
+      .catch(() => {
+        if (!cancelled) setPendingGlosses(new Set());
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeIndex, esText, arText, words, prefs.translationVisible]);
 
   const handleWordClick = async (rawWord) => {
     stopAll();
@@ -344,7 +396,9 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
                         minHeight: '1.1em',
                       }}
                     >
-                      {getWordTranslation(rawWord, esText, arText, {}) || '\u00A0'}
+                      {glosses[normWord(rawWord)] ||
+                        (pendingGlosses.has(normWord(rawWord)) ? '⋯' : '') ||
+                        '\u00A0'}
                     </span>
                   )}
                 </button>

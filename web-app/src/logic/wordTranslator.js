@@ -1,5 +1,6 @@
 import { getGroqApiKey } from './pronunciationEvaluator.js';
 import { canSpendAI, spendAI } from './aiBudget.js';
+import { groqChat } from './aiModels.js';
 // Quick gloss dictionary for common Spanish words
 import { db } from './firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
@@ -77,18 +78,14 @@ ${clean}`;
           const isGroq = apiKey.startsWith('gsk_');
           
           if (isGroq) {
-              const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
-                  body: JSON.stringify({
-                      model: "llama-3.1-8b-instant",
-                      messages: [{ role: "user", content: prompt }],
-                      temperature: 0.1
-                  })
+              const text = await groqChat({
+                  key: apiKey,
+                  messages: [{ role: 'user', content: prompt }],
+                  temperature: 0.1,
+                  maxTokens: 120,
               });
-              const data = await response.json();
-              if (data.choices?.[0]?.message?.content) {
-                  aiTranslation = data.choices[0].message.content.trim();
+              if (text) {
+                  aiTranslation = text;
                   spendAI();
               }
           } else {

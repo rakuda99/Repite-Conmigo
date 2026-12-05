@@ -1,11 +1,11 @@
+import { groqChat } from './aiModels';
+
 export const generateVerbDetails = async (apiKey, verb) => {
   if (!apiKey || !apiKey.trim()) {
     throw new Error("API Key is missing");
   }
   const match = apiKey.match(/[\w.-]+/);
   const cleanKey = match ? match[0] : apiKey.trim();
-
-  const url = "https://api.groq.com/openai/v1/chat/completions";
 
   const prompt = `أنت معلم لغة إسبانية خبير. أريد تصريف الفعل الإسباني "${verb}" أو ما يقابله بالإسبانية إذا كان باللغة العربية.
 استخدم ضمير المتكلم المفرد (Yo) لجميع التصريفات.
@@ -28,45 +28,28 @@ export const generateVerbDetails = async (apiKey, verb) => {
 }`;
 
   try {
-    const response = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${cleanKey}`
-      },
-      body: JSON.stringify({
-        model: "llama-3.1-8b-instant",
-        messages: [
-          {
-            role: "system",
-            content: "You are a JSON generating Spanish tutor. Always return perfectly formatted JSON."
-          },
-          {
-            role: "user",
-            content: prompt
-          }
-        ],
-        response_format: { type: "json_object" },
-        temperature: 0.1
-      })
+    const textResponse = await groqChat({
+      key: cleanKey,
+      messages: [
+        {
+          role: "system",
+          content: "You are a JSON generating Spanish tutor. Always return perfectly formatted JSON."
+        },
+        {
+          role: "user",
+          content: prompt
+        }
+      ],
+      temperature: 0.1,
+      maxTokens: 500,
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      if (response.status === 401) {
-        throw new Error("مفتاح Groq API غير صحيح. يرجى التأكد من نسخه بالكامل.");
-      }
-      throw new Error(`Groq API Error: ${response.status} - Details: ${errorText}`);
+    if (!textResponse) {
+      throw new Error("تعذر توليد بيانات الفعل الآن. حاول لاحقًا.");
     }
 
-    const data = await response.json();
-    let textResponse = data.choices[0].message.content;
-
-    // Clean up markdown code blocks if any
-    textResponse = textResponse.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
-
-    const result = JSON.parse(textResponse);
-    return result;
+    const cleaned = textResponse.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
+    return JSON.parse(cleaned);
 
   } catch (error) {
     console.error("Error generating verb:", error);
