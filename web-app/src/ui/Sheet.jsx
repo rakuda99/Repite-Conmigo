@@ -10,11 +10,19 @@ export function Sheet({ open, onClose, title, desc, children, footer, labelledBy
     if (!open) return undefined;
 
     let closedByPop = false;
+    const openedAt = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    let pushed = false;
     try {
       window.history.pushState({ __rcSheet: true }, '');
+      pushed = true;
     } catch (e) {}
 
     const onPop = () => {
+      /* Ignore a pop that arrives right after opening: it is the async
+         `history.back()` from a previous sheet's cleanup (or StrictMode's
+         double-invoked effect), not the user pressing Back. */
+      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      if (now - openedAt < 250) return;
       closedByPop = true;
       onClose();
     };
@@ -34,7 +42,7 @@ export function Sheet({ open, onClose, title, desc, children, footer, labelledBy
       window.removeEventListener('popstate', onPop);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
-      if (!closedByPop) {
+      if (pushed && !closedByPop) {
         try {
           if (window.history.state && window.history.state.__rcSheet) window.history.back();
         } catch (e) {}

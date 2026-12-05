@@ -23,7 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import { playTTS, startSTT } from '../logic/speech';
-import { evaluatePronunciation } from '../logic/pronunciationEvaluator';
+import { evaluatePronunciation, getGroqApiKey } from '../logic/pronunciationEvaluator';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   updateItemInCustomDeck,
@@ -82,6 +82,7 @@ export const LearningPage = ({ deck, onBack }) => {
   const mediaRecorderRef = useRef(null);
   const audioChunksRef = useRef([]);
   const recordingStreamRef = useRef(null);
+  const transcriptRef = useRef('');
 
   const [modeState, setMode] = useState('es-ar');
   const [prefs, setPrefsState] = useState(() => getPrefs());
@@ -451,6 +452,7 @@ export const LearningPage = ({ deck, onBack }) => {
       return;
     }
     setTranscript('');
+    transcriptRef.current = '';
     setUserAudioUrl(null);
     setEvalResult(null);
     setIsRecording(true);
@@ -476,10 +478,30 @@ export const LearningPage = ({ deck, onBack }) => {
           setIsEvaluating(true);
           try {
             const targetSpanish = spanishTextToPlay || questionText || '';
-            const result = await evaluatePronunciation(audioBlob, targetSpanish, sessionTranscript);
+            let result = await evaluatePronunciation(audioBlob, targetSpanish, transcriptRef.current);
+
+            /* The on-device recogniser can deliver its final text a moment after
+               the recorder stops. Give it a short grace period before declaring
+               the attempt un-analysable. */
+            if (!result || result.isInconclusive) {
+              const started = Date.now();
+              while (!transcriptRef.current && Date.now() - started < 1800) {
+                await new Promise((r) => setTimeout(r, 120));
+              }
+              if (transcriptRef.current) {
+                result = await evaluatePronunciation(audioBlob, targetSpanish, transcriptRef.current);
+              }
+            }
+
             setEvalResult(result);
           } catch (evalErr) {
             console.warn('AI evaluation failed:', evalErr);
+            setEvalResult({
+              score: null,
+              grade: 'تعذّر تحليل النطق',
+              feedback: 'حدث خطأ أثناء التحليل. أعد المحاولة أو تحقق من الاتصال.',
+              isInconclusive: true,
+            });
           } finally {
             setIsEvaluating(false);
           }
@@ -506,6 +528,7 @@ export const LearningPage = ({ deck, onBack }) => {
         (text) => {
           setTranscript(text);
           sessionTranscript = text;
+          transcriptRef.current = text;
         },
         (err) => console.warn('STT warning:', err),
         () => {}
@@ -870,11 +893,18 @@ export const LearningPage = ({ deck, onBack }) => {
                     fontSize: '2.2rem',
                     fontWeight: 800,
                     textAlign: 'center',
-                    color: evalResult.score >= 85 ? 'var(--brand)' : evalResult.score >= 70 ? 'var(--amber)' : 'var(--red)',
+                    color:
+                      evalResult.score == null
+                        ? 'var(--ink-3)'
+                        : evalResult.score >= 85
+                          ? 'var(--brand)'
+                          : evalResult.score >= 70
+                            ? 'var(--amber)'
+                            : 'var(--red)',
                     lineHeight: 1.1,
                   }}
                 >
-                  {evalResult.score}%
+                  {evalResult.score == null ? '—' : `${evalResult.score}%`}
                 </div>
                 <div style={{ textAlign: 'center', fontWeight: 800, marginTop: 2 }}>{evalResult.grade}</div>
                 {evalResult.feedback && (

@@ -111,12 +111,16 @@ export async function evaluatePronunciation(audioBlob, expectedText, fallbackTra
     };
   }
 
-  // 3. Fallback when speech was not recognized or offline without text
+  // 3. Nothing usable: be honest instead of showing a misleading 0%
+  const audioTooShort = !audioBlob || audioBlob.size < 800;
   return {
-    score: 0,
+    score: null,
     transcribedText: null,
-    feedback: 'لم يتم التعرف على كلمات مطابقة من الميكروفون. يرجى التحدث بوضوح بالقرب من الميكروفون والمحاولة ثانية.',
-    grade: '⚠️ نطق غير مطابق أو غير واضح',
-    isAiWhisper: false
+    feedback: audioTooShort
+      ? 'التسجيل قصير جدًا أو لم يبدأ الميكروفون. اضغط الميكروفون وتحدث ثم اضغط مرة أخرى للإيقاف.'
+      : 'لم يصل أي نص من الميكروفون لتحليل النطق. تأكد من صلاحية الميكروفون ومن وجود صوت واضح، ثم أعد المحاولة.',
+    grade: 'تعذّر تحليل النطق',
+    isAiWhisper: false,
+    isInconclusive: true,
   };
 }
