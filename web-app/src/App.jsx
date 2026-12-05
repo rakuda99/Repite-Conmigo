@@ -18,6 +18,7 @@ const MorePage = lazy(() => import('./pages/MorePage').then((m) => ({ default: m
 const VerbsPage = lazy(() => import('./pages/VerbsPage').then((m) => ({ default: m.VerbsPage })));
 const ProgressPage = lazy(() => import('./pages/ProgressPage').then((m) => ({ default: m.ProgressPage })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+const ListenPage = lazy(() => import('./pages/ListenPage').then((m) => ({ default: m.ListenPage })));
 
 const PageFallback = () => (
   <div className="rc-screen" style={{ display: 'grid', placeItems: 'center', minHeight: '70dvh' }}>
@@ -37,7 +38,7 @@ const TABS = [
 ];
 
 /* Pages pushed on top of a tab: bottom nav is hidden for a focused reading surface. */
-const PUSHED = new Set(['/verbs', '/progress', '/settings']);
+const PUSHED = new Set(['/verbs', '/progress', '/settings', '/listen']);
 
 const Shell = () => {
   const location = useLocation();
@@ -94,6 +95,7 @@ function App() {
               <Route path="verbs" element={<VerbsPage />} />
               <Route path="progress" element={<ProgressPage />} />
               <Route path="settings" element={<SettingsPage />} />
+              <Route path="listen" element={<ListenPage />} />
               {/* legacy deep links */}
               <Route path="stats" element={<Navigate to="/progress" replace />} />
               <Route path="*" element={<Navigate to="/" replace />} />

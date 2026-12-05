@@ -470,3 +470,22 @@ Rollout: internal build → 5% Play staged (if track exists) → full. Rollback 
 6. Action inventory 100% (manual + scripted).
 7. Old localStorage payload (v83 export) imports cleanly and plays.
 8. APK builds via Capacitor and installed over the previous version without data loss.
+
+---
+
+## 17. Delivery status (as built)
+
+| Item | Status | Notes |
+|---|---|---|
+| P1 design tokens + sheets/toasts/confirm + safe-area | shipped | styles/theme.css, ui/* |
+| P2 Home dashboard + More hub + IA | shipped | 5 tabs, /stats -> /progress |
+| P3 Study rebuild + Leitner SRS + undo | shipped | logic/srs.js, 12/12 automated checks |
+| P4 Real progress + settings groups | shipped | mock StatsPage deleted |
+| P5 Deck list/cards + modals -> sheets | shipped | DeckOptionsModal rewritten on Sheet |
+| P6 Perf + a11y | partially | entry JS 1024 -> ~160 KB gzip; lazy routes; remaining: per-route content index |
+| P7 Data hardening | deferred | deckKey by id + published flag not yet applied |
+| Listening mode (bonus) | shipped | /listen, feeds the same SRS |
+| Security | fixed | hardcoded Groq key removed; VITE_GROQ_KEY env + Settings only |
+| APK | built | RepiteConmigo_UIv2.apk (7.1 MB, debug-signed) |
+
+Still open: SRS cross-device sync (needs card-embedded metadata), story reader deep restyle (theme tokens now apply via legacy aliases), release-signed APK for the store.

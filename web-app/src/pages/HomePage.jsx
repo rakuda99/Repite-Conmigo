@@ -15,6 +15,8 @@ import {
   ArrowLeft,
   BookOpen,
   ChevronLeft,
+  Headphones,
+  TrendingUp,
 } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
@@ -277,13 +279,33 @@ export const HomePage = () => {
             </div>
           </button>
 
-          <button type="button" className="rc-quick__item" onClick={() => navigate('/verbs')}>
+          <button type="button" className="rc-quick__item" onClick={() => navigate('/listen')}>
             <div className="rc-quick__icon" style={{ background: 'var(--amber-soft)', color: 'var(--amber-ink)' }}>
+              <Headphones size={19} />
+            </div>
+            <div>
+              <div className="rc-quick__label">وضع الاستماع</div>
+              <div className="rc-quick__meta">اسمع واختر المعنى</div>
+            </div>
+          </button>
+
+          <button type="button" className="rc-quick__item" onClick={() => navigate('/verbs')}>
+            <div className="rc-quick__icon" style={{ background: 'var(--blue-soft)', color: 'var(--blue-ink)' }}>
               <List size={19} />
             </div>
             <div>
               <div className="rc-quick__label">الأفعال</div>
               <div className="rc-quick__meta">تصريف وأمثلة</div>
+            </div>
+          </button>
+
+          <button type="button" className="rc-quick__item" onClick={() => navigate('/progress')}>
+            <div className="rc-quick__icon" style={{ background: 'var(--surface-2)', color: 'var(--ink-2)' }}>
+              <TrendingUp size={19} />
+            </div>
+            <div>
+              <div className="rc-quick__label">تقدّمي</div>
+              <div className="rc-quick__meta">دقة وسلسلة أيام</div>
             </div>
           </button>
         </div>

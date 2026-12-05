@@ -577,3 +577,36 @@ input:checked + .slider::before { transform: translateX(20px); }
 .flex-shrink-0 { flex-shrink: 0 !important; }
 .animate-spin { animation: spin 1s linear infinite; }
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* ---------- Modal form elements follow the theme (older modals hardcode dark) ---------- */
+.modal-overlay .deck-modal input,
+.modal-overlay .deck-modal textarea,
+.modal-overlay .deck-modal select,
+.modal-overlay .modal-content input,
+.modal-overlay .modal-content textarea {
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--line-2) !important;
+  border-radius: var(--r-sm) !important;
+  padding: 12px 14px !important;
+  font-family: inherit !important;
+  font-size: 0.95rem !important;
+}
+.modal-overlay .deck-modal input::placeholder,
+.modal-overlay .deck-modal textarea::placeholder { color: var(--ink-3) !important; }
+
+.modal-overlay .deck-modal h2,
+.modal-overlay .deck-modal h3,
+.modal-overlay .deck-modal h4,
+.modal-overlay .deck-modal label,
+.modal-overlay .deck-modal span,
+.modal-overlay .deck-modal p,
+.modal-overlay .modal-content h2,
+.modal-overlay .modal-content h3 { color: inherit; }
+
+.modal-overlay .deck-modal h2,
+.modal-overlay .deck-modal h3 { color: var(--ink) !important; }
+
+.modal-overlay .deck-modal button:not(.rc-btn):not(.option-btn):not(.icon-btn) {
+  font-family: inherit;
+}

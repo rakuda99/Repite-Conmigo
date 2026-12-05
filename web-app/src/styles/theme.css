@@ -926,3 +926,33 @@ a { color: var(--blue); text-decoration: none; }
 /* Studying is a focused surface: hide the tab bar while a session is open. */
 body.rc-studying .rc-nav { display: none !important; }
 body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
+
+/* ---------------------------------------------------------------------------
+   Legacy token aliases — older screens still reference the v1 variable names.
+   Mapping them here keeps those screens theme-correct without a rewrite.
+   --------------------------------------------------------------------------- */
+:root {
+  --background: var(--bg);
+  --text-main: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --border: var(--line);
+  --primary: var(--brand);
+  --primary-shadow: var(--brand-2);
+  --secondary: var(--blue);
+  --secondary-shadow: var(--blue-ink);
+  --danger: var(--red);
+  --danger-shadow: var(--red-ink);
+  --warning: var(--amber);
+  --warning-shadow: var(--amber-ink);
+  --font-family: var(--font-ar);
+  --glass-bg: color-mix(in srgb, var(--surface) 72%, transparent);
+  --glass-border: var(--line);
+  --highlight-bg: var(--brand-soft);
+  --highlight-border: var(--brand);
+  --highlight-shadow: var(--brand-ring);
+  --highlight-text: var(--brand-ink);
+  --gloss-text: var(--ink-3);
+  --gloss-active-text: var(--brand-ink);
+  --surface-strong: var(--surface-3);
+}
