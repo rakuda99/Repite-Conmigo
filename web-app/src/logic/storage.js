@@ -53,6 +53,8 @@ export const saveBatchToCustomDeck = (deckId, title, itemsList) => {
 
 export const saveWordToDeck = (deckTitle, word, translation) => {
   try {
+    console.log("==> [1] Story Title:", deckTitle);
+    console.log("==> [2] Word Data to Save:", { word, translation });
     const cleanWord = (word || '').trim();
     const cleanTrans = (translation || '').trim() || 'بدون ترجمة';
     if (!cleanWord) return null;
@@ -65,6 +67,9 @@ export const saveWordToDeck = (deckTitle, word, translation) => {
       ? (deckTitle['ar-SA'] || deckTitle['en-US'] || 'الكلمات المختارة') 
       : deckTitle) || 'الكلمات المختارة';
     const cleanTitle = titleStr.trim();
+
+    // Restore if deleted locally
+    restoreDeletedDeck(cleanTitle);
 
     // Look for existing custom deck with this title or id
     let deck = customDecks.find(d => {
@@ -83,14 +88,21 @@ export const saveWordToDeck = (deckTitle, word, translation) => {
       text: cleanWord,
       translation: cleanTrans,
       category: cleanTitle,
-      contentType: determineContentType(cleanWord, cleanTitle)
+      contentType: 'word',
+      savedFromStory: true,
+      type: 'words'
     };
 
     if (deck) {
+      deck.type = 'words';
+      deck.isWordDeck = true;
+      deck.isStoryWordsDeck = true;
       if (!deck.sentences) deck.sentences = [];
       // Remove previous duplicate if exists, place newest at top
       deck.sentences = deck.sentences.filter(s => (s.es || s.text || '').trim().toLowerCase() !== cleanWord.toLowerCase());
       deck.sentences.unshift(newItem);
+      if (deck.id) restoreDeletedDeck(deck.id);
+      restoreDeletedDeck(deck);
     } else {
       deck = {
         id: 'custom_' + Date.now().toString(),
@@ -98,13 +110,22 @@ export const saveWordToDeck = (deckTitle, word, translation) => {
         rawLevel: 'مجموعة الكلمات',
         icon: '📖',
         color: 'bg-emerald-700',
+        isCustomDeck: true,
+        isBuiltin: false,
+        type: 'words',
+        isWordDeck: true,
+        isStoryWordsDeck: true,
         sentences: [newItem]
       };
       customDecks.unshift(deck);
+      restoreDeletedDeck(deck);
     }
+
+    restoreDeletedCard(cleanWord, cleanTitle);
 
     localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
     window.dispatchEvent(new Event('repite_decks_updated'));
+    window.dispatchEvent(new Event('repite_words_updated'));
     return cleanTitle;
   } catch (e) {
     console.error('Error saving word to deck:', e);
@@ -352,15 +373,55 @@ export const moveItemToMix = (sourceDeckId, item, itemIndexToRemove) => {
   }
 };
 
-export const updateItemInCustomDeck = (deckId, itemIndex, newAr) => {
+export const updateItemInCustomDeck = (deckId, itemIndex, newAr, currentItem, deckObject) => {
   try {
     const saved = localStorage.getItem('repite_custom_decks');
-    if (saved) {
-      let customDecks = JSON.parse(saved);
-      let deck = customDecks.find(d => d.id === deckId);
-      if (deck && deck.sentences && deck.sentences[itemIndex]) {
+    let customDecks = saved ? JSON.parse(saved) : [];
+    let deck = customDecks.find(d => d.id === deckId);
+    if (!deck && deckObject) {
+      const targetTitle = (typeof deckObject.title === 'object' 
+        ? (deckObject.title['ar-SA'] || deckObject.title['en-US'] || '')
+        : String(deckObject.title || '')).trim().toLowerCase();
+      deck = customDecks.find(d => {
+        const ar = (d.title?.['ar-SA'] || '').trim().toLowerCase();
+        const en = (d.title?.['en-US'] || '').trim().toLowerCase();
+        return (ar && ar === targetTitle) || (en && en === targetTitle);
+      });
+    }
+
+    const targetEs = (currentItem?.es || currentItem?.translation || '').trim().toLowerCase();
+
+    if (deck && deck.sentences) {
+      if (targetEs) {
+        deck.sentences.forEach(s => {
+          const sEs = (s.es || s.translation || '').trim().toLowerCase();
+          if (sEs === targetEs) {
+            s.ar = newAr;
+            s.translation = newAr;
+          }
+        });
+      } else if (itemIndex !== undefined && deck.sentences[itemIndex]) {
         deck.sentences[itemIndex].ar = newAr;
-        localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
+        deck.sentences[itemIndex].translation = newAr;
+      }
+      localStorage.setItem('repite_custom_decks', JSON.stringify(customDecks));
+      window.dispatchEvent(new Event('repite_decks_updated'));
+    }
+
+    // Also update in repite_custom_daily_sentences if present
+    const savedDaily = localStorage.getItem('repite_custom_daily_sentences');
+    if (savedDaily && targetEs) {
+      let customDaily = JSON.parse(savedDaily);
+      let found = false;
+      customDaily.forEach(s => {
+        if ((s.es || '').trim().toLowerCase() === targetEs) {
+          s.ar = newAr;
+          s.translation = newAr;
+          found = true;
+        }
+      });
+      if (found) {
+        localStorage.setItem('repite_custom_daily_sentences', JSON.stringify(customDaily));
         window.dispatchEvent(new Event('repite_decks_updated'));
       }
     }
@@ -387,13 +448,15 @@ export const getDeletedCards = () => {
   return new Set();
 };
 
-export const recordDeletedCard = (deckIdOrTitle, card) => {
+export const recordDeletedCard = (deckIdOrTitle, card, isGlobal = false) => {
   try {
     const es = (card?.es || card?.text || card?.translation || (typeof card === 'string' ? card : '')).trim().toLowerCase();
     if (!es || protectedLanguageWords.has(es)) return;
     const deletedSet = getDeletedCards();
-    deletedSet.add(es);
-    if (deckIdOrTitle) {
+    if (isGlobal || !deckIdOrTitle || deckIdOrTitle === 'global') {
+      deletedSet.add(es);
+    }
+    if (deckIdOrTitle && deckIdOrTitle !== 'global') {
       const titleKey = (typeof deckIdOrTitle === 'object' 
         ? (deckIdOrTitle['ar-SA'] || deckIdOrTitle['en-US'] || '') 
         : String(deckIdOrTitle)).trim().toLowerCase();
@@ -402,6 +465,7 @@ export const recordDeletedCard = (deckIdOrTitle, card) => {
       }
     }
     localStorage.setItem('repite_deleted_cards', JSON.stringify(Array.from(deletedSet)));
+    localStorage.setItem('repite_last_local_change', new Date().toISOString());
   } catch (e) {
     console.error('Error recording deleted card', e);
   }
@@ -421,6 +485,94 @@ export const isCardDeleted = (card, deckIdOrTitle) => {
     }
   } catch (e) {}
   return false;
+};
+
+export const restoreDeletedCard = (card, deckIdOrTitle) => {
+  try {
+    const es = (card?.es || card?.text || card?.translation || (typeof card === 'string' ? card : '')).trim().toLowerCase();
+    if (!es) return;
+    const deletedSet = getDeletedCards();
+    deletedSet.delete(es);
+    if (deckIdOrTitle) {
+      const titleKey = (typeof deckIdOrTitle === 'object' 
+        ? (deckIdOrTitle['ar-SA'] || deckIdOrTitle['en-US'] || '') 
+        : String(deckIdOrTitle)).trim().toLowerCase();
+      if (titleKey) {
+        deletedSet.delete(`${titleKey}:::${es}`);
+      }
+    }
+    localStorage.setItem('repite_deleted_cards', JSON.stringify(Array.from(deletedSet)));
+  } catch (e) {}
+};
+
+export const getDeletedDecks = () => {
+  try {
+    const saved = localStorage.getItem('repite_deleted_decks');
+    if (saved) {
+      const arr = JSON.parse(saved);
+      return new Set(Array.isArray(arr) ? arr.map(x => String(x).trim().toLowerCase()) : []);
+    }
+  } catch (e) {}
+  return new Set();
+};
+
+export const recordDeletedDeck = (deckOrId) => {
+  try {
+    const set = getDeletedDecks();
+    if (typeof deckOrId === 'object' && deckOrId) {
+      if (deckOrId.id) set.add(String(deckOrId.id).trim().toLowerCase());
+      const ar = deckOrId.title?.['ar-SA'];
+      const en = deckOrId.title?.['en-US'];
+      const raw = typeof deckOrId.title === 'string' ? deckOrId.title : '';
+      if (ar) set.add(ar.trim().toLowerCase());
+      if (en) set.add(en.trim().toLowerCase());
+      if (raw) set.add(raw.trim().toLowerCase());
+    } else if (deckOrId) {
+      set.add(String(deckOrId).trim().toLowerCase());
+    }
+    localStorage.setItem('repite_deleted_decks', JSON.stringify(Array.from(set)));
+    window.dispatchEvent(new Event('repite_decks_updated'));
+  } catch (e) {
+    console.error('Error recording deleted deck:', e);
+  }
+};
+
+export const isDeckDeleted = (deckOrId) => {
+  try {
+    const set = getDeletedDecks();
+    if (set.size === 0) return false;
+    if (typeof deckOrId === 'object' && deckOrId) {
+      if (deckOrId.id && set.has(String(deckOrId.id).trim().toLowerCase())) return true;
+      const ar = deckOrId.title?.['ar-SA'];
+      const en = deckOrId.title?.['en-US'];
+      const raw = typeof deckOrId.title === 'string' ? deckOrId.title : '';
+      if (ar && set.has(ar.trim().toLowerCase())) return true;
+      if (en && set.has(en.trim().toLowerCase())) return true;
+      if (raw && set.has(raw.trim().toLowerCase())) return true;
+    } else if (deckOrId) {
+      if (set.has(String(deckOrId).trim().toLowerCase())) return true;
+    }
+  } catch (e) {}
+  return false;
+};
+
+export const restoreDeletedDeck = (deckOrId) => {
+  try {
+    const set = getDeletedDecks();
+    if (typeof deckOrId === 'object' && deckOrId) {
+      if (deckOrId.id) set.delete(String(deckOrId.id).trim().toLowerCase());
+      const ar = deckOrId.title?.['ar-SA'];
+      const en = deckOrId.title?.['en-US'];
+      const raw = typeof deckOrId.title === 'string' ? deckOrId.title : '';
+      if (ar) set.delete(ar.trim().toLowerCase());
+      if (en) set.delete(en.trim().toLowerCase());
+      if (raw) set.delete(raw.trim().toLowerCase());
+    } else if (deckOrId) {
+      set.delete(String(deckOrId).trim().toLowerCase());
+    }
+    localStorage.setItem('repite_deleted_decks', JSON.stringify(Array.from(set)));
+    window.dispatchEvent(new Event('repite_decks_updated'));
+  } catch (e) {}
 };
 
 export const deleteItemFromCustomDeck = (deckId, itemOrIndex, maybeIndex, deckObject) => {
@@ -610,5 +762,127 @@ export const unhideAllTemporarilyHidden = () => {
   } catch (e) {
     console.error('Error unhiding items', e);
     return 0;
+  }
+};
+
+
+export const repairMissingTranslationsInDecks = () => {
+  try {
+    const saved = localStorage.getItem('repite_custom_decks');
+    if (saved) {
+      let decks = JSON.parse(saved);
+      let changed = false;
+      decks.forEach(deck => {
+        if (deck.sentences) {
+          deck.sentences.forEach(s => {
+            const es = (s.es || s.sentence || s.text || '').trim().toLowerCase();
+            // Auto-correct "tienen que escribir" translation if it was "-راسلوني"
+            if (es === 'tienen que escribir' && ((s.ar && s.ar.includes('راسلوني')) || (s.translation && s.translation.includes('راسلوني')))) {
+              s.ar = 'عليهم أن يكتبوا';
+              s.translation = 'عليهم أن يكتبوا';
+              changed = true;
+            }
+            if (!s.translation && s.ar) {
+              s.translation = s.ar;
+              changed = true;
+            }
+            if (!s.ar && s.translation) {
+              s.ar = s.translation;
+              changed = true;
+            }
+          });
+        }
+      });
+      if (changed) {
+        localStorage.setItem('repite_custom_decks', JSON.stringify(decks));
+      }
+    }
+
+    // Also check repite_custom_daily_sentences
+    const savedDaily = localStorage.getItem('repite_custom_daily_sentences');
+    if (savedDaily) {
+      let daily = JSON.parse(savedDaily);
+      let dailyChanged = false;
+      daily.forEach(s => {
+        const es = (s.es || s.sentence || s.text || '').trim().toLowerCase();
+        if (es === 'tienen que escribir' && s.ar && s.ar.includes('راسلوني')) {
+          s.ar = 'عليهم أن يكتبوا';
+          s.translation = 'عليهم أن يكتبوا';
+          dailyChanged = true;
+        }
+      });
+      if (dailyChanged) {
+        localStorage.setItem('repite_custom_daily_sentences', JSON.stringify(daily));
+      }
+    }
+  } catch (e) {}
+};
+
+
+export const deleteDeckFromLocalStorage = (target) => {
+  try {
+    const id = typeof target === 'object' ? target?.id : target;
+    const titleAr = typeof target === 'object' ? (target?.title?.['ar-SA'] || (typeof target?.title === 'string' ? target?.title : '')) : null;
+    const titleEn = typeof target === 'object' ? (target?.title?.['en-US'] || '') : null;
+    const titleStr = typeof target === 'string' ? target : null;
+
+    // 1. Record as deleted in repite_deleted_decks
+    recordDeletedDeck(target);
+
+    // 2. Cascade delete from repite_custom_decks (all its words inside it)
+    const saved = localStorage.getItem('repite_custom_decks');
+    if (saved) {
+      const decks = JSON.parse(saved);
+      const filtered = decks.filter(d => {
+        if (id && d.id === id) return false;
+        const dAr = (d.title?.['ar-SA'] || (typeof d.title === 'string' ? d.title : '')).trim().toLowerCase();
+        const dEn = (d.title?.['en-US'] || '').trim().toLowerCase();
+        if (titleAr) {
+          const t = titleAr.trim().toLowerCase();
+          if (dAr === t || dEn === t) return false;
+        }
+        if (titleEn) {
+          const t = titleEn.trim().toLowerCase();
+          if (dAr === t || dEn === t) return false;
+        }
+        if (titleStr) {
+          const t = titleStr.trim().toLowerCase();
+          if (d.id === titleStr || dAr === t || dEn === t) return false;
+        }
+        return true;
+      });
+      localStorage.setItem('repite_custom_decks', JSON.stringify(filtered));
+    }
+
+    // 3. Remove from repite_custom_stories if present
+    const savedStories = localStorage.getItem('repite_custom_stories');
+    if (savedStories) {
+      const stories = JSON.parse(savedStories);
+      const filteredStories = stories.filter(s => {
+        if (id && s.id === id) return false;
+        const sAr = (s.title?.['ar-SA'] || (typeof s.title === 'string' ? s.title : '')).trim().toLowerCase();
+        const sEn = (s.title?.['en-US'] || '').trim().toLowerCase();
+        if (titleAr) {
+          const t = titleAr.trim().toLowerCase();
+          if (sAr === t || sEn === t) return false;
+        }
+        if (titleEn) {
+          const t = titleEn.trim().toLowerCase();
+          if (sAr === t || sEn === t) return false;
+        }
+        if (titleStr) {
+          const t = titleStr.trim().toLowerCase();
+          if (s.id === titleStr || sAr === t || sEn === t) return false;
+        }
+        return true;
+      });
+      localStorage.setItem('repite_custom_stories', JSON.stringify(filteredStories));
+    }
+
+    window.dispatchEvent(new Event('repite_decks_updated'));
+    window.dispatchEvent(new Event('repite_words_updated'));
+    window.dispatchEvent(new Event('repite_stories_updated'));
+  } catch (e) {
+    console.error('Error deleting deck locally:', e);
   }
 };

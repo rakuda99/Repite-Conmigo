@@ -8,7 +8,10 @@ export const useVerbs = () => {
     try {
       const stored = localStorage.getItem('repite_custom_verbs');
       if (stored) {
-        setCustomVerbs(JSON.parse(stored));
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          setCustomVerbs(parsed);
+        }
       }
     } catch (e) {
       console.error("Error parsing custom verbs", e);

@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Search, Volume2, Mic, Plus, Loader, ChevronDown, ChevronUp, BookOpen, RefreshCw, Wand2, Loader2, Sparkles, X } from 'lucide-react';
+import { Search, Volume2, Mic, Plus, Loader, ChevronDown, ChevronUp, BookOpen, RefreshCw, Wand2, Loader2, ArrowRight } from 'lucide-react';
 import { playTTS, startSTT } from '../logic/speech';
 import { calculateSimilarity } from '../logic/levenshtein';
 import { useVerbs } from '../logic/useVerbs';
 import { useDecks } from '../logic/useDecks';
 import { generateVerbDetails } from '../logic/aiGenerator';
+import { getGroqApiKey } from '../logic/pronunciationEvaluator';
 import { useNavigate } from 'react-router-dom';
 import { getVerbExamples } from '../data/verbExamples';
 import { WordTranslationModal } from '../components/WordTranslationModal';
@@ -134,7 +135,7 @@ const VerbExampleItem = ({ tenseLabel, tenseClass, verbForm, sentence, onRefresh
     if (onRefresh) onRefresh();
   };
 
-  const handleMouseUp = (e) => {
+  const handleMouseUp = () => {
     const selection = window.getSelection();
     const selText = selection?.toString().trim();
     if (selText && selText.length >= 2 && selText.length <= 40 && onWordClick) {
@@ -461,7 +462,7 @@ export const VerbsPage = () => {
   const navigate = useNavigate();
 
   const handleGenerate = async () => {
-    const apiKey = localStorage.getItem('repite_gemini_api_key');
+    const apiKey = getGroqApiKey();
     if (!apiKey) {
       alert("الرجاء إضافة مفتاح Groq API في شاشة الإعدادات أولاً.");
       navigate('/settings');
@@ -558,12 +559,32 @@ export const VerbsPage = () => {
 
   return (
     <div className="page-container verbs-page">
-      <header className="page-header">
-        <h1>تصريف الأفعال</h1>
-        <p>تدرب على الأفعال المضافة والسلسلة كاملة</p>
+      <header
+        className="page-header"
+        style={{
+          position: 'sticky',
+          top: 0,
+          zIndex: 60,
+          alignItems: 'center',
+          gap: 10,
+          margin: 0,
+          padding: '4px 0 12px',
+          background: 'var(--bg)',
+          borderBottom: '1px solid var(--line)',
+        }}
+      >
+        <button type="button" className="rc-iconbtn" onClick={() => navigate(-1)} aria-label="رجوع">
+          <ArrowRight size={22} />
+        </button>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <h1 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0 }}>تصريف الأفعال</h1>
+          <p className="rc-sub" style={{ fontSize: '0.76rem', marginTop: 2 }}>
+            أربعة أزمنة · أمثلة · تدريب على النطق
+          </p>
+        </div>
       </header>
 
-      <div className="search-container-wrapper">
+      <div className="search-container-wrapper" style={{ top: 62 }}>
         <div className="search-container">
           <Search className="search-icon" size={20} />
           <input 
@@ -592,18 +613,18 @@ export const VerbsPage = () => {
         className="fab-button"
         style={{
           position: 'fixed',
-          bottom: '80px',
+          bottom: 'calc(20px + env(safe-area-inset-bottom, 0px))',
           left: '20px',
-          backgroundColor: '#ff9600',
+          backgroundColor: 'var(--brand)',
           color: 'white',
           border: 'none',
           borderRadius: '50%',
-          width: '60px',
-          height: '60px',
+          width: '58px',
+          height: '58px',
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
-          boxShadow: '0 4px 10px rgba(0,0,0,0.3)',
+          boxShadow: '0 10px 24px var(--brand-ring)',
           cursor: 'pointer',
           zIndex: 100
         }}

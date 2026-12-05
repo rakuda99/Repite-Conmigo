@@ -1,7 +1,8 @@
 // Levenshtein distance algorithm for scoring pronunciation
 export function calculateSimilarity(str1, str2) {
   const normalize = (s) => {
-    return s.toLowerCase()
+    if (!s) return '';
+    return String(s).toLowerCase()
             .replace(/[.,!?¡¿]/g, '')
             .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // Remove accents
             .trim();

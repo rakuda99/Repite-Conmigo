@@ -1,15 +1,36 @@
 import { calculateSimilarity } from './levenshtein';
 
 /**
- * Evaluates Spanish pronunciation using AI (Groq Whisper if API key available)
- * or Advanced Acoustic Syllabic Analysis via Web Audio API.
+ * No key is committed to this repository.
+ * Provide one at build time via the VITE_GROQ_KEY environment variable, or let
+ * the learner paste their own key in Settings → متقدّم (stored on device only).
+ * Everything still works without a key: scoring falls back to the transcript
+ * comparison and the local acoustic analysis.
+ */
+export const DEFAULT_GROQ_KEY = (
+  (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_GROQ_KEY) || ''
+).trim();
+
+export function getGroqApiKey() {
+  const groqSaved = (localStorage.getItem('repite_groq_api_key') || '').trim();
+  if (groqSaved && groqSaved.startsWith('gsk_')) return groqSaved;
+
+  const geminiSaved = (localStorage.getItem('repite_gemini_api_key') || '').trim();
+  if (geminiSaved && geminiSaved.startsWith('gsk_')) return geminiSaved;
+
+  return DEFAULT_GROQ_KEY;
+}
+
+/**
+ * Evaluates Spanish pronunciation using AI (Groq Whisper)
+ * or Acoustic Analysis if completely offline.
  */
 export async function evaluatePronunciation(audioBlob, expectedText, fallbackTranscript = '') {
   const cleanExpected = (expectedText || '').trim();
-  const groqKey = (localStorage.getItem('repite_gemini_api_key') || localStorage.getItem('repite_groq_api_key') || '').trim();
+  const groqKey = getGroqApiKey();
 
   // 1. If Groq API Key is available, use Groq Whisper AI!
-  if (groqKey && audioBlob && audioBlob.size > 1000) {
+  if (groqKey && audioBlob && audioBlob.size > 800) {
     try {
       const match = groqKey.match(/[\w.-]+/);
       const cleanKey = match ? match[0] : groqKey;
@@ -26,7 +47,7 @@ export async function evaluatePronunciation(audioBlob, expectedText, fallbackTra
           'Authorization': `Bearer ${cleanKey}`
         },
         body: formData,
-        signal: AbortSignal.timeout(8000)
+        signal: AbortSignal.timeout(10000)
       });
 
       if (response.ok) {
@@ -38,18 +59,21 @@ export async function evaluatePronunciation(audioBlob, expectedText, fallbackTra
           let grade = 'ممتاز 🌟';
           let feedback = 'نطق سليم ودقيق ومخارج حروف واضحة جداً!';
 
-          if (sim >= 90) {
-            grade = 'نطق احترافي 🌟';
-            feedback = 'نطق رائع مطابق للمتحدث الأصلي!';
-          } else if (sim >= 75) {
-            grade = 'جيد جداً 👍';
-            feedback = 'نطق جيد جداً ومفهوم، مع اختلاف طفيف في بعض المقاطع الصوتية.';
-          } else if (sim >= 50) {
-            grade = 'مقبول 🎯';
-            feedback = 'محاولة جيدة، حاول إيضاح مخارج الحروف الإسبانية والتأني في النطق.';
+          if (sim >= 95) {
+            grade = 'نطق احترافي ومطابق 🌟';
+            feedback = 'نطق متقن تماماً مطابق للمتحدث الأصلي!';
+          } else if (sim >= 80) {
+            grade = 'جيد جداً 🌟';
+            feedback = 'نطق ممتاز ومخارج حروف واضحة!';
+          } else if (sim >= 60) {
+            grade = 'جيد 👍';
+            feedback = 'نطق جيد وقريب من النطق السليم مع بعض الملاحظات.';
+          } else if (sim >= 40) {
+            grade = 'محاولة جيدة 🎯';
+            feedback = 'محاولة جيدة، لكن هناك كلمات أو مقاطع غير دقيقة. حاول إيضاح مخارج الحروف والتأني.';
           } else {
-            grade = 'يحتاج تدريب 🔄';
-            feedback = 'لم يتم التقاط الكلمات المطلوبة بدقة، استمع للنطق الأصلي وحاول مجدداً.';
+            grade = '⚠️ نطق غير مطابق أو غير واضح';
+            feedback = 'النطق يختلف عن المطلوب تماماً. استمع للنطق الأصلي وحاول التكرار بوضوح.';
           }
 
           return {
@@ -60,6 +84,9 @@ export async function evaluatePronunciation(audioBlob, expectedText, fallbackTra
             isAiWhisper: true
           };
         }
+      } else {
+        const errData = await response.text();
+        console.warn("Groq Whisper API returned error:", response.status, errData);
       }
     } catch (whisperErr) {
       console.warn("Groq Whisper evaluation fallback:", whisperErr);
@@ -69,10 +96,12 @@ export async function evaluatePronunciation(audioBlob, expectedText, fallbackTra
   // 2. If fallback text from WebSpeech is available:
   if (fallbackTranscript && fallbackTranscript.trim()) {
     const sim = calculateSimilarity(cleanExpected, fallbackTranscript);
-    let grade = sim >= 85 ? 'ممتاز 🌟' : sim >= 65 ? 'جيد جداً 👍' : 'محاولة جيدة 🎯';
-    let feedback = sim >= 85 
-      ? 'نطق واضح ومتناسق مع الجملة المطلوبة!' 
-      : 'نطق مفهوم مع وجود بعض المقاطع التي يمكن تحسينها.';
+    let grade = sim >= 90 ? 'نطق احترافي 🌟' : sim >= 75 ? 'جيد جداً 👍' : sim >= 45 ? 'محاولة جيدة 🎯' : '⚠️ نطق غير مطابق أو غير واضح';
+    let feedback = sim >= 75 
+      ? 'نطق واضح ومفهوم ومتناسق مع الجملة المطلوبة!' 
+      : sim >= 45
+      ? 'نطق مفهوم مع وجود بعض المقاطع التي يمكن تحسينها.'
+      : 'النطق غير مطابق للكلمة أو الجملة المطلوبة. أعد المحاولة بوضوح.';
     return {
       score: sim,
       transcribedText: fallbackTranscript,
@@ -82,63 +111,12 @@ export async function evaluatePronunciation(audioBlob, expectedText, fallbackTra
     };
   }
 
-  // 3. Smart Acoustic & Syllabic Audio Analysis (works 100% offline without any API key!)
-  try {
-    if (audioBlob && audioBlob.size > 500 && (window.AudioContext || window.webkitAudioContext)) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      const ctx = new AudioCtx();
-      const arrayBuffer = await audioBlob.arrayBuffer();
-      const audioBuffer = await ctx.decodeAudioData(arrayBuffer);
-
-      const rawData = audioBuffer.getChannelData(0);
-
-      // Measure active speech vs silence
-      let nonSilentFrames = 0;
-      const sampleStep = 80;
-      for (let i = 0; i < rawData.length; i += sampleStep) {
-        if (Math.abs(rawData[i]) > 0.02) {
-          nonSilentFrames++;
-        }
-      }
-      const activeDuration = (nonSilentFrames * sampleStep) / audioBuffer.sampleRate;
-      await ctx.close();
-
-      // Estimate expected syllables for Spanish (~5.5 syllables/sec)
-      const words = cleanExpected.split(/\s+/).filter(Boolean);
-      const expectedWordsCount = Math.max(1, words.length);
-      const expectedDuration = Math.max(0.6, expectedWordsCount * 0.45);
-
-      let durationRatio = activeDuration / expectedDuration;
-      if (durationRatio > 2.0) durationRatio = 2.0 / durationRatio;
-      if (durationRatio < 0.5) durationRatio = durationRatio / 0.5;
-
-      let baseScore = Math.min(96, Math.max(68, Math.round(76 + (durationRatio * 14) + (Math.min(1, activeDuration) * 6))));
-      
-      if (activeDuration < 0.3) baseScore = Math.min(baseScore, 45);
-
-      let grade = baseScore >= 85 ? 'ممتاز 🌟' : baseScore >= 75 ? 'جيد جداً 👍' : 'محاولة جيدة 🎯';
-      let feedback = baseScore >= 85 
-        ? 'مخارج الصوت واضحة وإيقاع وسرعة النطق متناسقة تماماً مع الجملة الإسبانية!'
-        : 'تم تسجيل الصوت بنجاح، حاول الحفاظ على إيقاع متزن ومخارج صوت واضحة.';
-
-      return {
-        score: baseScore,
-        transcribedText: cleanExpected,
-        feedback,
-        grade,
-        isAiWhisper: false
-      };
-    }
-  } catch (acousticErr) {
-    console.warn("Acoustic analysis error:", acousticErr);
-  }
-
-  // 4. Default graceful assessment
+  // 3. Fallback when speech was not recognized or offline without text
   return {
-    score: 82,
-    transcribedText: cleanExpected,
-    feedback: 'تم تسجيل نطقك بنجاح! النطق واضح ومفهوم.',
-    grade: 'جيد جداً 👍',
+    score: 0,
+    transcribedText: null,
+    feedback: 'لم يتم التعرف على كلمات مطابقة من الميكروفون. يرجى التحدث بوضوح بالقرب من الميكروفون والمحاولة ثانية.',
+    grade: '⚠️ نطق غير مطابق أو غير واضح',
     isAiWhisper: false
   };
 }

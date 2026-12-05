@@ -1,4 +1,5 @@
-// Dynamic Sentence Generator for Web/Desktop App (Tatoeba API + AI + Curated Spanish Dictionary)
+// Dynamic Sentence Generator for Web/Desktop App
+// Offline-first real sentences: local cache -> bundled DB -> online search. No AI tokens.
 
 const exampleCache = new Map();
 
@@ -164,138 +165,389 @@ const CURATED_EXAMPLES = {
   ]
 };
 
-// Fetch from Tatoeba API
-async function fetchTatoebaExamples(queryWord) {
-  try {
-    const url = `https://tatoeba.org/en/api_v0/search?from=spa&to=ara&query=${encodeURIComponent(queryWord)}`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
-    if (!res.ok) return null;
-    const data = await res.json();
-    if (!data.results || data.results.length === 0) return null;
+// ============================================================================
+// Offline-first example sentences: local -> bundled DB -> online (zero AI tokens)
+// ============================================================================
+import { Capacitor, CapacitorHttp } from '@capacitor/core';
+import SENTENCES_DB from '../data/sentences_db.json';
 
-    const examples = [];
-    for (const r of data.results) {
-      const spText = r.text?.trim();
-      const arTrans = r.translations?.[0]?.[0]?.text?.trim() || r.translations?.[0]?.text?.trim();
-      if (spText && arTrans && spText.length < 120) {
-        examples.push({ es: spText, ar: arTrans });
-        if (examples.length >= 3) break;
-      }
-    }
-    return examples.length > 0 ? examples : null;
-  } catch (e) {
-    console.warn("Tatoeba fetch failed:", e);
-    return null;
+const TATOEBA_SEARCH_ENDPOINT = 'https://tatoeba.org/en/api_v0/search';
+const MYMEMORY_ENDPOINT = 'https://api.mymemory.translated.net/get';
+const GOOGLE_TRANSLATE_ENDPOINT = 'https://translate.googleapis.com/translate_a/single';
+const TATOEBA_TIMEOUT = 8000;
+const TRANSLATE_TIMEOUT = 6000;
+const MAX_SENTENCE_LENGTH = 90;
+const MIN_SENTENCE_LENGTH = 12;
+const MAX_TRANSLATION_CALLS = 3;
+
+// Placeholder payloads that must never reach the UI nor the cache
+const LEGACY_PLACEHOLDER_RE = /ejemplo no disponible|no hay ejemplos|ejemplos no disponibles|لا تتوفر أمثلة|أمثلة غير متوفرة/i;
+
+const isNativePlatform = () => {
+  try {
+    return Capacitor.isNativePlatform();
+  } catch {
+    return false;
   }
+};
+
+/** Accent/case insensitive key used for every local lookup (DB + fallback) */
+const normalizeKey = (value) => String(value || '')
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9\s\u0600-\u06ff]/gu, '')
+  .replace(/\s+/g, ' ')
+  .trim();
+
+/** Pre-bundled database: normalized key -> real sentence (no network needed) */
+const BUNDLED_DB = (() => {
+  const map = new Map();
+  for (const [key, value] of Object.entries(SENTENCES_DB || {})) {
+    if (value && value.es && value.ar) {
+      map.set(normalizeKey(key), { es: value.es.trim(), ar: value.ar.trim() });
+    }
+  }
+  return map;
+})();
+
+/** Look up a word (or the whole card text) in the bundled database */
+function lookupBundled(text) {
+  const full = normalizeKey(text);
+  if (!full) return null;
+  if (BUNDLED_DB.has(full)) return BUNDLED_DB.get(full);
+  const first = full.split(' ')[0];
+  if (first && BUNDLED_DB.has(first)) return BUNDLED_DB.get(first);
+  return null;
 }
 
-// Fetch from Groq AI API
-async function fetchGroqExamples(apiKey, word, translation) {
-  if (!apiKey || !apiKey.trim()) return null;
-  const cleanKey = apiKey.match(/[\w.-]+/)?.[0] || apiKey.trim();
-
-  const prompt = `أنت معلم لغة إسبانية. أريد 3 أمثلة حقيقية وبسيطة ومفيدة باللغة الإسبانية تستخدم الكلمة "${word}" (${translation}) في سياقات يومية واقعية ومختلفة، مع ترجمتها الدقيقة للغة العربية.
-أرجع النتيجة بصيغة JSON فقط:
-{
-  "examples": [
-    { "es": "جملة إسبانية طبيعية 1", "ar": "الترجمة العربية 1" },
-    { "es": "جملة إسبانية طبيعية 2", "ar": "الترجمة العربية 2" },
-    { "es": "جملة إسبانية طبيعية 3", "ar": "الترجمة العربية 3" }
-  ]
-}`;
-
+const decodeEntities = (value) => {
+  const raw = String(value || '');
+  if (!raw.includes('&')) return raw;
   try {
-    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${cleanKey}`
-      },
-      body: JSON.stringify({
-        model: "llama-3.1-8b-instant",
-        messages: [{ role: "user", content: prompt }],
-        response_format: { type: "json_object" },
-        temperature: 0.2
-      }),
-      signal: AbortSignal.timeout(5000)
+    return new DOMParser().parseFromString(raw, 'text/html').documentElement.textContent || raw;
+  } catch {
+    return raw
+      .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+      .replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&');
+  }
+};
+
+const isUsableSentence = (text) => {
+  if (typeof text !== 'string') return false;
+  const clean = text.trim();
+  if (clean.length < MIN_SENTENCE_LENGTH || clean.length > MAX_SENTENCE_LENGTH) return false;
+  if (LEGACY_PLACEHOLDER_RE.test(clean)) return false;
+  return true;
+};
+
+/**
+ * CORS-safe JSON GET.
+ * On Android/iOS the request goes through the native HTTP bridge (CapacitorHttp),
+ * which bypasses CORS entirely; on the web it uses fetch with an explicit timeout
+ * (AbortSignal.timeout is not available on older WebViews).
+ */
+async function requestJson(url, timeoutMs = TATOEBA_TIMEOUT) {
+  if (isNativePlatform()) {
+    const res = await CapacitorHttp.request({
+      url,
+      method: 'GET',
+      connectTimeout: timeoutMs,
+      readTimeout: timeoutMs
     });
+    if (res.status < 200 || res.status >= 300) throw new Error(`HTTP ${res.status}`);
+    return typeof res.data === 'string' ? JSON.parse(res.data) : res.data;
+  }
 
-    if (!response.ok) return null;
-    const data = await response.json();
-    let text = data.choices?.[0]?.message?.content || "";
-    text = text.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
-    const parsed = JSON.parse(text);
-    if (parsed.examples && Array.isArray(parsed.examples) && parsed.examples.length > 0) {
-      return parsed.examples;
-    }
-    return null;
-  } catch (e) {
-    console.warn("Groq AI example fetch failed:", e);
-    return null;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } finally {
+    clearTimeout(timer);
   }
 }
 
-// Smart context fallback when offline / no external API match
-function getVariedFallbacks(word, translation) {
-  const cleanEs = word.trim();
-  const cleanAr = translation.trim();
-
-  return [
-    {
-      es: `Hoy aprendí cómo usar "${cleanEs}" en una conversación real.`,
-      ar: `اليوم تعلمت كيفية استخدام "${cleanAr}" في محادثة حقيقية.`
-    },
-    {
-      es: `¿Podrías decirme qué significa "${cleanEs}" en este contexto?`,
-      ar: `هل يمكنك أن تخبرني ماذا يعني "${cleanAr}" في هذا السياق؟`
-    },
-    {
-      es: `Escucho la palabra "${cleanEs}" con frecuencia cuando hablan español.`,
-      ar: `أسمع كلمة "${cleanAr}" كثيراً عندما يتحدثون الإسبانية.`
+// Tatoeba nests translations as translations -> [ { lang, text } ] (sometimes flattened one level)
+const extractArabic = (result) => {
+  const groups = Array.isArray(result?.translations) ? result.translations : [];
+  for (const group of groups) {
+    const items = Array.isArray(group) ? group : (group && typeof group === 'object' ? [group] : []);
+    for (const item of items) {
+      const text = typeof item?.text === 'string' ? item.text.trim() : '';
+      if (item?.lang === 'ara' && text) return text;
     }
-  ];
+  }
+  return '';
+};
+
+const isUsableArabic = (value) => typeof value === 'string' && /[\u0600-\u06ff]/.test(value.trim());
+
+// Free Spanish -> Arabic translators, used only when Tatoeba has no linked Arabic sentence
+async function translateWithMyMemory(sentence) {
+  try {
+    const data = await requestJson(
+      `${MYMEMORY_ENDPOINT}?q=${encodeURIComponent(sentence)}&langpair=es|ar`,
+      TRANSLATE_TIMEOUT
+    );
+    const translated = decodeEntities(data?.responseData?.translatedText || '').trim();
+    if (!translated || /MYMEMORY WARNING/i.test(translated)) return '';
+    return translated;
+  } catch {
+    return '';
+  }
+}
+
+async function translateWithGoogle(sentence) {
+  try {
+    const data = await requestJson(
+      `${GOOGLE_TRANSLATE_ENDPOINT}?client=gtx&sl=es&tl=ar&dt=t&q=${encodeURIComponent(sentence)}`,
+      TRANSLATE_TIMEOUT
+    );
+    if (!Array.isArray(data) || !Array.isArray(data[0])) return '';
+    const text = decodeEntities(data[0].map(seg => seg?.[0] || '').join('')).trim();
+    return isUsableArabic(text) ? text : '';
+  } catch {
+    return '';
+  }
+}
+
+async function translateToArabic(sentence) {
+  return (await translateWithMyMemory(sentence)) || (await translateWithGoogle(sentence));
+}
+
+async function searchTatoeba(cleanWord) {
+  const url = `${TATOEBA_SEARCH_ENDPOINT}?from=spa&query=${encodeURIComponent(cleanWord)}&sort=relevance`;
+  const data = await requestJson(url, TATOEBA_TIMEOUT);
+  return Array.isArray(data?.results) ? data.results : [];
 }
 
 /**
- * Main function to fetch or generate dynamic example sentences
+ * Fetch one real natural Spanish sentence containing the word, with its Arabic translation.
+ * Returns null when nothing real is available (no fabricated placeholder is ever returned).
  */
-export async function getDynamicExamples(targetWord, targetTranslation) {
+export async function fetchRealSentence(word) {
+  const cleanWord = normalizeKey(word);
+  if (!cleanWord) return null;
+
+  try {
+    const results = await searchTatoeba(cleanWord);
+    const candidates = results.filter(r => isUsableSentence(r?.text));
+    if (candidates.length === 0) return null;
+
+    for (const candidate of candidates) {
+      const spanishSentence = candidate.text.trim();
+      const arabicTranslation = extractArabic(candidate) || (await translateToArabic(spanishSentence));
+      if (isUsableArabic(arabicTranslation)) {
+        return { es: spanishSentence, ar: arabicTranslation };
+      }
+    }
+    return null;
+  } catch (error) {
+    console.warn("Failed to fetch sentence from Tatoeba:", error);
+    return null;
+  }
+}
+
+// Collect several real sentences so the learner can cycle through them
+async function fetchTatoebaExamples(queryWord, maxExamples = 5) {
+  try {
+    const results = await searchTatoeba(queryWord);
+    const seen = new Set();
+    const withDirectArabic = [];
+    const needingTranslation = [];
+
+    for (const r of results) {
+      if (withDirectArabic.length + needingTranslation.length >= maxExamples) break;
+      const es = typeof r?.text === 'string' ? r.text.trim() : '';
+      if (!isUsableSentence(es)) continue;
+      const key = es.toLowerCase();
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const ar = extractArabic(r);
+      if (isUsableArabic(ar)) withDirectArabic.push({ es, ar });
+      else needingTranslation.push(es);
+    }
+
+    const toTranslate = needingTranslation.slice(0, MAX_TRANSLATION_CALLS);
+    const translated = toTranslate.length > 0
+      ? await Promise.all(toTranslate.map(sentence => translateToArabic(sentence).then(ar => ({ es: sentence, ar }))))
+      : [];
+
+    return [...withDirectArabic, ...translated.filter(t => isUsableArabic(t.ar))]
+      .slice(0, maxExamples);
+  } catch (e) {
+    console.warn("Tatoeba fetch failed:", e);
+    return [];
+  }
+}
+
+// Strict Anti-Template Filter
+function isGoodExample(ex) {
+  if (!ex || !ex.es) return false;
+  const s = ex.es.toLowerCase();
+
+  // No quotes or brackets around words
+  if (s.includes('"') || s.includes("'") || s.includes("«") || s.includes("»")) return false;
+
+  // No synthetic template phrases
+  const badPhrases = [
+    'intento usar', 'aprender y practicar', 'escuché la palabra',
+    'el significado de', 'qué significa', 'se usa la palabra',
+    'la palabra', 'esta palabra'
+  ];
+
+  for (const bad of badPhrases) {
+    if (s.includes(bad)) return false;
+  }
+
+  return true;
+}
+
+// Strip legacy placeholder payloads that were cached by older versions
+function sanitizeCachedExamples(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  const clean = [];
+  for (const item of list) {
+    const es = typeof item?.es === 'string' ? item.es.trim() : '';
+    const ar = typeof item?.ar === 'string' ? item.ar.trim() : '';
+    if (!es) continue;
+    if (LEGACY_PLACEHOLDER_RE.test(es) || LEGACY_PLACEHOLDER_RE.test(ar)) continue;
+    const key = es.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    clean.push({ es, ar });
+  }
+  return clean;
+}
+
+const buildCacheKey = (targetWord) => {
+  const rawClean = String(targetWord || '').replace(/[.,!?;:🔴]/gu, '').trim();
+  return rawClean.split(/[\s/,;]+/)[0]?.toLowerCase() || rawClean.toLowerCase();
+};
+
+const readCache = (cacheKey) => {
+  try {
+    const localData = localStorage.getItem(cacheKey);
+    if (!localData) return [];
+    const parsed = sanitizeCachedExamples(JSON.parse(localData));
+    if (parsed.length > 0) return parsed;
+    localStorage.removeItem(cacheKey);
+  } catch (e) {
+    console.warn("LocalStorage access failed:", e);
+  }
+  return [];
+};
+
+const writeCache = (cacheKey, results) => {
+  exampleCache.set(cacheKey, results);
+  try {
+    localStorage.setItem(cacheKey, JSON.stringify(results));
+  } catch (e) {}
+};
+
+/** Drop both memory and local caches for a word so the next call hits the network again */
+export function clearExamplesCache(targetWord) {
+  const firstWord = buildCacheKey(targetWord);
+  if (!firstWord) return;
+  const cacheKey = `repite_examples_${firstWord}`;
+  exampleCache.delete(cacheKey);
+  try {
+    localStorage.removeItem(cacheKey);
+  } catch (e) {
+    console.warn("LocalStorage access failed:", e);
+  }
+}
+
+/**
+ * Permanently store a user written example so it is served offline forever.
+ * Returns the merged list, or null when the Spanish sentence is empty.
+ */
+export function saveCustomExample(targetWord, es, ar) {
+  const cleanEs = String(es || '').trim();
+  const cleanAr = String(ar || '').trim();
+  const firstWord = buildCacheKey(targetWord);
+  if (!cleanEs || !firstWord) return null;
+
+  const cacheKey = `repite_examples_${firstWord}`;
+  const existing = readCache(cacheKey).filter(item => item.es !== cleanEs);
+  const merged = [{ es: cleanEs, ar: cleanAr }, ...existing].slice(0, 5);
+  writeCache(cacheKey, merged);
+  return merged;
+}
+
+/**
+ * Real example sentences (Spanish + Arabic) for a word, resolved without ever
+ * blocking the study flow:
+ *   Tier 1 — memory cache, localStorage, and the example already stored on the card
+ *   Tier 2 — bundled offline database (CURATED_EXAMPLES + sentences_db.json)
+ *   Tier 3 — live search (Tatoeba + free translation) then saved to localStorage forever
+ * Never returns a fabricated sentence: an empty array means "no real sentence available",
+ * and the caller must offer a custom-example action instead of an error card.
+ *
+ * @param {string} targetWord
+ * @param {{ example?: {es?:string, ar?:string}, forceOnline?: boolean }} options
+ */
+export async function getDynamicExamples(targetWord, options = {}) {
   if (!targetWord) return [];
 
-  const rawClean = targetWord.replace(/[.,!?;:🔴]/g, '').trim();
-  const firstWord = rawClean.split(/[\s/,;]+/)[0]?.toLowerCase() || rawClean.toLowerCase();
-  const cacheKey = `${firstWord}_${targetTranslation}`;
+  const firstWord = buildCacheKey(targetWord);
+  if (!firstWord) return [];
 
-  if (exampleCache.has(cacheKey)) {
+  // Format: repite_examples_palabra
+  const cacheKey = `repite_examples_${firstWord}`;
+  const { example, forceOnline } = options;
+
+  // Tier 1a. Memory Cache
+  if (!forceOnline && exampleCache.has(cacheKey)) {
     return exampleCache.get(cacheKey);
   }
 
-  // 1. Check Curated Native Dictionary first
-  if (CURATED_EXAMPLES[firstWord]) {
-    const res = CURATED_EXAMPLES[firstWord];
-    exampleCache.set(cacheKey, res);
-    return res;
+  // Tier 1b. LocalStorage (offline-first) + keep the card's own example for later
+  if (!forceOnline) {
+    const stored = readCache(cacheKey);
+    const own = sanitizeCachedExamples([example])[0];
+    if (own && !stored.some(item => item.es === own.es)) {
+      const merged = [own, ...stored].slice(0, 5);
+      writeCache(cacheKey, merged);
+      return merged;
+    }
+    if (stored.length > 0) return stored;
   }
 
-  // 2. Check AI API if Key exists
-  const groqKey = localStorage.getItem('repite_gemini_api_key') || localStorage.getItem('repite_groq_api_key');
-  if (groqKey) {
-    const aiResult = await fetchGroqExamples(groqKey, rawClean, targetTranslation);
-    if (aiResult && aiResult.length > 0) {
-      exampleCache.set(cacheKey, aiResult);
-      return aiResult;
+  // Tier 2. Fully offline sources: curated dictionary + pre-bundled database
+  if (!forceOnline) {
+    const local = sanitizeCachedExamples([
+      ...(CURATED_EXAMPLES[firstWord] || []),
+      ...(lookupBundled(targetWord) ? [lookupBundled(targetWord)] : [])
+    ]);
+    if (local.length > 0) {
+      writeCache(cacheKey, local);
+      return local;
     }
   }
 
-  // 3. Check Tatoeba Online Database
-  const tatoebaResult = await fetchTatoebaExamples(firstWord);
-  if (tatoebaResult && tatoebaResult.length > 0) {
-    exampleCache.set(cacheKey, tatoebaResult);
-    return tatoebaResult;
-  }
+  // Tier 3. Online search (CORS-safe transport), then cached permanently
+  const fetched = (await fetchTatoebaExamples(normalizeKey(targetWord), 5)).filter(isGoodExample);
+  const own = sanitizeCachedExamples([example])[0];
+  const results = sanitizeCachedExamples([
+    ...(own ? [own] : []),
+    ...fetched
+  ]).slice(0, 5);
 
-  // 4. Fallback to smart natural conversational sentences
-  const fallback = getVariedFallbacks(rawClean, targetTranslation);
-  exampleCache.set(cacheKey, fallback);
-  return fallback;
+  if (results.length === 0) return [];
+
+  writeCache(cacheKey, results);
+  return results;
 }

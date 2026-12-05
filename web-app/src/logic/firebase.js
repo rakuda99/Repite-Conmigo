@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore, enableMultiTabIndexedDbPersistence } from "firebase/firestore";
+import { getFirestore } from "firebase/firestore";
 import { initializeAuth, browserLocalPersistence, indexedDBLocalPersistence } from "firebase/auth";
 
 const firebaseConfig = {
@@ -14,18 +14,36 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+
+// ─────────────────────────────────────────────────────────
+// SAFE FIRESTORE INIT: Use basic getFirestore which always
+// works. The deprecated enableMultiTabIndexedDbPersistence
+// was crashing in Android WebView environments in Firebase v12.
+// Firestore v10+ has built-in persistence by default.
+// ─────────────────────────────────────────────────────────
 export const db = getFirestore(app);
+
+// Try to enable persistence (non-blocking, won't crash if it fails)
+try {
+  import("firebase/firestore").then(({ enableMultiTabIndexedDbPersistence }) => {
+    if (typeof enableMultiTabIndexedDbPersistence === 'function') {
+      enableMultiTabIndexedDbPersistence(db).catch((err) => {
+        if (err.code === 'failed-precondition') {
+          console.warn("Multiple tabs open, offline mode enabled in only one.");
+        } else if (err.code === 'unimplemented') {
+          console.warn("Browser doesn't support offline persistence.");
+        } else {
+          console.warn("Firestore persistence error:", err.message);
+        }
+      });
+    }
+  }).catch(() => {
+    // Persistence not available, but Firestore itself works fine
+  });
+} catch(e) {
+  console.warn("⚠️ Firestore persistence init skipped:", e.message);
+}
+
 export const auth = initializeAuth(app, {
   persistence: [indexedDBLocalPersistence, browserLocalPersistence]
 });
-
-// Enable offline persistence for Firestore (great for PWA!)
-try {
-  enableMultiTabIndexedDbPersistence(db).catch((err) => {
-    if (err.code == 'failed-precondition') {
-      console.warn("Multiple tabs open, offline mode enabled in only one.");
-    } else if (err.code == 'unimplemented') {
-      console.warn("Browser doesn't support offline persistence.");
-    }
-  });
-} catch(e) {}

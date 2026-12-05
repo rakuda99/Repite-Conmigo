@@ -68,7 +68,7 @@ export const EditDeckModal = ({ deck, onClose, onSave, onDelete }) => {
     onSave({
       ...deck,
       title: { ...deck.title, 'ar-SA': titleAr, 'en-US': titleEn },
-      sentences: sentences.filter(s => s.ar.trim() || s.es.trim()) // filter empty ones
+      sentences: sentences.filter(s => s.ar?.trim() || s.text?.trim() || s.es?.trim() || s.translation?.trim()) // filter empty ones
     });
   };
 

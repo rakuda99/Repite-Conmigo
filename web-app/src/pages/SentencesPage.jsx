@@ -74,5 +74,5 @@ export const SentencesPage = () => {
     }).filter(deck => deck.sentences.length > 0)
   ];
 
-  return <DeckListPage key={`sentences_${dailySentences.length}`} pageTitle="مجموعات الجمل" decks={sentencesDecks} filterPredicate={sentencesPredicate} />;
+  return <DeckListPage pageTitle="مجموعات الجمل" decks={sentencesDecks} filterPredicate={sentencesPredicate} />;
 };

@@ -8,12 +8,13 @@ import {
   Eye, 
   EyeOff, 
   SkipForward,
-  Trash2
+  Trash2,
+  Mic
 } from 'lucide-react';
-import { playTTS, playSentenceWithKaraoke, stopTTS } from '../logic/speech';
+import { playTTS, playSentenceWithKaraoke, stopTTS, startSTT } from '../logic/speech';
 import verbsData from '../verbs.json';
 import { WordTranslationModal } from '../components/WordTranslationModal';
-import { saveWordToDeck, saveWordToCustomWords } from '../logic/storage';
+import { saveWordToDeck } from '../logic/storage';
 import { translateSpanishWord, cleanSpanishWord } from '../logic/wordTranslator';
 
 const ComprehensiveGlossMap = {
@@ -145,12 +146,71 @@ function getWordTranslation(rawWord, sentenceText, sentenceAr, dynamicDict = {})
 }
 
 export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
-  const sentences = story?.sentences || [];
+  const sentences = Array.isArray(story?.sentences) ? story.sentences : [];
   const [activeSentenceIndex, setActiveSentenceIndex] = useState(0);
   const [activeKaraokeWordIndex, setActiveKaraokeWordIndex] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
   const [currentSpeed, setCurrentSpeed] = useState(1.0);
   const [showWordGloss, setShowWordGloss] = useState(true);
+
+  const startSpeechRecognition = (targetSentence) => {
+    setIsRecording(true);
+    let capturedTranscript = '';
+    let isEvaluated = false;
+
+    const evaluateResult = (spokenText) => {
+      if (isEvaluated || !spokenText || !spokenText.trim()) return;
+      isEvaluated = true;
+
+      const cleanSpoken = spokenText.toLowerCase().replace(/[.,?!¿¡;:()]/g, '').trim();
+      const cleanTarget = (targetSentence || '').toLowerCase().replace(/[.,?!¿¡;:()]/g, '').trim();
+      const spokenWords = cleanSpoken.split(/\s+/).filter(Boolean);
+      const targetWords = cleanTarget.split(/\s+/).filter(Boolean);
+      
+      let matchCount = 0;
+      targetWords.forEach(w => {
+        if (spokenWords.includes(w)) matchCount++;
+      });
+      const accuracy = targetWords.length > 0 ? (matchCount / targetWords.length) * 100 : 0;
+      
+      if (accuracy >= 80 || cleanSpoken === cleanTarget) {
+        alert("ممتاز! نطق صحيح 🎯\nأنت قلت: " + spokenText);
+        if (activeIndexRef.current < sentences.length - 1) {
+          startPlaybackFrom(activeIndexRef.current + 1);
+        }
+      } else {
+        alert("حاول مرة أخرى / Reintentar 🔄\nأنت قلت: " + spokenText);
+      }
+    };
+
+    try {
+      startSTT(
+        'es-ES',
+        (text, isFinal) => {
+          capturedTranscript = text;
+          if (isFinal) {
+            evaluateResult(text);
+          }
+        },
+        (error) => {
+          console.warn("STT Error:", error);
+          setIsRecording(false);
+          alert("تعذر التعرف الصوتي: " + (error?.message || error || "تأكد من إعطاء الصلاحيات للمايك"));
+        },
+        () => {
+          setIsRecording(false);
+          if (!isEvaluated && capturedTranscript && capturedTranscript.trim()) {
+            evaluateResult(capturedTranscript);
+          }
+        }
+      );
+    } catch (e) {
+      console.error("STT initiation error:", e);
+      setIsRecording(false);
+      alert("تعذر تشغيل الميكروفون في هذا النظام.");
+    }
+  };
   
   // 3 Modes: CONTINUOUS (♾️ قراءة مستمرة), PAUSE_AFTER_EACH (⏸️ وقوف بعد كل جملة), LOOP_CURRENT (🔂 تكرار الجملة)
   const [playMode, setPlayMode] = useState('CONTINUOUS');
@@ -193,11 +253,28 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
     }
   };
 
-  const handleSaveWordForReview = () => {
-    if (!selectedWord) return;
-    saveWordToCustomWords(selectedWord, selectedWordTranslation);
+  const handleSaveWordForReview = (wordToSave = selectedWord, translationToSave = selectedWordTranslation) => {
+    const wordClean = typeof wordToSave === 'string' ? wordToSave : selectedWord;
+    const transClean = typeof translationToSave === 'string' ? translationToSave : selectedWordTranslation;
+    if (!wordClean) return;
+    const targetTitle = typeof story?.title === 'object' && story?.title !== null
+      ? (story.title['ar-SA'] || story.title['en-US'] || 'كلمات القصة')
+      : (story?.title || story?.name || 'كلمات القصة');
+    if (typeof saveWordToDeck === 'function') {
+      saveWordToDeck(story?.title || targetTitle, wordClean, transClean);
+    }
     setShowWordModal(false);
-    alert(`تم حفظ الكلمة "${selectedWord}" في (مجموعة الكلمات) بنجاح ⭐`);
+    alert(`تم حفظ الكلمة "${wordClean}" في مجموعة «${targetTitle}» بنجاح ⭐`);
+  };
+
+  const handleStartSTT = () => {
+    stopAllPlayback();
+    if (!sentences || sentences.length === 0) return;
+    const activeSentence = sentences[activeSentenceIndex] || sentences[0];
+    const esText = activeSentence?.es || activeSentence?.text || activeSentence?.translation || '';
+    if (typeof startSpeechRecognition === 'function') {
+      startSpeechRecognition(esText);
+    }
   };
 
   // Build full vocabulary dictionary including verbs.json
@@ -328,13 +405,24 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
     });
   };
 
-  const storyTitle = story?.title?.['ar-SA'] || story?.title?.['en-US'] || story?.name || 'The Midnight Bakery';
+  const storyTitle = typeof story?.title === 'object' && story?.title !== null
+    ? (story.title['ar-SA'] || story.title['en-US'] || 'قصة غير معنونة')
+    : (story?.title || story?.name || 'قصة غير معنونة');
 
   const modeBadge = {
     CONTINUOUS: { label: '♾️ قراءة مستمرة', bg: '#dcfce7', text: '#15803d' },
     PAUSE_AFTER_EACH: { label: '⏸️ وقوف بعد كل جملة', bg: '#fef3c7', text: '#b45309' },
     LOOP_CURRENT: { label: '🔂 تكرار الجملة', bg: '#dbeafe', text: '#1d4ed8' }
   }[playMode];
+
+  if (!story) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--background, #131f24)', color: 'white' }}>
+        <p>جاري تحميل القصة...</p>
+        <button onClick={() => onBack && onBack()} style={{ marginTop: '16px', padding: '10px 20px', borderRadius: '12px', backgroundColor: '#58cc02', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>العودة</button>
+      </div>
+    );
+  }
 
   return (
     <div style={{ 
@@ -344,8 +432,8 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
       right: 0,
       bottom: 0,
       zIndex: 1000,
-      backgroundColor: '#fafbfd', 
-      color: '#1e293b', 
+      backgroundColor: 'var(--background, #fafbfd)', 
+      color: 'var(--text-main, #1e293b)', 
       overflowY: 'auto',
       display: 'flex',
       flexDirection: 'column'
@@ -355,21 +443,37 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
         position: 'sticky',
         top: 0,
         zIndex: 50,
-        backgroundColor: '#ffffff',
-        borderBottom: '1px solid #e5e7eb',
+        backgroundColor: 'var(--surface, #ffffff)',
+        borderBottom: '1px solid var(--border, #e5e7eb)',
         padding: '10px 16px',
         boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
       }}>
         {/* Top Row: Back, Title, Delete, Eye Toggle */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
           <button 
-            onClick={() => { stopAllPlayback(); onBack(); }}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#374151', display: 'flex', alignItems: 'center', padding: '4px' }}
+            type="button"
+            onClick={() => { stopAllPlayback(); if (onBack) onBack(); }}
+            style={{ 
+              background: 'none', 
+              border: 'none', 
+              cursor: 'pointer', 
+              color: 'var(--text-main, #374151)', 
+              width: '36px', 
+              height: '36px', 
+              minWidth: '36px', 
+              minHeight: '36px', 
+              maxWidth: '36px', 
+              maxHeight: '36px', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center', 
+              padding: 0 
+            }}
           >
-            <ArrowRight size={26} />
+            <ArrowRight size={18} className="w-4 h-4 flex-shrink-0" />
           </button>
 
-          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 'bold', color: '#1e293b', textAlign: 'center', flex: 1, padding: '0 8px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 'bold', color: 'var(--text-main, #1e293b)', textAlign: 'center', flex: 1, padding: '0 8px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {storyTitle}
           </h2>
 
@@ -383,20 +487,36 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
                     onDeleteDeck(story);
                   }
                 }}
-                style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', color: '#ef4444', borderRadius: '8px', padding: '6px 10px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', fontWeight: 'bold' }}
+                style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', color: '#ef4444', borderRadius: '8px', height: '36px', padding: '0 10px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', fontWeight: 'bold' }}
                 title="حذف هذه المجموعة / القصة نهائياً"
               >
-                <Trash2 size={16} />
-                حذف
+                <Trash2 size={18} className="w-4 h-4 flex-shrink-0" />
+                <span>حذف</span>
               </button>
             )}
 
             <button
+              type="button"
               onClick={() => setShowWordGloss(!showWordGloss)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', color: showWordGloss ? '#58cc02' : '#9ca3af', padding: '4px' }}
+              style={{ 
+                background: 'none', 
+                border: 'none', 
+                cursor: 'pointer', 
+                color: showWordGloss ? '#58cc02' : '#9ca3af', 
+                width: '36px', 
+                height: '36px', 
+                minWidth: '36px', 
+                minHeight: '36px', 
+                maxWidth: '36px', 
+                maxHeight: '36px', 
+                display: 'flex', 
+                alignItems: 'center', 
+                justifyContent: 'center', 
+                padding: 0 
+              }}
               title="تبديل إظهار الترجمة"
             >
-              {showWordGloss ? <Eye size={26} /> : <EyeOff size={26} />}
+              {showWordGloss ? <Eye size={18} className="w-4 h-4 flex-shrink-0" /> : <EyeOff size={18} className="w-4 h-4 flex-shrink-0" />}
             </button>
           </div>
         </div>
@@ -422,19 +542,24 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
             الوضع: {modeBadge.label} 🔄
           </button>
 
-          <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: showWordGloss ? '#dc2626' : '#9ca3af' }}>
-            {showWordGloss ? 'الترجمة: مفعلة 🔴' : 'الترجمة: مخفية ⚪'}
+          <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: showWordGloss ? '#10b981' : '#9ca3af' }}>
+            {showWordGloss ? 'الترجمة: مفعلة 🟢' : 'الترجمة: مخفية ⚪'}
           </span>
         </div>
       </div>
 
       {/* Story Sentence Cards List */}
-      <div style={{ maxWidth: '680px', width: '100%', margin: '0 auto', padding: '16px 12px 140px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <div style={{ maxWidth: '680px', width: '100%', margin: '0 auto', padding: '16px 12px 140px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
         {sentences.map((sentence, sIdx) => {
           const isSentenceActive = sIdx === activeSentenceIndex;
           const esText = sentence.es || sentence.text || sentence.translation || '';
           const arText = sentence.ar || sentence.translation || sentence.text || '';
           const words = esText.split(' ').filter(Boolean);
+
+          const isDark = typeof document !== 'undefined' && (
+            document.documentElement.classList.contains('dark') || 
+            localStorage.getItem('theme') !== 'light'
+          );
 
           return (
             <div
@@ -442,17 +567,24 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
               ref={el => sentenceRefs.current[sIdx] = el}
               onClick={() => startPlaybackFrom(sIdx)}
               style={{
-                backgroundColor: isSentenceActive ? '#f0fdf4' : '#ffffff',
-                border: `2px solid ${isSentenceActive ? '#58cc02' : '#e2e8f0'}`,
-                borderRadius: '14px',
-                padding: '10px 14px',
-                boxShadow: isSentenceActive ? '0 4px 14px rgba(88,204,2,0.18)' : '0 1px 3px rgba(0,0,0,0.03)',
+                backgroundColor: isSentenceActive 
+                  ? (isDark ? '#162a36' : 'var(--highlight-bg, #ecfdf5)') 
+                  : 'var(--surface, #202f36)',
+                border: isSentenceActive 
+                  ? '2px solid #34d399' 
+                  : `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'var(--border, #e2e8f0)'}`,
+                borderRadius: '16px',
+                padding: '14px 18px',
+                boxShadow: isSentenceActive 
+                  ? (isDark ? '0 4px 20px rgba(52, 211, 153, 0.28)' : '0 4px 14px rgba(16, 185, 129, 0.2)') 
+                  : (isDark ? '0 2px 6px rgba(0,0,0,0.25)' : '0 1px 3px rgba(0,0,0,0.04)'),
                 cursor: 'pointer',
-                transition: 'all 0.2s ease'
+                transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                transform: isSentenceActive ? 'scale(1.008)' : 'scale(1)'
               }}
             >
-              {/* Spanish & Red Arabic Interlinear Words Flow */}
-              <div dir="ltr" style={{ display: 'flex', flexWrap: 'wrap', gap: '3px 4px', alignItems: 'flex-start' }}>
+              {/* Spanish & Arabic Interlinear Words Flow */}
+              <div dir="ltr" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 6px', alignItems: 'flex-start' }}>
                 {words.map((rawWord, wIdx) => {
                   const isWordHighlighted = isSentenceActive && activeKaraokeWordIndex === wIdx;
                   const wordTrans = getWordTranslation(rawWord, esText, arText, fullDict);
@@ -472,31 +604,40 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        padding: '1px 3px',
-                        borderRadius: '4px',
-                        backgroundColor: isWordHighlighted ? '#fef08a' : 'transparent',
+                        padding: '2px 5px',
+                        borderRadius: '6px',
+                        backgroundColor: isWordHighlighted 
+                          ? (isDark ? 'rgba(250, 204, 21, 0.3)' : '#fef08a') 
+                          : 'transparent',
                         cursor: 'pointer',
                         transition: 'background-color 0.15s ease'
                       }}
                     >
-                      {/* Spanish Word on Top */}
+                      {/* Spanish Word on Top (Prominent, High Contrast, Readable Size) */}
                       <span style={{
-                        fontSize: '16px',
-                        fontWeight: 'bold',
-                        color: isWordHighlighted ? '#1e3a8a' : '#0f172a',
-                        lineHeight: '1.2'
+                        fontSize: '1.2rem', // text-lg / text-xl for effortless reading
+                        fontWeight: isSentenceActive ? '700' : '600', // font-semibold / font-bold
+                        color: isWordHighlighted 
+                          ? (isDark ? '#fde047' : '#1e3a8a') 
+                          : (isDark 
+                              ? '#ffffff' 
+                              : (isSentenceActive ? '#064e3b' : 'var(--text-main, #0f172a)')),
+                        lineHeight: '1.3',
+                        letterSpacing: '0.2px'
                       }}>
                         {rawWord}
                       </span>
 
-                      {/* Red Arabic Translation Below */}
+                      {/* Arabic Translation Below (Soft Emerald / Slate for Comfort) */}
                       {showWordGloss && wordTrans && (
                         <span dir="rtl" style={{
-                          fontSize: '11px',
-                          fontWeight: 'bold',
-                          color: '#dc2626',
+                          fontSize: '0.8rem',
+                          fontWeight: '500',
+                          color: isSentenceActive
+                            ? (isDark ? '#6ee7b7' : '#047857') // emerald-300 in dark mode
+                            : (isDark ? '#94a3b8' : '#64748b'), // slate-400 in dark mode
                           lineHeight: '1.2',
-                          marginTop: '1px'
+                          marginTop: '3px'
                         }}>
                           {wordTrans}
                         </span>
@@ -516,8 +657,8 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
         bottom: 0,
         left: 0,
         right: 0,
-        backgroundColor: '#ffffff',
-        borderTop: '1px solid #e5e7eb',
+        backgroundColor: 'var(--surface, #ffffff)',
+        borderTop: '1px solid var(--border, #e5e7eb)',
         boxShadow: '0 -4px 20px rgba(0,0,0,0.12)',
         padding: '12px 20px 16px',
         zIndex: 1100
@@ -546,13 +687,15 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
 
           {/* 2. Repeat Paragraph Button */}
           <button
-            onClick={handleReplaySentence}
+            type="button"
+            onClick={() => handleReplaySentence()}
             style={{
               backgroundColor: '#fef3c7',
               border: 'none',
               borderRadius: '10px',
-              padding: '8px 14px',
-              fontSize: '0.9rem',
+              height: '36px',
+              padding: '0 12px',
+              fontSize: '0.85rem',
               fontWeight: 'bold',
               color: '#b45309',
               cursor: 'pointer',
@@ -561,18 +704,20 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
               gap: '6px'
             }}
           >
-            <RotateCcw size={17} color="#b45309" />
-            كرر المقطع
+            <RotateCcw size={16} className="w-4 h-4 flex-shrink-0" color="#b45309" />
+            <span>كرر</span>
           </button>
 
           {/* 3. Stop Audio Button */}
           <button
-            onClick={stopAllPlayback}
+            type="button"
+            onClick={() => stopAllPlayback()}
             style={{
               backgroundColor: '#f1f5f9',
               border: '1px solid #cbd5e1',
               borderRadius: '10px',
-              padding: '8px 12px',
+              height: '36px',
+              padding: '0 10px',
               cursor: 'pointer',
               color: '#475569',
               display: 'flex',
@@ -583,34 +728,70 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
             }}
             title="إيقاف قراءة الصوت"
           >
-            <Square size={16} fill="#475569" color="#475569" />
-            <span>إيقاف الصوت</span>
+            <Square size={16} className="w-4 h-4 flex-shrink-0" fill="#475569" color="#475569" />
+            <span>إيقاف</span>
           </button>
 
-          {/* 4. Main Play/Pause Button (Click to start reading!) */}
+          {/* 4. Main Play/Pause Button */}
           <button
-            onClick={handleTogglePlay}
+            type="button"
+            onClick={() => handleTogglePlay()}
             style={{
               backgroundColor: '#58cc02',
               color: 'white',
               border: 'none',
               borderRadius: '50%',
-              width: '54px',
-              height: '54px',
+              width: '42px',
+              height: '42px',
+              minWidth: '42px',
+              minHeight: '42px',
+              maxWidth: '42px',
+              maxHeight: '42px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: 'pointer',
-              boxShadow: '0 4px 0 #46a302',
+              boxShadow: '0 3px 0 #46a302',
               transition: 'transform 0.1s'
             }}
             title="تشغيل / إيقاف مؤقت"
           >
-            {isPlaying ? <Pause size={28} fill="white" /> : <Play size={28} fill="white" style={{ marginLeft: '3px' }} />}
+            {isPlaying ? (
+              <Pause size={20} className="w-5 h-5 flex-shrink-0" fill="white" />
+            ) : (
+              <Play size={20} className="w-5 h-5 flex-shrink-0" fill="white" style={{ marginLeft: '2px' }} />
+            )}
+          </button>
+
+          {/* 4.5. Mic Practice Button */}
+          <button
+            type="button"
+            onClick={() => handleStartSTT()}
+            disabled={isRecording}
+            style={{
+              backgroundColor: isRecording ? '#ef4444' : '#e0f2fe',
+              border: 'none',
+              borderRadius: '50%',
+              width: '36px',
+              height: '36px',
+              minWidth: '36px',
+              minHeight: '36px',
+              maxWidth: '36px',
+              maxHeight: '36px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              cursor: isRecording ? 'not-allowed' : 'pointer',
+              padding: 0
+            }}
+            title="تدرب على النطق"
+          >
+            <Mic size={20} className="w-5 h-5 flex-shrink-0" color={isRecording ? 'white' : '#0284c7'} />
           </button>
 
           {/* 5. Next Sentence Button */}
           <button
+            type="button"
             onClick={() => {
               if (activeSentenceIndex < sentences.length - 1) {
                 startPlaybackFrom(activeSentenceIndex + 1);
@@ -622,11 +803,20 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
               border: 'none',
               cursor: activeSentenceIndex < sentences.length - 1 ? 'pointer' : 'default',
               color: activeSentenceIndex < sentences.length - 1 ? '#1cb0f6' : '#cbd5e1',
-              padding: '6px'
+              width: '36px',
+              height: '36px',
+              minWidth: '36px',
+              minHeight: '36px',
+              maxWidth: '36px',
+              maxHeight: '36px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 0
             }}
             title="التالي"
           >
-            <SkipForward size={28} />
+            <SkipForward size={20} className="w-5 h-5 flex-shrink-0" />
           </button>
         </div>
       </div>
@@ -640,7 +830,7 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
         onClose={() => setShowWordModal(false)}
         onPlayNormal={() => playTTS(selectedWord, 'es-ES', null, 0.9)}
         onPlaySlow={() => playTTS(selectedWord, 'es-ES', null, 0.5)}
-        onSaveWord={handleSaveWordForReview}
+        onSaveWord={(word, translation) => handleSaveWordForReview(word, translation)}
       />
     </div>
   );

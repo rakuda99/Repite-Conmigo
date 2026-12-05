@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { determineContentType } from './wordClassifier';
-import { getDeletedCards } from './storage';
+import { getDeletedCards, recordDeletedDeck, isDeckDeleted, deleteDeckFromLocalStorage } from './storage';
 
 const defaultMixDeck = {
   id: 'custom_mix_deck',
@@ -33,18 +33,19 @@ const cleanCustomDecks = (decks) => {
   }).map(d => {
     const title = (typeof d.title === 'string' ? d.title : (d.title?.['ar-SA'] || d.title?.['en-US'] || ''));
     const deckKey = title.trim().toLowerCase();
+    const idKey = (d.id || '').trim().toLowerCase();
     const sanitizedSentences = (d.sentences || [])
       .filter(s => {
         const key = (s.es || s.translation || s.text || '').trim().toLowerCase();
         if (!key) return false;
-        if (deletedSet.has(key) || (deckKey && deletedSet.has(`${deckKey}:::${key}`))) return false;
+        if (deletedSet.has(key) || (deckKey && deletedSet.has(`${deckKey}:::${key}`)) || (idKey && deletedSet.has(`${idKey}:::${key}`))) return false;
         return true;
       })
       .map(s => {
         const text = s.es || s.translation || s.text || '';
         return {
           ...s,
-          contentType: determineContentType(text, title)
+          contentType: s.savedFromStory ? 'word' : (s.contentType || determineContentType(text, title))
         };
       });
     return { ...d, sentences: deduplicateSentences(sanitizedSentences) };
@@ -57,12 +58,31 @@ const cleanCustomDecks = (decks) => {
   return filtered;
 };
 
-
-export function useDecks(initialDecks) {
+const mergeDuplicateCustomDecks = (decks) => {
+  const mergedMap = new Map();
+  decks.forEach(deck => {
+    const titleStr = (typeof deck.title === 'string' ? deck.title : (deck.title?.['ar-SA'] || deck.title?.['en-US'] || '')).trim();
+    if (!titleStr && deck.id !== 'custom_mix_deck') return;
+    const key = (titleStr || deck.id || '').toLowerCase();
+    
+    if (mergedMap.has(key)) {
+      const existing = mergedMap.get(key);
+      const existingSentences = existing.sentences || [];
+      const newSentences = deck.sentences || [];
+      existing.sentences = deduplicateSentences([...existingSentences, ...newSentences]);
+    } else {
+      mergedMap.set(key, { ...deck });
+    }
+  });
+  return Array.from(mergedMap.values());
+};
+export function useDecks(initialDecks = []) {
+  const [storageTick, setStorageTick] = useState(0);
   const [customDecks, setCustomDecks] = useState(() => {
     try {
       const saved = localStorage.getItem('repite_custom_decks');
       let decks = saved ? JSON.parse(saved) : [];
+      decks = mergeDuplicateCustomDecks(decks);
       const cleaned = cleanCustomDecks(decks);
       localStorage.setItem('repite_custom_decks', JSON.stringify(cleaned));
       return cleaned;
@@ -86,17 +106,23 @@ export function useDecks(initialDecks) {
 
   useEffect(() => {
     const handleStorageUpdate = () => {
+      setStorageTick(t => t + 1);
       try {
         const saved = localStorage.getItem('repite_custom_decks');
         if (saved) {
           let decks = JSON.parse(saved);
+          decks = mergeDuplicateCustomDecks(decks);
           const cleaned = cleanCustomDecks(decks);
           setCustomDecks(cleaned);
         }
       } catch (e) {}
     };
     window.addEventListener('repite_decks_updated', handleStorageUpdate);
-    return () => window.removeEventListener('repite_decks_updated', handleStorageUpdate);
+    window.addEventListener('repite_words_updated', handleStorageUpdate);
+    return () => {
+      window.removeEventListener('repite_decks_updated', handleStorageUpdate);
+      window.removeEventListener('repite_words_updated', handleStorageUpdate);
+    };
   }, []);
 
   useEffect(() => {
@@ -104,11 +130,12 @@ export function useDecks(initialDecks) {
   }, [favorites]);
 
   const deletedSet = getDeletedCards();
-  const isDeleted = (s, deckKey) => {
+  const isDeleted = (s, deckKey, deckId) => {
     const cardKey = (s.es || s.translation || s.text || '').trim().toLowerCase();
     if (!cardKey) return true;
     if (deletedSet.has(cardKey)) return true;
     if (deckKey && deletedSet.has(`${deckKey}:::${cardKey}`)) return true;
+    if (deckId && deletedSet.has(`${deckId}:::${cardKey}`)) return true;
     return false;
   };
 
@@ -124,9 +151,9 @@ export function useDecks(initialDecks) {
   const mergedDecksMap = new Map();
 
   // 1. Daily deck from initialDecks first
-  initialDecks.forEach(d => {
+  (initialDecks || []).forEach(d => {
     if (isDailyDeckItem(d)) {
-      const key = (d.title?.['ar-SA'] || d.title?.['en-US'] || d.id || '').trim().toLowerCase();
+      const key = (d.id || d.title?.['ar-SA'] || d.title?.['en-US'] || '').trim().toLowerCase();
       mergedDecksMap.set(key, d);
     }
   });
@@ -134,16 +161,18 @@ export function useDecks(initialDecks) {
   // 2. Custom decks
   customDecks.forEach(d => {
     if (isDailyDeckItem(d)) return;
-    const key = (d.title?.['ar-SA'] || d.title?.['en-US'] || d.id || '').trim().toLowerCase();
+    const key = (d.id || d.title?.['ar-SA'] || d.title?.['en-US'] || '').trim().toLowerCase();
+    const titleKey = (typeof d.title === 'string' ? d.title : (d.title?.['ar-SA'] || d.title?.['en-US'] || '')).trim().toLowerCase();
     const filteredSentences = deduplicateSentences(
-      (d.sentences || []).filter(s => !isDeleted(s, key))
+      (d.sentences || []).filter(s => !isDeleted(s, titleKey || key, d.id))
     );
     mergedDecksMap.set(key, { ...d, sentences: filteredSentences });
   });
 
   // 3. Initial decks
-  initialDecks.forEach(d => {
-    const key = (d.title?.['ar-SA'] || d.title?.['en-US'] || d.id || '').trim().toLowerCase();
+  (initialDecks || []).forEach(d => {
+    const key = (d.id || d.title?.['ar-SA'] || d.title?.['en-US'] || '').trim().toLowerCase();
+    const titleKey = (typeof d.title === 'string' ? d.title : (d.title?.['ar-SA'] || d.title?.['en-US'] || '')).trim().toLowerCase();
     if (mergedDecksMap.has(key)) {
       if (isDailyDeckItem(d)) return;
       const custom = mergedDecksMap.get(key);
@@ -152,7 +181,7 @@ export function useDecks(initialDecks) {
       
       const extra = (d.sentences || []).filter(s => {
         const cardKey = (s.es || s.text || s.translation || '').trim().toLowerCase();
-        return cardKey && !existingKeys.has(cardKey) && !isDeleted(s, key);
+        return cardKey && !existingKeys.has(cardKey) && !isDeleted(s, titleKey || key, d.id);
       });
 
       mergedDecksMap.set(key, {
@@ -162,13 +191,13 @@ export function useDecks(initialDecks) {
       });
     } else {
       const filtered = deduplicateSentences(
-        (d.sentences || []).filter(s => !isDeleted(s, key))
+        (d.sentences || []).filter(s => !isDeleted(s, titleKey || key, d.id))
       );
       mergedDecksMap.set(key, { ...d, sentences: filtered });
     }
   });
 
-  const allDecks = Array.from(mergedDecksMap.values()).sort((a, b) => {
+  const allDecks = Array.from(mergedDecksMap.values()).filter(d => !isDeckDeleted(d)).sort((a, b) => {
     const aDaily = isDailyDeckItem(a);
     const bDaily = isDailyDeckItem(b);
     if (aDaily && !bDaily) return -1;
@@ -177,7 +206,25 @@ export function useDecks(initialDecks) {
   });
 
   const addCustomDeck = (deck) => {
-    setCustomDecks([{ ...deck, id: 'custom_' + Date.now().toString() }, ...customDecks]);
+    const titleStr = (typeof deck.title === 'string' ? deck.title : (deck.title?.['ar-SA'] || deck.title?.['en-US'] || '')).trim();
+    if (!titleStr) return;
+    const key = titleStr.toLowerCase();
+    
+    const existingIdx = customDecks.findIndex(d => {
+      const existingTitle = (typeof d.title === 'string' ? d.title : (d.title?.['ar-SA'] || d.title?.['en-US'] || '')).trim().toLowerCase();
+      return existingTitle === key;
+    });
+
+    if (existingIdx !== -1) {
+      const newDecks = [...customDecks];
+      const existing = newDecks[existingIdx];
+      const existingSentences = existing.sentences || [];
+      const newSentences = deck.sentences || [];
+      existing.sentences = deduplicateSentences([...existingSentences, ...newSentences]);
+      setCustomDecks(newDecks);
+    } else {
+      setCustomDecks([{ ...deck, id: 'custom_' + Date.now().toString(), isCustomDeck: true }, ...customDecks]);
+    }
   };
   
   const updateCustomDeck = (updatedDeck) => {
@@ -194,6 +241,9 @@ export function useDecks(initialDecks) {
       alert('لا يمكن حذف مجموعة mix الرئيسية.');
       return;
     }
+
+    deleteDeckFromLocalStorage(target);
+    setStorageTick(t => t + 1);
 
     setCustomDecks(prev => prev.filter(d => {
       if (id && d.id === id) return false;

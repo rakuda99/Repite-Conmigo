@@ -1,0 +1,1114 @@
+{
+  "ser": {
+    "es": "Ella es profesora de matemáticas.",
+    "ar": "هي أستاذة رياضيات."
+  },
+  "estar": {
+    "es": "Nosotros estamos en la misma ciudad.",
+    "ar": "نحن في المدينة نفسها."
+  },
+  "tener": {
+    "es": "Mi hermana tiene dos gatos pequeños.",
+    "ar": "أختي لديها قططان صغيران."
+  },
+  "hacer": {
+    "es": "Hoy hacemos la compra en el mercado.",
+    "ar": "اليوم نعمل التسوّق في السوق."
+  },
+  "ir": {
+    "es": "Mañana voy al mercado con mi amigo.",
+    "ar": "غداً سأذهب إلى السوق مع صديقي."
+  },
+  "ver": {
+    "es": "Desde aquí vemos toda la ciudad.",
+    "ar": "من هنا نرى المدينة كلها."
+  },
+  "decir": {
+    "es": "Ella siempre dice la verdad.",
+    "ar": "هي دائماً تقول الحقيقة."
+  },
+  "poder": {
+    "es": "No puedo ir a la fiesta hoy.",
+    "ar": "لا أستطيع الذهاب إلى الحفلة اليوم."
+  },
+  "querer": {
+    "es": "Quiero aprender italiano este año.",
+    "ar": "أريد تعلّم الإيطالية هذا العام."
+  },
+  "saber": {
+    "es": "No sé la respuesta a esta pregunta.",
+    "ar": "لا أعرف الإجابة على هذا السؤال."
+  },
+  "llegar": {
+    "es": "El tren llega a las ocho de la mañana.",
+    "ar": "يصل القطار في الثامنة صباحاً."
+  },
+  "llegara": {
+    "es": "Cuando llegue a casa, te llamo.",
+    "ar": "حين أصل إلى البيت سأتصل بك."
+  },
+  "pasar": {
+    "es": "¿Qué te pasó ayer en el trabajo?",
+    "ar": "ماذا حدث لك في العمل أمس؟"
+  },
+  "deber": {
+    "es": "Le debo dinero a mi hermano.",
+    "ar": "أنا مدين لأخي بمبلغ من المال."
+  },
+  "poner": {
+    "es": "Voy a poner la mesa para la cena.",
+    "ar": "سأضع الطاولة للعشاء."
+  },
+  "parecer": {
+    "es": "Me parece una buena idea.",
+    "ar": "تبدو لي فكرة جيدة."
+  },
+  "quedar": {
+    "es": "La reunión queda para el lunes.",
+    "ar": "الاجتماع يكون يوم الاثنين."
+  },
+  "creer": {
+    "es": "Creo que el tren llega tarde.",
+    "ar": "أعتقد أن القطار سيتأخر."
+  },
+  "hablar": {
+    "es": "Hablamos español todos los días.",
+    "ar": "نتحدث الإسبانية كل يوم."
+  },
+  "comer": {
+    "es": "Los domingos comemos paella en casa.",
+    "ar": "يوم الأحد نأكل اليابلاخ في البيت."
+  },
+  "beber": {
+    "es": "Bebo café con leche por la mañana.",
+    "ar": "أشرب القهوة بالحليب في الصباح."
+  },
+  "dormir": {
+    "es": "Los niños duermen ocho horas cada noche.",
+    "ar": "الأطفال ينامون ثماني ساعات كل ليلة."
+  },
+  "vivir": {
+    "es": "Mi familia vive cerca del parque.",
+    "ar": "عائلتي تعيش قرب الحديقة."
+  },
+  "trabajar": {
+    "es": "Trabajo desde casa tres días por semana.",
+    "ar": "أعمل من المنزل ثلاثة أيام في الأسبوع."
+  },
+  "estudiar": {
+    "es": "Estudio español en una academia por la tarde.",
+    "ar": "أدرس الإسبانية في أكاديمية بعد الظهر."
+  },
+  "escribir": {
+    "es": "Escribo cartas a mi abuela cada mes.",
+    "ar": "أكتب رسائل إلى جدتي كل شهر."
+  },
+  "leer": {
+    "es": "Leo el periódico con café por la mañana.",
+    "ar": "أقرأ الجريدة مع القهوة في الصباح."
+  },
+  "caminar": {
+    "es": "Caminamos dos kilómetros todos los días.",
+    "ar": "نمشي كيلومترين كل يوم."
+  },
+  "cocinar": {
+    "es": "Me gusta cocinar con verduras frescas.",
+    "ar": "أحب الطبخ بالخضروات الطازجة."
+  },
+  "escuchar": {
+    "es": "Escucho música mientras estudio.",
+    "ar": "أستمع إلى الموسيقى بينما أدرس."
+  },
+  "aprender": {
+    "es": "Aprendo palabras nuevas cada día.",
+    "ar": "أتعلم كلمات جديدة كل يوم."
+  },
+  "empezar": {
+    "es": "La película empieza a las nueve.",
+    "ar": "يبدأ الفيلم في التاسعة."
+  },
+  "terminar": {
+    "es": "Terminamos el trabajo antes de las seis.",
+    "ar": "أنهينا العمل قبل السادسة."
+  },
+  "buscar": {
+    "es": "Busco las llaves de mi coche.",
+    "ar": "أبحث عن مفاتيح سيارتي."
+  },
+  "esperar": {
+    "es": "Espero el autobús en esta parada.",
+    "ar": "أنتظر الحافلة في هذه المحطة."
+  },
+  "necesitar": {
+    "es": "Necesito un billete de ida y vuelta.",
+    "ar": "أحتاج تذكرة ذهاب وعودة."
+  },
+  "gustar": {
+    "es": "Me gusta el chocolate negro.",
+    "ar": "أعجبني الشوكولاتة الداكنة."
+  },
+  "comprar": {
+    "es": "Compramos pan y fruta cada mañana.",
+    "ar": "نشتري الخبز والفاكهة كل صباح."
+  },
+  "compré": {
+    "es": "Compré este libro ayer en el centro.",
+    "ar": "اشتريت هذا الكتاب أمس في وسط المدينة."
+  },
+  "pagar": {
+    "es": "Pago la cuenta con tarjeta.",
+    "ar": "أدفع الحساب بالبطاقة."
+  },
+  "ayudar": {
+    "es": "¿Puedes ayudarme con esta mudanza?",
+    "ar": "هل يمكنك مساعدتي في نقل الأثاث؟"
+  },
+  "abrir": {
+    "es": "Abre la ventana, por favor.",
+    "ar": "افتح النافذة من فضلك."
+  },
+  "cerrar": {
+    "es": "Cierro la tienda a las nueve.",
+    "ar": "أغلق المحل في التاسعة."
+  },
+  "entrar": {
+    "es": "Entra, la puerta está abierta.",
+    "ar": "ادخل، الباب مفتوح."
+  },
+  "salir": {
+    "es": "Salgo de casa a las ocho.",
+    "ar": "أخرج من البيت في الثامنة."
+  },
+  "volver": {
+    "es": "Vuelvo a España el próximo mes.",
+    "ar": "أعود إلى إسبانيا الشهر المقبل."
+  },
+  "seguir": {
+    "es": "Sigue esta calle hasta el parque.",
+    "ar": "اسر في هذا الشارع حتى الحديقة."
+  },
+  "típicos": {
+    "es": "Es uno de los platos más típicos de la región.",
+    "ar": "إنه أحد أكثر الأطباق التقليدية في المنطقة."
+  },
+  "típico": {
+    "es": "Las danzas flamencas son muy típicas.",
+    "ar": "رقصات الفلامنكو تقليدية جداً."
+  },
+  "doler": {
+    "es": "Me duele la cabeza desde anoche.",
+    "ar": "رأسي يؤلمني منذ الأمس."
+  },
+  "bastante": {
+    "es": "Hoy hace bastante frío en la ciudad.",
+    "ar": "اليوم الجو بارد جداً في المدينة."
+  },
+  "gente": {
+    "es": "Hay mucha gente en la plaza hoy.",
+    "ar": "هناك الكثير من الناس في الساحة اليوم."
+  },
+  "persona": {
+    "es": "Esa persona es mi vecino.",
+    "ar": "ذلك الشخص هو جاري."
+  },
+  "niño": {
+    "es": "El niño juega en el parque.",
+    "ar": "الطفل يلعب في الحديقة."
+  },
+  "hombre": {
+    "es": "Ese hombre es mi profesor.",
+    "ar": "ذلك الرجل أستاذي."
+  },
+  "mujer": {
+    "es": "Mi madre es una mujer fuerte.",
+    "ar": "أمي امرأة قوية."
+  },
+  "chico": {
+    "es": "Mi chico tiene diez años.",
+    "ar": "ابني عمره عشر سنوات."
+  },
+  "chica": {
+    "es": "Mi chica estudia medicina.",
+    "ar": "ابنتي تدرس الطب."
+  },
+  "día": {
+    "es": "Hoy es un día muy bonito.",
+    "ar": "اليوم يوم جميل جداً."
+  },
+  "noche": {
+    "es": "La noche está muy tranquila.",
+    "ar": "الليلة هادئة جداً."
+  },
+  "mañana": {
+    "es": "Mañana tengo una reunión importante.",
+    "ar": "غداً لدي اجتماع مهم."
+  },
+  "tarde": {
+    "es": "Llegué tarde a la oficina.",
+    "ar": "وصلت متأخراً إلى المكتب."
+  },
+  "semana": {
+    "es": "Esta semana trabajo más horas.",
+    "ar": "هذا الأسبوع أعمل ساعات أكثر."
+  },
+  "mes": {
+    "es": "El mes pasado hice un viaje.",
+    "ar": "الشهر الماضي سافرت في رحلة."
+  },
+  "año": {
+    "es": "Este año quiero aprender otro idioma.",
+    "ar": "هذا العام أريد تعلم لغة أخرى."
+  },
+  "hora": {
+    "es": "Es una hora muy temprana.",
+    "ar": "إنها ساعة مبكرة جداً."
+  },
+  "momento": {
+    "es": "Espera un momento, por favor.",
+    "ar": "انتظر لحظة من فضلك."
+  },
+  "vez": {
+    "es": "Una vez viajé a Marruecos.",
+    "ar": "سافرت إلى المغرب مرة واحدة."
+  },
+  "lugar": {
+    "es": "Este lugar me gusta mucho.",
+    "ar": "هذا المكان يعجبني كثيراً."
+  },
+  "cosa": {
+    "es": "Tengo una cosa que contarte.",
+    "ar": "لدي أمر أخبرك به."
+  },
+  "manera": {
+    "es": "Lo haces de una manera rara.",
+    "ar": "تفعل ذلك بطريقة غريبة."
+  },
+  "razón": {
+    "es": "No entiendo la razón del retraso.",
+    "ar": "لا أفهم سبب التأخير."
+  },
+  "ejemplo": {
+    "es": "Dame un ejemplo con la palabra nueva.",
+    "ar": "أعطني مثالاً بالكلمة الجديدة."
+  },
+  "problema": {
+    "es": "El problema se resolvió muy rápido.",
+    "ar": "حُلّت المشكلة بسرعة كبيرة."
+  },
+  "solución": {
+    "es": "Encontramos una solución sencilla.",
+    "ar": "وجدنا حلاً بسيطاً."
+  },
+  "dinero": {
+    "es": "Ahorro dinero para viajar.",
+    "ar": "أوفّر المال للسفر."
+  },
+  "precio": {
+    "es": "El precio es muy alto esta semana.",
+    "ar": "السعر مرتفع جداً هذا الأسبوع."
+  },
+  "tienda": {
+    "es": "La tienda cierra a las ocho.",
+    "ar": "المحل يغلق في الثامنة."
+  },
+  "supermercado": {
+    "es": "Compro fruta en el supermercado.",
+    "ar": "أشتري الفاكهة من السوبرماركت."
+  },
+  "mercado": {
+    "es": "El mercado está lleno de gente.",
+    "ar": "السوق مزدحم بالناس."
+  },
+  "restaurante": {
+    "es": "Reservamos mesa en un restaurante.",
+    "ar": "حجزنا طاولة في أحد المطاعم."
+  },
+  "pan": {
+    "es": "Compro pan fresco cada mañana.",
+    "ar": "أشتري خبزاً طازجاً كل صباح."
+  },
+  "leche": {
+    "es": "Los niños beben leche con cacao.",
+    "ar": "الأطفال يشربون الحليب بالكاكاو."
+  },
+  "carne": {
+    "es": "No como carne desde marzo.",
+    "ar": "لا آكل اللحم منذ مارس."
+  },
+  "pescado": {
+    "es": "El pescado de aquí es muy fresco.",
+    "ar": "السمك من هنا طازج جداً."
+  },
+  "verdura": {
+    "es": "Las verduras son muy buenas para la salud.",
+    "ar": "الخضروات جيدة جداً للصحة."
+  },
+  "fruta": {
+    "es": "Como fruta después de comer.",
+    "ar": "آكل الفاكهة بعد الطعام."
+  },
+  "manzana": {
+    "es": "Una manzana al día es saludable.",
+    "ar": "تفاحة واحدة يومياً شيء صحي."
+  },
+  "huevo": {
+    "es": "Desayuno huevos con tomate.",
+    "ar": "آكل بيضاً مع الطماطم على الإفطار."
+  },
+  "arroz": {
+    "es": "El arroz con verduras es típico aquí.",
+    "ar": "الأرز بالخضرات تقليدي هنا."
+  },
+  "té": {
+    "es": "Bebo té caliente por la noche.",
+    "ar": "أشرب شاياً ساخناً في الليل."
+  },
+  "desayuno": {
+    "es": "El desayuno es la comida más importante.",
+    "ar": "الإفطار هو أهم وجبة."
+  },
+  "comida": {
+    "es": "La comida de este bar es deliciosa.",
+    "ar": "طعام هذا المقهى لذيذ."
+  },
+  "cena": {
+    "es": "La cena está lista en diez minutos.",
+    "ar": "العشاء جاهز خلال عشر دقائق."
+  },
+  "familia": {
+    "es": "Toda la familia cena junta los domingos.",
+    "ar": "تتناول العائلة كلها العشاء معاً أيام الأحد."
+  },
+  "esposa": {
+    "es": "Mi esposa es médica.",
+    "ar": "زوجتي طبيبة."
+  },
+  "esposo": {
+    "es": "Mi esposo prepara la cena.",
+    "ar": "زوجي يحضّر العشاء."
+  },
+  "princesa": {
+    "es": "La princesa vive en un castillo grande.",
+    "ar": "الأميرة تعيش في قصر كبير."
+  },
+  "príncipe": {
+    "es": "El príncipe ama leer cuentos.",
+    "ar": "الأمير يحب قراءة القصص."
+  },
+  "amigo": {
+    "es": "Mi amigo vive en Sevilla.",
+    "ar": "صديقي يسكن في إشبيلية."
+  },
+  "amiga": {
+    "es": "Mi amiga cumple años hoy.",
+    "ar": "صديقتي تحتفل بعيد ميلادها اليوم."
+  },
+  "vecino": {
+    "es": "Mi vecino tiene un perro pequeño.",
+    "ar": "جاري لديه كلب صغير."
+  },
+  "gato": {
+    "es": "El gato duerme en el sofá.",
+    "ar": "القطة تنام على الأريكة."
+  },
+  "perro": {
+    "es": "Mi perro corre en el jardín.",
+    "ar": "كلبي يركض في الحديقة."
+  },
+  "animal": {
+    "es": "Los animales necesitan agua limpia.",
+    "ar": "الحيوانات تحتاج ماءً نظيفاً."
+  },
+  "pájaro": {
+    "es": "El pájaro canta en la ventana.",
+    "ar": "العصفور يغني على النافذة."
+  },
+  "caballo": {
+    "es": "El caballo corre por el campo.",
+    "ar": "الحصان يركض في الحقل."
+  },
+  "pez": {
+    "es": "El pez nada en la pecera.",
+    "ar": "السمك يسبح في الحوض."
+  },
+  "árbol": {
+    "es": "El árbol da sombra en verano.",
+    "ar": "الشجرة تظلّ صيفاً."
+  },
+  "flor": {
+    "es": "Las flores del jardín son rojas.",
+    "ar": "زهور الحديقة حمراء."
+  },
+  "montaña": {
+    "es": "Subimos la montaña en verano.",
+    "ar": "نصعد الجبل في الصيف."
+  },
+  "mar": {
+    "es": "El mar está tranquilo hoy.",
+    "ar": "البحر هادئ اليوم."
+  },
+  "playa": {
+    "es": "Vamos a la playa en verano.",
+    "ar": "نذهب إلى الشاطئ في الصيف."
+  },
+  "río": {
+    "es": "El río pasa por el pueblo.",
+    "ar": "النهر يمر بالقرية."
+  },
+  "bosque": {
+    "es": "Caminamos por el bosque juntos.",
+    "ar": "نمشي معاً في الغابة."
+  },
+  "campo": {
+    "es": "El campo está lleno de flores.",
+    "ar": "الحقل مليء بالأزهار."
+  },
+  "cielo": {
+    "es": "El cielo está azul y sin nubes.",
+    "ar": "السماء زرقاء وبلا غيوم."
+  },
+  "sol": {
+    "es": "El sol brilla hoy en el jardín.",
+    "ar": "الشمس تلمع اليوم في الحديقة."
+  },
+  "lluvia": {
+    "es": "La lluvia llega por la tarde.",
+    "ar": "المطر يأتي بعد الظهر."
+  },
+  "viento": {
+    "es": "El viento sopla muy fuerte.",
+    "ar": "الرياح تهب بقوة كبيرة."
+  },
+  "nieve": {
+    "es": "La nieve cubre las montañas.",
+    "ar": "الثلج يغطي الجبال."
+  },
+  "invierno": {
+    "es": "En invierno hace mucho frío.",
+    "ar": "في الشتاء الجو بارد جداً."
+  },
+  "verano": {
+    "es": "En verano viajamos a la playa.",
+    "ar": "في الصيف نسافر إلى الشاطئ."
+  },
+  "otoño": {
+    "es": "El otoño es la estación más bonita.",
+    "ar": "الخريف أجمل الفصول."
+  },
+  "primavera": {
+    "es": "En primavera florecen los árboles.",
+    "ar": "في الربيع تتفتح الأشجار."
+  },
+  "calor": {
+    "es": "En agosto hace un calor terrible.",
+    "ar": "في أغسطس يكون الحر شديداً."
+  },
+  "frío": {
+    "es": "Hace mucho frío esta madrugada.",
+    "ar": "الجو بارد جداً في هذا الفجر."
+  },
+  "tiempo": {
+    "es": "¿Qué tiempo hace hoy?",
+    "ar": "كيف هو الطقس اليوم؟"
+  },
+  "coche": {
+    "es": "El coche está en el garaje.",
+    "ar": "السيارة في المرآب."
+  },
+  "autobús": {
+    "es": "El autobús llega cada diez minutos.",
+    "ar": "الحافلة تصل كل عشر دقائق."
+  },
+  "tren": {
+    "es": "El tren sale a las siete.",
+    "ar": "القطار يغادر في السابعة."
+  },
+  "avión": {
+    "es": "El avión sale del aeropuerto a las seis.",
+    "ar": "الطائرة تغادر المطار في السادسة."
+  },
+  "bicicleta": {
+    "es": "Voy al trabajo en bicicleta.",
+    "ar": "أذهب إلى العمل بالدراجة."
+  },
+  "taxi": {
+    "es": "Tomamos un taxi al aeropuerto.",
+    "ar": "نستأجر سيارة أجرة إلى المطار."
+  },
+  "viaje": {
+    "es": "El viaje dura tres horas.",
+    "ar": "الرحلة تستغرق ثلاث ساعات."
+  },
+  "maleta": {
+    "es": "Mi maleta es muy grande.",
+    "ar": "حقيبتي كبيرة جداً."
+  },
+  "pasaporte": {
+    "es": "Necesito mi pasaporte para viajar.",
+    "ar": "أحتاج جواز سفري للسفر."
+  },
+  "vuelo": {
+    "es": "El vuelo se retrasó una hora.",
+    "ar": "تأخرت الرحلة ساعة واحدة."
+  },
+  "estación": {
+    "es": "La estación está cerca del hotel.",
+    "ar": "المحطة قريبة من الفندق."
+  },
+  "aeropuerto": {
+    "es": "Llegamos al aeropuerto muy temprano.",
+    "ar": "وصلنا إلى المطار باكراً جداً."
+  },
+  "hotel": {
+    "es": "El hotel tiene piscina y desayuno.",
+    "ar": "الفندق فيه مسبح وإفطار."
+  },
+  "habitación": {
+    "es": "La habitación está limpia y amplia.",
+    "ar": "الغرفة نظيفة وواسعة."
+  },
+  "calle": {
+    "es": "Vivo en una calle tranquila.",
+    "ar": "أسكن في شارع هادئ."
+  },
+  "plaza": {
+    "es": "Nos vemos en la plaza a las ocho.",
+    "ar": "نلتقي في الساحة في الثامنة."
+  },
+  "puente": {
+    "es": "El puente se cierra por la noche.",
+    "ar": "يُغلق الجسر ليلاً."
+  },
+  "iglesia": {
+    "es": "La iglesia es muy antigua.",
+    "ar": "الكنيسة قديمة جداً."
+  },
+  "museo": {
+    "es": "El museo cierra los lunes.",
+    "ar": "المتحف يغلق أيام الاثنين."
+  },
+  "cine": {
+    "es": "Vamos al cine esta noche.",
+    "ar": "نذهب إلى السينما الليلة."
+  },
+  "teatro": {
+    "es": "La obra de teatro empieza pronto.",
+    "ar": "مسرحية المسرح تبدأ قريباً."
+  },
+  "fiesta": {
+    "es": "La fiesta continúa hasta la madrugada.",
+    "ar": "تستمر الحفلة حتى الفجر."
+  },
+  "vacaciones": {
+    "es": "Las vacaciones son en agosto.",
+    "ar": "العطلة في شهر أغسطس."
+  },
+  "navidad": {
+    "es": "En Navidad decoramos el árbol.",
+    "ar": "في عيد الميلاد نزيّن الشجرة."
+  },
+  "regalo": {
+    "es": "Compré un regalo para mi hermana.",
+    "ar": "اشتريت هدية لأختي."
+  },
+  "empresa": {
+    "es": "Mi empresa está en el centro.",
+    "ar": "شركتي في وسط المدينة."
+  },
+  "jefe": {
+    "es": "Mi jefe es muy amable.",
+    "ar": "رئيسي في العمل لطيف جداً."
+  },
+  "empleado": {
+    "es": "Somos doce empleados en la oficina.",
+    "ar": "نحن اثنا عشر موظفاً في المكتب."
+  },
+  "reunión": {
+    "es": "La reunión es a las tres.",
+    "ar": "الاجتماع في الثالثة."
+  },
+  "correo": {
+    "es": "El correo llega por la mañana.",
+    "ar": "البريد يصل في الصباح."
+  },
+  "carta": {
+    "es": "Recibí una carta de mi amiga.",
+    "ar": "وصلتني رسالة من صديقتي."
+  },
+  "número": {
+    "es": "¿Cuál es tu número de teléfono?",
+    "ar": "ما هو رقم هاتفك؟"
+  },
+  "teléfono": {
+    "es": "Mi teléfono está sin batería.",
+    "ar": "هاتفي بلا بطارية."
+  },
+  "ordenador": {
+    "es": "Trabajo con el ordenador todo el día.",
+    "ar": "أعمل على الحاسوب طوال اليوم."
+  },
+  "internet": {
+    "es": "No tengo internet en casa.",
+    "ar": "لا يوجد إنترنت في البيت."
+  },
+  "pantalla": {
+    "es": "La pantalla está muy grande.",
+    "ar": "الشاشة كبيرة جداً."
+  },
+  "correo electrónico": {
+    "es": "Te envío un correo electrónico.",
+    "ar": "أرسل لك بريداً إلكترونياً."
+  },
+  "color": {
+    "es": "El coche nuevo es de color azul.",
+    "ar": "السيارة الجديدة زرقاء اللون."
+  },
+  "rojo": {
+    "es": "La camisa roja es muy bonita.",
+    "ar": "القميص الأحمر جميل جداً."
+  },
+  "azul": {
+    "es": "El cielo está azul hoy.",
+    "ar": "السماء زرقاء اليوم."
+  },
+  "verde": {
+    "es": "El parque está lleno de árboles verdes.",
+    "ar": "الحديقة مليئة بالأشجار الخضراء."
+  },
+  "blanco": {
+    "es": "Llevo una camisa blanca.",
+    "ar": "أرتدي قميصاً أبيض."
+  },
+  "negro": {
+    "es": "El gato negro es muy tranquilo.",
+    "ar": "القطة السوداء هادئة جداً."
+  },
+  "grande": {
+    "es": "Mi ciudad no es muy grande.",
+    "ar": "مدينتي ليست كبيرة جداً."
+  },
+  "pequeño": {
+    "es": "Este restaurante es muy pequeño.",
+    "ar": "هذا المطعم صغير جداً."
+  },
+  "nuevo": {
+    "es": "Tengo un trabajo nuevo.",
+    "ar": "لدي عمل جديد."
+  },
+  "viejo": {
+    "es": "Mi abuelo tiene un coche viejo.",
+    "ar": "جدي لديه سيارة قديمة."
+  },
+  "bonito": {
+    "es": "El pueblo es muy bonito.",
+    "ar": "القرية جميلة جداً."
+  },
+  "fuerte": {
+    "es": "Hace un viento muy fuerte.",
+    "ar": "الرياح قوية جداً."
+  },
+  "bueno": {
+    "es": "El restaurante está muy bueno.",
+    "ar": "المطعم جيد جداً."
+  },
+  "malo": {
+    "es": "Hoy hace mal tiempo.",
+    "ar": "الطقس سيئ اليوم."
+  },
+  "fácil": {
+    "es": "Este ejercicio es muy fácil.",
+    "ar": "هذا التمرين سهل جداً."
+  },
+  "difícil": {
+    "es": "El examen fue muy difícil.",
+    "ar": "كان الامتحان صعباً جداً."
+  },
+  "rápido": {
+    "es": "El tren es muy rápido.",
+    "ar": "القطار سريع جداً."
+  },
+  "lento": {
+    "es": "El tráfico está muy lento.",
+    "ar": "الزحام شديد البطء."
+  },
+  "alto": {
+    "es": "Vive en un piso alto.",
+    "ar": "يسكن في شقة في الطابق العالي."
+  },
+  "bajo": {
+    "es": "El precio es demasiado bajo.",
+    "ar": "السعر منخفض جداً."
+  },
+  "largo": {
+    "es": "El viaje es muy largo.",
+    "ar": "الرحلة طويلة جداً."
+  },
+  "corto": {
+    "es": "Se lo corta el pelo corto.",
+    "ar": "يقص شعره قصيراً."
+  },
+  "mucho": {
+    "es": "Hay mucha gente esperando.",
+    "ar": "هناك كثير من الناس ينتظرون."
+  },
+  "poco": {
+    "es": "Hoy tengo poco tiempo.",
+    "ar": "اليوم لدي وقت قليل."
+  },
+  "todo": {
+    "es": "Lo necesito todo para mañana.",
+    "ar": "أحتاج كل شيء للغد."
+  },
+  "algo": {
+    "es": "Quiero algo de comer.",
+    "ar": "أريد شيئاً للأكل."
+  },
+  "nada": {
+    "es": "No he comido nada todavía.",
+    "ar": "لم آكل شيئاً بعد."
+  },
+  "siempre": {
+    "es": "Siempre llego temprano.",
+    "ar": "أصل دائماً مبكراً."
+  },
+  "nunca": {
+    "es": "Nunca he visto esa película.",
+    "ar": "لم أشاهد ذلك الفيلم أبداً."
+  },
+  "ahora": {
+    "es": "Ahora mismo estoy en el trabajo.",
+    "ar": "أنا الآن في العمل."
+  },
+  "después": {
+    "es": "Después de comer salimos a caminar.",
+    "ar": "بعد الأكل نخرج نمشي."
+  },
+  "antes": {
+    "es": "Antes de venirme llamé a mi madre.",
+    "ar": "قبل أن جئت اتصلت بأمي."
+  },
+  "entre": {
+    "es": "El banco está entre el parque y la escuela.",
+    "ar": "المصرف بين الحديقة والمدرسة."
+  },
+  "contra": {
+    "es": "El paraguas sirve contra la lluvia.",
+    "ar": "المظلة نافعة ضد المطر."
+  },
+  "cerca": {
+    "es": "El mercado está cerca de mi casa.",
+    "ar": "السوق قريب من بيتي."
+  },
+  "lejos": {
+    "es": "La playa está muy lejos.",
+    "ar": "الشاطئ بعيد جداً."
+  },
+  "dentro": {
+    "es": "Estamos dentro del museo.",
+    "ar": "نحن داخل المتحف."
+  },
+  "fuera": {
+    "es": "Está fuera de la ciudad.",
+    "ar": "إنه خارج المدينة."
+  },
+  "arriba": {
+    "es": "El ruido viene de arriba.",
+    "ar": "الضجيج يأتي من الأعلى."
+  },
+  "abajo": {
+    "es": "Vive en el piso de abajo.",
+    "ar": "يسكن في الطابق الأسفل."
+  },
+  "derecha": {
+    "es": "Gire a la derecha en el semáforo.",
+    "ar": "انعطف يميناً عند إشارة المرور."
+  },
+  "izquierda": {
+    "es": "El hospital está a la izquierda.",
+    "ar": "المستشفى على اليسار."
+  },
+  "norte": {
+    "es": "Bajamos hacia el norte mañana.",
+    "ar": "غداً ننزل نحو الشمال."
+  },
+  "sur": {
+    "es": "En invierno vamos al sur.",
+    "ar": "في الشتاء نذهب إلى الجنوب."
+  },
+  "este": {
+    "es": "Este año cumplo treinta años.",
+    "ar": "هذا العام أتم الثلاثين."
+  },
+  "oeste": {
+    "es": "El sol se pone al oeste.",
+    "ar": "تغرب الشمس في الغرب."
+  },
+  "español": {
+    "es": "El español se habla en todo el mundo.",
+    "ar": "تُتحدث الإسبانية في جميع أنحاء العالم."
+  },
+  "inglés": {
+    "es": "Intento aprender inglés este año.",
+    "ar": "أحاول تعلم الإنجليزية هذا العام."
+  },
+  "árabe": {
+    "es": "Hablo español y un poco de árabe.",
+    "ar": "أتحدث الإسبانية وبعض العربية."
+  },
+  "francés": {
+    "es": "El francés es difícil pero bonito.",
+    "ar": "الفرنسية صعبة لكنها جميلة."
+  },
+  "lengua": {
+    "es": "El español es una lengua bonita.",
+    "ar": "الإسبانية لغة جميلة."
+  },
+  "palabra": {
+    "es": "Anoto cada palabra nueva en mi cuaderno.",
+    "ar": "أسجّل كل كلمة جديدة في دفتري."
+  },
+  "significado": {
+    "es": "El significado está en el diccionario.",
+    "ar": "المعنى موجود في القاموس."
+  },
+  "conversación": {
+    "es": "Tuvimos una conversación muy interesante.",
+    "ar": "أجرينا محادثة ممتعة جداً."
+  },
+  "pregunta": {
+    "es": "Tengo una pregunta sobre el verbo.",
+    "ar": "لدي سؤال عن الفعل."
+  },
+  "respuesta": {
+    "es": "La respuesta está al final.",
+    "ar": "الإجابة في النهاية."
+  },
+  "duda": {
+    "es": "Tengo una duda sobre el viaje.",
+    "ar": "لدي شك حول الرحلة."
+  },
+  "ayuda": {
+    "es": "Tu ayuda me sirvió de mucho.",
+    "ar": "مساعدتك أفادتني كثيراً."
+  },
+  "idea": {
+    "es": "Tengo una idea mejor.",
+    "ar": "لدي فكرة أفضل."
+  },
+  "solo": {
+    "es": "Como solo una vez por semana.",
+    "ar": "آكل مرة واحدة في الأسبوع فقط."
+  },
+  "así": {
+    "es": "Así se hace, muy bien.",
+    "ar": "هكذا يُفعل، جيد جداً."
+  },
+  "de acuerdo": {
+    "es": "Estoy de acuerdo contigo.",
+    "ar": "أنا متفق معك."
+  },
+  "dar": {
+    "es": "Le voy a dar un regalo a mi madre.",
+    "ar": "سأعطي هدية لأمي."
+  },
+  "llevar": {
+    "es": "Llevo siempre un paraguas en el bolso.",
+    "ar": "أحمل دائماً مظلة في حقيبتي."
+  },
+  "dejar": {
+    "es": "Dejo las llaves sobre la mesa.",
+    "ar": "أترك المفاتيح على الطاولة."
+  },
+  "encontrar": {
+    "es": "No encuentro mis gafas por ningún lado.",
+    "ar": "لا أجد نظارتي في أي مكان."
+  },
+  "llamar": {
+    "es": "Voy a llamar a mi hermana por teléfono.",
+    "ar": "سأتصل بأختي عبر الهاتف."
+  },
+  "venir": {
+    "es": "Mis primos vienen a cenar el sábado.",
+    "ar": "يأتي أبناء عمومتي لتناول العشاء السبت."
+  },
+  "pensar": {
+    "es": "Pienso viajar a España el próximo verano.",
+    "ar": "أفكر في السفر إلى إسبانيا الصيف القادم."
+  },
+  "tomar": {
+    "es": "Por la mañana tomo un café con leche.",
+    "ar": "في الصباح أشرب قهوة بالحليب."
+  },
+  "conocer": {
+    "es": "Quiero conocer la ciudad de Granada.",
+    "ar": "أريد أن أتعرف على مدينة غرناطة."
+  },
+  "sentir": {
+    "es": "Siento mucho frío en este cuarto.",
+    "ar": "أشعر ببرد شديد في هذه الغرفة."
+  },
+  "existir": {
+    "es": "En mi pueblo no existe una estación de tren.",
+    "ar": "في قريتي لا توجد محطة قطار."
+  },
+  "perder": {
+    "es": "Ayer perdí el autobús por un minuto.",
+    "ar": "بالأمس فوّتت الحافلة بدقيقة واحدة."
+  },
+  "entender": {
+    "es": "No entiendo esta palabra en español.",
+    "ar": "لا أفهم هذه الكلمة بالإسبانية."
+  },
+  "pedir": {
+    "es": "Vamos a pedir la cuenta, por favor.",
+    "ar": "سوف نطلب الحساب من فضلك."
+  },
+  "recibir": {
+    "es": "Recibí una carta de mi amiga ayer.",
+    "ar": "تلقيت رسالة من صديقتي بالأمس."
+  },
+  "correr": {
+    "es": "Corro por el parque todas las mañanas.",
+    "ar": "أركض في الحديقة كل صباح."
+  },
+  "jugar": {
+    "es": "Los niños juegan al fútbol en el patio.",
+    "ar": "يلعب الأطفال كرة القدم في الفناء."
+  },
+  "ganar": {
+    "es": "Mi equipo ganó el partido del domingo.",
+    "ar": "فاز فريقي في مباراة الأحد."
+  },
+  "mirar": {
+    "es": "Mira ese pájaro sobre el tejado.",
+    "ar": "انظر إلى ذلك الطائر فوق السطح."
+  },
+  "vender": {
+    "es": "Venden fruta fresca en el mercado.",
+    "ar": "يبيعون فاكهة طازجة في السوق."
+  },
+  "viajar": {
+    "es": "Me gusta viajar en tren por el norte.",
+    "ar": "أحب السفر بالقطار في الشمال."
+  },
+  "cantar": {
+    "es": "Mi abuela canta una canción antigua.",
+    "ar": "جدتي تغني أغنية قديمة."
+  },
+  "bailar": {
+    "es": "Bailamos en la fiesta hasta muy tarde.",
+    "ar": "نرقص في الحفلة حتى وقت متأخر."
+  },
+  "nadar": {
+    "es": "En verano nadamos en el mar cada día.",
+    "ar": "في الصيف نسبح في البحر كل يوم."
+  },
+  "casa": {
+    "es": "Mi casa tiene un jardín pequeño detrás.",
+    "ar": "بيتي فيه حديقة صغيرة في الخلف."
+  },
+  "trabajo": {
+    "es": "Mi trabajo está cerca de la estación.",
+    "ar": "عملي قريب من المحطة."
+  },
+  "vida": {
+    "es": "La vida en el campo es más tranquila.",
+    "ar": "الحياة في الريف أكثر هدوءاً."
+  },
+  "mundo": {
+    "es": "Quiero conocer el mundo algún día.",
+    "ar": "أريد أن أكتشف العالم يوماً ما."
+  },
+  "agua": {
+    "es": "Bebo mucha agua después de correr.",
+    "ar": "أشرب الكثير من الماء بعد الجري."
+  },
+  "ciudad": {
+    "es": "Esta ciudad tiene un museo muy famoso.",
+    "ar": "هذه المدينة فيها متحف شهير جداً."
+  },
+  "ojos": {
+    "es": "Mi hermana tiene los ojos azules.",
+    "ar": "أختي لديها عينان زرقاوان."
+  },
+  "pelo": {
+    "es": "El niño tiene el pelo muy corto.",
+    "ar": "الولد شعره قصير جداً."
+  },
+  "cabeza": {
+    "es": "Me duele la cabeza desde esta mañana.",
+    "ar": "يؤلمني رأسي منذ هذا الصباح."
+  },
+  "mano": {
+    "es": "Levantó la mano para pedir la palabra.",
+    "ar": "رفع يده ليطلب الكلمة."
+  },
+  "escuela": {
+    "es": "Los niños van a la escuela a las ocho.",
+    "ar": "يذهب الأطفال إلى المدرسة في الثامنة."
+  },
+  "cafe": {
+    "es": "El café de esta esquina es muy bueno.",
+    "ar": "قهوة هذا الركن لذيذة جداً."
+  },
+  "vino": {
+    "es": "Bebemos un poco de vino con la cena.",
+    "ar": "نشرب قليلاً من النبيذ مع العشاء."
+  },
+  "frutas": {
+    "es": "Compro frutas frescas los sábados.",
+    "ar": "أشتري فواكه طازجة أيام السبت."
+  },
+  "biblioteca": {
+    "es": "Estudio en la biblioteca por las tardes.",
+    "ar": "أدرس في المكتبة بعد الظهر."
+  },
+  "nombre": {
+    "es": "Mi nombre es difícil de pronunciar.",
+    "ar": "اسمي صعب النطق."
+  },
+  "pais": {
+    "es": "Mi país tiene playas muy bonitas.",
+    "ar": "بلدي فيه شواطئ جميلة جداً."
+  },
+  "temprano": {
+    "es": "Me levanto temprano los días de trabajo.",
+    "ar": "أستيقظ باكراً في أيام العمل."
+  },
+  "ayer": {
+    "es": "Ayer llovió durante toda la tarde.",
+    "ar": "بالأمس أمطرت طوال فترة بعد الظهر."
+  },
+  "hoy": {
+    "es": "Hoy hace un día muy soleado.",
+    "ar": "اليوم يوم مشمس جداً."
+  },
+  "cansado": {
+    "es": "Estoy cansado después de todo el día.",
+    "ar": "أنا متعب بعد يوم كامل."
+  },
+  "contento": {
+    "es": "Estoy muy contento con mi nota final.",
+    "ar": "أنا سعيد جداً بدرجتي النهائية."
+  },
+  "amigos": {
+    "es": "Mis amigos vienen a cenar el viernes.",
+    "ar": "يأتي أصدقائي لتناول العشاء يوم الجمعة."
+  },
+  "anoche": {
+    "es": "Anoche vi una película muy buena.",
+    "ar": "بالأمس ليلاً شاهدت فيلماً جيداً جداً."
+  },
+  "producir": {
+    "es": "Esta fábrica produce coches eléctricos.",
+    "ar": "هذا المصنع ينتج سيارات كهربائية."
+  },
+  "ocurrir": {
+    "es": "¿Qué ocurrió aquí ayer por la tarde?",
+    "ar": "ماذا حدث هنا أمس بعد الظهر؟"
+  },
+  "haber": {
+    "es": "Debe haber un error en esta cuenta.",
+    "ar": "لابد أن هناك خطأ في هذه الفاتورة."
+  }
+}

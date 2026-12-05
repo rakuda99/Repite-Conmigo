@@ -105,29 +105,13 @@ export const WordsPage = () => {
   ];
 
   const headerActionButton = (
-    <div style={{ display: 'flex', gap: '10px', width: '100%', marginBottom: '12px' }} dir="rtl">
+    <div style={{ display: 'flex', gap: '10px', width: '100%' }} dir="rtl">
       <button
+        className="rc-btn rc-btn--primary rc-btn--block"
         onClick={() => setShowAddModal(true)}
-        style={{
-          width: '100%',
-          padding: '14px 20px',
-          backgroundColor: '#10b981',
-          color: 'white',
-          border: 'none',
-          borderRadius: '16px',
-          cursor: 'pointer',
-          fontWeight: 'bold',
-          fontSize: '1.05rem',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '10px',
-          boxShadow: '0 4px 0 #059669',
-          transition: 'all 0.15s ease'
-        }}
       >
-        <Plus size={22} />
-        <span>+ إضافة كلمة جديدة إلى مجموعة الكلمات ({customWords.length})</span>
+        <Plus size={18} />
+        إضافة كلمة جديدة ({customWords.length})
       </button>
     </div>
   );
@@ -135,7 +119,6 @@ export const WordsPage = () => {
   return (
     <>
       <DeckListPage 
-        key={`words_${customWords.length}`} 
         pageTitle="مجموعات الكلمات" 
         decks={allWordsDecks} 
         filterPredicate={wordsPredicate}

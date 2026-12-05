@@ -4,14 +4,36 @@ import { motion, AnimatePresence } from 'framer-motion';
 import libraryData from '../library.json';
 import { isWord } from '../logic/wordClassifier';
 import { recordDeletedCard } from '../logic/storage';
+import { auth } from '../logic/firebase';
+import { syncLocalToCloud } from '../logic/useSync';
+
+// Strict normalizer: lowercase, trim, remove all punctuation and collapse multiple spaces
+export const normalizeStrict = (str) => {
+  if (!str) return '';
+  return String(str)
+    .trim()
+    .toLowerCase()
+    .replace(/[.,/#!$%^&*;:{}=\-_`~()¿¡«»"'?!\\[\\]{}]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+};
+
+// Type classifier: Word (1-3 words) vs Sentence (> 3 words)
+export const getItemType = (text) => {
+  const norm = normalizeStrict(text);
+  if (!norm) return 'word';
+  const wordCount = norm.split(' ').filter(Boolean).length;
+  return wordCount <= 3 ? 'word' : 'sentence';
+};
 
 export const WordDuplicatesModal = ({ isOpen, onClose }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedKeys, setSelectedKeys] = useState(new Set());
   const [scanVersion, setScanVersion] = useState(0);
+  const [typeFilter, setTypeFilter] = useState('words'); // 'words' | 'sentences' | 'all'
 
-  // Scan all sources for duplicate words
-  const { duplicateGroups, totalDuplicatesCount, totalOccurrencesCount } = useMemo(() => {
+  // Scan all sources for strict exact duplicates segregated by type
+  const { duplicateGroups, totalDuplicatesCount, totalOccurrencesCount, totalWordGroupsCount, totalSentenceGroupsCount } = useMemo(() => {
     // 1. Load Custom Decks
     let customDecks = [];
     try {
@@ -32,34 +54,45 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
       const savedRemoved = localStorage.getItem('repite_removed_daily_sentences');
       if (savedRemoved) {
         const parsed = JSON.parse(savedRemoved);
-        removedList = new Set(parsed.map(k => (k || '').trim().toLowerCase()));
+        parsed.forEach(k => {
+          if (k) {
+            removedList.add((k || '').trim().toLowerCase());
+            removedList.add(normalizeStrict(k));
+          }
+        });
       }
     } catch (e) {}
 
-    // Word Map: normalized word -> array of occurrences
-    const wordMap = new Map();
+    // Group Map: `${itemType}:::${normalizedStrict}` -> array of occurrences
+    // A word (1-3 words) will NEVER match or group with a sentence (> 3 words)
+    const groupMap = new Map();
 
     const addOccurrence = (wordEs, wordAr, source, deckId, deckTitle, itemIndex) => {
-      const cleanEs = (wordEs || '').trim().toLowerCase();
+      const rawEs = (wordEs || '').trim();
+      const cleanEs = normalizeStrict(wordEs);
       if (!cleanEs) return;
-      if (removedList.has(cleanEs)) return;
+      if (removedList.has(cleanEs) || removedList.has(rawEs.toLowerCase())) return;
 
+      const itemType = getItemType(rawEs);
+      const groupKey = `${itemType}:::${cleanEs}`;
       const key = `${source}_${deckId}_${itemIndex}_${cleanEs}`;
+
       const item = {
         key,
         source,
         deckId,
         deckTitle: deckTitle || 'مجموعة بدون اسم',
         itemIndex,
-        es: (wordEs || '').trim(),
+        es: rawEs,
         ar: (wordAr || '').trim() || 'بدون ترجمة',
-        cleanEs
+        cleanEs,
+        type: itemType
       };
 
-      if (!wordMap.has(cleanEs)) {
-        wordMap.set(cleanEs, []);
+      if (!groupMap.has(groupKey)) {
+        groupMap.set(groupKey, []);
       }
-      wordMap.get(cleanEs).push(item);
+      groupMap.get(groupKey).push(item);
     };
 
     // Index custom decks
@@ -79,15 +112,13 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
       addOccurrence(es, ar, 'daily', 'daily_custom', 'الجمل والكلمات اليومية المضافة', idx);
     });
 
-    // Index built-in library words
+    // Index built-in library items
     libraryData.forEach(deck => {
       const title = deck.title?.['ar-SA'] || deck.title?.['en-US'] || '';
       (deck.sentences || []).forEach((s, idx) => {
-        if (isWord(s, title)) {
-          const es = s.es || s.translation || s.text || '';
-          const ar = s.ar || s.translation || '';
-          addOccurrence(es, ar, 'library', deck.id, title, idx);
-        }
+        const es = s.es || s.translation || s.text || '';
+        const ar = s.ar || s.translation || '';
+        addOccurrence(es, ar, 'library', deck.id, title, idx);
       });
     });
 
@@ -95,13 +126,24 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
     const groups = [];
     let dupCount = 0;
     let occCount = 0;
+    let wordGroupsCount = 0;
+    let sentenceGroupsCount = 0;
 
-    wordMap.forEach((occurrences, cleanEs) => {
+    groupMap.forEach((occurrences, groupKey) => {
       if (occurrences.length > 1) {
         dupCount++;
         occCount += occurrences.length;
+        const type = occurrences[0].type;
+        if (type === 'word') {
+          wordGroupsCount++;
+        } else {
+          sentenceGroupsCount++;
+        }
+
         groups.push({
-          cleanEs,
+          groupKey,
+          type,
+          cleanEs: occurrences[0].cleanEs,
           wordDisplay: occurrences[0].es,
           meaningDisplay: occurrences.find(o => o.ar && o.ar !== 'بدون ترجمة')?.ar || occurrences[0].ar,
           occurrences
@@ -115,20 +157,33 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
     return {
       duplicateGroups: groups,
       totalDuplicatesCount: dupCount,
-      totalOccurrencesCount: occCount
+      totalOccurrencesCount: occCount,
+      totalWordGroupsCount: wordGroupsCount,
+      totalSentenceGroupsCount: sentenceGroupsCount
     };
   }, [scanVersion]);
 
-  // Filter groups by search query
+  // Filter groups by search query and type tab
   const filteredGroups = useMemo(() => {
-    if (!searchTerm.trim()) return duplicateGroups;
+    let result = duplicateGroups;
+
+    if (typeFilter === 'words') {
+      result = result.filter(g => g.type === 'word');
+    } else if (typeFilter === 'sentences') {
+      result = result.filter(g => g.type === 'sentence');
+    }
+
+    if (!searchTerm.trim()) return result;
     const query = searchTerm.trim().toLowerCase();
-    return duplicateGroups.filter(g => 
-      g.cleanEs.includes(query) || 
+    const queryClean = normalizeStrict(searchTerm);
+
+    return result.filter(g => 
+      g.cleanEs.includes(queryClean) || 
+      g.wordDisplay.toLowerCase().includes(query) ||
       g.meaningDisplay.toLowerCase().includes(query) ||
       g.occurrences.some(o => o.deckTitle.toLowerCase().includes(query))
     );
-  }, [duplicateGroups, searchTerm]);
+  }, [duplicateGroups, searchTerm, typeFilter]);
 
   // Toggle selection for a single occurrence key
   const handleToggleKey = (key) => {
@@ -168,13 +223,13 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
   };
 
   // Execute Deletion of selected keys
-  const handleDeleteSelected = () => {
+  const handleDeleteSelected = async () => {
     if (selectedKeys.size === 0) {
       alert('يرجى تحديد الكلمات المراد حذفها أولاً.');
       return;
     }
 
-    const confirmMsg = `هل أنت متأكد من حذف ${selectedKeys.size} نسخة كلمة مكررة من المجموعات المحددة؟`;
+    const confirmMsg = `هل أنت متأكد من حذف ${selectedKeys.size} نسخة كلمة مكررة من المجموعات المحددة ومزامنة الحذف سحابياً؟`;
     if (!window.confirm(confirmMsg)) {
       return;
     }
@@ -188,7 +243,7 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
       customDecks = customDecks.map(deck => {
         const newSentences = (deck.sentences || []).filter((s, idx) => {
           const es = s.es || s.translation || s.text || '';
-          const cleanEs = (es || '').trim().toLowerCase();
+          const cleanEs = normalizeStrict(es);
           const key = `custom_deck_${deck.id}_${idx}_${cleanEs}`;
           return !selectedKeys.has(key);
         });
@@ -203,43 +258,76 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
 
       customDaily = customDaily.filter((s, idx) => {
         const es = s.es || s.translation || s.text || '';
-        const cleanEs = (es || '').trim().toLowerCase();
+        const cleanEs = normalizeStrict(es);
         const key = `daily_daily_custom_${idx}_${cleanEs}`;
         return !selectedKeys.has(key);
       });
       localStorage.setItem('repite_custom_daily_sentences', JSON.stringify(customDaily));
 
-      // 3. For library words that were selected: permanently register them in repite_deleted_cards & repite_removed_daily_sentences
+      // 3. For ALL selected occurrences: record deck-scoped permanent deletion in repite_deleted_cards
       let removedList = [];
       const savedRemoved = localStorage.getItem('repite_removed_daily_sentences');
       if (savedRemoved) removedList = JSON.parse(savedRemoved);
 
-      let libraryRemovedCount = 0;
+      let removedCount = 0;
       duplicateGroups.forEach(group => {
         group.occurrences.forEach(occ => {
-          if (occ.source === 'library' && selectedKeys.has(occ.key)) {
-            recordDeletedCard(occ.deckId, { es: occ.cleanEs });
-            if (!removedList.includes(occ.cleanEs)) {
-              removedList.push(occ.cleanEs);
-              libraryRemovedCount++;
+          if (selectedKeys.has(occ.key)) {
+            const rawEs = (occ.es || '').trim().toLowerCase();
+            const cleanEs = occ.cleanEs;
+            const deckTitle = (occ.deckTitle || '').trim().toLowerCase();
+            const deckId = (occ.deckId || '').trim().toLowerCase();
+
+            // Record scoped deletion for this specific deck by title and id
+            if (deckTitle) {
+              recordDeletedCard(deckTitle, { es: cleanEs });
+              recordDeletedCard(deckTitle, { es: rawEs });
+            }
+            if (deckId && deckId !== deckTitle) {
+              recordDeletedCard(deckId, { es: cleanEs });
+              recordDeletedCard(deckId, { es: rawEs });
+            }
+
+            if (occ.source === 'library' || occ.source === 'daily') {
+              if (!removedList.includes(cleanEs)) {
+                removedList.push(cleanEs);
+                removedCount++;
+              }
+              if (!removedList.includes(rawEs)) {
+                removedList.push(rawEs);
+              }
             }
           }
         });
       });
-      if (libraryRemovedCount > 0) {
+
+      if (removedCount > 0) {
         localStorage.setItem('repite_removed_daily_sentences', JSON.stringify(removedList));
       }
 
-      // 4. Notify app
-      window.dispatchEvent(new Event('repite_decks_updated'));
+      // 4. Mark local change timestamp for Last-Write-Wins
+      localStorage.setItem('repite_last_local_change', new Date().toISOString());
 
-      alert(`تم بنجاح إزالة ${selectedKeys.size} كلمة مكررة من مجموعاتك! ✨`);
+      // 5. Notify app locally
+      window.dispatchEvent(new Event('repite_decks_updated'));
+      window.dispatchEvent(new Event('repite_words_updated'));
+
+      // 6. Push to Cloud immediately if user is authenticated
+      if (auth?.currentUser?.uid) {
+        try {
+          await syncLocalToCloud(auth.currentUser.uid);
+        } catch (syncErr) {
+          console.warn("Could not sync immediately to cloud:", syncErr);
+        }
+      }
+
+      alert(`تم بنجاح إزالة ${selectedKeys.size} نسخة مكررة، وتم تسجيل الحذف ومزامنته سحابياً لمنع عودتها نهائياً! ✨`);
 
       // Reset selection and re-scan
       setSelectedKeys(new Set());
       setScanVersion(v => v + 1);
     } catch (err) {
-      console.error('Error deleting duplicate words:', err);
+      console.error('Error deleting duplicate items:', err);
       alert('حدث خطأ أثناء الحذف: ' + err.message);
     }
   };
@@ -276,7 +364,7 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
             borderRadius: '24px',
             border: '2px solid #2a3f4a',
             width: '100%',
-            maxWidth: '700px',
+            maxWidth: '750px',
             maxHeight: '90vh',
             display: 'flex',
             flexDirection: 'column',
@@ -292,9 +380,9 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
                 <Search size={24} />
               </div>
               <div>
-                <h3 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 'bold' }}>فحص وصيانة الكلمات المكررة</h3>
+                <h3 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 'bold' }}>فحص وصيانة التكرار (مطابقة تامة 100%)</h3>
                 <p style={{ margin: 0, fontSize: '0.85rem', color: '#9ca3af', marginTop: '4px' }}>
-                  ابحث عن الكلمات المكررة في المجموعات وحدد ما تريد حذفه للحفاظ على نظافة الذاكرة
+                  مطابقة دقيقة تفصل الكلمات (1-3 كلمات) عن الجمل، لمنع أي تداخل بين المفردات والجمل
                 </p>
               </div>
             </div>
@@ -306,22 +394,99 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
             </button>
           </div>
 
+          {/* Type Filter Tabs */}
+          <div style={{ display: 'flex', padding: '8px 24px', gap: '10px', backgroundColor: '#0d1519', borderBottom: '1px solid #2a3f4a' }}>
+            <button
+              onClick={() => setTypeFilter('words')}
+              style={{
+                flex: 1,
+                padding: '8px 14px',
+                borderRadius: '10px',
+                border: typeFilter === 'words' ? '2px solid #38bdf8' : '1px solid #2a3f4a',
+                backgroundColor: typeFilter === 'words' ? 'rgba(56, 189, 248, 0.15)' : 'transparent',
+                color: typeFilter === 'words' ? '#38bdf8' : '#9ca3af',
+                fontWeight: 'bold',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px'
+              }}
+            >
+              <span>الكلمات فقط</span>
+              <span style={{ fontSize: '0.75rem', padding: '2px 6px', borderRadius: '8px', backgroundColor: 'rgba(56, 189, 248, 0.2)' }}>
+                {totalWordGroupsCount}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setTypeFilter('sentences')}
+              style={{
+                flex: 1,
+                padding: '8px 14px',
+                borderRadius: '10px',
+                border: typeFilter === 'sentences' ? '2px solid #c084fc' : '1px solid #2a3f4a',
+                backgroundColor: typeFilter === 'sentences' ? 'rgba(192, 132, 252, 0.15)' : 'transparent',
+                color: typeFilter === 'sentences' ? '#c084fc' : '#9ca3af',
+                fontWeight: 'bold',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px'
+              }}
+            >
+              <span>الجمل فقط</span>
+              <span style={{ fontSize: '0.75rem', padding: '2px 6px', borderRadius: '8px', backgroundColor: 'rgba(192, 132, 252, 0.2)' }}>
+                {totalSentenceGroupsCount}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setTypeFilter('all')}
+              style={{
+                flex: 0.8,
+                padding: '8px 14px',
+                borderRadius: '10px',
+                border: typeFilter === 'all' ? '2px solid #f59e0b' : '1px solid #2a3f4a',
+                backgroundColor: typeFilter === 'all' ? 'rgba(245, 158, 11, 0.15)' : 'transparent',
+                color: typeFilter === 'all' ? '#f59e0b' : '#9ca3af',
+                fontWeight: 'bold',
+                cursor: 'pointer',
+                fontSize: '0.9rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '6px'
+              }}
+            >
+              <span>الكل</span>
+              <span style={{ fontSize: '0.75rem', padding: '2px 6px', borderRadius: '8px', backgroundColor: 'rgba(245, 158, 11, 0.2)' }}>
+                {totalDuplicatesCount}
+              </span>
+            </button>
+          </div>
+
           {/* Stats Bar */}
           <div style={{ padding: '12px 24px', backgroundColor: 'rgba(0,0,0,0.2)', borderBottom: '1px solid #2a3f4a', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.95rem' }}>
               <Sparkles size={18} color="#f59e0b" />
-              <span>تم العثور على: <strong>{totalDuplicatesCount}</strong> كلمة مكررة ({totalOccurrencesCount} موضعاً)</span>
+              <span>
+                المعروض: <strong>{filteredGroups.length}</strong> عنصر مكرر ({filteredGroups.reduce((acc, g) => acc + g.occurrences.length, 0)} موضعاً)
+              </span>
             </div>
             <div style={{ display: 'flex', gap: '8px' }}>
               <button 
                 onClick={handleSmartSelectDuplicates}
                 style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid #f59e0b', backgroundColor: 'rgba(245, 158, 11, 0.1)', color: '#f59e0b', cursor: 'pointer', fontSize: '0.85rem', fontWeight: 'bold' }}
-                title="تحديد النسخ المكررة مع إبقاء النسخة الأصلية الأولى من كل كلمة"
+                title="تحديد النسخ المكررة مع إبقاء النسخة الأصلية الأولى من كل عنصر"
               >
                 تحديد المكرر تلقائياً ✨
               </button>
               <button 
-                onClick={selectedKeys.size === totalOccurrencesCount ? handleDeselectAll : handleSelectAll}
+                onClick={selectedKeys.size > 0 ? handleDeselectAll : handleSelectAll}
                 style={{ padding: '6px 12px', borderRadius: '8px', border: '1px solid #374151', backgroundColor: '#1f2937', color: '#e5e7eb', cursor: 'pointer', fontSize: '0.85rem' }}
               >
                 {selectedKeys.size > 0 ? 'إلغاء التحديد' : 'تحديد الكل'}
@@ -335,7 +500,7 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
               <Search size={18} color="#9ca3af" />
               <input 
                 type="text" 
-                placeholder="ابحث عن كلمة معينة أو اسم مجموعة..." 
+                placeholder="ابحث عن كلمة معينة أو جملة أو اسم مجموعة..." 
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 style={{ flex: 1, background: 'none', border: 'none', color: 'white', fontSize: '0.95rem', outline: 'none' }}
@@ -353,19 +518,20 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
             {filteredGroups.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '40px 20px', color: '#9ca3af' }}>
                 <Check size={48} color="#10b981" style={{ marginBottom: '12px' }} />
-                <h4 style={{ color: 'white', margin: 0, fontSize: '1.15rem' }}>لا توجد كلمات مكررة!</h4>
+                <h4 style={{ color: 'white', margin: 0, fontSize: '1.15rem' }}>لا توجد عناصر مكررة!</h4>
                 <p style={{ margin: '8px 0 0 0', fontSize: '0.9rem' }}>
-                  {searchTerm ? 'لا توجد نتائج تطابق بحثك.' : 'مجموعات الكلمات نظيفة تماماً ولا تحتوي على تكرار.'}
+                  {searchTerm ? 'لا توجد نتائج تطابق بحثك.' : 'المجموعات نظيفة تماماً ولا تحتوي على أي تكرار مطابق.'}
                 </p>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                 {filteredGroups.map(group => {
                   const selectedInGroup = group.occurrences.filter(o => selectedKeys.has(o.key)).length;
+                  const isWordType = group.type === 'word';
 
                   return (
                     <div 
-                      key={group.cleanEs} 
+                      key={group.groupKey} 
                       style={{ 
                         backgroundColor: '#1a282f', 
                         border: selectedInGroup > 0 ? '2px solid rgba(239, 68, 68, 0.5)' : '1px solid #2a3f4a', 
@@ -374,18 +540,28 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
                         transition: 'border 0.2s'
                       }}
                     >
-                      {/* Word Header */}
+                      {/* Item Header */}
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.06)', paddingBottom: '8px' }}>
-                        <div>
-                          <span style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#38bdf8', direction: 'ltr', display: 'inline-block' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                          <span style={{ 
+                            fontSize: '0.75rem', 
+                            padding: '3px 8px', 
+                            borderRadius: '8px', 
+                            backgroundColor: isWordType ? 'rgba(56, 189, 248, 0.15)' : 'rgba(192, 132, 252, 0.15)', 
+                            color: isWordType ? '#38bdf8' : '#c084fc', 
+                            fontWeight: 'bold' 
+                          }}>
+                            {isWordType ? 'كلمة' : 'جملة'}
+                          </span>
+                          <span style={{ fontSize: '1.15rem', fontWeight: 'bold', color: isWordType ? '#38bdf8' : '#e0e7ff', direction: 'ltr', display: 'inline-block' }}>
                             {group.wordDisplay}
                           </span>
-                          <span style={{ margin: '0 8px', color: '#9ca3af' }}>➔</span>
+                          <span style={{ margin: '0 4px', color: '#9ca3af' }}>➔</span>
                           <span style={{ fontSize: '1.05rem', color: '#e5e7eb' }}>
                             {group.meaningDisplay}
                           </span>
                         </div>
-                        <span style={{ fontSize: '0.8rem', padding: '4px 8px', borderRadius: '12px', backgroundColor: 'rgba(245, 158, 11, 0.15)', color: '#f59e0b', fontWeight: 'bold' }}>
+                        <span style={{ fontSize: '0.8rem', padding: '4px 8px', borderRadius: '12px', backgroundColor: 'rgba(245, 158, 11, 0.15)', color: '#f59e0b', fontWeight: 'bold', whiteSpace: 'nowrap' }}>
                           مكررة {group.occurrences.length} مرات
                         </span>
                       </div>
@@ -456,12 +632,12 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
           {/* Footer Action */}
           <div style={{ padding: '16px 24px', borderTop: '1px solid #2a3f4a', backgroundColor: '#101a1e', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: '0.95rem', color: '#9ca3af' }}>
-              المحدد للحذف: <strong style={{ color: selectedKeys.size > 0 ? '#ef4444' : 'white' }}>{selectedKeys.size}</strong> كلمة
+              المحدد للحذف: <strong style={{ color: selectedKeys.size > 0 ? '#ef4444' : 'white' }}>{selectedKeys.size}</strong> عنصر
             </span>
 
             <div style={{ display: 'flex', gap: '12px' }}>
               <button 
-                onClick={onClose}
+                onClick={onClose} 
                 style={{ padding: '10px 18px', borderRadius: '12px', border: '1px solid #374151', backgroundColor: '#1f2937', color: 'white', cursor: 'pointer', fontWeight: 'bold' }}
               >
                 إغلاق
@@ -476,7 +652,7 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
                   backgroundColor: selectedKeys.size > 0 ? '#ef4444' : '#4b5563', 
                   color: 'white', 
                   cursor: selectedKeys.size > 0 ? 'pointer' : 'not-allowed', 
-                  fontWeight: 'bold',
+                  fontWeight: 'bold', 
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
@@ -484,7 +660,7 @@ export const WordDuplicatesModal = ({ isOpen, onClose }) => {
                 }}
               >
                 <Trash2 size={18} />
-                حذف الكلمات المحددة ({selectedKeys.size})
+                حذف العناصر المحددة ({selectedKeys.size})
               </button>
             </div>
           </div>

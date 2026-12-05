@@ -22,14 +22,14 @@ export const uploadDeckToCloud = async (deck) => {
       : (deck.title?.['ar-SA'] || deck.title?.['en-US'] || 'مجموعة جديدة');
 
     const cleanTitle = title.trim();
-    const docId = cleanTitle.replace(/[\/\\]/g, "_");
+    const docId = cleanTitle.replace(/[/\\]/g, "_");
 
     const sentences = deck.sentences || [];
     const cards = sentences.map((s, idx) => {
       const text = s.text || s.es || '';
       const translation = s.translation || s.ar || '';
       return {
-        id: idx,
+        id: s.id !== undefined ? s.id : idx, // preserve ID if exists
         text: text,
         translation: translation,
         targetLang: s.targetLang || 'es',
@@ -76,6 +76,55 @@ export const uploadDeckToCloud = async (deck) => {
     return docId;
   } catch (error) {
     console.error("Error uploading deck: ", error);
+    throw error;
+  }
+};
+
+// Update an existing deck in the cloud by applying changes to matching IDs
+export const updateDeckInCloud = async (deckId, updatedCardsMap) => {
+  try {
+    if (!auth.currentUser) {
+      await signInAnonymously(auth);
+    }
+
+    // Update in lessons
+    let updateCount = 0;
+    const { getDoc } = await import('firebase/firestore');
+    
+    const lessonRef = doc(db, LESSONS_COLLECTION, deckId);
+    const lessonSnap = await getDoc(lessonRef);
+    
+    if (lessonSnap.exists()) {
+      const lessonData = lessonSnap.data();
+      const newContent = (lessonData.content || []).map(card => {
+        if (updatedCardsMap.has(String(card.id))) {
+          const updatedCard = updatedCardsMap.get(String(card.id));
+          updateCount++;
+          return { ...card, text: updatedCard.Source_Text, translation: updatedCard.Translation };
+        }
+        return card;
+      });
+      await setDoc(lessonRef, { content: newContent }, { merge: true });
+    }
+
+    // Update in community_decks
+    const deckRef = doc(db, DECKS_COLLECTION, deckId);
+    const deckSnap = await getDoc(deckRef);
+    if (deckSnap.exists()) {
+      const deckData = deckSnap.data();
+      const newSentences = (deckData.sentences || []).map(card => {
+        if (updatedCardsMap.has(String(card.id))) {
+          const updatedCard = updatedCardsMap.get(String(card.id));
+          return { ...card, text: updatedCard.Source_Text, es: updatedCard.Source_Text, translation: updatedCard.Translation, ar: updatedCard.Translation };
+        }
+        return card;
+      });
+      await setDoc(deckRef, { sentences: newSentences }, { merge: true });
+    }
+
+    return updateCount;
+  } catch (error) {
+    console.error("Error updating deck: ", error);
     throw error;
   }
 };

@@ -1,66 +1,107 @@
-import React from 'react';
-import { HashRouter, Routes, Route, NavLink, Outlet } from 'react-router-dom';
-import { BookOpen, MessageSquare, Layers, BarChart2, Settings, List } from 'lucide-react';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { HashRouter, Routes, Route, NavLink, Outlet, Navigate, useLocation } from 'react-router-dom';
+import { Home, BookOpen, MessageSquare, Layers, Menu as MenuIcon } from 'lucide-react';
 import './index.css';
 
-import { WordsPage } from './pages/WordsPage';
-import { SentencesPage } from './pages/SentencesPage';
-import { StoriesPage } from './pages/StoriesPage';
-import { StatsPage } from './pages/StatsPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { VerbsPage } from './pages/VerbsPage';
+import { ToastProvider } from './ui/Toast';
+import { ConfirmProvider } from './ui/Confirm';
+import { initTheme } from './logic/theme';
+import { repairMissingTranslationsInDecks } from './logic/storage';
 
-// Layout with Bottom Navigation
-const Layout = () => {
+import { HomePage } from './pages/HomePage';
+
+/* The deck tabs pull in the 1.6 MB content library and Firebase — load on demand. */
+const WordsPage = lazy(() => import('./pages/WordsPage').then((m) => ({ default: m.WordsPage })));
+const SentencesPage = lazy(() => import('./pages/SentencesPage').then((m) => ({ default: m.SentencesPage })));
+const StoriesPage = lazy(() => import('./pages/StoriesPage').then((m) => ({ default: m.StoriesPage })));
+const MorePage = lazy(() => import('./pages/MorePage').then((m) => ({ default: m.MorePage })));
+const VerbsPage = lazy(() => import('./pages/VerbsPage').then((m) => ({ default: m.VerbsPage })));
+const ProgressPage = lazy(() => import('./pages/ProgressPage').then((m) => ({ default: m.ProgressPage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
+
+const PageFallback = () => (
+  <div className="rc-screen" style={{ display: 'grid', placeItems: 'center', minHeight: '70dvh' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+      <div className="spinner" />
+      <span className="rc-sub">جاري التحميل…</span>
+    </div>
+  </div>
+);
+
+const TABS = [
+  { to: '/', icon: Home, label: 'الرئيسية', end: true },
+  { to: '/words', icon: BookOpen, label: 'الكلمات' },
+  { to: '/sentences', icon: MessageSquare, label: 'الجمل' },
+  { to: '/stories', icon: Layers, label: 'القصص' },
+  { to: '/more', icon: MenuIcon, label: 'المزيد' },
+];
+
+/* Pages pushed on top of a tab: bottom nav is hidden for a focused reading surface. */
+const PUSHED = new Set(['/verbs', '/progress', '/settings']);
+
+const Shell = () => {
+  const location = useLocation();
+  const showNav = !PUSHED.has(location.pathname);
+
   return (
     <>
-      <main>
-        <Outlet />
+      <main style={{ minHeight: '100dvh' }}>
+        <Suspense fallback={<PageFallback />}>
+          <Outlet />
+        </Suspense>
       </main>
-      <nav className="bottom-nav">
-        <NavLink to="/" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`} end>
-          <BookOpen size={24} />
-          <span>الكلمات</span>
-        </NavLink>
-        <NavLink to="/sentences" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-          <MessageSquare size={24} />
-          <span>الجمل</span>
-        </NavLink>
-        <NavLink to="/stories" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-          <Layers size={24} />
-          <span>القصص</span>
-        </NavLink>
-        <NavLink to="/verbs" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-          <List size={24} />
-          <span>الأفعال</span>
-        </NavLink>
-        <NavLink to="/stats" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-          <BarChart2 size={24} />
-          <span>إحصائيات</span>
-        </NavLink>
-        <NavLink to="/settings" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-          <Settings size={24} />
-          <span>إعدادات</span>
-        </NavLink>
-      </nav>
+      {showNav && (
+        <nav className="rc-nav" aria-label="التنقل الرئيسي">
+          {TABS.map(({ to, icon: Icon, label, end }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end={end}
+              className={({ isActive }) => `rc-nav__item${isActive ? ' is-active' : ''}`}
+            >
+              <Icon />
+              <span>{label}</span>
+            </NavLink>
+          ))}
+        </nav>
+      )}
     </>
   );
 };
 
 function App() {
+  useEffect(() => {
+    const cleanupTheme = initTheme();
+    try {
+      repairMissingTranslationsInDecks();
+    } catch (e) {
+      console.warn('repairMissingTranslationsInDecks failed:', e);
+    }
+    return cleanupTheme;
+  }, []);
+
   return (
-    <HashRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<WordsPage />} />
-          <Route path="sentences" element={<SentencesPage />} />
-          <Route path="stories" element={<StoriesPage />} />
-          <Route path="verbs" element={<VerbsPage />} />
-          <Route path="stats" element={<StatsPage />} />
-          <Route path="settings" element={<SettingsPage />} />
-        </Route>
-      </Routes>
-    </HashRouter>
+    <ToastProvider>
+      <ConfirmProvider>
+        <HashRouter>
+          <Routes>
+            <Route path="/" element={<Shell />}>
+              <Route index element={<HomePage />} />
+              <Route path="words" element={<WordsPage />} />
+              <Route path="sentences" element={<SentencesPage />} />
+              <Route path="stories" element={<StoriesPage />} />
+              <Route path="more" element={<MorePage />} />
+              <Route path="verbs" element={<VerbsPage />} />
+              <Route path="progress" element={<ProgressPage />} />
+              <Route path="settings" element={<SettingsPage />} />
+              {/* legacy deep links */}
+              <Route path="stats" element={<Navigate to="/progress" replace />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Route>
+          </Routes>
+        </HashRouter>
+      </ConfirmProvider>
+    </ToastProvider>
   );
 }
 

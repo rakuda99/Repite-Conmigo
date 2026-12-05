@@ -1,317 +1,454 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, Mic, Eye, EyeOff, ChevronLeft, ChevronRight, Volume2, ArrowLeftRight, Trash2, Check, Edit2, Sparkles, RotateCw, RotateCcw, CornerUpLeft, FolderInput, Square } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeftRight,
+  Volume2,
+  Eye,
+  EyeOff,
+  ChevronLeft,
+  ChevronRight,
+  Trash2,
+  Check,
+  Edit2,
+  Sparkles,
+  RotateCw,
+  RotateCcw,
+  CornerUpLeft,
+  FolderInput,
+  Square,
+  Search,
+  Plus,
+  MoreHorizontal,
+  Undo2,
+  Mic,
+  X,
+} from 'lucide-react';
 import { playTTS, startSTT } from '../logic/speech';
 import { evaluatePronunciation } from '../logic/pronunciationEvaluator';
 import { motion, AnimatePresence } from 'framer-motion';
-import { updateItemInCustomDeck, deleteItemFromCustomDeck, moveItemToMix, hideItemTemporarily, saveWordToDeck, saveWordToCustomWords } from '../logic/storage';
-import { getDynamicExamples } from '../logic/sentenceGenerator';
+import {
+  updateItemInCustomDeck,
+  deleteItemFromCustomDeck,
+  moveItemToMix,
+  hideItemTemporarily,
+  saveWordToCustomWords,
+  unhideAllTemporarilyHidden,
+} from '../logic/storage';
+import { getDynamicExamples, saveCustomExample } from '../logic/sentenceGenerator';
 import { WordTranslationModal } from '../components/WordTranslationModal';
 import { translateSpanishWord, cleanSpanishWord } from '../logic/wordTranslator';
+import { rate, undoRate, addStudySeconds, srsKey, flushSrs } from '../logic/srs';
+import { Sheet } from '../ui/Sheet';
+import { TopBar } from '../ui/TopBar';
+import { RatingBar } from '../ui/RatingBar';
+import { useToast } from '../ui/Toast';
+import { useConfirm } from '../ui/Confirm';
+
+const getSpanishText = (item) => {
+  if (!item) return '';
+  return item.es || item.translation || item.sentence || item.infinitive || '';
+};
+
+const getArabicText = (item) => {
+  if (!item) return '';
+  let text =
+    item.ar || item.meaning || item.translations?.ar || (item.text && item.text !== item.es ? item.text : '') || '';
+  if (String(item.es || item.sentence || '').trim().toLowerCase() === 'tienen que escribir' && text.includes('راسلوني')) {
+    text = 'عليهم أن يكتبوا';
+    item.ar = text;
+    item.translation = text;
+  }
+  return text;
+};
 
 export const LearningPage = ({ deck, onBack }) => {
+  const toast = useToast();
+  const confirm = useConfirm();
+
   const [localDeck, setLocalDeck] = useState(deck);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const sentences = localDeck?.sentences || [];
+
+  /* ---------------- session queue ---------------- */
+  const [order, setOrder] = useState(() => (deck?.sentences || []).map((_, i) => i));
+  const [pos, setPos] = useState(0);
+  const [answered, setAnswered] = useState(0);
+
   const [showAnswer, setShowAnswer] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
-  const [_transcript, setTranscript] = useState('');
-  const [_score, setScore] = useState(null);
+  const [transcript, setTranscript] = useState('');
   const [userAudioUrl, setUserAudioUrl] = useState(null);
   const [evalResult, setEvalResult] = useState(null);
   const [isEvaluating, setIsEvaluating] = useState(false);
   const mediaRecorderRef = useRef(null);
   const audioChunksRef = useRef([]);
   const recordingStreamRef = useRef(null);
-  const [mode, setMode] = useState(() => {
-    return localStorage.getItem('repite_default_mode') || 'es-ar';
-  });
 
+  const [mode, setMode] = useState('es-ar');
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState('');
 
-  const [showExampleBox, setShowExampleBox] = useState(false);
+  const [showExamples, setShowExamples] = useState(false);
   const [exampleIndex, setExampleIndex] = useState(0);
   const [dynamicExamples, setDynamicExamples] = useState([]);
   const [isExamplesLoading, setIsExamplesLoading] = useState(false);
+  const [isOnlineSearch, setIsOnlineSearch] = useState(false);
+  const [showCustomExampleForm, setShowCustomExampleForm] = useState(false);
+  const [customExampleEs, setCustomExampleEs] = useState('');
+  const [customExampleAr, setCustomExampleAr] = useState('');
+  const [customExampleError, setCustomExampleError] = useState('');
+  const examplesWordRef = useRef('');
 
-  // Word translation & saving modal states
   const [selectedWord, setSelectedWord] = useState(null);
   const [selectedWordTranslation, setSelectedWordTranslation] = useState('');
   const [isWordTranslating, setIsWordTranslating] = useState(false);
   const [showWordModal, setShowWordModal] = useState(false);
 
-  const handleWordClick = async (rawWord) => {
-    const clean = cleanSpanishWord(rawWord);
-    if (!clean) return;
+  const [showMenu, setShowMenu] = useState(false);
+  const [showSummary, setShowSummary] = useState(false);
+  const [undoStack, setUndoStack] = useState([]);
+  const sessionStartRef = useRef(Date.now());
+  const [sessionStats, setSessionStats] = useState({ reviews: 0, ok: 0, newWords: 0 });
 
-    setSelectedWord(clean);
-    setSelectedWordTranslation('');
-    setIsWordTranslating(true);
-    setShowWordModal(true);
-
-    playTTS(clean, 'es-ES', null, 0.9);
-
-    try {
-      const trans = await translateSpanishWord(clean);
-      setSelectedWordTranslation(trans);
-    } catch (e) {
-      setSelectedWordTranslation('ترجمة غير متوفرة');
-    } finally {
-      setIsWordTranslating(false);
-    }
-  };
-
-  const handleSaveWordForReview = () => {
-    if (!selectedWord) return;
-    saveWordToCustomWords(selectedWord, selectedWordTranslation);
-    setShowWordModal(false);
-    alert(`تم حفظ الكلمة "${selectedWord}" في (مجموعة الكلمات) بنجاح ⭐`);
-  };
-
-  const renderClickableSpanishText = (text) => {
-    if (!text) return null;
-    const words = text.split(/\s+/).filter(Boolean);
-    return (
-      <span style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '6px 8px', justifyContent: 'center', alignItems: 'center' }}>
-        {words.map((w, idx) => (
-          <span
-            key={idx}
-            onClick={(e) => {
-              e.stopPropagation();
-              handleWordClick(w);
-            }}
-            style={{
-              cursor: 'pointer',
-              padding: '2px 8px',
-              borderRadius: '8px',
-              transition: 'all 0.15s ease',
-              backgroundColor: 'rgba(2, 132, 199, 0.08)',
-              border: '1px solid rgba(2, 132, 199, 0.22)',
-              display: 'inline-block'
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#e0f2fe';
-              e.currentTarget.style.borderColor = '#0284c7';
-              e.currentTarget.style.transform = 'translateY(-2px)';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(2, 132, 199, 0.08)';
-              e.currentTarget.style.borderColor = 'rgba(2, 132, 199, 0.22)';
-              e.currentTarget.style.transform = 'none';
-            }}
-            title="انقر لترجمة وحفظ الكلمة للمراجعة ⭐"
-          >
-            {w}
-          </span>
-        ))}
-      </span>
-    );
-  };
-
-  const sentences = localDeck?.sentences || [];
+  const currentIndex = order[pos] ?? 0;
   const currentItem = sentences[currentIndex] || {};
   const total = sentences.length || 1;
-  const progressPercent = ((currentIndex + 1) / total) * 100;
-  const isCustom = String(localDeck?.id).startsWith('custom_');
+  const remaining = Math.max(0, order.length - pos);
+  const progressPct = Math.round((answered / Math.max(1, answered + remaining)) * 100);
 
-  // Load dynamic examples when user opens example box or card changes
-  useEffect(() => {
-    let isCancelled = false;
-    if (showExampleBox && currentItem) {
-      const wordEs = currentItem.es || currentItem.translation || '';
-      const wordAr = currentItem.ar || currentItem.text || '';
-      if (wordEs) {
-        setIsExamplesLoading(true);
-        getDynamicExamples(wordEs, wordAr).then((exs) => {
-          if (!isCancelled && exs && exs.length > 0) {
-            setDynamicExamples(exs);
-            setExampleIndex(0);
-            setIsExamplesLoading(false);
-          }
-        }).catch(() => {
-          if (!isCancelled) setIsExamplesLoading(false);
-        });
-      }
+  const isCustom = Boolean(
+    localDeck?.isCustomDeck ||
+      String(localDeck?.id).startsWith('custom_') ||
+      localDeck?.isSrsSession ||
+      !String(localDeck?.id).match(/^(deck_\d+|built_in)/)
+  );
+
+  const currentWordEs = currentItem?.es || currentItem?.translation || '';
+  const currentWordAr = currentItem?.ar || currentItem?.text || '';
+  const cardExample = currentItem?.exampleTranslations
+    ? { es: currentItem.exampleTranslations.es, ar: currentItem.exampleTranslations.ar }
+    : null;
+
+  const spanishTextToPlay = getSpanishText(currentItem);
+  const arabicText = getArabicText(currentItem);
+  const title = localDeck?.title?.['ar-SA'] || (typeof localDeck?.title === 'string' ? localDeck.title : '') || 'بدون عنوان';
+
+  const questionText = mode === 'ar-es' ? arabicText || spanishTextToPlay || 'لا يوجد نص' : spanishTextToPlay || arabicText || 'Sin texto';
+  const answerText = mode === 'ar-es' ? spanishTextToPlay : arabicText;
+
+  const autoplay = useMemo(() => {
+    try {
+      return localStorage.getItem('repite_autoplay_tts') !== '0';
+    } catch (e) {
+      return true;
     }
-    return () => { isCancelled = true; };
-  }, [showExampleBox, currentIndex, currentItem]);
+  }, []);
 
-  const currentExamples = dynamicExamples.length > 0 
-    ? dynamicExamples 
-    : (currentItem.exampleList && currentItem.exampleList.length > 0 ? currentItem.exampleList : []);
-
-
-  const cleanupRecording = () => {
+  /* ---------------- recording cleanup ---------------- */
+  const cleanupRecording = useCallback(() => {
     setIsRecording(false);
     if (mediaRecorderRef.current && mediaRecorderRef.current.state !== 'inactive') {
-      try { mediaRecorderRef.current.stop(); } catch (e) {}
+      try {
+        mediaRecorderRef.current.stop();
+      } catch (e) {}
     }
     if (recordingStreamRef.current) {
       try {
-        recordingStreamRef.current.getTracks().forEach(t => t.stop());
+        recordingStreamRef.current.getTracks().forEach((t) => t.stop());
       } catch (e) {}
       recordingStreamRef.current = null;
     }
-  };
+  }, []);
 
-  const resetCardState = () => {
+  useEffect(() => cleanupRecording, [cleanupRecording]);
+
+  /* focused study surface: hide the tab bar */
+  useEffect(() => {
+    document.body.classList.add('rc-studying');
+    return () => document.body.classList.remove('rc-studying');
+  }, []);
+
+  /* commit study time when leaving the session */
+  useEffect(() => {
+    const started = sessionStartRef.current;
+    return () => {
+      const seconds = Math.round((Date.now() - started) / 1000);
+      if (answered > 0) {
+        addStudySeconds(seconds);
+        flushSrs();
+      }
+    };
+  }, [answered]);
+
+  const resetCardState = useCallback(() => {
     setShowAnswer(false);
     setTranscript('');
-    setScore(null);
     setIsEditing(false);
-    setShowExampleBox(false);
-    setExampleIndex(0);
     setUserAudioUrl(null);
     setEvalResult(null);
     setIsEvaluating(false);
     cleanupRecording();
-  };
+  }, [cleanupRecording]);
+
+  /* ---------------- speech ---------------- */
+  const handlePlaySound = useCallback(
+    (slow = false) => {
+      if (!spanishTextToPlay) return;
+      playTTS(spanishTextToPlay, 'es-ES', null, slow ? 0.55 : undefined);
+    },
+    [spanishTextToPlay]
+  );
 
   useEffect(() => {
-    return () => cleanupRecording();
-  }, []);
+    if (!autoplay) return;
+    if (!spanishTextToPlay) return;
+    if (mode === 'ar-es') return; // never reveal the answer by audio
+    playTTS(spanishTextToPlay, 'es-ES');
+  }, [currentIndex, spanishTextToPlay, autoplay, mode]);
 
-  const handleToggleMode = () => {
-    setMode(prev => prev === 'ar-es' ? 'es-ar' : 'ar-es');
+  const handleWordClick = useCallback(
+    async (rawWord) => {
+      const clean = cleanSpanishWord(rawWord);
+      if (!clean) return;
+      setSelectedWord(clean);
+      setSelectedWordTranslation('');
+      setIsWordTranslating(true);
+      setShowWordModal(true);
+      playTTS(clean, 'es-ES', null, 0.9);
+      try {
+        const trans = await translateSpanishWord(clean);
+        setSelectedWordTranslation(trans);
+      } catch (e) {
+        setSelectedWordTranslation('ترجمة غير متوفرة');
+      } finally {
+        setIsWordTranslating(false);
+      }
+    },
+    []
+  );
+
+  const renderClickableSpanishText = useCallback(
+    (text) => {
+      if (!text) return null;
+      const words = text.split(/\s+/).filter(Boolean);
+      return (
+        <span
+          dir="ltr"
+          style={{
+            display: 'inline-flex',
+            flexWrap: 'wrap',
+            gap: '4px 5px',
+            justifyContent: 'center',
+            alignItems: 'center',
+            unicodeBidi: 'isolate',
+          }}
+        >
+          {words.map((w, idx) => (
+            <button
+              key={`${w}-${idx}`}
+              type="button"
+              className="rc-word-chip"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleWordClick(w);
+              }}
+              title="اضغط لترجمة الكلمة وحفظها"
+            >
+              {w}
+            </button>
+          ))}
+        </span>
+      );
+    },
+    [handleWordClick]
+  );
+
+  const handleSaveWordForReview = useCallback(
+    (wordToSave = selectedWord, translationToSave = selectedWordTranslation) => {
+      if (!wordToSave) return;
+      saveWordToCustomWords(wordToSave, translationToSave);
+      setShowWordModal(false);
+      toast.show(`تم حفظ «${wordToSave}» في كلماتي ⭐`, 'success');
+    },
+    [selectedWord, selectedWordTranslation, toast]
+  );
+
+  /* ---------------- rating / navigation ---------------- */
+  const advance = useCallback(
+    (nextOrder) => {
+      if (pos + 1 >= nextOrder.length) {
+        setShowSummary(true);
+        flushSrs();
+      } else {
+        setPos(pos + 1);
+      }
+      resetCardState();
+    },
+    [pos, resetCardState]
+  );
+
+  const handleRate = useCallback(
+    (quality) => {
+      const key = srsKey(currentWordEs);
+      if (!key) {
+        advance(order);
+        return;
+      }
+      const res = rate(key, quality, { es: currentWordEs, ar: arabicText, deckId: localDeck?.id });
+      if (!res) {
+        advance(order);
+        return;
+      }
+      setUndoStack((s) => [...s.slice(-19), { key, pos, order, snapshot: res }]);
+      setAnswered((a) => a + 1);
+      setSessionStats((s) => ({
+        reviews: s.reviews + 1,
+        ok: s.ok + (quality >= 2 ? 1 : 0),
+        newWords: s.newWords,
+      }));
+
+      if (quality === 0) {
+        const nextOrder = [...order, currentIndex];
+        setOrder(nextOrder);
+        if (pos + 1 >= nextOrder.length) {
+          setShowAnswer(false);
+          resetCardState();
+        } else {
+          setPos(pos + 1);
+          resetCardState();
+        }
+      } else {
+        advance(order);
+      }
+    },
+    [currentWordEs, arabicText, localDeck, advance, order, pos, currentIndex, resetCardState]
+  );
+
+  const handleUndo = useCallback(() => {
+    if (!undoStack.length) return;
+    const last = undoStack[undoStack.length - 1];
+    undoRate(last.snapshot);
+    setUndoStack((s) => s.slice(0, -1));
+    setOrder(last.order);
+    setPos(last.pos);
+    setAnswered((a) => Math.max(0, a - 1));
+    setSessionStats((s) => ({ ...s, reviews: Math.max(0, s.reviews - 1) }));
+    setShowSummary(false);
     resetCardState();
-  };
+    toast.show('تم التراجع عن آخر تقييم');
+  }, [undoStack, resetCardState, toast]);
 
-  const handleNext = () => {
-    if (currentIndex < total - 1) {
-      setCurrentIndex(currentIndex + 1);
+  const handleNext = useCallback(() => {
+    if (pos < order.length - 1) {
+      setPos(pos + 1);
       resetCardState();
     } else {
-      cleanupRecording();
-      onBack();
+      setShowSummary(true);
+      flushSrs();
     }
-  };
+  }, [pos, order.length, resetCardState]);
 
-  const handlePrev = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex(currentIndex - 1);
+  const handlePrev = useCallback(() => {
+    if (pos > 0) {
+      setPos(pos - 1);
       resetCardState();
     }
-  };
+  }, [pos, resetCardState]);
 
-  const handleDeleteCard = () => {
-    if (window.confirm('هل أنت متأكد من مسح هذه البطاقة نهائياً؟')) {
-      const cardToDelete = currentItem;
-      const cardEs = (cardToDelete?.es || cardToDelete?.text || cardToDelete?.translation || '').trim().toLowerCase();
-      
-      deleteItemFromCustomDeck(localDeck.id, cardToDelete, currentIndex, localDeck);
-      
-      // Remove this card and any duplicate of it from the current session
-      const newSentences = sentences.filter((s, idx) => {
-        if (idx === currentIndex) return false;
-        const sEs = (s.es || s.text || s.translation || '').trim().toLowerCase();
-        if (cardEs && sEs === cardEs) return false;
-        return true;
-      });
-
-      setLocalDeck({ ...localDeck, sentences: newSentences });
-      
-      if (currentIndex >= newSentences.length && newSentences.length > 0) {
-        setCurrentIndex(newSentences.length - 1);
+  /* keyboard shortcuts */
+  useEffect(() => {
+    const onKey = (e) => {
+      if (showMenu || showSummary || showWordModal) return;
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setShowAnswer((v) => !v);
+      } else if ('1234'.includes(e.key) && showAnswer) {
+        handleRate(Number(e.key) - 1);
       }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showAnswer, handleRate, showMenu, showSummary, showWordModal]);
+
+  /* ---------------- card maintenance ---------------- */
+  const dropCurrentCard = useCallback(
+    (nextSentences) => {
+      setLocalDeck({ ...localDeck, sentences: nextSentences });
+      const nextOrder = order
+        .filter((i) => i !== currentIndex)
+        .map((i) => (i > currentIndex ? i - 1 : i));
+      setOrder(nextOrder);
+      setPos((p) => Math.min(p, Math.max(0, nextOrder.length - 1)));
       resetCardState();
+      if (nextOrder.length === 0) onBack();
+    },
+    [localDeck, order, currentIndex, resetCardState, onBack]
+  );
+
+  const handleDeleteCard = useCallback(async () => {
+    const ok = await confirm({
+      title: 'حذف البطاقة',
+      body: 'سيتم حذف هذه البطاقة نهائياً من المجموعة. لا يمكن التراجع.',
+      danger: true,
+      confirmLabel: 'حذف نهائي',
+    });
+    if (!ok) return;
+    const cardEs = (currentItem?.es || currentItem?.text || currentItem?.translation || '').trim().toLowerCase();
+    deleteItemFromCustomDeck(localDeck.id, currentItem, currentIndex, localDeck);
+    const nextSentences = sentences.filter((s, idx) => {
+      if (idx === currentIndex) return false;
+      const sEs = (s.es || s.text || s.translation || '').trim().toLowerCase();
+      return !(cardEs && sEs === cardEs);
+    });
+    dropCurrentCard(nextSentences);
+    toast.show('تم حذف البطاقة', 'success');
+  }, [confirm, currentItem, localDeck, sentences, currentIndex, dropCurrentCard, toast]);
+
+  const handleMoveToMix = useCallback(() => {
+    const res = moveItemToMix(localDeck.id, currentItem, currentIndex);
+    if (res.success) {
+      const nextSentences = [...sentences];
+      nextSentences.splice(currentIndex, 1);
+      dropCurrentCard(nextSentences);
+      toast.show(res.isDuplicate ? 'تم النقل إلى mix (بدون تكرار) 🔀' : 'تم النقل إلى مجموعة mix 🔀', 'success');
     }
-  };
+  }, [localDeck, currentItem, currentIndex, sentences, dropCurrentCard, toast]);
 
-  const handleMoveToMix = () => {
-    if (window.confirm('هل تريد نقل هذه البطاقة إلى مجموعة mix وحذفها من هنا وإزالة المكرر؟')) {
-      const res = moveItemToMix(localDeck.id, currentItem, currentIndex);
-      if (res.success) {
-        const newSentences = [...sentences];
-        newSentences.splice(currentIndex, 1);
-        setLocalDeck({ ...localDeck, sentences: newSentences });
-
-        if (res.isDuplicate) {
-          alert('تم نقل البطاقة إلى مجموعة mix! (كانت مكررة وتم الحفاظ على نسخة واحدة بدون تكرار) 🔀');
-        } else {
-          alert('تم نقل البطاقة إلى مجموعة mix بنجاح وحذف المكرر! 🔀');
-        }
-
-        if (currentIndex >= newSentences.length && newSentences.length > 0) {
-          setCurrentIndex(newSentences.length - 1);
-        }
-        resetCardState();
-      }
-    }
-  };
-
-  const handleHideTemporarily = () => {
+  const handleHideTemporarily = useCallback(() => {
     hideItemTemporarily(currentItem);
-    const newSentences = [...sentences];
-    newSentences.splice(currentIndex, 1);
-    setLocalDeck({ ...localDeck, sentences: newSentences });
-    alert('تم إخفاء الكلمة مؤقتاً (تم الحفظ) 💤');
-    if (currentIndex >= newSentences.length && newSentences.length > 0) {
-      setCurrentIndex(newSentences.length - 1);
-    }
-    resetCardState();
-  };
+    const nextSentences = [...sentences];
+    nextSentences.splice(currentIndex, 1);
+    dropCurrentCard(nextSentences);
+    toast.show('تم إخفاء الكلمة مؤقتاً 💤', 'success');
+  }, [currentItem, sentences, currentIndex, dropCurrentCard, toast]);
 
-  const handleSaveEdit = () => {
-    updateItemInCustomDeck(localDeck.id, currentIndex, editValue);
-    const newSentences = [...sentences];
-    newSentences[currentIndex] = { ...newSentences[currentIndex], ar: editValue };
-    setLocalDeck({ ...localDeck, sentences: newSentences });
+  const handleRestoreHidden = useCallback(() => {
+    const count = unhideAllTemporarilyHidden();
+    toast.show(count > 0 ? `تمت استعادة ${count} كلمة مخفية 🔄` : 'لا توجد كلمات مخفية', count > 0 ? 'success' : 'info');
+  }, [toast]);
+
+  const handleSaveEdit = useCallback(() => {
+    updateItemInCustomDeck(localDeck.id, currentIndex, editValue, currentItem, localDeck);
+    const nextSentences = [...sentences];
+    nextSentences[currentIndex] = { ...nextSentences[currentIndex], ar: editValue, translation: editValue };
+    setLocalDeck({ ...localDeck, sentences: nextSentences });
     setIsEditing(false);
-  };
+  }, [localDeck, currentIndex, editValue, currentItem, sentences]);
 
-  const getSpanishText = (item) => {
-    if (!item) return '';
-    return item.es || item.translation || item.sentence || item.infinitive || '';
-  };
-
-  const getArabicText = (item) => {
-    if (!item) return '';
-    return item.ar || item.meaning || item.translations?.ar || (item.text && item.text !== item.es ? item.text : '') || '';
-  };
-
-  const spanishTextToPlay = getSpanishText(currentItem);
-  const arabicText = getArabicText(currentItem);
-
-  const title = localDeck?.title?.['ar-SA'] || 'بدون عنوان';
-  const questionText = mode === 'ar-es' 
-    ? (arabicText || spanishTextToPlay || 'لا يوجد نص')
-    : (spanishTextToPlay || arabicText || 'Sin texto');
-
-  const answerText = mode === 'ar-es' 
-    ? spanishTextToPlay
-    : arabicText;
-
-  const handlePlaySound = () => {
-    if (spanishTextToPlay) {
-      playTTS(spanishTextToPlay, 'es-ES');
-    }
-  };
-
-  const handleReveal = () => {
-    setShowAnswer(prev => !prev);
-  };
-
-  const handleStopRecording = () => {
-    cleanupRecording();
-  };
-
-  const handleStartRecording = async () => {
+  /* ---------------- pronunciation ---------------- */
+  const handleStartRecording = useCallback(async () => {
     if (isRecording) {
-      handleStopRecording();
+      cleanupRecording();
       return;
     }
-
     setTranscript('');
-    setScore(null);
     setUserAudioUrl(null);
     setEvalResult(null);
     setIsRecording(true);
     let sessionTranscript = '';
 
-    // 1. Microphone capture via Web MediaRecorder
     try {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error('الميكروفون غير متوفر');
-      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('الميكروفون غير متوفر');
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       recordingStreamRef.current = stream;
       audioChunksRef.current = [];
@@ -319,36 +456,28 @@ export const LearningPage = ({ deck, onBack }) => {
       mediaRecorderRef.current = recorder;
 
       recorder.ondataavailable = (event) => {
-        if (event.data && event.data.size > 0) {
-          audioChunksRef.current.push(event.data);
-        }
+        if (event.data && event.data.size > 0) audioChunksRef.current.push(event.data);
       };
 
       recorder.onstop = async () => {
         setIsRecording(false);
         if (audioChunksRef.current.length > 0) {
           const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
-          const url = URL.createObjectURL(audioBlob);
-          setUserAudioUrl(url);
-
-          // Trigger AI Pronunciation Evaluation
+          setUserAudioUrl(URL.createObjectURL(audioBlob));
           setIsEvaluating(true);
           try {
             const targetSpanish = spanishTextToPlay || questionText || '';
             const result = await evaluatePronunciation(audioBlob, targetSpanish, sessionTranscript);
             setEvalResult(result);
-            if (result && result.score !== undefined) {
-              setScore(result.score);
-            }
           } catch (evalErr) {
-            console.warn("AI Evaluation failed:", evalErr);
+            console.warn('AI evaluation failed:', evalErr);
           } finally {
             setIsEvaluating(false);
           }
         }
         if (recordingStreamRef.current) {
           try {
-            recordingStreamRef.current.getTracks().forEach(t => t.stop());
+            recordingStreamRef.current.getTracks().forEach((t) => t.stop());
           } catch (e) {}
           recordingStreamRef.current = null;
         }
@@ -356,627 +485,593 @@ export const LearningPage = ({ deck, onBack }) => {
 
       recorder.start();
     } catch (micErr) {
-      console.warn("Microphone getUserMedia error:", micErr);
+      console.warn('Microphone error:', micErr);
       setIsRecording(false);
-      alert('تعذر فتح الميكروفون. يرجى التأكد من توصيل المايك وصلاحياته في النظام.');
+      toast.show('تعذر فتح الميكروفون. تأكد من الصلاحيات.', 'error');
       return;
     }
 
-    // 2. Run STT recognition for text comparison if supported
     try {
-      startSTT('es-ES', 
-        (text, isFinal) => {
+      startSTT(
+        'es-ES',
+        (text) => {
           setTranscript(text);
           sessionTranscript = text;
         },
-        (err) => {
-          console.warn("STT warning:", err);
-        },
-        () => {
-          // onEnd
-        }
+        (err) => console.warn('STT warning:', err),
+        () => {}
       );
     } catch (e) {
-      console.warn("STT init error:", e);
+      console.warn('STT init error:', e);
     }
-  };
+  }, [isRecording, cleanupRecording, spanishTextToPlay, questionText, toast]);
 
+  /* ---------------- examples ---------------- */
+  useEffect(() => {
+    let cancelled = false;
+    if (showExamples && currentWordEs) {
+      if (examplesWordRef.current !== currentWordEs) {
+        examplesWordRef.current = currentWordEs;
+        setDynamicExamples([]);
+        setExampleIndex(0);
+      }
+      setIsExamplesLoading(true);
+      getDynamicExamples(currentWordEs, { example: cardExample })
+        .then((exs) => {
+          if (cancelled) return;
+          setDynamicExamples(Array.isArray(exs) ? exs.filter((ex) => ex?.es) : []);
+          setExampleIndex(0);
+          setIsExamplesLoading(false);
+        })
+        .catch(() => {
+          if (cancelled) return;
+          setDynamicExamples([]);
+          setIsExamplesLoading(false);
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [showExamples, currentIndex, currentWordEs, cardExample]);
+
+  const handleSearchOnline = useCallback(async () => {
+    setIsOnlineSearch(true);
+    setIsExamplesLoading(true);
+    const exs = await getDynamicExamples(currentWordEs, { example: cardExample, forceOnline: true });
+    const valid = Array.isArray(exs) ? exs.filter((ex) => ex?.es) : [];
+    if (valid.length > 0) {
+      setDynamicExamples(valid);
+      setExampleIndex(0);
+    } else {
+      toast.show('لم أجد مثالاً جديداً الآن', 'info');
+    }
+    setIsOnlineSearch(false);
+    setIsExamplesLoading(false);
+  }, [currentWordEs, cardExample, toast]);
+
+  const handleSaveCustomExample = useCallback(() => {
+    const merged = saveCustomExample(currentWordEs, customExampleEs, customExampleAr);
+    if (!merged) {
+      setCustomExampleError('اكتب الجملة الإسبانية أولاً.');
+      return;
+    }
+    setCustomExampleEs('');
+    setCustomExampleAr('');
+    setCustomExampleError('');
+    setShowCustomExampleForm(false);
+    examplesWordRef.current = '';
+    setDynamicExamples(merged.filter((ex) => ex?.es));
+    setExampleIndex(0);
+    toast.show('تم حفظ المثال', 'success');
+  }, [currentWordEs, customExampleEs, customExampleAr, toast]);
+
+  const handleFinish = useCallback(() => {
+    flushSrs();
+    onBack();
+  }, [onBack]);
+
+  /* ---------------- empty deck ---------------- */
   if (sentences.length === 0) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', background: '#f7f7f8', alignItems: 'center', justifyContent: 'center' }}>
-        <h2>المجموعة فارغة الآن</h2>
-        <button onClick={onBack} style={{ padding: '12px 24px', backgroundColor: '#58cc02', color: 'white', borderRadius: '12px', border: 'none', cursor: 'pointer', marginTop: '16px' }}>العودة</button>
+      <div className="rc-screen">
+        <TopBar title={title} onBack={onBack} />
+        <div className="rc-wrap" style={{ paddingTop: 40 }}>
+          <div className="rc-empty">
+            <div className="rc-empty__title">المجموعة فارغة</div>
+            <div className="rc-empty__text">أضف بطاقات إلى هذه المجموعة لتبدأ الدراسة.</div>
+            <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={onBack}>
+              العودة
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
 
+  const currentExample = dynamicExamples[exampleIndex] || null;
+  const accuracy = sessionStats.reviews ? Math.round((sessionStats.ok / sessionStats.reviews) * 100) : 0;
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: 'calc(100vh - 100px)', background: '#f7f7f8' }}>
-      {/* Top Header */}
-      <div style={{ backgroundColor: '#13241d', color: 'white', position: 'sticky', top: 0, zIndex: 10 }}>
-        <div dir="rtl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '16px 24px' }}>
-          <button onClick={onBack} style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.1rem', fontWeight: 'bold' }}>
-            <ArrowRight size={28} />
-            رجوع
+    <div className="rc-screen rc-screen--flush" style={{ paddingBottom: 24 }}>
+      <TopBar
+        title={title}
+        sub={`${pos + 1} من ${order.length}`}
+        onBack={onBack}
+        action={
+          <button type="button" className="rc-iconbtn" onClick={() => setShowMenu(true)} aria-label="خيارات البطاقة">
+            <MoreHorizontal size={22} />
           </button>
-          <h2 style={{ margin: 0, fontSize: '1.5rem', flex: 1, textAlign: 'center' }}>{title}</h2>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            {/* Move to mix button 🔀 */}
-            <button 
-              onClick={handleMoveToMix}
-              style={{ 
-                background: 'none', 
-                border: 'none', 
-                color: '#c084fc', 
-                cursor: 'pointer', 
-                display: 'flex', 
-                alignItems: 'center', 
-                padding: '8px', 
-                backgroundColor: 'rgba(192, 132, 252, 0.2)', 
-                borderRadius: '50%' 
-              }}
-              title="نقل إلى مجموعة mix وإزالة المكرر 🔀"
-            >
-              <FolderInput size={22} />
-            </button>
+        }
+      />
 
-            {/* Restore Hidden Cards Button 🔄 */}
-            <button 
-              onClick={() => {
-                const count = unhideAllTemporarilyHidden();
-                if (count > 0) {
-                  alert(`تم استعادة ${count} كلمة مخفية للمراجعة! 🔄`);
-                  window.location.reload();
-                } else {
-                  alert('لا توجد كلمات مخفية حالياً.');
-                }
-              }}
-              style={{ background: 'none', border: 'none', color: '#0284c7', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: '8px', backgroundColor: 'rgba(2, 132, 199, 0.2)', borderRadius: '50%' }}
-              title="استعادة الكلمات المخفية لهذه المجموعة 🔄"
-            >
-              <RotateCcw size={22} />
-            </button>
-
-            {/* Temporarily Hide Card Button 💤 */}
-            <button 
-              onClick={handleHideTemporarily}
-              style={{ background: 'none', border: 'none', color: '#0284c7', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: '8px', backgroundColor: 'rgba(2, 132, 199, 0.2)', borderRadius: '50%' }}
-              title="إخفاء الكلمة مؤقتاً (تم حفظها) 💤"
-            >
-              <EyeOff size={22} />
-            </button>
-
-            {/* Delete Card Button 🗑️ */}
-            <button 
-              onClick={handleDeleteCard}
-              style={{ background: 'none', border: 'none', color: '#ef4444', cursor: 'pointer', display: 'flex', alignItems: 'center', padding: '8px', backgroundColor: 'rgba(239, 68, 68, 0.2)', borderRadius: '50%' }}
-              title="مسح هذه البطاقة نهائياً 🗑️"
-            >
-              <Trash2 size={22} />
-            </button>
-            <button 
-              onClick={handleToggleMode}
-              style={{ 
-                cursor: 'pointer', 
-                backgroundColor: 'rgba(255,255,255,0.2)', 
-                border: '1px solid rgba(255,255,255,0.4)', 
-                color: 'white',
-                padding: '6px 14px',
-                borderRadius: '20px',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '0.95rem',
-                fontWeight: 'bold',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
-              }}
-            >
-              <ArrowLeftRight size={18} />
-              {mode === 'ar-es' ? 'عربي ➔ إسباني' : 'إسباني ➔ عربي'}
-            </button>
-            <div style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#4cc0ea', direction: 'ltr' }}>
-              {currentIndex + 1} / {total}
-            </div>
-          </div>
-        </div>
-        {/* Progress Bar under header */}
-        <div style={{ width: '100%', backgroundColor: '#1a2f26', height: '4px' }}>
-          <div style={{ width: `${progressPercent}%`, backgroundColor: '#4cc0ea', height: '100%', transition: 'width 0.3s' }} />
+      {/* segmented progress */}
+      <div className="rc-wrap" style={{ paddingTop: 2 }}>
+        <div className="rc-progress" style={{ height: 6 }}>
+          <div className="rc-progress__bar" style={{ width: `${progressPct}%` }} />
         </div>
       </div>
 
-      {/* Main Content */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', padding: '24px', maxWidth: '600px', margin: '0 auto', width: '100%' }}>
-        <div className="main-learning-card" dir={mode === 'ar-es' ? 'rtl' : 'ltr'} style={{ flex: '0 1 auto' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px' }}>
-            {mode === 'ar-es' && isCustom && isEditing && !showAnswer ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                <textarea 
-                  value={editValue} 
-                  onChange={(e) => setEditValue(e.target.value)} 
-                  style={{ width: '100%', padding: '12px', fontSize: '1.2rem', borderRadius: '12px', border: '2px solid #4cc0ea' }}
-                  rows={3}
-                />
-                <button onClick={handleSaveEdit} style={{ padding: '8px 16px', backgroundColor: '#58cc02', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', alignSelf: 'flex-end', display: 'flex', gap: '8px' }}>
-                  <Check size={20} /> حفظ
-                </button>
-              </div>
-            ) : (
-              <h1 
-                className="arabic-text" 
-                style={{ fontSize: mode === 'ar-es' ? '2.5rem' : '2.2rem', margin: 0, cursor: (mode === 'ar-es' && isCustom && !showAnswer) ? 'pointer' : 'default' }}
-                onClick={() => {
-                  if (mode === 'ar-es' && isCustom && !showAnswer) {
-                    setEditValue(questionText);
-                    setIsEditing(true);
-                  }
-                }}
-              >
-                {mode === 'es-ar' ? renderClickableSpanishText(questionText) : questionText}
-                {mode === 'ar-es' && isCustom && !showAnswer && !isEditing && (
-                  <Edit2 size={16} color="#9ca3af" style={{ marginLeft: '12px' }} />
-                )}
-              </h1>
-            )}
+      <div
+        className="rc-wrap"
+        style={{ paddingTop: 14, display: 'flex', flexDirection: 'column', minHeight: 'calc(100dvh - 96px)' }}
+      >
+        {/* mode switch */}
+        <div style={{ display: 'flex', gap: 8, marginBottom: 12, alignItems: 'center' }}>
+          <button
+            type="button"
+            className="rc-chip rc-chip--blue"
+            style={{ height: 34, cursor: 'pointer' }}
+            onClick={() => {
+              setMode((m) => (m === 'ar-es' ? 'es-ar' : 'ar-es'));
+              resetCardState();
+            }}
+          >
+            <ArrowLeftRight size={14} />
+            {mode === 'ar-es' ? 'عربي ← إسباني' : 'إسباني ← عربي'}
+          </button>
 
-            {mode === 'es-ar' && (
-              <button onClick={handlePlaySound} style={{ background: 'none', border: 'none', color: '#1cb0f6', cursor: 'pointer', display: 'flex', alignItems: 'center' }}>
-                <Volume2 size={32} />
+          <div style={{ flex: 1 }} />
+
+          {undoStack.length > 0 && (
+            <button type="button" className="rc-chip" style={{ height: 34, cursor: 'pointer' }} onClick={handleUndo}>
+              <Undo2 size={14} /> تراجع
+            </button>
+          )}
+        </div>
+
+        <div style={{ margin: 'auto 0', width: '100%' }}>
+        {/* ---------- card ---------- */}
+        <div className="rc-flash rc-slide-up" dir={mode === 'ar-es' ? 'rtl' : 'rtl'}>
+          <span className="rc-chip">{mode === 'ar-es' ? 'المطلوب: بالإسبانية' : 'المطلوب: بالعربية'}</span>
+
+          {mode === 'ar-es' && isCustom && isEditing ? (
+            <div style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              <textarea
+                className="rc-input"
+                value={editValue}
+                onChange={(e) => setEditValue(e.target.value)}
+                rows={3}
+                style={{ height: 'auto', padding: 12, lineHeight: 1.6 }}
+                autoFocus
+              />
+              <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={handleSaveEdit}>
+                <Check size={16} /> حفظ
               </button>
-            )}
+            </div>
+          ) : (
+            <h1
+              className="rc-flash__word"
+              onClick={() => {
+                if (mode === 'ar-es' && isCustom && !showAnswer) {
+                  setEditValue(questionText);
+                  setIsEditing(true);
+                }
+              }}
+              style={{ cursor: mode === 'ar-es' && isCustom && !showAnswer ? 'text' : 'default' }}
+            >
+              {mode === 'es-ar' ? (
+                renderClickableSpanishText(questionText)
+              ) : (
+                <>
+                  {questionText}
+                  {isCustom && !showAnswer && !isEditing && (
+                    <Edit2 size={14} color="var(--ink-3)" style={{ marginInlineStart: 6, verticalAlign: 'middle' }} />
+                  )}
+                </>
+              )}
+            </h1>
+          )}
+
+          <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+            <button
+              type="button"
+              className="rc-iconbtn rc-iconbtn--solid"
+              onClick={() => handlePlaySound(false)}
+              aria-label="استماع للنطق"
+            >
+              <Volume2 size={20} />
+            </button>
+            <button
+              type="button"
+              className="rc-chip"
+              style={{ height: 40, cursor: 'pointer' }}
+              onClick={() => handlePlaySound(true)}
+            >
+              0.7x بطيء
+            </button>
+            <button
+              type="button"
+              className="rc-chip"
+              style={{ height: 40, cursor: 'pointer' }}
+              onClick={() => setShowExamples(true)}
+            >
+              <Sparkles size={14} /> أمثلة
+            </button>
           </div>
 
-          <AnimatePresence>
+          <AnimatePresence mode="wait">
             {showAnswer ? (
-              <motion.div 
-                initial={{ opacity: 0, scale: 0.95, y: -10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95, y: -10 }}
-                transition={{ duration: 0.2 }}
-                style={{ 
-                  marginTop: '20px', 
-                  padding: '18px 20px', 
-                  backgroundColor: 'rgba(34, 197, 94, 0.08)', 
-                  border: '2px solid #22c55e', 
-                  borderRadius: '16px', 
-                  textAlign: 'center',
-                  boxShadow: '0 4px 14px rgba(34, 197, 94, 0.15)'
-                }} 
-                dir={mode === 'ar-es' ? 'ltr' : 'rtl'}
-              >
-                <div style={{ fontSize: '0.85rem', color: '#16a34a', fontWeight: 'bold', marginBottom: '8px' }}>
-                  {mode === 'ar-es' ? '🇪🇸 الإجابة بالإسبانية:' : '🇸🇦 الترجمة بالعربية:'}
-                </div>
-
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                  {isCustom && isEditing ? (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', width: '100%' }}>
-                      <textarea 
-                        value={editValue} 
-                        onChange={(e) => setEditValue(e.target.value)} 
-                        style={{ width: '100%', padding: '10px', fontSize: '1.2rem', borderRadius: '10px', border: '2px solid #4cc0ea' }}
-                        rows={2}
-                      />
-                      <button onClick={handleSaveEdit} style={{ padding: '6px 14px', backgroundColor: '#58cc02', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', alignSelf: 'center', display: 'flex', gap: '6px' }}>
-                        <Check size={18} /> حفظ
-                      </button>
-                    </div>
-                  ) : (
-                    <>
-                      <h2 
-                        style={{ color: '#15803d', fontSize: '1.8rem', margin: 0, fontWeight: 'bold', cursor: isCustom ? 'pointer' : 'default', display: 'flex', alignItems: 'center' }}
-                        onClick={() => {
-                          if (isCustom) {
-                            setEditValue(answerText);
-                            setIsEditing(true);
-                          }
-                        }}
-                      >
-                        {mode === 'ar-es' ? renderClickableSpanishText(answerText) : (answerText || '(لا توجد ترجمة مسجلة لهذه البطاقة)')}
-                        {isCustom && !isEditing && (
-                          <Edit2 size={16} color="#9ca3af" style={{ margin: '0 8px' }} />
-                        )}
-                      </h2>
-
-                      {spanishTextToPlay && (
-                        <button 
-                          onClick={handlePlaySound} 
-                          style={{ 
-                            backgroundColor: '#e0f2fe', 
-                            border: '1px solid #38bdf8', 
-                            color: '#0284c7', 
-                            cursor: 'pointer', 
-                            borderRadius: '50%',
-                            width: '40px',
-                            height: '40px',
-                            display: 'flex', 
-                            alignItems: 'center', 
-                            justifyContent: 'center',
-                            boxShadow: '0 2px 6px rgba(2, 132, 199, 0.2)'
-                          }}
-                          title="استمع للنطق الإسباني 🔊"
-                        >
-                          <Volume2 size={22} />
-                        </button>
-                      )}
-                    </>
-                  )}
-                </div>
-              </motion.div>
-            ) : (
-              <div 
-                style={{ 
-                  marginTop: '16px', 
-                  padding: '12px 16px', 
-                  borderRadius: '12px', 
-                  backgroundColor: 'rgba(0,0,0,0.02)', 
-                  border: '1px dashed #d1d5db', 
-                  textAlign: 'center', 
-                  color: '#9ca3af', 
-                  fontSize: '0.9rem' 
+              <motion.div
+                key="answer"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.18 }}
+                style={{
+                  marginTop: 6,
+                  padding: '14px 16px',
+                  background: 'var(--brand-soft)',
+                  border: '1px solid color-mix(in srgb, var(--brand) 26%, transparent)',
+                  borderRadius: 'var(--r-md)',
+                  width: '100%',
                 }}
               >
-                🔒 الإجابة مخفية - اضغط "كشف الإجابة" بالأسفل لرؤيتها
+                <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--brand-ink)', marginBottom: 6 }}>
+                  {mode === 'ar-es' ? 'الإجابة بالإسبانية' : 'الترجمة بالعربية'}
+                </div>
+                {isCustom && isEditing ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
+                    <textarea
+                      className="rc-input"
+                      value={editValue}
+                      onChange={(e) => setEditValue(e.target.value)}
+                      rows={2}
+                      style={{ height: 'auto', padding: 10 }}
+                    />
+                    <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={handleSaveEdit}>
+                      <Check size={16} /> حفظ
+                    </button>
+                  </div>
+                ) : (
+                  <div
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}
+                  >
+                    <div
+                      style={{ fontSize: '1.22rem', fontWeight: 800, color: 'var(--ink)' }}
+                      onClick={() => {
+                        if (isCustom) {
+                          setEditValue(answerText);
+                          setIsEditing(true);
+                        }
+                      }}
+                    >
+                      {mode === 'ar-es' ? renderClickableSpanishText(answerText) : answerText || '(لا توجد ترجمة مسجلة)'}
+                    </div>
+                    {spanishTextToPlay && (
+                      <button
+                        type="button"
+                        className="rc-iconbtn rc-iconbtn--solid"
+                        onClick={() => handlePlaySound(false)}
+                        aria-label="استماع"
+                      >
+                        <Volume2 size={18} />
+                      </button>
+                    )}
+                  </div>
+                )}
+              </motion.div>
+            ) : (
+              <div className="rc-flash__hint">
+                <EyeOff size={14} /> الإجابة مخفية — اضغط كشف الإجابة
               </div>
             )}
           </AnimatePresence>
+        </div>
 
-          {/* Buttons Row: Mic 🟢 + Sparkles ✨ */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', marginTop: '24px' }}>
-            <button 
-              className="mic-btn" 
-              onClick={handleStartRecording}
-              style={{ 
-                backgroundColor: isRecording ? '#ef4444' : '#58cc02', 
-                boxShadow: isRecording ? '0 4px 0 #b91c1c' : '0 4px 0 #58a700',
-                margin: 0,
-                cursor: 'pointer'
-              }}
-              title={isRecording ? "إيقاف التسجيل ⏹️" : "اضغط وتحدث بالإسبانية 🎙️"}
-            >
-              {isRecording ? (
-                <motion.div animate={{ scale: [1, 1.25, 1] }} transition={{ repeat: Infinity, duration: 1.2 }}>
-                  <Square size={30} />
-                </motion.div>
-              ) : (
-                <Mic size={40} />
-              )}
+        {/* ---------- actions ---------- */}
+        <div style={{ marginTop: 14 }}>
+          {showAnswer ? (
+            <RatingBar onRate={handleRate} />
+          ) : (
+            <button type="button" className="rc-btn rc-btn--primary rc-btn--lg rc-btn--block" onClick={() => setShowAnswer(true)}>
+              <Eye size={19} />
+              كشف الإجابة
             </button>
-
-            {/* Sparkles Button ✨ */}
-            <button
-              onClick={() => {
-                setShowExampleBox(prev => !prev);
-              }}
-              style={{
-                width: '64px',
-                height: '64px',
-                borderRadius: '50%',
-                backgroundColor: '#e0f2fe',
-                border: '2px solid #38bdf8',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#0284c7',
-                cursor: 'pointer',
-                boxShadow: '0 4px 12px rgba(2, 132, 199, 0.25)',
-                transition: 'all 0.2s ease'
-              }}
-              title="عرض الجمل التدريبية والأمثلة ✨"
-            >
-              <Sparkles size={32} color="#0284c7" />
-            </button>
-          </div>
-
-          {isRecording && (
-            <motion.div 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              style={{ textAlign: 'center', marginTop: '12px', color: '#ef4444', fontWeight: 'bold', fontSize: '0.95rem' }}
-            >
-              🔴 جاري الاستماع وتسجيل صوتك... تحدث الآن بالإسبانية (اضغط للإنهاء)
-            </motion.div>
-          )}
-
-          {/* Inline Training Example Box 🤖 */}
-          {showExampleBox && (
-            <div 
-              style={{
-                backgroundColor: '#fff5f5',
-                border: '2px solid #ef4444',
-                borderRadius: '16px',
-                padding: '16px',
-                marginTop: '20px',
-                marginBottom: '16px',
-                color: '#1f2937',
-                textAlign: 'center',
-                boxShadow: '0 4px 14px rgba(239, 68, 68, 0.15)'
-              }}
-              dir="rtl"
-            >
-              {isExamplesLoading && currentExamples.length === 0 ? (
-                <div style={{ padding: '20px', color: '#b91c1c', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px' }}>
-                  <RotateCw size={20} style={{ animation: 'spin 1s linear infinite' }} />
-                  <span style={{ fontSize: '1rem', fontWeight: 'bold' }}>جاري جلب أمثلة حية من الإنترنت والذكاء الاصطناعي... 🌐✨</span>
-                </div>
-              ) : (
-                <>
-                  {/* Header inside Example Box */}
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#b91c1c', fontWeight: 'bold', fontSize: '1.05rem' }}>
-                      <span>🤖 :جملة تدريبية ({exampleIndex + 1}/{currentExamples.length || 1})</span>
-                    </div>
-
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <button
-                        onClick={() => {
-                          setExampleIndex((prev) => (prev + 1) % (currentExamples.length || 1));
-                        }}
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#b91c1c', display: 'flex', alignItems: 'center' }}
-                        title="تغيير المثال"
-                      >
-                        <RotateCw size={20} />
-                      </button>
-
-                      <button
-                        onClick={() => {
-                          const ex = currentExamples[exampleIndex];
-                          if (ex && ex.es) {
-                            playTTS(ex.es, 'es-ES');
-                          }
-                        }}
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#b91c1c', display: 'flex', alignItems: 'center' }}
-                        title="استماع"
-                      >
-                        <Volume2 size={20} />
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Spanish Example Sentence */}
-                  <div style={{ fontSize: '1.4rem', fontWeight: 'bold', color: '#111827', margin: '8px 0 6px 0', direction: 'ltr', textAlign: 'center' }}>
-                    {renderClickableSpanishText(currentExamples[exampleIndex]?.es || '...')}
-                  </div>
-
-                  {/* Arabic Translation */}
-                  <div style={{ fontSize: '1.1rem', color: '#4b5563', marginBottom: '16px', fontWeight: '600' }}>
-                    {currentExamples[exampleIndex]?.ar || '...'}
-                  </div>
-
-                  {/* 2 Buttons: مثال آخر (Red) & العودة للكلمات (Light) */}
-                  <div style={{ display: 'flex', gap: '12px', justifyContent: 'center' }}>
-                    <button
-                      onClick={() => {
-                        setExampleIndex((prev) => (prev + 1) % (currentExamples.length || 1));
-                      }}
-                      style={{
-                        backgroundColor: '#dc2626',
-                        color: 'white',
-                        border: 'none',
-                        borderRadius: '10px',
-                        padding: '8px 16px',
-                        fontWeight: 'bold',
-                        fontSize: '0.95rem',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px',
-                        boxShadow: '0 2px 4px rgba(220, 38, 38, 0.3)'
-                      }}
-                    >
-                      <RotateCcw size={16} />
-                      مثال آخر
-                    </button>
-
-                    <button
-                      onClick={() => setShowExampleBox(false)}
-                      style={{
-                        backgroundColor: '#ffffff',
-                        color: '#374151',
-                        border: '1px solid #d1d5db',
-                        borderRadius: '10px',
-                        padding: '8px 16px',
-                        fontWeight: 'bold',
-                        fontSize: '0.95rem',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '6px'
-                      }}
-                    >
-                      <CornerUpLeft size={16} />
-                      العودة للكلمات
-                    </button>
-                  </div>
-                </>
-              )}
-            </div>
-          )}
-
-          {/* Loading AI Evaluation ⏳ */}
-          {isEvaluating && (
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              style={{ 
-                marginTop: '16px', 
-                padding: '16px', 
-                borderRadius: '16px', 
-                backgroundColor: '#faf5ff', 
-                border: '2px dashed #a855f7', 
-                textAlign: 'center' 
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', color: '#9333ea', fontWeight: 'bold' }}>
-                <RotateCw size={20} style={{ animation: 'spin 1s linear infinite' }} />
-                <span>جاري تحليل وتقييم النطق بالذكاء الاصطناعي... 🤖✨</span>
-              </div>
-            </motion.div>
-          )}
-
-          {/* AI Pronunciation Evaluation Card 🤖 */}
-          {userAudioUrl && !isEvaluating && (
-            <motion.div 
-              initial={{ opacity: 0, y: 10, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              style={{ 
-                marginTop: '18px', 
-                padding: '18px', 
-                borderRadius: '16px', 
-                backgroundColor: '#ffffff', 
-                border: '2px solid #8b5cf6', 
-                boxShadow: '0 4px 16px rgba(139, 92, 246, 0.2)',
-                textAlign: 'center'
-              }}
-              dir="rtl"
-            >
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#7c3aed', fontWeight: 'bold', fontSize: '1.05rem' }}>
-                  <Sparkles size={20} color="#7c3aed" />
-                  <span>تقييم الذكاء الاصطناعي للنطق 🤖</span>
-                </div>
-                {evalResult?.isAiWhisper ? (
-                  <span style={{ fontSize: '0.75rem', backgroundColor: '#f3e8ff', color: '#7e22ce', padding: '3px 8px', borderRadius: '12px', fontWeight: 'bold' }}>
-                    Whisper AI ⚡
-                  </span>
-                ) : (
-                  <span style={{ fontSize: '0.75rem', backgroundColor: '#f1f5f9', color: '#475569', padding: '3px 8px', borderRadius: '12px', fontWeight: 'bold' }}>
-                    تحليل صوتي ذكي 🎙️
-                  </span>
-                )}
-              </div>
-
-              {evalResult && (
-                <>
-                  <div style={{ 
-                    fontSize: '2.6rem', 
-                    fontWeight: '900', 
-                    color: evalResult.score >= 85 ? '#16a34a' : evalResult.score >= 70 ? '#ca8a04' : '#dc2626',
-                    lineHeight: 1,
-                    margin: '6px 0'
-                  }}>
-                    {evalResult.score}%
-                  </div>
-
-                  <div style={{ fontSize: '1.1rem', fontWeight: 'bold', color: '#334155', marginBottom: '6px' }}>
-                    {evalResult.grade}
-                  </div>
-
-                  {evalResult.transcribedText && (
-                    <div style={{ fontSize: '0.9rem', color: '#64748b', marginBottom: '8px', backgroundColor: '#f8fafc', padding: '6px 14px', borderRadius: '8px', display: 'inline-block', direction: 'ltr' }}>
-                      "{evalResult.transcribedText}"
-                    </div>
-                  )}
-
-                  <p style={{ fontSize: '0.95rem', color: '#1e293b', margin: '6px 0 14px 0', lineHeight: 1.5, fontWeight: '500' }}>
-                    {evalResult.feedback}
-                  </p>
-                </>
-              )}
-
-              {/* Audio controls row */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', flexWrap: 'wrap', paddingTop: '10px', borderTop: '1px solid #f1f5f9' }}>
-                <audio src={userAudioUrl} controls style={{ height: '34px', maxWidth: '210px' }} />
-                {spanishTextToPlay && (
-                  <button 
-                    onClick={handlePlaySound}
-                    style={{ padding: '8px 12px', borderRadius: '10px', border: '1px solid #38bdf8', backgroundColor: '#e0f2fe', color: '#0284c7', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
-                    title="استمع للنطق الإسباني الأصلي"
-                  >
-                    <Volume2 size={16} /> الأصل 🔊
-                  </button>
-                )}
-                <button 
-                  onClick={handleStartRecording}
-                  style={{ padding: '8px 12px', borderRadius: '10px', border: 'none', backgroundColor: '#58cc02', color: 'white', cursor: 'pointer', fontWeight: 'bold', fontSize: '0.85rem', display: 'flex', alignItems: 'center', gap: '6px' }}
-                  title="إعادة تسجيل صوتك وتجربة النطق مرة أخرى"
-                >
-                  <RotateCcw size={16} /> أعد النطق 🎙️
-                </button>
-              </div>
-            </motion.div>
-          )}
-
-          <button 
-            className="reveal-btn" 
-            onClick={handleReveal}
-            style={{
-              backgroundColor: showAnswer ? '#64748b' : '#1cb0f6',
-              boxShadow: showAnswer ? '0 4px 0 #475569' : '0 4px 0 #1899d6',
-              transition: 'all 0.2s ease',
-              marginTop: '16px'
-            }}
-          >
-            {showAnswer ? (
-              <>
-                <EyeOff size={24} />
-                إخفاء الإجابة
-              </>
-            ) : (
-              <>
-                <Eye size={24} />
-                كشف الإجابة
-              </>
-            )}
-          </button>
-
-          {showAnswer && (
-            <div style={{ marginTop: '12px', textAlign: 'center' }}>
-              <button
-                onClick={handleHideTemporarily}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#6b7280',
-                  cursor: 'pointer',
-                  fontSize: '0.9rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px'
-                }}
-              >
-                <EyeOff size={16} />
-                حفظت الكلمة (إخفاؤها مؤقتاً من المراجعة) 💤
-              </button>
-            </div>
           )}
         </div>
 
-        {/* Footer Navigation */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '32px', paddingBottom: '24px' }}>
-          <button 
-            onClick={handlePrev} 
-            disabled={currentIndex === 0}
-            style={{ 
-              display: 'flex', alignItems: 'center', gap: '8px', 
-              padding: '12px 24px', backgroundColor: 'transparent', 
-              color: currentIndex === 0 ? '#d1d5db' : '#4b5563', 
-              border: `2px solid ${currentIndex === 0 ? '#e5e7eb' : '#d1d5db'}`, 
-              borderRadius: '12px', fontSize: '1.1rem', fontWeight: 'bold', 
-              cursor: currentIndex === 0 ? 'not-allowed' : 'pointer',
-              transition: 'all 0.2s'
+        {/* mic row */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10, marginTop: 14 }}>
+          <button
+            type="button"
+            className="mic-btn"
+            onClick={handleStartRecording}
+            aria-label={isRecording ? 'إيقاف التسجيل' : 'تسجيل النطق'}
+            style={{
+              background: isRecording ? 'var(--red)' : 'var(--brand)',
+              boxShadow: '0 6px 18px var(--brand-ring)',
+              width: 58,
+              height: 58,
             }}
           >
-            <ChevronRight size={24} />
+            {isRecording ? (
+              <motion.div animate={{ scale: [1, 1.18, 1] }} transition={{ repeat: Infinity, duration: 1.1 }}>
+                <Square size={20} />
+              </motion.div>
+            ) : (
+              <Mic size={25} />
+            )}
+          </button>
+          <div className="rc-sub" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+            {isRecording ? 'جاري الاستماع… اضغط للإنهاء' : 'تدرّب على النطق'}
+          </div>
+        </div>
+
+        {isRecording && (
+          <div style={{ textAlign: 'center', marginTop: 8, color: 'var(--red-ink)', fontWeight: 800, fontSize: '0.82rem' }}>
+            🔴 استمع… تحدث بالإسبانية الآن
+          </div>
+        )}
+
+        {isEvaluating && (
+          <div className="rc-card rc-card--tint" style={{ marginTop: 12, textAlign: 'center' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, color: 'var(--purple-ink)', fontWeight: 800, fontSize: '0.86rem' }}>
+              <RotateCw size={18} className="animate-spin" /> جاري تحليل النطق…
+            </div>
+          </div>
+        )}
+
+        {userAudioUrl && !isEvaluating && (
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="rc-card"
+            style={{ marginTop: 12 }}
+          >
+            <div className="rc-row-between" style={{ marginBottom: 8 }}>
+              <div style={{ fontWeight: 800, fontSize: '0.9rem', display: 'flex', gap: 6, alignItems: 'center' }}>
+                <Sparkles size={16} color="var(--purple)" /> تقييم النطق
+              </div>
+              <span className="rc-chip rc-chip--purple">
+                {evalResult?.isAiWhisper ? 'Whisper AI' : 'تحليل صوتي'}
+              </span>
+            </div>
+
+            {evalResult && (
+              <>
+                <div
+                  className="rc-num"
+                  style={{
+                    fontSize: '2.2rem',
+                    fontWeight: 800,
+                    textAlign: 'center',
+                    color: evalResult.score >= 85 ? 'var(--brand)' : evalResult.score >= 70 ? 'var(--amber)' : 'var(--red)',
+                    lineHeight: 1.1,
+                  }}
+                >
+                  {evalResult.score}%
+                </div>
+                <div style={{ textAlign: 'center', fontWeight: 800, marginTop: 2 }}>{evalResult.grade}</div>
+                {evalResult.feedback && (
+                  <p className="rc-sub" style={{ textAlign: 'center', marginTop: 6 }}>
+                    {evalResult.feedback}
+                  </p>
+                )}
+              </>
+            )}
+
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+              <audio src={userAudioUrl} controls style={{ height: 34, maxWidth: 200 }} />
+              <button type="button" className="rc-btn rc-btn--ghost rc-btn--sm" onClick={() => handlePlaySound(false)}>
+                <Volume2 size={15} /> الأصل
+              </button>
+              <button type="button" className="rc-btn rc-btn--soft rc-btn--sm" onClick={handleStartRecording}>
+                <RotateCcw size={15} /> أعد
+              </button>
+            </div>
+          </motion.div>
+        )}
+
+        </div>
+
+        {/* prev / next */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, marginTop: 'auto', paddingTop: 18 }}>
+          <button
+            type="button"
+            className="rc-btn rc-btn--ghost"
+            onClick={handlePrev}
+            disabled={pos === 0}
+            style={{ flex: 1 }}
+          >
+            <ChevronRight size={18} />
             السابق
           </button>
-          
-          <button 
-            onClick={handleNext}
-            style={{ 
-              display: 'flex', alignItems: 'center', gap: '8px', 
-              padding: '12px 24px', backgroundColor: '#1cb0f6', 
-              color: 'white', border: 'none', 
-              borderRadius: '12px', fontSize: '1.1rem', fontWeight: 'bold', 
-              cursor: 'pointer', boxShadow: '0 4px 0 #1899d6',
-              transition: 'all 0.2s'
-            }}
-          >
-            {currentIndex < total - 1 ? 'التالي' : 'إنهاء'}
-            <ChevronLeft size={24} />
+          <button type="button" className="rc-btn rc-btn--blue" onClick={handleNext} style={{ flex: 1 }}>
+            {pos < order.length - 1 ? 'تالٍ' : 'إنهاء'}
+            <ChevronLeft size={18} />
           </button>
         </div>
       </div>
+
+      {/* ---------- card menu ---------- */}
+      <Sheet open={showMenu} onClose={() => setShowMenu(false)} title="خيارات البطاقة" desc={currentWordEs}>
+        <div className="rc-card rc-card--flush">
+          <button type="button" className="rc-row" onClick={() => { setShowExamples(true); setShowMenu(false); }}>
+            <div className="rc-row__icon" style={{ background: 'var(--purple-soft)', color: 'var(--purple-ink)' }}>
+              <Sparkles size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">أمثلة واقعية</div>
+              <div className="rc-row__sub">جمل من الإنترنت مع الترجمة</div>
+            </div>
+          </button>
+          <button type="button" className="rc-row" onClick={() => { handleHideTemporarily(); setShowMenu(false); }}>
+            <div className="rc-row__icon" style={{ background: 'var(--blue-soft)', color: 'var(--blue-ink)' }}>
+              <EyeOff size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">حفظتها — أخفِ مؤقتاً</div>
+              <div className="rc-row__sub">تُستبعد من المراجعة حتى تستعيدها</div>
+            </div>
+          </button>
+          <button type="button" className="rc-row" onClick={() => { handleRestoreHidden(); setShowMenu(false); }}>
+            <div className="rc-row__icon" style={{ background: 'var(--surface-2)', color: 'var(--ink-2)' }}>
+              <RotateCcw size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">استعادة المخفية</div>
+              <div className="rc-row__sub">إرجاع كل الكلمات المخفية للمراجعة</div>
+            </div>
+          </button>
+          <button type="button" className="rc-row" onClick={() => { handleMoveToMix(); setShowMenu(false); }}>
+            <div className="rc-row__icon" style={{ background: 'var(--purple-soft)', color: 'var(--purple-ink)' }}>
+              <FolderInput size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">نقل إلى مجموعة mix</div>
+              <div className="rc-row__sub">حذفها من هنا وإضافتها هناك</div>
+            </div>
+          </button>
+          <button type="button" className="rc-row rc-row--danger" onClick={() => { handleDeleteCard(); setShowMenu(false); }}>
+            <div className="rc-row__icon" style={{ background: 'var(--red-soft)', color: 'var(--red-ink)' }}>
+              <Trash2 size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">حذف البطاقة</div>
+              <div className="rc-row__sub">حذف نهائي من المجموعة</div>
+            </div>
+          </button>
+        </div>
+      </Sheet>
+
+      {/* ---------- examples sheet ---------- */}
+      <Sheet open={showExamples} onClose={() => setShowExamples(false)} title="أمثلة واقعية" desc={currentWordEs}>
+        {isExamplesLoading && dynamicExamples.length === 0 ? (
+          <div style={{ padding: 24, textAlign: 'center', color: 'var(--ink-3)' }}>
+            <RotateCw size={20} className="animate-spin" style={{ marginBottom: 8 }} />
+            <div className="rc-sub">جاري البحث عن مثال…</div>
+          </div>
+        ) : currentExample ? (
+          <>
+            <div className="rc-card rc-card--tint" style={{ textAlign: 'center' }}>
+              <div className="rc-es" style={{ fontSize: '1.25rem', fontWeight: 800, lineHeight: 1.5 }}>
+                {renderClickableSpanishText(currentExample.es)}
+              </div>
+              {currentExample.ar && (
+                <div style={{ marginTop: 8, fontSize: '1rem', fontWeight: 600, color: 'var(--ink-2)' }}>
+                  {currentExample.ar}
+                </div>
+              )}
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 12 }}>
+                <button type="button" className="rc-btn rc-btn--ghost rc-btn--sm" onClick={() => playTTS(currentExample.es, 'es-ES')}>
+                  <Volume2 size={15} /> استماع
+                </button>
+                {dynamicExamples.length > 1 && (
+                  <button
+                    type="button"
+                    className="rc-btn rc-btn--ghost rc-btn--sm"
+                    onClick={() => setExampleIndex((p) => (p + 1) % dynamicExamples.length)}
+                  >
+                    <RotateCw size={15} /> مثال آخر ({exampleIndex + 1}/{dynamicExamples.length})
+                  </button>
+                )}
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="rc-card rc-card--tint" style={{ textAlign: 'center' }}>
+            <div style={{ fontWeight: 800, marginBottom: 4 }}>{currentWordEs}</div>
+            <div className="rc-sub">{currentWordAr || 'لا توجد جملة محفوظة لهذه الكلمة بعد.'}</div>
+          </div>
+        )}
+
+        <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            className="rc-btn rc-btn--ghost rc-btn--sm"
+            onClick={handleSearchOnline}
+            disabled={isOnlineSearch || isExamplesLoading}
+          >
+            {isOnlineSearch || isExamplesLoading ? <RotateCw size={15} className="animate-spin" /> : <Search size={15} />}
+            بحث في الإنترنت
+          </button>
+          <button
+            type="button"
+            className="rc-btn rc-btn--soft rc-btn--sm"
+            onClick={() => setShowCustomExampleForm((v) => !v)}
+          >
+            <Plus size={15} /> مثال مخصص
+          </button>
+        </div>
+
+        {showCustomExampleForm && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
+            <input
+              className="rc-input rc-es"
+              value={customExampleEs}
+              onChange={(e) => setCustomExampleEs(e.target.value)}
+              placeholder="J’aime la casa…"
+              style={{ direction: 'ltr' }}
+            />
+            <input
+              className="rc-input"
+              value={customExampleAr}
+              onChange={(e) => setCustomExampleAr(e.target.value)}
+              placeholder="الترجمة بالعربية (اختياري)"
+            />
+            {customExampleError && <span style={{ color: 'var(--red-ink)', fontSize: '0.8rem', fontWeight: 700 }}>{customExampleError}</span>}
+            <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={handleSaveCustomExample}>
+              <Check size={15} /> حفظ المثال
+            </button>
+          </div>
+        )}
+
+        <button type="button" className="rc-btn rc-btn--ghost rc-btn--block" style={{ marginTop: 12 }} onClick={() => setShowExamples(false)}>
+          <CornerUpLeft size={16} /> العودة إلى البطاقة
+        </button>
+      </Sheet>
+
+      {/* ---------- session summary ---------- */}
+      <Sheet open={showSummary} onClose={handleFinish} title="أحسنت! 🎉" desc="ملخص الجلسة">
+        <div className="rc-statgrid" style={{ marginBottom: 14 }}>
+          <div className="rc-stat">
+            <div className="rc-stat__val rc-num">{sessionStats.reviews}</div>
+            <div className="rc-stat__label">مراجعة</div>
+          </div>
+          <div className="rc-stat">
+            <div className="rc-stat__val rc-num">{accuracy}%</div>
+            <div className="rc-stat__label">دقة</div>
+          </div>
+        </div>
+        <button type="button" className="rc-btn rc-btn--primary rc-btn--block" onClick={handleFinish}>
+          <Check size={18} /> إنهاء الجلسة
+        </button>
+        <button
+          type="button"
+          className="rc-btn rc-btn--ghost rc-btn--block"
+          style={{ marginTop: 8 }}
+          onClick={() => {
+            setShowSummary(false);
+            setOrder(sentences.map((_, i) => i));
+            setPos(0);
+            setAnswered(0);
+            setSessionStats({ reviews: 0, ok: 0, newWords: 0 });
+            resetCardState();
+          }}
+        >
+          <RotateCcw size={16} /> جلسة جديدة
+        </button>
+      </Sheet>
 
       <WordTranslationModal
         isOpen={showWordModal}

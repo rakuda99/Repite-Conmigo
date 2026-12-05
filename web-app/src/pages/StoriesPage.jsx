@@ -109,27 +109,11 @@ export const StoriesPage = () => {
         isStoriesPage={true}
         hideCustomDecks={true}
         headerAction={
-          <button 
-            className="action-btn"
-            style={{ 
-              width: '100%', 
-              backgroundColor: '#58cc02', 
-              color: 'white',
-              border: 'none',
-              borderRadius: '16px',
-              padding: '16px',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              gap: '8px',
-              cursor: 'pointer',
-              fontWeight: 'bold',
-              boxShadow: '0 4px 0 #58a700',
-              fontSize: '1.1rem'
-            }}
+          <button
+            className="rc-btn rc-btn--primary rc-btn--block"
             onClick={() => setShowAddModal(true)}
           >
-            <Plus size={24} />
+            <Plus size={20} />
             إضافة قصة جديدة (لصق)
           </button>
         }

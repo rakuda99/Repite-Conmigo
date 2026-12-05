@@ -54,6 +54,19 @@ export function isStoryCategory(category = '') {
 }
 
 export function determineContentType(text, category = '') {
+  const trimmedText = (text || '').trim();
+  if (!trimmedText) return 'word';
+
+  // Clean text: strip emojis, punctuation, brackets, quotes
+  // Clean the text completely of punctuation before applying length checks
+  const cleanText = trimmedText.replace(/[🔴🟢⚪⚫!¡?¿.,;:"'()[\]{}«»]/g, ' ').trim();
+  const words = cleanText.split(/\s+/).filter(Boolean);
+
+  // Single word: ALWAYS a word (e.g. 'Hola', 'adiós', 'gracias', 'casa')
+  if (words.length <= 1) {
+    return 'word';
+  }
+
   const cat = typeof category === 'string' 
     ? category 
     : (category?.['ar-SA'] || category?.['en-US'] || '');
@@ -62,13 +75,6 @@ export function determineContentType(text, category = '') {
   if (isStoryCategory(cat)) {
     return 'passage';
   }
-
-  const trimmedText = (text || '').trim();
-  if (!trimmedText) return 'word';
-
-  // Clean text: strip emojis, punctuation, brackets, quotes
-  const cleanText = trimmedText.replace(/[🔴🟢⚪⚫!¡?¿.,;:"'()[\]{}«»]/g, ' ').trim();
-  const words = cleanText.split(/\s+/).filter(Boolean);
 
   // Long text or multiple sentence terminators -> passage
   if (words.length > 25 || (trimmedText.match(/[.?!]/g) || []).length >= 3) {
@@ -88,11 +94,6 @@ export function determineContentType(text, category = '') {
   // Period with 2+ words is a sentence
   if (trimmedText.includes('.') && words.length >= 2) {
     return 'sentence';
-  }
-
-  // Single word: ALWAYS a word (e.g. 'Hola', 'adiós', 'gracias', 'casa')
-  if (words.length <= 1) {
-    return 'word';
   }
 
   // Numbers: 'Treinta y uno', etc.
@@ -134,6 +135,7 @@ export function determineContentType(text, category = '') {
 
 export function isWord(item, category = '') {
   if (!item) return false;
+  if (item.savedFromStory) return true;
   if (item.contentType === 'word') return true;
   const cat = typeof category === 'string' ? category : (category?.['ar-SA'] || category?.['en-US'] || '');
   if (cat === 'مجموعة الكلمات' || item.category === 'مجموعة الكلمات') return true;
@@ -144,6 +146,7 @@ export function isWord(item, category = '') {
 
 export function isSentence(item, category = '') {
   if (!item) return false;
+  if (item.savedFromStory) return false;
   const esText = (item.es || item.translation || item.text || '').trim();
   if (!esText) return false;
   return determineContentType(esText, category || item.category || '') === 'sentence';

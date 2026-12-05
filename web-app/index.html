@@ -1,10 +1,38 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
   <head>
+    <script>
+      // ── FIRST-LINE CRASH CATCHER ──────────────────────────
+      // Runs BEFORE React loads. If any JS error or unhandled
+      // promise occurs during module loading, it shows a visible
+      // red card instead of a white screen or an APK crash.
+      window.__BOOT_ERRORS = [];
+      window.onerror = function(message, source, lineno, colno, error) {
+        window.__BOOT_ERRORS.push({message, source, lineno, error});
+        var el = document.createElement('div');
+        el.style.cssText = 'color:white;padding:16px;background:#dc2626;z-index:99999;position:fixed;left:8px;right:8px;bottom:8px;border-radius:12px;font-family:monospace;font-size:11px;direction:ltr;text-align:left;max-height:40vh;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,0.4);';
+        el.innerHTML = '<b>Boot Error</b><br>' + message + '<br><br>' + (error && error.stack ? error.stack.replace(/\n/g, '<br>') : 'at ' + source + ':' + lineno) + '<br><button onclick="this.parentElement.remove()" style="margin-top:8px;background:rgba(255,255,255,0.2);color:white;border:none;padding:6px 16px;border-radius:8px;cursor:pointer;">إخفاء</button>';
+        document.body.appendChild(el);
+        return true;
+      };
+      window.addEventListener('unhandledrejection', function(event) {
+        var reason = event.reason;
+        var msg = reason && reason.message ? reason.message : String(reason);
+        var stack = reason && reason.stack ? reason.stack : '';
+        window.__BOOT_ERRORS.push({message: msg, stack: stack});
+        var el = document.createElement('div');
+        el.style.cssText = 'color:white;padding:16px;background:#ea580c;z-index:99999;position:fixed;left:8px;right:8px;bottom:8px;border-radius:12px;font-family:monospace;font-size:11px;direction:ltr;text-align:left;max-height:40vh;overflow:auto;box-shadow:0 4px 12px rgba(0,0,0,0.4);';
+        el.innerHTML = '<b>Promise Rejection</b><br>' + msg + '<br><br>' + stack.replace(/\n/g, '<br>') + '<br><button onclick="this.parentElement.remove()" style="margin-top:8px;background:rgba(255,255,255,0.2);color:white;border:none;padding:6px 16px;border-radius:8px;cursor:pointer;">إخفاء</button>';
+        document.body.appendChild(el);
+      });
+    </script>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>web-app</title>
+    <link rel="icon" type="image/svg+xml" href="/Repite-Conmigo/favicon.svg" />
+    <link rel="apple-touch-icon" href="/Repite-Conmigo/pwa-192x192.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#f2f6f7" />
+    <meta name="description" content="تعلّم الإسبانية بالعربية: بطاقات، جمل يومية، قصص، تصريف الأفعال، وتقييم النطق." />
+    <title>Repite Conmigo — تعلّم الإسبانية</title>
   </head>
   <body>
     <div id="root"></div>
