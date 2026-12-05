@@ -1,4 +1,5 @@
 import { getGroqApiKey } from './pronunciationEvaluator.js';
+import { canSpendAI, spendAI } from './aiBudget.js';
 // Quick gloss dictionary for common Spanish words
 import { db } from './firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
@@ -61,8 +62,9 @@ export async function translateSpanishWord(rawWord) {
 
   let aiTranslation = '';
   const apiKey = getGroqApiKey();
-  
-  if (apiKey) {
+
+  /* Free-first: never spend AI once today's local budget is exhausted. */
+  if (apiKey && canSpendAI()) {
       try {
           const prompt = `أنت مترجم لغوي وقاموسي محترف متخصص في الزوج اللغوي (الإسبانية - العربية). عند ترجمة أي كلمة أو جملة:
 إذا كانت جملة: قدّم ترجمة عربية فصيحة، طبيعية، ودقيقة سياقياً دون ترجمة حرفية ركيكة.
@@ -87,6 +89,7 @@ ${clean}`;
               const data = await response.json();
               if (data.choices?.[0]?.message?.content) {
                   aiTranslation = data.choices[0].message.content.trim();
+                  spendAI();
               }
           } else {
               const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${apiKey}`, {

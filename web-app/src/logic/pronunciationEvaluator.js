@@ -1,4 +1,5 @@
 import { calculateSimilarity } from './levenshtein';
+import { canSpendAI, spendAI } from './aiBudget';
 
 /**
  * No key is committed to this repository.
@@ -29,8 +30,8 @@ export async function evaluatePronunciation(audioBlob, expectedText, fallbackTra
   const cleanExpected = (expectedText || '').trim();
   const groqKey = getGroqApiKey();
 
-  // 1. If Groq API Key is available, use Groq Whisper AI!
-  if (groqKey && audioBlob && audioBlob.size > 800) {
+  // 1. If Groq API Key is available (and today's free budget allows), use Whisper
+  if (groqKey && audioBlob && audioBlob.size > 800 && canSpendAI()) {
     try {
       const match = groqKey.match(/[\w.-]+/);
       const cleanKey = match ? match[0] : groqKey;
@@ -53,6 +54,7 @@ export async function evaluatePronunciation(audioBlob, expectedText, fallbackTra
       if (response.ok) {
         const data = await response.json();
         const transcribedText = (data.text || '').trim();
+        spendAI();
         
         if (transcribedText) {
           const sim = calculateSimilarity(cleanExpected, transcribedText);
