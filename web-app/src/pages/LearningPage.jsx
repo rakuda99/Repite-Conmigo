@@ -999,15 +999,47 @@ export const LearningPage = ({ deck, onBack }) => {
         </div>
       </Sheet>
 
-      {/* ---------- examples sheet ---------- */}
-      <Sheet open={showExamples} onClose={() => setShowExamples(false)} title="أمثلة واقعية" desc={currentWordEs}>
-        {isExamplesLoading && dynamicExamples.length === 0 ? (
-          <div style={{ padding: 24, textAlign: 'center', color: 'var(--ink-3)' }}>
-            <RotateCw size={20} className="animate-spin" style={{ marginBottom: 8 }} />
-            <div className="rc-sub">جاري البحث عن مثال…</div>
+      {/* ---------- examples panel (inline, no overlay: works on every WebView) ---------- */}
+      {showExamples && (
+        <div
+          style={{
+            position: 'fixed',
+            insetInline: 0,
+            bottom: 0,
+            zIndex: 150,
+            background: 'var(--surface)',
+            borderTop: '1px solid var(--line)',
+            borderRadius: '22px 22px 0 0',
+            boxShadow: '0 -10px 30px rgba(0,0,0,0.28)',
+            maxHeight: '72dvh',
+            overflowY: 'auto',
+            padding: '14px 16px calc(16px + var(--safe-b))',
+            direction: 'rtl',
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 }}>
+            <div>
+              <div className="rc-h3">أمثلة واقعية</div>
+              <div className="rc-sub rc-es" style={{ fontSize: '0.85rem' }}>
+                {currentWordEs}
+              </div>
+            </div>
+            <button
+              type="button"
+              className="rc-iconbtn rc-iconbtn--solid"
+              onClick={() => setShowExamples(false)}
+              aria-label="إغلاق الأمثلة"
+            >
+              <X size={18} />
+            </button>
           </div>
-        ) : currentExample ? (
-          <>
+
+          {isExamplesLoading && dynamicExamples.length === 0 ? (
+            <div style={{ padding: 24, textAlign: 'center', color: 'var(--ink-3)' }}>
+              <RotateCw size={20} className="animate-spin" style={{ marginBottom: 8 }} />
+              <div className="rc-sub">جاري البحث عن مثال…</div>
+            </div>
+          ) : currentExample ? (
             <div className="rc-card rc-card--tint" style={{ textAlign: 'center' }}>
               <div className="rc-es" style={{ fontSize: '1.25rem', fontWeight: 800, lineHeight: 1.5 }}>
                 {renderClickableSpanishText(currentExample.es)}
@@ -1017,7 +1049,7 @@ export const LearningPage = ({ deck, onBack }) => {
                   {currentExample.ar}
                 </div>
               )}
-              <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 12 }}>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
                 <button type="button" className="rc-btn rc-btn--ghost rc-btn--sm" onClick={() => playTTS(currentExample.es, 'es-ES')}>
                   <Volume2 size={15} /> استماع
                 </button>
@@ -1032,59 +1064,61 @@ export const LearningPage = ({ deck, onBack }) => {
                 )}
               </div>
             </div>
-          </>
-        ) : (
-          <div className="rc-card rc-card--tint" style={{ textAlign: 'center' }}>
-            <div style={{ fontWeight: 800, marginBottom: 4 }}>{currentWordEs}</div>
-            <div className="rc-sub">{currentWordAr || 'لا توجد جملة محفوظة لهذه الكلمة بعد.'}</div>
-          </div>
-        )}
+          ) : (
+            <div className="rc-card rc-card--tint" style={{ textAlign: 'center' }}>
+              <div style={{ fontWeight: 800, marginBottom: 4 }}>{currentWordEs}</div>
+              <div className="rc-sub">
+                {currentWordAr
+                  ? 'لا توجد جملة محفوظة لهذه البطاقة بعد — جرّب «بحث في الإنترنت» أو أضف مثالًا مخصصًا.'
+                  : 'هذه البطاقة لا تحتوي كلمة إسبانية صحيحة. عدّلها من «تعديل المجموعة».'}
+              </div>
+            </div>
+          )}
 
-        <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
-          <button
-            type="button"
-            className="rc-btn rc-btn--ghost rc-btn--sm"
-            onClick={handleSearchOnline}
-            disabled={isOnlineSearch || isExamplesLoading}
-          >
-            {isOnlineSearch || isExamplesLoading ? <RotateCw size={15} className="animate-spin" /> : <Search size={15} />}
-            بحث في الإنترنت
-          </button>
-          <button
-            type="button"
-            className="rc-btn rc-btn--soft rc-btn--sm"
-            onClick={() => setShowCustomExampleForm((v) => !v)}
-          >
-            <Plus size={15} /> مثال مخصص
-          </button>
-        </div>
-
-        {showCustomExampleForm && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
-            <input
-              className="rc-input rc-es"
-              value={customExampleEs}
-              onChange={(e) => setCustomExampleEs(e.target.value)}
-              placeholder="J’aime la casa…"
-              style={{ direction: 'ltr' }}
-            />
-            <input
-              className="rc-input"
-              value={customExampleAr}
-              onChange={(e) => setCustomExampleAr(e.target.value)}
-              placeholder="الترجمة بالعربية (اختياري)"
-            />
-            {customExampleError && <span style={{ color: 'var(--red-ink)', fontSize: '0.8rem', fontWeight: 700 }}>{customExampleError}</span>}
-            <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={handleSaveCustomExample}>
-              <Check size={15} /> حفظ المثال
+          <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="rc-btn rc-btn--ghost rc-btn--sm"
+              onClick={handleSearchOnline}
+              disabled={isOnlineSearch || isExamplesLoading}
+            >
+              {isOnlineSearch || isExamplesLoading ? <RotateCw size={15} className="animate-spin" /> : <Search size={15} />}
+              بحث في الإنترنت
+            </button>
+            <button type="button" className="rc-btn rc-btn--soft rc-btn--sm" onClick={() => setShowCustomExampleForm((v) => !v)}>
+              <Plus size={15} /> مثال مخصص
             </button>
           </div>
-        )}
 
-        <button type="button" className="rc-btn rc-btn--ghost rc-btn--block" style={{ marginTop: 12 }} onClick={() => setShowExamples(false)}>
-          <CornerUpLeft size={16} /> العودة إلى البطاقة
-        </button>
-      </Sheet>
+          {showCustomExampleForm && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 12 }}>
+              <input
+                className="rc-input rc-es"
+                value={customExampleEs}
+                onChange={(e) => setCustomExampleEs(e.target.value)}
+                placeholder="Spanish sentence…"
+                style={{ direction: 'ltr' }}
+              />
+              <input
+                className="rc-input"
+                value={customExampleAr}
+                onChange={(e) => setCustomExampleAr(e.target.value)}
+                placeholder="الترجمة بالعربية (اختياري)"
+              />
+              {customExampleError && (
+                <span style={{ color: 'var(--red-ink)', fontSize: '0.8rem', fontWeight: 700 }}>{customExampleError}</span>
+              )}
+              <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={handleSaveCustomExample}>
+                <Check size={15} /> حفظ المثال
+              </button>
+            </div>
+          )}
+
+          <button type="button" className="rc-btn rc-btn--ghost rc-btn--block" style={{ marginTop: 12 }} onClick={() => setShowExamples(false)}>
+            <CornerUpLeft size={16} /> العودة إلى البطاقة
+          </button>
+        </div>
+      )}
 
       {/* ---------- session summary ---------- */}
       <Sheet open={showSummary} onClose={handleFinish} title="أحسنت! 🎉" desc="ملخص الجلسة">

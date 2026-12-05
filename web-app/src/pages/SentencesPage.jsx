@@ -19,6 +19,18 @@ const getInitialDailyPool = () => {
 
 const initialDailyPool = getInitialDailyPool();
 
+/* Library entries occasionally carry English headings (e.g. "Ser: Conjugation")
+   instead of a real sentence. They break study, examples and translation. */
+const NON_CONTENT = /\b(conjugation|grammar|vocabulary|lesson|tense|example|translate|meaning|verbs?|nouns?|adjectives?)\b/i;
+const isUsableSentence = (s) => {
+  const es = (s?.es || s?.text || '').trim();
+  const ar = (s?.ar || s?.translation || '').trim();
+  if (!es || !ar) return false;
+  if (NON_CONTENT.test(es)) return false;
+  if (/^[^a-záéíóúüñ]*$/i.test(es)) return false; // no Spanish letters at all
+  return true;
+};
+
 const collectDailySentences = () => {
   let customAdded = [];
   try {
@@ -37,7 +49,7 @@ const collectDailySentences = () => {
     return !removedList.includes(textEs);
   });
 
-  return [...customAdded, ...poolFiltered].filter(s => isSentence(s, 'الجمل اليوميه'));
+  return [...customAdded, ...poolFiltered].filter(s => isSentence(s, 'الجمل اليوميه')).filter(isUsableSentence);
 };
 
 const sentencesPredicate = (s, deckTitle = '') => isSentence(s, deckTitle);
