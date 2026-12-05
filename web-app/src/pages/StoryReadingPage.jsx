@@ -1,247 +1,167 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
-import { 
-  ArrowRight, 
-  Play, 
-  Pause, 
-  RotateCcw, 
-  Square, 
-  Eye, 
-  EyeOff, 
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  Play,
+  Pause,
+  Eye,
+  EyeOff,
+  SkipBack,
   SkipForward,
   Trash2,
-  Mic
+  Mic,
+  Gauge,
+  Settings2,
+  Volume2,
+  Check,
+  Headphones,
+  Type,
 } from 'lucide-react';
-import { playTTS, playSentenceWithKaraoke, stopTTS, startSTT } from '../logic/speech';
-import verbsData from '../verbs.json';
+
+import { TopBar } from '../ui/TopBar';
+import { Sheet } from '../ui/Sheet';
+import { useToast } from '../ui/Toast';
+import { useConfirm } from '../ui/Confirm';
 import { WordTranslationModal } from '../components/WordTranslationModal';
-import { saveWordToDeck } from '../logic/storage';
+import { playTTS, playSentenceWithKaraoke, stopTTS, startSTT, getSpanishVoices, previewVoice } from '../logic/speech';
 import { translateSpanishWord, cleanSpanishWord } from '../logic/wordTranslator';
+import { saveWordToDeck } from '../logic/storage';
+import { getPrefs, setPref, patchPrefs, PREFS_EVENT, SPEEDS, PAUSES, enableBeginnerMode } from '../logic/prefs';
+import { getWordTranslation } from '../data/storyGloss';
 
-const ComprehensiveGlossMap = {
-  // Pronouns & Articles
-  "yo": "أنا", "tú": "أنت", "él": "هو", "ella": "هي", "usted": "حضرتك",
-  "nosotros": "نحن", "nosotras": "نحن", "ellos": "هم", "ellas": "هن", "ustedes": "أنتم",
-  "me": "لي / إياي", "te": "لك", "se": "نفسه / له", "nos": "لنا / إيانا", "le": "له / لها", "les": "لهم",
-  "mi": "لي", "mis": "لي", "tu": "لك", "tus": "لك", "su": "له / لها / لك", "sus": "لهم / لكم",
-  "nuestro": "لنا", "nuestra": "لنا", "nuestros": "لنا", "nuestras": "لنا",
-  "el": "الـ", "la": "الـ", "los": "الـ", "las": "الـ", "un": "ـ", "una": "ـ", "unos": "بعض", "unas": "بعض",
-  "del": "من الـ", "al": "إلى الـ", "lo": "الـ / ما",
-  
-  // Prepositions & Conjunctions & Adverbs
-  "de": "من", "en": "في", "a": "إلى / عند", "por": "لأجل / عن طريق", "para": "لأجل / لـ", "con": "مع", "sin": "بدون",
-  "sobre": "عن / فوق", "entre": "بين", "hacia": "نحو", "hasta": "حتى", "desde": "منذ",
-  "y": "و", "e": "و", "o": "أو", "u": "أو", "pero": "لكن", "aunque": "رغم أن", "porque": "لأن", "como": "مثل / كما / آكل",
-  "cuando": "عندما", "donde": "حيث / أين", "que": "الذي / أن", "qué": "ماذا", "quien": "من", "quién": "من",
-  "si": "إذا / لو", "sí": "نعم", "no": "لا", "ni": "ولا", "también": "أيضاً", "tampoco": "ولا أيضاً",
-  "aquí": "هنا", "allí": "هناك", "ahí": "هناك", "ahora": "الآن", "después": "بعد", "luego": "ثم", "antes": "قبل",
-  "siempre": "دائماً", "nunca": "أبداً", "jamás": "أبداً", "a veces": "أحياناً", "cada": "كل", "todo": "كل",
-  "toda": "كل", "todos": "جميع", "todas": "جميع", "mucho": "كثيراً", "mucha": "كثير", "muchos": "كثير",
-  "muchas": "كثير", "poco": "قليل", "pocos": "قليل", "muy": "جداً", "tan": "جداً", "más": "أكثر",
-  "menos": "أقل", "bien": "جيداً", "mal": "سيئاً", "hoy": "اليوم", "ayer": "أمس", "mañana": "غداً / صباح",
-  "tarde": "عصر / متأخر", "noche": "الليل", "noches": "ليالٍ", "temprano": "مبكراً",
-  
-  // Demonstratives
-  "este": "هذا", "esta": "هذه", "estos": "هؤلاء", "estas": "هؤلاء", "ese": "ذلك", "esa": "تلك", "esos": "أولئك",
-  "aquel": "ذلك", "aquella": "تلك", "esto": "هذا", "eso": "ذلك",
-  
-  // Common Nouns (Restaurant, Food, Daily)
-  "nombre": "اسم", "país": "البلد", "países": "بلدان", "ciudad": "مدينة", "casa": "منزل", "hogar": "بيت",
-  "familia": "عائلة", "esposo": "زوج", "esposa": "زوجة", "hijo": "ابن", "hija": "ابنة", "padre": "أب", "madre": "أم",
-  "amigo": "صديق", "amiga": "صديقة", "amigos": "أصدقاء", "persona": "شخص", "personas": "أشخاص", "gente": "ناس",
-  "tiempo": "وقت", "día": "يوم", "días": "أيام", "año": "سنة", "años": "سنوات", "mes": "شهر", "hora": "ساعة",
-  "trabajo": "عمل", "vida": "حياة", "mundo": "عالم", "lugar": "مكان", "cosa": "شيء", "cosas": "أشياء",
-  "playa": "الشاطئ", "mar": "البحر", "arena": "الرمال", "sol": "شمس", "luna": "قمر", "cielo": "سماء",
-  "agua": "ماء", "comida": "طعام", "pan": "خبز", "panadería": "مخبز", "medianoche": "منتصف الليل",
-  "helado": "آيس كريم", "café": "قهوة", "té": "شاي", "leche": "حليب", "galletas": "بسكويت",
-  "animal": "حيوان", "animales": "حيوانات", "mascota": "حيوان أليف", "perro": "كلب", "gato": "قط",
-  "paisaje": "منظر", "calle": "شارع", "camino": "طريق", "puerta": "باب", "ventana": "نافذة",
-  "sueño": "حلم", "sueños": "أحلام", "ojos": "عيون", "manos": "أيدي", "corazón": "قلب", "cabeza": "رأس",
-  "pastel": "كعكة", "oscuridad": "الظلام", "estrellas": "النجوم", "niña": "فتاة", "niño": "ولد", "sabor": "طعم",
-  "restaurante": "مطعم", "mesa": "طاولة", "vaso": "كوب", "copa": "كأس", "plato": "طبق",
-  "sándwich": "ساندويتش", "bocadillo": "ساندويتش", "carne": "لحم", "pollo": "دجاج", "pescado": "سمك",
-  "tomate": "طماطم", "ensalada": "سلطة", "fruta": "فاكهة", "queso": "جبن", "arroz": "أرز",
-  "cuenta": "حساب", "almuerzo": "الغداء", "cena": "العشاء", "desayuno": "الإفطار",
-  "favor": "معروف / فضل", "señor": "سيدي", "señora": "سيدتي", "nada": "لا شيء / الرحب",
-  
-  // Adjectives
-  "grande": "كبير", "grandes": "كبار", "pequeño": "صغير", "pequeña": "صغيرة", "pequeños": "صغار",
-  "bueno": "جيد", "buena": "جيدة", "buenos": "طيبون", "buenas": "طيبات", "malo": "سيء",
-  "hermoso": "جميل", "hermosa": "جميلة", "hermosos": "رائع", "bonito": "جميل", "bonita": "جميلة",
-  "perfecto": "مثالي", "perfecta": "مثالية", "nuevo": "جديد", "nueva": "جديدة", "viejo": "قديم",
-  "feliz": "سعيد", "felices": "سعيدة", "triste": "حزين", "rápido": "سريع", "lento": "بطيء",
-  "calor": "حر", "frío": "برد", "fácil": "سهل", "difícil": "صعب", "importante": "مهم",
-  "despierto": "مستيقظ", "despierta": "مستيقظة", "despiertos": "مستيقظون", "despiertas": "مستيقظات",
-  "brillaba": "تتوهج", "regaló": "أهداها", "vainilla": "الفانيليا",
-  "limpio": "نظيف", "limpia": "نظيفة", "limpios": "نظيفون", "limpias": "نظيفات",
-  "fresco": "طازج", "fresca": "طازجة", "frescos": "طازجة", "frescas": "طازجة",
-  "español": "إسباني", "española": "إسبانية", "españoles": "إسبان",
-  
-  // Verbs & Conjugations
-  "hay": "يوجد", "es": "هو", "son": "هم", "soy": "أنا", "eres": "أنت", "somos": "نحن",
-  "era": "كان", "eran": "كانوا", "fue": "كان / ذهب", "fueron": "كانوا / ذهبوا",
-  "está": "موجود", "están": "موجودون", "estoy": "أنا أكون", "estaba": "كان", "estamos": "نحن نكون",
-  "tiene": "لديه", "tienen": "لديهم", "tengo": "عندي", "tenía": "كان لديه", "tenemos": "لدينا",
-  "hace": "يصنع", "hacen": "يصنعون", "hago": "أصنع", "hacía": "كان يصنع", "hizo": "صنع",
-  "va": "يذهب", "van": "يذهبون", "voy": "أذهب", "iba": "كان يذهب", "vamos": "نذهب",
-  "gusta": "يعجبه", "gustan": "تعجبه", "gustaba": "كان يعجبني",
-  "vive": "يعيش", "viven": "يعيشون", "vivo": "أعيش", "vivía": "كان يعيش",
-  "espera": "تنتظر", "esperan": "ينتظرون", "espero": "أنتظر", "esperaba": "كانت تنتظر",
-  "sabe": "يعرف", "saben": "يعرفون", "sé": "أعرف", "sabía": "كانت بطعم",
-  "quiere": "يريد", "queremos": "نريد", "quiero": "أريد", "quieren": "يريدون",
-  "puede": "يستطيع", "pueden": "يستطيعون", "puedo": "أستطيع", "podemos": "نستطيع",
-  "dice": "يقول", "dicen": "يقولون", "digo": "أقول", "dijo": "قال",
-  "ve": "يرى", "ven": "يرون", "veo": "أرى", "veía": "كان يرى", "vio": "رأته",
-  "comer": "الأكل / نأكل", "come": "يأكل", "comen": "يأكلون", "comió": "أكل", "comemos": "نأكل",
-  "beber": "الشرب", "bebe": "يشرب", "beben": "يشربون", "bebo": "أشرب",
-  "pedir": "الطلب", "pido": "أطلب", "pide": "يطلب", "piden": "يطلبون", "pedimos": "نطلب",
-  "preferir": "التفضيل", "prefiero": "أفضل", "prefiere": "تفضل / يفضل", "prefieren": "يفضلون", "preferimos": "نفضل",
-  "disfrutar": "الاستمتاع", "disfruta": "يستمتع", "disfrute": "استمتع", "disfruten": "استمتعوا", "disfruto": "أستمتع",
-  "vende": "يبيع", "venden": "يبيعون", "abre": "يفتح", "abren": "يفتحون", "abrió": "فتح",
-  "solo": "فقط", "sólo": "فقط"
-};
+const SPEED_LABELS = { 0.5: '0.5x', 0.75: '0.75x', 1: '1.0x', 1.25: '1.25x', 1.5: '1.5x', 2: '2.0x' };
+const PAUSE_LABELS = { 0: 'بدون وقف', 1000: '1 ثانية', 2000: '2 ثانية', 3000: '3 ثوان', 5000: '5 ثوان' };
 
-function cleanArabicGloss(raw) {
-  if (!raw) return '';
-  let s = String(raw).trim();
-  if (s.includes('كما في') || s.includes('(') || s.includes(')')) {
-    s = s.replace(/\(.*?\)/g, '').replace(/.*?-/g, '').trim();
-  }
-  s = s.replace(/🔴/g, '').trim();
-  const parts = s.split(/[،,]/).map(p => p.trim()).filter(Boolean);
-  if (parts.length > 0) s = parts[0];
-  const slashParts = s.split('/').map(p => p.trim()).filter(Boolean);
-  if (slashParts.length > 0) s = slashParts[0];
-  return s.trim();
-}
-
-function getWordTranslation(rawWord, sentenceText, sentenceAr, dynamicDict = {}) {
-  const clean = rawWord.toLowerCase().replace(/[.,?!¿¡;:()"']/g, '').trim();
-  if (!clean) return '';
-  if (!isNaN(clean)) return clean;
-
-  if (dynamicDict[clean]) {
-    return cleanArabicGloss(dynamicDict[clean]);
-  }
-
-  if (ComprehensiveGlossMap[clean]) {
-    return cleanArabicGloss(ComprehensiveGlossMap[clean]);
-  }
-
-  // Plural/singular fallback
-  if (clean.endsWith('es') && clean.length > 3) {
-    const base = clean.slice(0, -2);
-    if (dynamicDict[base]) return cleanArabicGloss(dynamicDict[base]);
-    if (ComprehensiveGlossMap[base]) return cleanArabicGloss(ComprehensiveGlossMap[base]);
-  } else if (clean.endsWith('s') && clean.length > 3) {
-    const base = clean.slice(0, -1);
-    if (dynamicDict[base]) return cleanArabicGloss(dynamicDict[base]);
-    if (ComprehensiveGlossMap[base]) return cleanArabicGloss(ComprehensiveGlossMap[base]);
-  } else if (clean.endsWith('a') && clean.length > 3) {
-    const base = clean.slice(0, -1) + 'o';
-    if (dynamicDict[base]) return cleanArabicGloss(dynamicDict[base]);
-    if (ComprehensiveGlossMap[base]) return cleanArabicGloss(ComprehensiveGlossMap[base]);
-  }
-
-  return '';
-}
+const titleOf = (story) =>
+  story?.title?.['ar-SA'] || story?.title?.['en-US'] || (typeof story?.title === 'string' ? story.title : '') || 'قصة';
 
 export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
-  const sentences = Array.isArray(story?.sentences) ? story.sentences : [];
-  const [activeSentenceIndex, setActiveSentenceIndex] = useState(0);
-  const [activeKaraokeWordIndex, setActiveKaraokeWordIndex] = useState(-1);
+  const sentences = useMemo(() => (Array.isArray(story?.sentences) ? story.sentences : []), [story]);
+  const toast = useToast();
+  const confirm = useConfirm();
+
+  const [prefs, setPrefsState] = useState(() => getPrefs());
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [wordIndex, setWordIndex] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isRecording, setIsRecording] = useState(false);
-  const [currentSpeed, setCurrentSpeed] = useState(1.0);
-  const [showWordGloss, setShowWordGloss] = useState(true);
+  const [showSettings, setShowSettings] = useState(false);
+  const [showVoices, setShowVoices] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
+  const [voices, setVoices] = useState([]);
+  const [voicesLoading, setVoicesLoading] = useState(false);
 
-  const startSpeechRecognition = (targetSentence) => {
-    setIsRecording(true);
-    let capturedTranscript = '';
-    let isEvaluated = false;
-
-    const evaluateResult = (spokenText) => {
-      if (isEvaluated || !spokenText || !spokenText.trim()) return;
-      isEvaluated = true;
-
-      const cleanSpoken = spokenText.toLowerCase().replace(/[.,?!¿¡;:()]/g, '').trim();
-      const cleanTarget = (targetSentence || '').toLowerCase().replace(/[.,?!¿¡;:()]/g, '').trim();
-      const spokenWords = cleanSpoken.split(/\s+/).filter(Boolean);
-      const targetWords = cleanTarget.split(/\s+/).filter(Boolean);
-      
-      let matchCount = 0;
-      targetWords.forEach(w => {
-        if (spokenWords.includes(w)) matchCount++;
-      });
-      const accuracy = targetWords.length > 0 ? (matchCount / targetWords.length) * 100 : 0;
-      
-      if (accuracy >= 80 || cleanSpoken === cleanTarget) {
-        alert("ممتاز! نطق صحيح 🎯\nأنت قلت: " + spokenText);
-        if (activeIndexRef.current < sentences.length - 1) {
-          startPlaybackFrom(activeIndexRef.current + 1);
-        }
-      } else {
-        alert("حاول مرة أخرى / Reintentar 🔄\nأنت قلت: " + spokenText);
-      }
-    };
-
-    try {
-      startSTT(
-        'es-ES',
-        (text, isFinal) => {
-          capturedTranscript = text;
-          if (isFinal) {
-            evaluateResult(text);
-          }
-        },
-        (error) => {
-          console.warn("STT Error:", error);
-          setIsRecording(false);
-          alert("تعذر التعرف الصوتي: " + (error?.message || error || "تأكد من إعطاء الصلاحيات للمايك"));
-        },
-        () => {
-          setIsRecording(false);
-          if (!isEvaluated && capturedTranscript && capturedTranscript.trim()) {
-            evaluateResult(capturedTranscript);
-          }
-        }
-      );
-    } catch (e) {
-      console.error("STT initiation error:", e);
-      setIsRecording(false);
-      alert("تعذر تشغيل الميكروفون في هذا النظام.");
-    }
-  };
-  
-  // 3 Modes: CONTINUOUS (♾️ قراءة مستمرة), PAUSE_AFTER_EACH (⏸️ وقوف بعد كل جملة), LOOP_CURRENT (🔂 تكرار الجملة)
-  const [playMode, setPlayMode] = useState('CONTINUOUS');
-  
-  const isPlayingRef = useRef(false);
-  const playModeRef = useRef('CONTINUOUS');
-  const activeIndexRef = useRef(0);
-  const currentSpeedRef = useRef(1.0);
-  const cancelPlaybackRef = useRef(null);
-  
-  const sentenceRefs = useRef([]);
-
-  // Word translation & saving modal states
   const [selectedWord, setSelectedWord] = useState(null);
   const [selectedWordTranslation, setSelectedWordTranslation] = useState('');
   const [isWordTranslating, setIsWordTranslating] = useState(false);
   const [showWordModal, setShowWordModal] = useState(false);
 
-  const handleWordClick = async (rawWord, directTrans = '') => {
-    stopAllPlayback();
+  const playCancelRef = useRef(null);
+  const timerRef = useRef(null);
+  const activeRef = useRef(0);
+  const playFromRef = useRef(null);
+
+  useEffect(() => {
+    const onChange = (e) => setPrefsState(e?.detail || getPrefs());
+    window.addEventListener(PREFS_EVENT, onChange);
+    return () => window.removeEventListener(PREFS_EVENT, onChange);
+  }, []);
+
+  const stopAll = useCallback(() => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    if (playCancelRef.current) {
+      try {
+        playCancelRef.current();
+      } catch (e) {}
+      playCancelRef.current = null;
+    }
+    stopTTS();
+    setIsPlaying(false);
+    setWordIndex(-1);
+  }, []);
+
+  useEffect(() => () => stopAll(), [stopAll]);
+
+  const playSentence = useCallback(
+    (index) => {
+      const sentence = sentences[index];
+      if (!sentence) return;
+      stopAll();
+      activeRef.current = index;
+      setActiveIndex(index);
+      setIsPlaying(true);
+
+      const text = sentence.es || sentence.text || sentence.translation || '';
+      const cancel = playSentenceWithKaraoke(
+        text,
+        'es-ES',
+        getPrefs().speed,
+        (wi) => {
+          if (wi >= 0) setWordIndex(wi);
+          else setWordIndex(-1);
+        },
+        () => {
+          playCancelRef.current = null;
+          const p = getPrefs();
+          if (p.readMode === 'manual') {
+            setIsPlaying(false);
+            setWordIndex(-1);
+            return;
+          }
+          if (index < sentences.length - 1) {
+            const wait = Math.max(150, Number(p.pauseMs) || 0);
+            timerRef.current = setTimeout(() => {
+              if (playFromRef.current) playFromRef.current(index + 1);
+            }, wait);
+          } else {
+            setIsPlaying(false);
+            setWordIndex(-1);
+          }
+        }
+      );
+      playCancelRef.current = cancel;
+    },
+    [sentences, stopAll]
+  );
+
+  playFromRef.current = playSentence;
+
+  const togglePlay = useCallback(() => {
+    if (isPlaying) stopAll();
+    else playSentence(activeRef.current);
+  }, [isPlaying, stopAll, playSentence]);
+
+  const goTo = useCallback(
+    (index, autoPlay = false) => {
+      const clamped = Math.max(0, Math.min(sentences.length - 1, index));
+      stopAll();
+      activeRef.current = clamped;
+      setActiveIndex(clamped);
+      setWordIndex(-1);
+      if (autoPlay) playSentence(clamped);
+    },
+    [sentences.length, stopAll, playSentence]
+  );
+
+  const current = sentences[activeIndex] || {};
+  const esText = current.es || current.text || current.translation || '';
+  const arText = current.ar || current.translation || current.text || '';
+  const words = useMemo(() => esText.split(/\s+/).filter(Boolean), [esText]);
+
+  const handleWordClick = async (rawWord) => {
+    stopAll();
     const clean = cleanSpanishWord(rawWord);
     if (!clean) return;
-
+    const known = getWordTranslation(rawWord, esText, arText, {});
     setSelectedWord(clean);
-    setSelectedWordTranslation(directTrans || '');
-    setIsWordTranslating(!directTrans);
+    setSelectedWordTranslation(known || '');
+    setIsWordTranslating(!known);
     setShowWordModal(true);
-
     playTTS(clean, 'es-ES', null, 0.9);
 
-    if (!directTrans) {
+    if (!known) {
       try {
         const trans = await translateSpanishWord(clean);
         setSelectedWordTranslation(trans);
@@ -253,573 +173,507 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
     }
   };
 
-  const handleSaveWordForReview = (wordToSave = selectedWord, translationToSave = selectedWordTranslation) => {
-    const wordClean = typeof wordToSave === 'string' ? wordToSave : selectedWord;
-    const transClean = typeof translationToSave === 'string' ? translationToSave : selectedWordTranslation;
-    if (!wordClean) return;
-    const targetTitle = typeof story?.title === 'object' && story?.title !== null
-      ? (story.title['ar-SA'] || story.title['en-US'] || 'كلمات القصة')
-      : (story?.title || story?.name || 'كلمات القصة');
-    if (typeof saveWordToDeck === 'function') {
-      saveWordToDeck(story?.title || targetTitle, wordClean, transClean);
-    }
+  const handleSaveWord = () => {
+    if (!selectedWord) return;
+    saveWordToDeck(titleOf(story), selectedWord, selectedWordTranslation);
     setShowWordModal(false);
-    alert(`تم حفظ الكلمة "${wordClean}" في مجموعة «${targetTitle}» بنجاح ⭐`);
+    toast.show(`تم حفظ «${selectedWord}» في كلماتي ⭐`, 'success');
   };
 
-  const handleStartSTT = () => {
-    stopAllPlayback();
-    if (!sentences || sentences.length === 0) return;
-    const activeSentence = sentences[activeSentenceIndex] || sentences[0];
-    const esText = activeSentence?.es || activeSentence?.text || activeSentence?.translation || '';
-    if (typeof startSpeechRecognition === 'function') {
-      startSpeechRecognition(esText);
-    }
-  };
+  const startRecording = () => {
+    stopAll();
+    setIsRecording(true);
+    let captured = '';
+    let done = false;
 
-  // Build full vocabulary dictionary including verbs.json
-  const fullDict = useMemo(() => {
-    const dict = { ...ComprehensiveGlossMap };
-    if (Array.isArray(verbsData)) {
-      verbsData.forEach(v => {
-        if (v.infinitive) dict[v.infinitive.toLowerCase()] = cleanArabicGloss(v.meaning);
-        if (v.present) dict[v.present.toLowerCase()] = cleanArabicGloss(v.present_meaning || v.meaning);
-        if (v.past) dict[v.past.toLowerCase()] = cleanArabicGloss(v.past_meaning || v.meaning);
-        if (v.future) dict[v.future.toLowerCase()] = cleanArabicGloss(v.future_meaning || v.meaning);
-      });
-    }
-    return dict;
-  }, []);
-
-  useEffect(() => {
-    playModeRef.current = playMode;
-  }, [playMode]);
-
-  useEffect(() => {
-    activeIndexRef.current = activeSentenceIndex;
-  }, [activeSentenceIndex]);
-
-  useEffect(() => {
-    currentSpeedRef.current = currentSpeed;
-  }, [currentSpeed]);
-
-  useEffect(() => {
-    return () => {
-      stopAllPlayback();
-    };
-  }, []);
-
-  const stopAllPlayback = () => {
-    isPlayingRef.current = false;
-    setIsPlaying(false);
-    setActiveKaraokeWordIndex(-1);
-    if (cancelPlaybackRef.current) {
-      cancelPlaybackRef.current();
-      cancelPlaybackRef.current = null;
-    }
-    stopTTS();
-  };
-
-  const startPlaybackFrom = async (startIdx) => {
-    stopAllPlayback();
-    isPlayingRef.current = true;
-    setIsPlaying(true);
-    let currentIdx = startIdx;
-
-    while (isPlayingRef.current && currentIdx < sentences.length) {
-      setActiveSentenceIndex(currentIdx);
-      activeIndexRef.current = currentIdx;
-
-      // Scroll smoothly into view
-      if (sentenceRefs.current[currentIdx]) {
-        sentenceRefs.current[currentIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-
-      const sentence = sentences[currentIdx];
-      const esText = sentence.es || sentence.text || sentence.translation || '';
-
-      // Play full sentence naturally with high quality audio and real-time word boundary karaoke
-      await new Promise((resolve) => {
-        const cancelFn = playSentenceWithKaraoke(
-          esText,
-          'es-ES',
-          currentSpeedRef.current,
-          (wIdx) => {
-            if (isPlayingRef.current) {
-              setActiveKaraokeWordIndex(wIdx);
-            }
-          },
-          () => {
-            resolve();
-          }
-        );
-        cancelPlaybackRef.current = cancelFn;
-      });
-
-      setActiveKaraokeWordIndex(-1);
-      if (!isPlayingRef.current) break;
-
-      const mode = playModeRef.current;
-      if (mode === 'LOOP_CURRENT') {
-        await new Promise(r => setTimeout(r, 450 / currentSpeedRef.current));
-        continue;
-      } else if (mode === 'PAUSE_AFTER_EACH') {
-        isPlayingRef.current = false;
-        setIsPlaying(false);
-        break;
+    const finish = (ok, text) => {
+      if (done) return;
+      done = true;
+      setIsRecording(false);
+      if (ok) {
+        toast.show(`نطق جيد 🎯 ${text ? `— «${text}»` : ''}`, 'success');
       } else {
-        // CONTINUOUS
-        if (currentIdx < sentences.length - 1) {
-          await new Promise(r => setTimeout(r, 400 / currentSpeedRef.current));
-          currentIdx++;
-        } else {
-          isPlayingRef.current = false;
-          setIsPlaying(false);
-          break;
-        }
+        toast.show('لم أفهم النطق، حاول مرة أخرى 🎙️', 'error');
       }
+    };
+
+    try {
+      startSTT(
+        'es-ES',
+        (text, isFinal) => {
+          captured = text || captured;
+          if (isFinal) {
+            const cleanSpoken = String(text).toLowerCase().replace(/[.,?!¿¡;:()]/g, '').trim();
+            const cleanTarget = String(esText).toLowerCase().replace(/[.,?!¿¡;:()]/g, '').trim();
+            const spoken = new Set(cleanSpoken.split(/\s+/).filter(Boolean));
+            const target = cleanTarget.split(/\s+/).filter(Boolean);
+            const hits = target.filter((w) => spoken.has(w)).length;
+            finish(target.length ? hits / target.length >= 0.6 : false, text);
+          }
+        },
+        (err) => {
+          console.warn('STT error', err);
+          finish(false);
+        },
+        () => finish(false, captured)
+      );
+    } catch (e) {
+      finish(false);
     }
-
-    setActiveKaraokeWordIndex(-1);
-    setIsPlaying(false);
-    isPlayingRef.current = false;
   };
 
-  const handleTogglePlay = () => {
-    if (isPlaying) {
-      stopAllPlayback();
-    } else {
-      startPlaybackFrom(activeSentenceIndex);
-    }
+  const openVoices = async () => {
+    setShowVoices(true);
+    setVoicesLoading(true);
+    const list = await getSpanishVoices(true);
+    setVoices(list);
+    setVoicesLoading(false);
   };
 
-  const handleReplaySentence = () => {
-    startPlaybackFrom(activeSentenceIndex);
-  };
-
-  const handleCycleMode = () => {
-    setPlayMode((prev) => {
-      if (prev === 'CONTINUOUS') return 'PAUSE_AFTER_EACH';
-      if (prev === 'PAUSE_AFTER_EACH') return 'LOOP_CURRENT';
-      return 'CONTINUOUS';
+  const chooseVoice = (voice) => {
+    patchPrefs({
+      voiceIndex: voice.native ? voice.index : null,
+      voiceURI: voice.native ? null : voice.uri,
+      voiceName: voice.name,
     });
+    previewVoice(voice);
+    toast.show(`الصوت: ${voice.name}`, 'success');
   };
 
-  const storyTitle = typeof story?.title === 'object' && story?.title !== null
-    ? (story.title['ar-SA'] || story.title['en-US'] || 'قصة غير معنونة')
-    : (story?.title || story?.name || 'قصة غير معنونة');
-
-  const modeBadge = {
-    CONTINUOUS: { label: '♾️ قراءة مستمرة', bg: '#dcfce7', text: '#15803d' },
-    PAUSE_AFTER_EACH: { label: '⏸️ وقوف بعد كل جملة', bg: '#fef3c7', text: '#b45309' },
-    LOOP_CURRENT: { label: '🔂 تكرار الجملة', bg: '#dbeafe', text: '#1d4ed8' }
-  }[playMode];
-
-  if (!story) {
+  if (!sentences.length) {
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', height: '100vh', alignItems: 'center', justifyContent: 'center', backgroundColor: 'var(--background, #131f24)', color: 'white' }}>
-        <p>جاري تحميل القصة...</p>
-        <button onClick={() => onBack && onBack()} style={{ marginTop: '16px', padding: '10px 20px', borderRadius: '12px', backgroundColor: '#58cc02', color: 'white', border: 'none', cursor: 'pointer', fontWeight: 'bold' }}>العودة</button>
+      <div className="rc-screen">
+        <TopBar title="قصة" onBack={onBack} />
+        <div className="rc-wrap" style={{ paddingTop: 40 }}>
+          <div className="rc-empty">
+            <div className="rc-empty__title">القصة فارغة</div>
+            <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={onBack}>
+              العودة
+            </button>
+          </div>
+        </div>
       </div>
     );
   }
 
+  const readingSize = prefs.largeText ? '1.6rem' : '1.3rem';
+  const showTranslation = prefs.translationVisible;
+
   return (
-    <div style={{ 
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      right: 0,
-      bottom: 0,
-      zIndex: 1000,
-      backgroundColor: 'var(--background, #fafbfd)', 
-      color: 'var(--text-main, #1e293b)', 
-      overflowY: 'auto',
-      display: 'flex',
-      flexDirection: 'column'
-    }}>
-      {/* Top Header Bar */}
-      <div style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 50,
-        backgroundColor: 'var(--surface, #ffffff)',
-        borderBottom: '1px solid var(--border, #e5e7eb)',
-        padding: '10px 16px',
-        boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
-      }}>
-        {/* Top Row: Back, Title, Delete, Eye Toggle */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-          <button 
-            type="button"
-            onClick={() => { stopAllPlayback(); if (onBack) onBack(); }}
-            style={{ 
-              background: 'none', 
-              border: 'none', 
-              cursor: 'pointer', 
-              color: 'var(--text-main, #374151)', 
-              width: '36px', 
-              height: '36px', 
-              minWidth: '36px', 
-              minHeight: '36px', 
-              maxWidth: '36px', 
-              maxHeight: '36px', 
-              display: 'flex', 
-              alignItems: 'center', 
-              justifyContent: 'center', 
-              padding: 0 
-            }}
-          >
-            <ArrowRight size={18} className="w-4 h-4 flex-shrink-0" />
+    <div className="rc-screen" style={{ paddingBottom: 132 }}>
+      <TopBar
+        title={titleOf(story)}
+        sub={`${activeIndex + 1} من ${sentences.length}`}
+        onBack={() => {
+          stopAll();
+          onBack();
+        }}
+        action={
+          <button type="button" className="rc-iconbtn" onClick={() => setShowMenu(true)} aria-label="خيارات">
+            <Settings2 size={20} />
           </button>
+        }
+      />
 
-          <h2 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 'bold', color: 'var(--text-main, #1e293b)', textAlign: 'center', flex: 1, padding: '0 8px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {storyTitle}
-          </h2>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {onDeleteDeck && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (window.confirm(`هل أنت متأكد من حذف «${storyTitle}» نهائياً؟`)) {
-                    stopAllPlayback();
-                    onDeleteDeck(story);
-                  }
-                }}
-                style={{ background: 'rgba(239, 68, 68, 0.15)', border: '1px solid #ef4444', color: '#ef4444', borderRadius: '8px', height: '36px', padding: '0 10px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '0.85rem', fontWeight: 'bold' }}
-                title="حذف هذه المجموعة / القصة نهائياً"
-              >
-                <Trash2 size={18} className="w-4 h-4 flex-shrink-0" />
-                <span>حذف</span>
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setShowWordGloss(!showWordGloss)}
-              style={{ 
-                background: 'none', 
-                border: 'none', 
-                cursor: 'pointer', 
-                color: showWordGloss ? '#58cc02' : '#9ca3af', 
-                width: '36px', 
-                height: '36px', 
-                minWidth: '36px', 
-                minHeight: '36px', 
-                maxWidth: '36px', 
-                maxHeight: '36px', 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center', 
-                padding: 0 
-              }}
-              title="تبديل إظهار الترجمة"
-            >
-              {showWordGloss ? <Eye size={18} className="w-4 h-4 flex-shrink-0" /> : <EyeOff size={18} className="w-4 h-4 flex-shrink-0" />}
-            </button>
-          </div>
+      <div
+        className="rc-wrap"
+        style={{ paddingTop: 8, minHeight: 'calc(100dvh - 168px)', display: 'flex', flexDirection: 'column' }}
+      >
+        <div className="rc-progress" style={{ height: 5, marginBottom: 14 }}>
+          <div className="rc-progress__bar" style={{ width: `${((activeIndex + 1) / sentences.length) * 100}%` }} />
         </div>
 
-        {/* Second Row: Mode Pill & Translation Status */}
-        <div dir="rtl" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <button
-            onClick={handleCycleMode}
-            style={{
-              backgroundColor: modeBadge.bg,
-              color: modeBadge.text,
-              border: `1px solid ${modeBadge.text}40`,
-              borderRadius: '8px',
-              padding: '6px 12px',
-              fontSize: '0.85rem',
-              fontWeight: 'bold',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px'
-            }}
-          >
-            الوضع: {modeBadge.label} 🔄
-          </button>
-
-          <span style={{ fontSize: '0.85rem', fontWeight: 'bold', color: showWordGloss ? '#10b981' : '#9ca3af' }}>
-            {showWordGloss ? 'الترجمة: مفعلة 🟢' : 'الترجمة: مخفية ⚪'}
-          </span>
-        </div>
-      </div>
-
-      {/* Story Sentence Cards List */}
-      <div style={{ maxWidth: '680px', width: '100%', margin: '0 auto', padding: '16px 12px 140px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-        {sentences.map((sentence, sIdx) => {
-          const isSentenceActive = sIdx === activeSentenceIndex;
-          const esText = sentence.es || sentence.text || sentence.translation || '';
-          const arText = sentence.ar || sentence.translation || sentence.text || '';
-          const words = esText.split(' ').filter(Boolean);
-
-          const isDark = typeof document !== 'undefined' && (
-            document.documentElement.classList.contains('dark') || 
-            localStorage.getItem('theme') !== 'light'
-          );
-
-          return (
-            <div
-              key={sIdx}
-              ref={el => sentenceRefs.current[sIdx] = el}
-              onClick={() => startPlaybackFrom(sIdx)}
-              style={{
-                backgroundColor: isSentenceActive 
-                  ? (isDark ? '#162a36' : 'var(--highlight-bg, #ecfdf5)') 
-                  : 'var(--surface, #202f36)',
-                border: isSentenceActive 
-                  ? '2px solid #34d399' 
-                  : `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'var(--border, #e2e8f0)'}`,
-                borderRadius: '16px',
-                padding: '14px 18px',
-                boxShadow: isSentenceActive 
-                  ? (isDark ? '0 4px 20px rgba(52, 211, 153, 0.28)' : '0 4px 14px rgba(16, 185, 129, 0.2)') 
-                  : (isDark ? '0 2px 6px rgba(0,0,0,0.25)' : '0 1px 3px rgba(0,0,0,0.04)'),
-                cursor: 'pointer',
-                transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-                transform: isSentenceActive ? 'scale(1.008)' : 'scale(1)'
-              }}
-            >
-              {/* Spanish & Arabic Interlinear Words Flow */}
-              <div dir="ltr" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 6px', alignItems: 'flex-start' }}>
-                {words.map((rawWord, wIdx) => {
-                  const isWordHighlighted = isSentenceActive && activeKaraokeWordIndex === wIdx;
-                  const wordTrans = getWordTranslation(rawWord, esText, arText, fullDict);
-
-                  return (
-                    <div
-                      key={wIdx}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        stopAllPlayback();
-                        setActiveSentenceIndex(sIdx);
-                        setActiveKaraokeWordIndex(wIdx);
-                        handleWordClick(rawWord, wordTrans);
-                      }}
+        {/* ---------- THE ONLY RENDERED SLIDE ---------- */}
+        <div
+          key={activeIndex}
+          data-story-slide={activeIndex}
+          className="rc-card rc-slide-up"
+          style={{
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'center',
+            gap: 14,
+            marginBottom: 12,
+          }}
+        >
+          <div dir="ltr" style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 8px', alignItems: 'flex-start' }}>
+            {words.map((rawWord, wIdx) => {
+              const highlighted = wordIndex === wIdx;
+              return (
+                <button
+                  key={`${rawWord}-${wIdx}`}
+                  type="button"
+                  onClick={() => handleWordClick(rawWord)}
+                  onDoubleClick={() => handleWordClick(rawWord)}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minHeight: 44,
+                    padding: '2px 6px',
+                    borderRadius: 10,
+                    border: 0,
+                    background: highlighted ? 'var(--amber-soft)' : 'transparent',
+                    cursor: 'pointer',
+                    transition: 'background 0.15s ease',
+                  }}
+                  aria-label={`كلمة ${rawWord}`}
+                >
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-es)',
+                      fontSize: readingSize,
+                      fontWeight: 700,
+                      lineHeight: 1.35,
+                      color: highlighted ? 'var(--amber-ink)' : 'var(--ink)',
+                      letterSpacing: '0.2px',
+                    }}
+                  >
+                    {rawWord}
+                  </span>
+                  {showTranslation && (
+                    <span
+                      dir="rtl"
                       style={{
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: '2px 5px',
-                        borderRadius: '6px',
-                        backgroundColor: isWordHighlighted 
-                          ? (isDark ? 'rgba(250, 204, 21, 0.3)' : '#fef08a') 
-                          : 'transparent',
-                        cursor: 'pointer',
-                        transition: 'background-color 0.15s ease'
+                        fontSize: prefs.largeText ? '1.15rem' : '1rem',
+                        fontWeight: 600,
+                        color: highlighted ? 'var(--amber-ink)' : 'var(--ink-3)',
+                        marginTop: 3,
+                        minHeight: '1.1em',
                       }}
                     >
-                      {/* Spanish Word on Top (Prominent, High Contrast, Readable Size) */}
-                      <span style={{
-                        fontSize: '1.2rem', // text-lg / text-xl for effortless reading
-                        fontWeight: isSentenceActive ? '700' : '600', // font-semibold / font-bold
-                        color: isWordHighlighted 
-                          ? (isDark ? '#fde047' : '#1e3a8a') 
-                          : (isDark 
-                              ? '#ffffff' 
-                              : (isSentenceActive ? '#064e3b' : 'var(--text-main, #0f172a)')),
-                        lineHeight: '1.3',
-                        letterSpacing: '0.2px'
-                      }}>
-                        {rawWord}
-                      </span>
+                      {getWordTranslation(rawWord, esText, arText, {}) || '\u00A0'}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
-                      {/* Arabic Translation Below (Soft Emerald / Slate for Comfort) */}
-                      {showWordGloss && wordTrans && (
-                        <span dir="rtl" style={{
-                          fontSize: '0.8rem',
-                          fontWeight: '500',
-                          color: isSentenceActive
-                            ? (isDark ? '#6ee7b7' : '#047857') // emerald-300 in dark mode
-                            : (isDark ? '#94a3b8' : '#64748b'), // slate-400 in dark mode
-                          lineHeight: '1.2',
-                          marginTop: '3px'
-                        }}>
-                          {wordTrans}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+          {showTranslation && arText && (
+            <div
+              dir="rtl"
+              style={{
+                borderTop: '1px dashed var(--line)',
+                paddingTop: 12,
+                fontSize: '1.02rem',
+                fontWeight: 600,
+                color: 'var(--ink-2)',
+                lineHeight: 1.7,
+              }}
+            >
+              {arText}
             </div>
-          );
-        })}
-      </div>
+          )}
+        </div>
 
-      {/* Floating Bottom Player Bar (Above All Content, High Z-Index) */}
-      <div style={{
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        backgroundColor: 'var(--surface, #ffffff)',
-        borderTop: '1px solid var(--border, #e5e7eb)',
-        boxShadow: '0 -4px 20px rgba(0,0,0,0.12)',
-        padding: '12px 20px 16px',
-        zIndex: 1100
-      }}>
-        <div style={{ maxWidth: '680px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-around' }}>
-          {/* 1. Speed Button */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 }}>
           <button
+            type="button"
+            className="rc-btn rc-btn--ghost rc-btn--sm"
+            onClick={() => goTo(activeIndex - 1)}
+            disabled={activeIndex === 0}
+          >
+            <SkipBack size={16} /> السابق
+          </button>
+
+          <button
+            type="button"
+            className="rc-chip"
+            style={{ height: 40, cursor: 'pointer' }}
             onClick={() => {
-              const nextSpeed = currentSpeed === 1.0 ? 0.65 : currentSpeed === 0.65 ? 1.3 : 1.0;
-              setCurrentSpeed(nextSpeed);
-              if (isPlaying) startPlaybackFrom(activeSentenceIndex);
-            }}
-            style={{
-              backgroundColor: '#f1f5f9',
-              border: 'none',
-              borderRadius: '10px',
-              padding: '8px 12px',
-              fontSize: '0.85rem',
-              fontWeight: 'bold',
-              color: '#334155',
-              cursor: 'pointer'
+              setPref('translationVisible', !showTranslation);
+              setPrefsState(getPrefs());
             }}
           >
-            {currentSpeed === 0.65 ? '🐌 0.6x' : currentSpeed === 1.3 ? '⚡ 1.3x' : '🚶 1.0x'}
+            {showTranslation ? <Eye size={15} /> : <EyeOff size={15} />}
+            {showTranslation ? 'إخفاء الترجمة' : 'إظهار الترجمة'}
           </button>
 
-          {/* 2. Repeat Paragraph Button */}
           <button
             type="button"
-            onClick={() => handleReplaySentence()}
-            style={{
-              backgroundColor: '#fef3c7',
-              border: 'none',
-              borderRadius: '10px',
-              height: '36px',
-              padding: '0 12px',
-              fontSize: '0.85rem',
-              fontWeight: 'bold',
-              color: '#b45309',
-              cursor: 'pointer',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px'
-            }}
+            className="rc-btn rc-btn--ghost rc-btn--sm"
+            onClick={() => goTo(activeIndex + 1, prefs.readMode === 'manual')}
+            disabled={activeIndex >= sentences.length - 1}
           >
-            <RotateCcw size={16} className="w-4 h-4 flex-shrink-0" color="#b45309" />
-            <span>كرر</span>
-          </button>
-
-          {/* 3. Stop Audio Button */}
-          <button
-            type="button"
-            onClick={() => stopAllPlayback()}
-            style={{
-              backgroundColor: '#f1f5f9',
-              border: '1px solid #cbd5e1',
-              borderRadius: '10px',
-              height: '36px',
-              padding: '0 10px',
-              cursor: 'pointer',
-              color: '#475569',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '0.85rem',
-              fontWeight: 'bold'
-            }}
-            title="إيقاف قراءة الصوت"
-          >
-            <Square size={16} className="w-4 h-4 flex-shrink-0" fill="#475569" color="#475569" />
-            <span>إيقاف</span>
-          </button>
-
-          {/* 4. Main Play/Pause Button */}
-          <button
-            type="button"
-            onClick={() => handleTogglePlay()}
-            style={{
-              backgroundColor: '#58cc02',
-              color: 'white',
-              border: 'none',
-              borderRadius: '50%',
-              width: '42px',
-              height: '42px',
-              minWidth: '42px',
-              minHeight: '42px',
-              maxWidth: '42px',
-              maxHeight: '42px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: 'pointer',
-              boxShadow: '0 3px 0 #46a302',
-              transition: 'transform 0.1s'
-            }}
-            title="تشغيل / إيقاف مؤقت"
-          >
-            {isPlaying ? (
-              <Pause size={20} className="w-5 h-5 flex-shrink-0" fill="white" />
-            ) : (
-              <Play size={20} className="w-5 h-5 flex-shrink-0" fill="white" style={{ marginLeft: '2px' }} />
-            )}
-          </button>
-
-          {/* 4.5. Mic Practice Button */}
-          <button
-            type="button"
-            onClick={() => handleStartSTT()}
-            disabled={isRecording}
-            style={{
-              backgroundColor: isRecording ? '#ef4444' : '#e0f2fe',
-              border: 'none',
-              borderRadius: '50%',
-              width: '36px',
-              height: '36px',
-              minWidth: '36px',
-              minHeight: '36px',
-              maxWidth: '36px',
-              maxHeight: '36px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              cursor: isRecording ? 'not-allowed' : 'pointer',
-              padding: 0
-            }}
-            title="تدرب على النطق"
-          >
-            <Mic size={20} className="w-5 h-5 flex-shrink-0" color={isRecording ? 'white' : '#0284c7'} />
-          </button>
-
-          {/* 5. Next Sentence Button */}
-          <button
-            type="button"
-            onClick={() => {
-              if (activeSentenceIndex < sentences.length - 1) {
-                startPlaybackFrom(activeSentenceIndex + 1);
-              }
-            }}
-            disabled={activeSentenceIndex >= sentences.length - 1}
-            style={{
-              background: 'none',
-              border: 'none',
-              cursor: activeSentenceIndex < sentences.length - 1 ? 'pointer' : 'default',
-              color: activeSentenceIndex < sentences.length - 1 ? '#1cb0f6' : '#cbd5e1',
-              width: '36px',
-              height: '36px',
-              minWidth: '36px',
-              minHeight: '36px',
-              maxWidth: '36px',
-              maxHeight: '36px',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              padding: 0
-            }}
-            title="التالي"
-          >
-            <SkipForward size={20} className="w-5 h-5 flex-shrink-0" />
+            التالي <SkipForward size={16} />
           </button>
         </div>
       </div>
+
+      {/* ---------- bottom player ---------- */}
+      <div
+        style={{
+          position: 'fixed',
+          insetInline: 0,
+          bottom: 0,
+          background: 'color-mix(in srgb, var(--surface) 92%, transparent)',
+          backdropFilter: 'blur(16px)',
+          WebkitBackdropFilter: 'blur(16px)',
+          borderTop: '1px solid var(--line)',
+          padding: '10px 14px calc(10px + var(--safe-b))',
+          zIndex: 90,
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, maxWidth: 'var(--maxw)', margin: '0 auto' }}>
+          <button
+            type="button"
+            onClick={togglePlay}
+            aria-label={isPlaying ? 'إيقاف' : 'تشغيل'}
+            style={{
+              width: 56,
+              height: 56,
+              minWidth: 56,
+              borderRadius: '50%',
+              border: 0,
+              background: isPlaying ? 'var(--red)' : 'var(--brand)',
+              color: '#fff',
+              display: 'grid',
+              placeItems: 'center',
+              boxShadow: '0 8px 20px var(--brand-ring)',
+              cursor: 'pointer',
+              flexShrink: 0,
+            }}
+          >
+            {isPlaying ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" />}
+          </button>
+
+          <button
+            type="button"
+            className="rc-chip"
+            style={{ height: 44, cursor: 'pointer', minWidth: 62, justifyContent: 'center' }}
+            onClick={() => setShowSettings(true)}
+            aria-label="سرعة القراءة والوقف"
+          >
+            <Gauge size={15} /> {SPEED_LABELS[prefs.speed] || '1.0x'}
+          </button>
+
+          <button
+            type="button"
+            className="rc-chip"
+            style={{ height: 44, cursor: 'pointer' }}
+            onClick={() => {
+              setPref('translationVisible', !showTranslation);
+              setPrefsState(getPrefs());
+            }}
+            aria-label="الترجمة"
+          >
+            {showTranslation ? <Eye size={15} /> : <EyeOff size={15} />}
+          </button>
+
+          <button
+            type="button"
+            className="rc-chip"
+            style={{ height: 44, cursor: 'pointer' }}
+            onClick={openVoices}
+            aria-label="الصوت"
+          >
+            <Headphones size={15} />
+          </button>
+
+          <button
+            type="button"
+            className="rc-chip"
+            style={{ height: 44, cursor: 'pointer', marginInlineStart: 'auto' }}
+            onClick={() => setShowSettings(true)}
+            aria-label="إعدادات القراءة"
+          >
+            {prefs.readMode === 'manual' ? 'يدوي' : 'مستمر'}
+          </button>
+        </div>
+      </div>
+
+      {/* ---------- reading settings ---------- */}
+      <Sheet open={showSettings} onClose={() => setShowSettings(false)} title="إعدادات القراءة" desc="السرعة والوقف والوضع">
+        <div className="rc-eyebrow" style={{ marginBottom: 8 }}>
+          السرعة
+        </div>
+        <div className="rc-seg" style={{ marginBottom: 16 }}>
+          {SPEEDS.map((s) => (
+            <button
+              key={s}
+              type="button"
+              className={`rc-seg__item${prefs.speed === s ? ' is-active' : ''}`}
+              onClick={() => {
+                setPref('speed', s);
+                setPrefsState(getPrefs());
+              }}
+            >
+              {SPEED_LABELS[s]}
+            </button>
+          ))}
+        </div>
+
+        <div className="rc-eyebrow" style={{ marginBottom: 8 }}>
+          الوقف بين الجمل
+        </div>
+        <div className="rc-seg" style={{ marginBottom: 16 }}>
+          {PAUSES.map((p) => (
+            <button
+              key={p}
+              type="button"
+              className={`rc-seg__item${prefs.pauseMs === p ? ' is-active' : ''}`}
+              onClick={() => {
+                setPref('pauseMs', p);
+                setPrefsState(getPrefs());
+              }}
+            >
+              {PAUSE_LABELS[p] || `${p / 1000} ث`}
+            </button>
+          ))}
+        </div>
+
+        <div className="rc-eyebrow" style={{ marginBottom: 8 }}>
+          وضع القراءة
+        </div>
+        <div className="rc-seg" style={{ marginBottom: 16 }}>
+          <button
+            type="button"
+            className={`rc-seg__item${prefs.readMode === 'continuous' ? ' is-active' : ''}`}
+            onClick={() => {
+              setPref('readMode', 'continuous');
+              setPrefsState(getPrefs());
+            }}
+          >
+            قراءة مستمرة
+          </button>
+          <button
+            type="button"
+            className={`rc-seg__item${prefs.readMode === 'manual' ? ' is-active' : ''}`}
+            onClick={() => {
+              setPref('readMode', 'manual');
+              setPrefsState(getPrefs());
+            }}
+          >
+            خطوة بخطوة
+          </button>
+        </div>
+
+        <button
+          type="button"
+          className="rc-btn rc-btn--soft rc-btn--block"
+          onClick={() => {
+            enableBeginnerMode();
+            setPrefsState(getPrefs());
+            toast.show('تم تفعيل وضع المبتدئ: ترجمة + 0.75x + وقف 3 ثوان + خط أكبر', 'success');
+          }}
+        >
+          <Type size={17} /> وضع المبتدئ (إعداد جاهز)
+        </button>
+      </Sheet>
+
+      {/* ---------- voices ---------- */}
+      <Sheet open={showVoices} onClose={() => setShowVoices(false)} title="اختيار الصوت" desc="أصوات إسبانية مثبتة على جهازك">
+        {voicesLoading ? (
+          <div style={{ padding: 20, textAlign: 'center' }}>
+            <div className="spinner" style={{ margin: '0 auto 8px' }} />
+            <span className="rc-sub">جاري قراءة الأصوات…</span>
+          </div>
+        ) : voices.length === 0 ? (
+          <div className="rc-card rc-card--tint" style={{ textAlign: 'center' }}>
+            <div className="rc-h3" style={{ marginBottom: 4 }}>
+              لا توجد أصوات إسبانية مثبتة
+            </div>
+            <div className="rc-sub">ثبّت حزمة الصوت الإسباني من إعدادات النظام ← تحويل النص إلى كلام.</div>
+          </div>
+        ) : (
+          <div className="rc-card rc-card--flush" style={{ marginBottom: 12 }}>
+            {voices.map((v) => {
+              const selected = (v.native && prefs.voiceIndex === v.index) || (!v.native && prefs.voiceURI === v.uri);
+              return (
+                <button
+                  key={v.id}
+                  type="button"
+                  className="rc-row"
+                  onClick={() => chooseVoice(v)}
+                  style={{ cursor: 'pointer' }}
+                >
+                  <div
+                    className="rc-row__icon"
+                    style={{
+                      background: selected ? 'var(--brand-soft)' : 'var(--surface-2)',
+                      color: selected ? 'var(--brand-ink)' : 'var(--ink-2)',
+                    }}
+                  >
+                    <Volume2 size={17} />
+                  </div>
+                  <div className="rc-row__main">
+                    <div className="rc-row__title">{v.name}</div>
+                    <div className="rc-row__sub">
+                      {v.lang} · {v.native ? 'Native' : 'Web'}
+                    </div>
+                  </div>
+                  {selected && <Check size={18} style={{ color: 'var(--brand)' }} />}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <button type="button" className="rc-btn rc-btn--primary rc-btn--block" onClick={() => previewVoice(null)}>
+          <Volume2 size={17} /> تجربة النطق
+        </button>
+      </Sheet>
+
+      {/* ---------- menu ---------- */}
+      <Sheet open={showMenu} onClose={() => setShowMenu(false)} title="خيارات" desc={titleOf(story)}>
+        <div className="rc-card rc-card--flush" style={{ marginBottom: 12 }}>
+          <button type="button" className="rc-row" onClick={() => { setShowMenu(false); setShowSettings(true); }}>
+            <div className="rc-row__icon" style={{ background: 'var(--blue-soft)', color: 'var(--blue-ink)' }}>
+              <Settings2 size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">إعدادات القراءة</div>
+              <div className="rc-row__sub">السرعة، الوقف، الوضع</div>
+            </div>
+          </button>
+          <button type="button" className="rc-row" onClick={() => { setShowMenu(false); openVoices(); }}>
+            <div className="rc-row__icon" style={{ background: 'var(--purple-soft)', color: 'var(--purple-ink)' }}>
+              <Headphones size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">اختيار الصوت</div>
+              <div className="rc-row__sub">{prefs.voiceName || 'افتراضي'}</div>
+            </div>
+          </button>
+          <button
+            type="button"
+            className="rc-row"
+            onClick={() => {
+              setShowMenu(false);
+              startRecording();
+            }}
+          >
+            <div className="rc-row__icon" style={{ background: 'var(--red-soft)', color: 'var(--red-ink)' }}>
+              <Mic size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">{isRecording ? 'جاري الاستماع…' : 'تدرّب على النطق'}</div>
+              <div className="rc-row__sub">اقرأ الجملة الحالية بصوتك</div>
+            </div>
+          </button>
+        </div>
+
+        {onDeleteDeck && (
+          <button
+            type="button"
+            className="rc-btn rc-btn--danger rc-btn--block"
+            onClick={async () => {
+              const ok = await confirm({
+                title: 'حذف القصة',
+                body: 'سيتم حذف هذه القصة نهائيًا.',
+                danger: true,
+                confirmLabel: 'حذف',
+              });
+              if (ok) onDeleteDeck(story);
+            }}
+          >
+            <Trash2 size={17} /> حذف القصة
+          </button>
+        )}
+      </Sheet>
 
       <WordTranslationModal
         isOpen={showWordModal}
@@ -830,9 +684,8 @@ export const StoryReadingPage = ({ story, onBack, onDeleteDeck }) => {
         onClose={() => setShowWordModal(false)}
         onPlayNormal={() => playTTS(selectedWord, 'es-ES', null, 0.9)}
         onPlaySlow={() => playTTS(selectedWord, 'es-ES', null, 0.5)}
-        onSaveWord={(word, translation) => handleSaveWordForReview(word, translation)}
+        onSaveWord={handleSaveWord}
       />
     </div>
   );
 };
-

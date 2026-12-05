@@ -37,6 +37,7 @@ import { getDynamicExamples, saveCustomExample } from '../logic/sentenceGenerato
 import { WordTranslationModal } from '../components/WordTranslationModal';
 import { translateSpanishWord, cleanSpanishWord } from '../logic/wordTranslator';
 import { rate, undoRate, addStudySeconds, srsKey, flushSrs } from '../logic/srs';
+import { getPrefs, PREFS_EVENT } from '../logic/prefs';
 import { Sheet } from '../ui/Sheet';
 import { TopBar } from '../ui/TopBar';
 import { RatingBar } from '../ui/RatingBar';
@@ -82,7 +83,15 @@ export const LearningPage = ({ deck, onBack }) => {
   const audioChunksRef = useRef([]);
   const recordingStreamRef = useRef(null);
 
-  const [mode, setMode] = useState('es-ar');
+  const [modeState, setMode] = useState('es-ar');
+  const [prefs, setPrefsState] = useState(() => getPrefs());
+  useEffect(() => {
+    const onChange = (e) => setPrefsState(e?.detail || getPrefs());
+    window.addEventListener(PREFS_EVENT, onChange);
+    return () => window.removeEventListener(PREFS_EVENT, onChange);
+  }, []);
+  /* 👁 hidden translation ⇒ Spanish is always the prompt */
+  const mode = prefs.translationVisible ? modeState : 'es-ar';
   const [isEditing, setIsEditing] = useState(false);
   const [editValue, setEditValue] = useState('');
 
@@ -617,18 +626,24 @@ export const LearningPage = ({ deck, onBack }) => {
       >
         {/* mode switch */}
         <div style={{ display: 'flex', gap: 8, marginBottom: 12, alignItems: 'center' }}>
-          <button
-            type="button"
-            className="rc-chip rc-chip--blue"
-            style={{ height: 34, cursor: 'pointer' }}
-            onClick={() => {
-              setMode((m) => (m === 'ar-es' ? 'es-ar' : 'ar-es'));
-              resetCardState();
-            }}
-          >
-            <ArrowLeftRight size={14} />
-            {mode === 'ar-es' ? 'عربي ← إسباني' : 'إسباني ← عربي'}
-          </button>
+          {prefs.translationVisible ? (
+            <button
+              type="button"
+              className="rc-chip rc-chip--blue"
+              style={{ height: 34, cursor: 'pointer' }}
+              onClick={() => {
+                setMode((m) => (m === 'ar-es' ? 'es-ar' : 'ar-es'));
+                resetCardState();
+              }}
+            >
+              <ArrowLeftRight size={14} />
+              {mode === 'ar-es' ? 'عربي ← إسباني' : 'إسباني ← عربي'}
+            </button>
+          ) : (
+            <span className="rc-chip" style={{ height: 34 }}>
+              <EyeOff size={14} /> الترجمة مخفية
+            </span>
+          )}
 
           <div style={{ flex: 1 }} />
 

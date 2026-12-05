@@ -20,18 +20,37 @@ import {
   ChevronLeft,
   Check,
   Bell,
+  Headphones,
+  Eye,
+  EyeOff,
+  Type,
+  Sparkles,
 } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
+import { Sheet } from '../ui/Sheet';
 import { useToast } from '../ui/Toast';
 import { useConfirm } from '../ui/Confirm';
 import { useSync } from '../logic/useSync';
 import { unhideAllTemporarilyHidden } from '../logic/storage';
 import { WordDuplicatesModal } from '../components/WordDuplicatesModal';
-import { getStoredSpeechRate, setStoredSpeechRate, playTTS } from '../logic/speech';
+import { getStoredSpeechRate, setStoredSpeechRate, playTTS, getSpanishVoices, previewVoice } from '../logic/speech';
 import { DEFAULT_GROQ_KEY } from '../logic/pronunciationEvaluator';
 import { getThemePref, setThemePref } from '../logic/theme';
 import { getGoal, setGoal, exportSrs, importSrs, getMetrics } from '../logic/srs';
+import {
+  getPrefs,
+  setPref,
+  patchPrefs,
+  PREFS_EVENT,
+  SPEEDS,
+  PAUSES,
+  enableBeginnerMode,
+  disableBeginnerMode,
+} from '../logic/prefs';
+
+const SPEED_LABELS = { 0.5: '0.5x', 0.75: '0.75x', 1: '1.0x', 1.25: '1.25x', 1.5: '1.5x', 2: '2.0x' };
+const PAUSE_LABELS = { 0: 'بدون', 1000: '1ث', 2000: '2ث', 3000: '3ث', 5000: '5ث' };
 
 const Group = ({ title, children }) => (
   <>
@@ -78,6 +97,32 @@ export const SettingsPage = () => {
     () => localStorage.getItem('repite_groq_api_key') || localStorage.getItem('repite_gemini_api_key') || DEFAULT_GROQ_KEY
   );
   const [showDuplicatesModal, setShowDuplicatesModal] = useState(false);
+  const [prefs, setPrefsState] = useState(() => getPrefs());
+  const [showVoices, setShowVoices] = useState(false);
+  const [voices, setVoices] = useState([]);
+  const [voicesLoading, setVoicesLoading] = useState(false);
+
+  useEffect(() => {
+    const onChange = (e) => setPrefsState(e?.detail || getPrefs());
+    window.addEventListener(PREFS_EVENT, onChange);
+    return () => window.removeEventListener(PREFS_EVENT, onChange);
+  }, []);
+
+  const openVoices = async () => {
+    setShowVoices(true);
+    setVoicesLoading(true);
+    setVoices(await getSpanishVoices(true));
+    setVoicesLoading(false);
+  };
+
+  const chooseVoice = (voice) => {
+    patchPrefs({
+      voiceIndex: voice.native ? voice.index : null,
+      voiceURI: voice.native ? null : voice.uri,
+      voiceName: voice.name,
+    });
+    previewVoice(voice);
+  };
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loadingAnon, setLoadingAnon] = useState(false);
@@ -371,26 +416,116 @@ export const SettingsPage = () => {
                 <Play size={14} /> تجربة
               </button>
             </div>
-            <div className="rc-seg">
-              {[
-                { r: 0.7, l: '0.7x' },
-                { r: 1.0, l: '1.0x' },
-                { r: 1.3, l: '1.3x' },
-              ].map(({ r, l }) => (
+            <div className="rc-seg" style={{ marginBottom: 14 }}>
+              {SPEEDS.map((s) => (
                 <button
-                  key={r}
+                  key={s}
                   type="button"
-                  className={`rc-seg__item${speechRate === r ? ' is-active' : ''}`}
+                  className={`rc-seg__item${Number(prefs.speed) === s ? ' is-active' : ''}`}
                   onClick={() => {
-                    setSpeechRate(r);
-                    setStoredSpeechRate(r);
+                    setPref('speed', s);
+                    setSpeechRate(s);
+                    setPrefsState(getPrefs());
                   }}
                 >
-                  {l}
+                  {SPEED_LABELS[s]}
+                </button>
+              ))}
+            </div>
+
+            <div className="rc-eyebrow" style={{ marginBottom: 8 }}>
+              الوقف بين الجمل
+            </div>
+            <div className="rc-seg">
+              {PAUSES.map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  className={`rc-seg__item${Number(prefs.pauseMs) === p ? ' is-active' : ''}`}
+                  onClick={() => {
+                    setPref('pauseMs', p);
+                    setPrefsState(getPrefs());
+                  }}
+                >
+                  {PAUSE_LABELS[p] || `${p / 1000}ث`}
                 </button>
               ))}
             </div>
           </div>
+
+          <button type="button" className="rc-row" onClick={openVoices}>
+            <div className="rc-row__icon" style={{ background: 'var(--purple-soft)', color: 'var(--purple-ink)' }}>
+              <Headphones size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">صوت النطق</div>
+              <div className="rc-row__sub">{prefs.voiceName || 'افتراضي (حسب النظام)'}</div>
+            </div>
+            <ChevronLeft size={18} className="rc-row__chev" />
+          </button>
+
+          <div className="rc-row" style={{ cursor: 'default' }}>
+            <div className="rc-row__icon" style={{ background: 'var(--brand-soft)', color: 'var(--brand-ink)' }}>
+              {prefs.translationVisible ? <Eye size={18} /> : <EyeOff size={18} />}
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">إظهار الترجمة</div>
+              <div className="rc-row__sub">عند الإخفاء تظهر الإسبانية فقط</div>
+            </div>
+            <Switch
+              checked={prefs.translationVisible}
+              label="إظهار الترجمة"
+              onChange={() => {
+                setPref('translationVisible', !prefs.translationVisible);
+                setPrefsState(getPrefs());
+              }}
+            />
+          </div>
+
+          <div className="rc-row" style={{ cursor: 'default' }}>
+            <div className="rc-row__icon" style={{ background: 'var(--amber-soft)', color: 'var(--amber-ink)' }}>
+              <Type size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">نص أكبر</div>
+              <div className="rc-row__sub">لتسهيل القراءة على الشاشة</div>
+            </div>
+            <Switch
+              checked={prefs.largeText}
+              label="نص أكبر"
+              onChange={() => {
+                setPref('largeText', !prefs.largeText);
+                setPrefsState(getPrefs());
+              }}
+            />
+          </div>
+
+          <button
+            type="button"
+            className="rc-row"
+            onClick={() => {
+              if (prefs.beginnerMode) {
+                disableBeginnerMode();
+                toast.show('تم إيقاف وضع المبتدئ');
+              } else {
+                enableBeginnerMode();
+                toast.show('وضع المبتدئ: ترجمة + 0.75x + وقف 3 ثوان + نص أكبر', 'success');
+              }
+              setPrefsState(getPrefs());
+            }}
+          >
+            <div
+              className="rc-row__icon"
+              style={{ background: prefs.beginnerMode ? 'var(--brand)' : 'var(--surface-2)', color: prefs.beginnerMode ? '#fff' : 'var(--ink-2)' }}
+            >
+              <Sparkles size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">وضع المبتدئ</div>
+              <div className="rc-row__sub">إعداد جاهز بنقرة: ترجمة + سرعة بطيئة + وقف</div>
+            </div>
+            {prefs.beginnerMode && <Check size={18} style={{ color: 'var(--brand)' }} />}
+          </button>
 
           <div className="rc-row" style={{ cursor: 'default' }}>
             <div className="rc-row__icon" style={{ background: 'var(--blue-soft)', color: 'var(--blue-ink)' }}>
@@ -617,6 +752,54 @@ export const SettingsPage = () => {
       </div>
 
       <input type="file" ref={importRef} style={{ display: 'none' }} accept=".json" onChange={handleImportFile} />
+
+      {/* ---------------- voice picker ---------------- */}
+      <Sheet open={showVoices} onClose={() => setShowVoices(false)} title="صوت النطق" desc="أصوات إسبانية مثبتة على جهازك">
+        {voicesLoading ? (
+          <div style={{ padding: 20, textAlign: 'center' }}>
+            <div className="spinner" style={{ margin: '0 auto 8px' }} />
+            <span className="rc-sub">جاري قراءة الأصوات…</span>
+          </div>
+        ) : voices.length === 0 ? (
+          <div className="rc-card rc-card--tint" style={{ textAlign: 'center', marginBottom: 12 }}>
+            <div className="rc-h3" style={{ marginBottom: 4 }}>
+              لا توجد أصوات إسبانية
+            </div>
+            <div className="rc-sub">ثبّت حزمة الصوت الإسباني من إعدادات النظام ← تحويل النص إلى كلام.</div>
+          </div>
+        ) : (
+          <div className="rc-card rc-card--flush" style={{ marginBottom: 12 }}>
+            {voices.map((v) => {
+              const selected =
+                (v.native && prefs.voiceIndex === v.index) || (!v.native && prefs.voiceURI === v.uri);
+              return (
+                <button key={v.id} type="button" className="rc-row" onClick={() => chooseVoice(v)}>
+                  <div
+                    className="rc-row__icon"
+                    style={{
+                      background: selected ? 'var(--brand-soft)' : 'var(--surface-2)',
+                      color: selected ? 'var(--brand-ink)' : 'var(--ink-2)',
+                    }}
+                  >
+                    <Volume2 size={17} />
+                  </div>
+                  <div className="rc-row__main">
+                    <div className="rc-row__title">{v.name}</div>
+                    <div className="rc-row__sub">
+                      {v.lang} · {v.native ? 'Native' : 'Web'}
+                    </div>
+                  </div>
+                  {selected && <Check size={18} style={{ color: 'var(--brand)' }} />}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        <button type="button" className="rc-btn rc-btn--primary rc-btn--block" onClick={() => previewVoice(null)}>
+          <Play size={17} /> تجربة: «Hola, bienvenido a Repite Conmigo.»
+        </button>
+      </Sheet>
       <WordDuplicatesModal isOpen={showDuplicatesModal} onClose={() => setShowDuplicatesModal(false)} />
     </div>
   );
