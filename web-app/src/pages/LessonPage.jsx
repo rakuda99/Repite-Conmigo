@@ -9,7 +9,7 @@ import { playTTS } from '../logic/speech';
 import { rate, readSrs } from '../logic/srs';
 import { buildLesson, buildTest, buildCheckpoint, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
 import { awardXP, starsFor, XP, noteExercise, comboBonus } from '../logic/xp';
-import { recordLesson, recordTest, recordCheckpoint, saveInProgress, clearInProgress, readPath, needsCheckpoint } from '../logic/path';
+import { recordLesson, recordTest, recordCheckpoint, saveInProgress, clearInProgress, readPath, needsCheckpoint, markLessonStarted } from '../logic/path';
 
 const shuffleWords = (words) => {
   const a = [...words];
@@ -65,6 +65,12 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [typed, setTyped] = useState('');
   const startedAt = useRef(Date.now());
   const timerRef = useRef(null);
+
+  /* opening a lesson marks it as started → the home CTA switches to «أكمل» */
+  useEffect(() => {
+    if (!unit || isTest || isCheckpoint || isDialogue) return;
+    markLessonStarted(unit.id, lessonIndex);
+  }, [unit, lessonIndex, isTest, isCheckpoint, isDialogue]);
 
   /* resume an interrupted lesson exactly where the learner stopped */
   const resumedRef = useRef(false);

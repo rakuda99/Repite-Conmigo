@@ -34,6 +34,7 @@ import {
   isLessonUnlocked,
   isUnitUnlocked,
   needsCheckpoint,
+  isLessonStarted,
   unitProgress,
   PATH_EVENT,
 } from '../logic/path';
@@ -200,17 +201,21 @@ export const PathPage = () => {
     (!inProgress.total || resumeCursor < Number(inProgress.total));
 
   /* ---- "where do I start / what comes after" ---- */
+  const currentStarted =
+    step && typeof step.lessonIndex === 'number' ? isLessonStarted(step.unit.id, step.lessonIndex, pathState) : false;
+
+  const lessonWord = stepNum === 0 ? 'الأول' : String(Number(stepNum) + 1);
   const ctaLabel = canResume
-    ? `أكمل التمرين ${Number(inProgress.cursor) + 1} من ${Number(inProgress.total) || ''}`.trim()
+    ? `أكمل الدرس ${lessonWord} · التمرين ${resumeCursor + 1}`
     : !step
       ? 'أضف كلمة لتبدأ'
       : stepKind === 'test'
         ? 'اختبر الوحدة'
         : stepKind === 'checkpoint'
           ? 'ابدأ المراجعة'
-          : stepNum !== null
-            ? `ابدأ ${stepNum === 0 ? 'الدرس الأول' : `الدرس ${stepNum + 1}`}`
-            : 'ابدأ';
+          : currentStarted
+            ? `أكمل الدرس ${lessonWord}`
+            : `ابدأ الدرس ${lessonWord}`;
 
   const totalLessons = currentUnit?.lessons?.length || 0;
   const positionLabel = !step
@@ -260,11 +265,13 @@ export const PathPage = () => {
         <div className="rc-eyebrow" style={{ margin: '2px 4px 8px' }}>
           {canResume
             ? 'تابع من حيث توقفت'
-            : showResumeBanner
-              ? 'لديك درس غير مكتمل — أو ابدأ من هنا'
-              : metrics.reviewsToday > 0 || metrics.totalCards > 0
-                ? 'الخطوة التالية'
-                : 'ابدأ من هنا'}
+            : currentStarted
+              ? 'أكمل درسك'
+              : showResumeBanner
+                ? 'لديك درس غير مكتمل — أو ابدأ من هنا'
+                : metrics.reviewsToday > 0 || metrics.totalCards > 0
+                  ? 'الخطوة التالية'
+                  : 'ابدأ من هنا'}
         </div>
         {/* ---------- resume banner: an interrupted lesson is never lost ---------- */}
         {showResumeBanner && (
@@ -691,6 +698,7 @@ export const PathPage = () => {
     </div>
   );
 };
+
 
 
 

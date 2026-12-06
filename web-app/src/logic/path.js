@@ -244,6 +244,21 @@ export function lessonRecord(unitId, lessonIndex) {
   return (s.units[unitId]?.lessons?.[lessonIndex]) || null;
 }
 
+/** Marks a lesson as opened, so the CTA can say «أكمل» instead of «ابدأ». */
+export function markLessonStarted(unitId, lessonIndex) {
+  if (!unitId || typeof lessonIndex !== 'number') return;
+  const s = readPath();
+  const u = unitState(s, unitId);
+  const prev = u.lessons[lessonIndex] || {};
+  if (prev.started) return;
+  u.lessons[lessonIndex] = { ...prev, started: true, startedAt: today() };
+  savePath(s);
+}
+
+export function isLessonStarted(unitId, lessonIndex, state = readPath()) {
+  return Boolean(state.units?.[unitId]?.lessons?.[lessonIndex]?.started);
+}
+
 export function recordLesson(unitId, lessonIndex, { accuracy, xp = 0, stars = 0 }) {
   const s = readPath();
   const u = unitState(s, unitId);
