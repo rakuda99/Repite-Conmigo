@@ -211,6 +211,20 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
       const finalCorrect = correctCount + (countsAsCorrect ? 1 : 0);
       setCorrectCount(finalCorrect);
 
+      /* typing needs time to read the correction, recognition does not */
+      const isTyping = current.type === TYPES.TYPING;
+      const delay = isTyping
+        ? correct
+          ? 1500
+          : almost
+            ? 1900
+            : 2400
+        : correct
+          ? 520
+          : almost
+            ? 800
+            : 1050;
+
       timerRef.current = setTimeout(() => {
         setVerdict(null);
         setPicked(null);
@@ -218,7 +232,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
         setTyped('');
         if (cursor + 1 >= total) finish(finalCorrect);
         else setCursor(cursor + 1);
-      }, correct ? 520 : almost ? 800 : 1050);
+      }, delay);
     },
     [current, verdict, unit, combo, correctCount, cursor, total, finish]
   );
@@ -396,7 +410,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               aria-hidden
               style={{ fontSize: 58, lineHeight: 1.1, marginBottom: 6, userSelect: 'none' }}
             >
-              {emojiFor(item.es, unit?.id, lessonDef?.title)}
+              {emojiFor(item.es, unit?.id, lessonDesc?.title)}
             </div>
 
             <div className="rc-es" style={{ fontSize: '2rem', fontWeight: 800, lineHeight: 1.3 }}>
@@ -720,6 +734,12 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
             </div>
           )}
 
+          {current.type === TYPES.TYPING && (
+            <div role="img" aria-hidden style={{ fontSize: 46, textAlign: 'center', lineHeight: 1.1, marginBottom: 2 }}>
+              {emojiFor(current.es, unit?.id, lessonDesc?.title)}
+            </div>
+          )}
+
           {current.type === TYPES.ORDER ? (
             <>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, minHeight: 54, padding: 8, border: '1px dashed var(--line-2)', borderRadius: 12 }} dir="ltr">
@@ -801,9 +821,24 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                     : undefined
                 }
               />
+              {!verdict && (
+                <div className="rc-sub" style={{ textAlign: 'center', fontSize: '0.76rem' }}>
+                  {`تلميح: يبدأ بـ «${String(current.es).trim()[0]}» · ${String(current.es).replace(/[^A-Za-zÁÉÍÓÚáéíóúñÑüÜ ]/g, '').trim().split(/\s+/).length} كلمة`}
+                </div>
+              )}
               {verdict === 'almost' && (
                 <div className="rc-sub" style={{ color: 'var(--amber-ink)', fontWeight: 700, fontSize: '0.8rem' }}>
                   قريب جدًا — انتبه للحروف والإملاء
+                </div>
+              )}
+              {verdict === 'wrong' && (
+                <div className="rc-card rc-card--tint" style={{ padding: 10, textAlign: 'right' }}>
+                  <div className="rc-sub" style={{ fontSize: '0.76rem', marginBottom: 2 }}>
+                    الصحيح:
+                  </div>
+                  <div className="rc-es" dir="ltr" style={{ fontWeight: 800 }}>
+                    {current.es}
+                  </div>
                 </div>
               )}
               <button
@@ -877,6 +912,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 

@@ -297,3 +297,4 @@ export function qualityFor(exercise, correct, almostCorrect = false) {
 export const srsKeyOf = (exercise) => srsKey(exercise?.es || '');
 
 
+
