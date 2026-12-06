@@ -607,3 +607,5 @@ Verified: 11/11 guided-flow checks (collapsed by default, expands, intro renders
 - accuracy feeds the same lesson record / XP / SRS flow.
 
 Dialogues ship in: التحيات (التعريف بالنفس) · الصحة (في العيادة) · الملابس (في المتجر) · العمل (تعريف بالعمل) · السفر (محطة القطار).
+
+**Directions (unit 25):** `الاتجاهات والطريق` — right/left/straight/turn/near/far/in front/behind + asking-the-way phrases (`¿cómo llego a…?`, `la primera calle`, `el semáforo`, `estoy perdido`) with a dialogue at the station. (Places existed since unit 6; directions did not — now they do.)

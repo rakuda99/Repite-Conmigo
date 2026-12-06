@@ -397,4 +397,60 @@ export const EXTRA_UNITS_2 = [
       },
     ],
   },
+
+  {
+    id: 'directions',
+    title: 'الاتجاهات والطريق',
+    level: 'A2.2',
+    emoji: '🧭',
+    objective: 'تسأل عن الطريق وتفهم الاتجاهات وتعطيها.',
+    grammar: {
+      title: 'إعطاء الاتجاهات',
+      rules: ['sigue todo recto = تابع مستقيمًا', 'gira a la derecha / izquierda = انعطف يمينًا / يسارًا', 'está cerca de aquí = قريب من هنا'],
+      examples: [
+        { es: 'Sigue todo recto y gira a la izquierda.', ar: 'تابع مستقيمًا ثم انعطف يسارًا.' },
+        { es: 'La estación está cerca de aquí.', ar: 'المحطة قريبة من هنا.' },
+      ],
+    },
+    lessons: [
+      {
+        title: 'الاتجاهات الأساسية',
+        items: [
+          I('a la derecha', 'على اليمين'),
+          I('a la izquierda', 'على اليسار'),
+          I('todo recto', 'على طول / مستقيمًا'),
+          I('girar', 'يلتف / ينعطف'),
+          I('cerca', 'قريب'),
+          I('lejos', 'بعيد'),
+          I('delante de', 'أمام'),
+          I('detrás de', 'خلف'),
+        ],
+      },
+      {
+        title: 'السؤال عن الطريق',
+        items: [
+          I('¿dónde está…?', 'أين يوجد…؟'),
+          I('¿cómo llego a…?', 'كيف أصل إلى…؟'),
+          I('sigue recto', 'تابع مستقيمًا'),
+          I('la primera calle', 'أول شارع'),
+          I('el semáforo', 'إشارة المرور'),
+          I('la plaza', 'الساحة'),
+          I('está cerca de aquí', 'قريب من هنا'),
+          I('estoy perdido', 'أنا تائه'),
+        ],
+      },
+    ],
+    dialogue: {
+      context: 'السؤال عن الطريق',
+      turns: [
+        { speaker: 'A', es: 'Perdone, ¿dónde está la estación?', ar: 'عفوًا، أين المحطة؟' },
+        { speaker: 'B', es: 'Sigue todo recto y gira a la derecha.', ar: 'تابع مستقيمًا ثم انعطف يمينًا.' },
+        { speaker: 'A', es: '¿Está lejos?', ar: 'هل هي بعيدة؟' },
+        { speaker: 'B', es: 'No, está cerca. Cinco minutos.', ar: 'لا، إنها قريبة. خمس دقائق.' },
+        { speaker: 'A', es: 'Muchas gracias.', ar: 'شكرًا جزيلًا.' },
+        { speaker: 'B', es: 'De nada, buen viaje.', ar: 'لا شكر على واجب، رحلة سعيدة.' },
+      ],
+    },
+  },
 ];
+
