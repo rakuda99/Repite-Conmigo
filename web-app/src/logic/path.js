@@ -41,7 +41,20 @@ export function buildPlanUnits() {
       title: lesson.title,
       items: lesson.items,
     }));
-    const cards = lessons.flatMap((l) => l.items.map((it) => cardOf(it, `plan_${u.id}`)).filter(Boolean));
+
+    /* a unit that ships a dialogue gets a conversation lesson at the end */
+    if (u.dialogue && Array.isArray(u.dialogue.turns) && u.dialogue.turns.length >= 4) {
+      lessons.push({
+        index: lessons.length,
+        isReview: false,
+        kind: 'dialogue',
+        title: `محادثة: ${u.dialogue.context}`,
+        size: u.dialogue.turns.filter((t) => t.speaker === 'B').length,
+        items: [],
+      });
+    }
+
+    const cards = lessons.flatMap((l) => (l.items || []).map((it) => cardOf(it, `plan_${u.id}`)).filter(Boolean));
     return {
       id: `plan_${u.id}`,
       title: u.title,
@@ -50,6 +63,7 @@ export function buildPlanUnits() {
       planTitle: u.title,
       objective: u.objective,
       grammar: u.grammar,
+      dialogue: u.dialogue || null,
       cards,
       lessons,
       test: { size: Math.min(12, Math.max(6, cards.length)) },

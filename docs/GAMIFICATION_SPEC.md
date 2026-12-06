@@ -593,3 +593,17 @@ The home is no longer a catalogue. It answers one question: *"what do I do now?"
 - **Lesson intro screen**: every lesson now opens on a narrative page (what you will learn, how many items, 3–5 minutes, the objective) before the first exercise. Tests and checkpoints show the pass threshold instead.
 
 Verified: 11/11 guided-flow checks (collapsed by default, expands, intro renders, exercise starts), plus 8/8 path, 5/5 checkpoint, 4/4 typing, 12/12 SRS, 8/8 story.
+
+---
+
+## Appendix H — Conversation practice + missing topics
+
+**8 new units (17–24):** الصحة والجسم · الملابس والتسوق · الطقس والفصول · المنزل والغرف · العمل والمهن · السفر والمواصلات · الحيوانات · الهوايات والرياضة.
+
+**Conversation lessons:** a unit that defines a `dialogue` gets an extra lesson at the end:
+- the prompt line (speaker A) is displayed and read aloud automatically;
+- the learner picks the correct reply (3 options, distractors taken from other replies);
+- the reply is then shown with its translation and played;
+- accuracy feeds the same lesson record / XP / SRS flow.
+
+Dialogues ship in: التحيات (التعريف بالنفس) · الصحة (في العيادة) · الملابس (في المتجر) · العمل (تعريف بالعمل) · السفر (محطة القطار).

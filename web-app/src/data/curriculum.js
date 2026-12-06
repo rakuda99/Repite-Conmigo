@@ -4,6 +4,7 @@
    ========================================================================= */
 
 import { EXTRA_UNITS } from './curriculum-extra';
+import { EXTRA_UNITS_2 } from './curriculum-extra2';
 
 const I = (es, ar) => ({ es, ar });
 
@@ -50,6 +51,17 @@ const BASE_UNITS = [
         ],
       },
     ],
+    dialogue: {
+      context: 'التعريف بالنفس',
+      turns: [
+        { speaker: 'A', es: '¡Hola! ¿Cómo te llamas?', ar: 'مرحبًا! ما اسمك؟' },
+        { speaker: 'B', es: 'Me llamo Ahmed. ¿Y tú?', ar: 'اسمي أحمد. وأنت؟' },
+        { speaker: 'A', es: 'Me llamo Sara. Mucho gusto.', ar: 'اسمي سارة. تشرفنا.' },
+        { speaker: 'B', es: 'Mucho gusto. ¿Cómo estás?', ar: 'تشرفنا. كيف حالك؟' },
+        { speaker: 'A', es: 'Bien, gracias. ¿Y tú?', ar: 'بخير، شكرًا. وأنت؟' },
+        { speaker: 'B', es: 'Muy bien, hasta luego.', ar: 'بخير جدًا، إلى اللقاء.' },
+      ],
+    },
   },
   {
     id: 'family',
@@ -354,7 +366,7 @@ const BASE_UNITS = [
   },
 ];
 
-export const CURRICULUM = [...BASE_UNITS, ...EXTRA_UNITS];
+export const CURRICULUM = [...BASE_UNITS, ...EXTRA_UNITS, ...EXTRA_UNITS_2];
 
 export const CURRICULUM_ITEMS = CURRICULUM.reduce(
   (n, u) => n + u.lessons.reduce((m, l) => m + l.items.length, 0),

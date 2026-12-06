@@ -172,7 +172,9 @@ export const PathPage = () => {
       ? `${currentUnit.cards.length} عنصرًا من الوحدة — النجاح 70%`
       : stepKind === 'checkpoint'
         ? 'مراجعة مختلطة لكل ما تعلّمته'
-        : `${lessonDef?.items?.length || 8} عناصر جديدة · 3–5 دقائق`;
+        : lessonDef?.kind === 'dialogue'
+          ? `محادثة قصيرة · ${lessonDef.size || 6} ردود للاختيار`
+          : `${lessonDef?.items?.length || 8} عناصر جديدة · 3–5 دقائق`;
 
   const questsDone = quests.quests.filter((q) => q.done).length;
 

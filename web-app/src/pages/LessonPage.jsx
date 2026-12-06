@@ -4,6 +4,7 @@ import { X, Volume2, Check, RotateCcw, ChevronLeft, ChevronRight, Flame, Star, S
 import { TopBar } from '../ui/TopBar';
 import { useToast } from '../ui/Toast';
 import { PronounceButton } from '../ui/PronounceButton';
+import { DialogueRunner } from '../ui/DialogueRunner';
 import { playTTS } from '../logic/speech';
 import { rate, readSrs } from '../logic/srs';
 import { buildLesson, buildTest, buildCheckpoint, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
@@ -23,13 +24,16 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const toast = useToast();
   const isTest = lessonIndex === 'test';
   const isCheckpoint = lessonIndex === 'checkpoint';
+  const lessonDesc = typeof lessonIndex === 'number' ? unit?.lessons?.[lessonIndex] : null;
+  const isDialogue = lessonDesc?.kind === 'dialogue';
   const srs = useMemo(() => readSrs(), []);
 
   const built = useMemo(() => {
     if (!unit) return { exercises: [], seed: 0 };
+    if (isDialogue) return { exercises: [], seed: 0 };
     if (isCheckpoint) return buildCheckpoint(units, unit.index, srs, 12);
     return isTest ? buildTest(unit, srs, unit.test?.size || 12) : buildLesson(unit, lessonIndex, srs, 10);
-  }, [unit, lessonIndex, srs, isTest, isCheckpoint, units]);
+  }, [unit, lessonIndex, srs, isTest, isCheckpoint, units, isDialogue]);
 
   const exercises = built.exercises;
   const sessionLabel = isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`;
@@ -37,6 +41,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [cursor, setCursor] = useState(0);
   const [phase, setPhase] = useState('intro'); // intro | learn | run | result
   const [learnIdx, setLearnIdx] = useState(0);
+  const [dialogueScore, setDialogueScore] = useState(null);
   const [picked, setPicked] = useState(null);
   const [verdict, setVerdict] = useState(null); // correct | wrong
   const [combo, setCombo] = useState(0);
@@ -142,7 +147,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     setAnswerChips((prev) => prev.filter((_, i) => i !== pos));
   };
 
-  if (!total) {
+  if (!total && !isDialogue) {
     return (
       <div className="rc-screen">
         <TopBar title="درس" onBack={onExit} />
@@ -197,10 +202,10 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
             <div className="rc-card rc-card--tint" style={{ padding: 14, marginBottom: 14 }}>
               <div className="rc-row-between" style={{ marginBottom: 8 }}>
                 <span className="rc-sub" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
-                  {isCheckpoint || isTest ? 'عدد الأسئلة' : 'عدد العناصر'}
+                  {isDialogue ? 'عدد الردود' : isCheckpoint || isTest ? 'عدد الأسئلة' : 'عدد العناصر'}
                 </span>
                 <span style={{ fontWeight: 800 }} className="rc-num">
-                  {isCheckpoint || isTest ? total : items.length}
+                  {isDialogue ? lessonDef?.size || 0 : isCheckpoint || isTest ? total : items.length}
                 </span>
               </div>
               <div className="rc-row-between">
@@ -238,15 +243,15 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               type="button"
               className="rc-btn rc-btn--primary rc-btn--lg rc-btn--block"
               onClick={() => {
-                if (isTest || isCheckpoint) setPhase('run');
+                if (isDialogue || isTest || isCheckpoint) setPhase('run');
                 else if (items.length) setPhase('learn');
                 else setPhase('run');
               }}
             >
-              {isTest ? 'ابدأ الاختبار' : isCheckpoint ? 'ابدأ المراجعة' : 'تعلّم الكلمات'}
+              {isDialogue ? 'ابدأ المحادثة' : isTest ? 'ابدأ الاختبار' : isCheckpoint ? 'ابدأ المراجعة' : 'تعلّم الكلمات'}
               <ChevronLeft size={18} />
             </button>
-            {!isTest && !isCheckpoint && (
+            {!isTest && !isCheckpoint && !isDialogue && (
               <button type="button" className="rc-btn rc-btn--plain rc-btn--sm rc-btn--block" style={{ marginTop: 6 }} onClick={() => setPhase('run')}>
                 تخطّي التعليم وابدأ التمارين
               </button>
@@ -359,9 +364,35 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
 
 
 
+  /* ---------------- dialogue lesson ---------------- */
+  if (isDialogue && phase === 'run') {
+    return (
+      <div className="rc-screen">
+        <TopBar title={lessonDesc?.title || 'محادثة'} sub={unit?.title || ''} onBack={onExit} />
+        <div className="rc-wrap" style={{ paddingTop: 12 }}>
+          <DialogueRunner
+            dialogue={unit?.dialogue}
+            onExit={onExit}
+            onDone={({ correct, total: qTotal }) => {
+              const acc = qTotal ? Math.round((correct / qTotal) * 100) : 0;
+              setDialogueScore({ correct, total: qTotal });
+              const bonus = XP.lessonDone + (acc >= 100 ? XP.perfect : 0) + XP.firstTime;
+              const gained = awardXP(bonus, { combo: 0 });
+              setXpEarned((v) => v + gained);
+              recordLesson(unit.id, lessonIndex, { accuracy: acc, xp: gained + acc, stars: starsFor(acc) });
+              setPhase('result');
+            }}
+          />
+        </div>
+      </div>
+    );
+  }
+
   /* ---------------- result ---------------- */
   if (phase === 'result') {
-    const accuracy = total ? Math.round((correctCount / total) * 100) : 0;
+    const rTotal = dialogueScore?.total || total;
+    const rCorrect = dialogueScore ? dialogueScore.correct : correctCount;
+    const accuracy = rTotal ? Math.round((rCorrect / rTotal) * 100) : 0;
     const stars = starsFor(accuracy);
     return (
       <div className="rc-screen">
@@ -397,7 +428,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               </div>
               <div className="rc-stat">
                 <div className="rc-stat__val rc-num">
-                  {correctCount}/{total}
+                  {rCorrect}/{rTotal}
                 </div>
                 <div className="rc-stat__label">إجابات صحيحة</div>
               </div>
