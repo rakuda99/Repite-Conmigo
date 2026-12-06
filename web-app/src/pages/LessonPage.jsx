@@ -9,7 +9,7 @@ import { playTTS } from '../logic/speech';
 import { rate, readSrs } from '../logic/srs';
 import { buildLesson, buildTest, buildCheckpoint, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
 import { awardXP, starsFor, XP, noteExercise, comboBonus } from '../logic/xp';
-import { recordLesson, recordTest, recordCheckpoint, saveInProgress, clearInProgress, readPath } from '../logic/path';
+import { recordLesson, recordTest, recordCheckpoint, saveInProgress, clearInProgress, readPath, needsCheckpoint } from '../logic/path';
 
 const shuffleWords = (words) => {
   const a = [...words];
@@ -83,12 +83,15 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
       setCursor(saved.cursor);
       setPhase('run');
       toast.show(`استكملنا من التمرين ${saved.cursor + 1}`);
+    } else if (saved && saved.unitId === unit?.id && saved.lessonIndex === lessonIndex) {
+      /* a finished or stale pointer must never become a dead "resume" button */
+      clearInProgress();
     }
   }, [unit, lessonIndex, exercises.length, isDialogue, toast]);
 
   useEffect(() => {
-    if (unit) saveInProgress({ unitId: unit.id, lessonIndex, cursor, at: Date.now() });
-  }, [unit, lessonIndex, cursor]);
+    if (unit) saveInProgress({ unitId: unit.id, lessonIndex, cursor, at: Date.now(), total: exercises.length });
+  }, [unit, lessonIndex, cursor, exercises.length]);
   const current = exercises[cursor];
   const total = exercises.length;
   const progress = total ? Math.round((cursor / total) * 100) : 0;
@@ -423,6 +426,15 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
 
   /* ---------------- result ---------------- */
   if (phase === 'result') {
+    const nextUp = isCheckpoint
+      ? 'الوحدة التالية'
+      : isTest
+        ? needsCheckpoint(unit?.index ?? 0)
+          ? 'المراجعة التراكمية'
+          : 'الوحدة التالية'
+        : Number(lessonIndex) + 1 < (unit?.lessons?.length || 0)
+          ? `الدرس ${Number(lessonIndex) + 2}`
+          : 'اختبار الوحدة';
     const rTotal = dialogueScore?.total || total;
     const rCorrect = dialogueScore ? dialogueScore.correct : correctCount;
     const accuracy = rTotal ? Math.round((rCorrect / rTotal) * 100) : 0;
@@ -479,6 +491,16 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               </div>
             )}
 
+            <div
+              className="rc-card rc-card--tint"
+              style={{ marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}
+            >
+              <span className="rc-sub" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+                التالي في مسارك:
+              </span>
+              <span style={{ fontSize: '0.86rem', fontWeight: 800 }}>{nextUp}</span>
+            </div>
+
             <button
               type="button"
               className="rc-btn rc-btn--primary rc-btn--block"
@@ -491,7 +513,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                 }
               }}
             >
-              {accuracy >= 60 ? 'متابعة' : 'إعادة المحاولة'}
+              {accuracy >= 60 ? `متابعة إلى ${nextUp}` : 'إعادة المحاولة'}
               <ChevronLeft size={18} />
             </button>
             <button type="button" className="rc-btn rc-btn--ghost rc-btn--block" style={{ marginTop: 8 }} onClick={onExit}>

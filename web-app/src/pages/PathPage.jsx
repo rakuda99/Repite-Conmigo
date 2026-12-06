@@ -194,14 +194,15 @@ export const PathPage = () => {
   const questsDone = quests.quests.filter((q) => q.done).length;
 
 
-  /* an interrupted lesson is resumable in one tap */
+  /* an interrupted lesson is resumable in one tap (never for a finished one) */
   const inProgress = pathState.inProgress;
   const canResume =
     inProgress &&
     step &&
     inProgress.unitId === step.unit?.id &&
     inProgress.lessonIndex === step.lessonIndex &&
-    Number(inProgress.cursor) > 0;
+    Number(inProgress.cursor) > 0 &&
+    (!inProgress.total || Number(inProgress.cursor) < Number(inProgress.total));
 
   return (
     <div className="rc-screen">

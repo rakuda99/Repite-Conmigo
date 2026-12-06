@@ -167,9 +167,9 @@ a { color: var(--blue); text-decoration: none; }
   top: 0;
   z-index: 60;
   padding-top: var(--safe-t);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  /* solid background: color-mix is not supported by older Android WebViews and
+     made the header transparent, letting page content show through */
+  background: var(--bg);
   border-bottom: 1px solid transparent;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
@@ -454,9 +454,7 @@ a { color: var(--blue); text-decoration: none; }
   padding-bottom: var(--safe-b);
   display: flex;
   align-items: stretch;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: saturate(180%) blur(18px);
-  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  background: var(--surface);
   border-top: 1px solid var(--line);
 }
 .rc-nav__item {
