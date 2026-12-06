@@ -12,12 +12,15 @@ import {
   Trophy,
   BookOpen,
   MoreHorizontal,
+  Lightbulb,
 } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
 import { ProgressRing } from '../ui/ProgressRing';
 import { EmptyState } from '../ui/EmptyState';
+import { Sheet } from '../ui/Sheet';
 import { useToast } from '../ui/Toast';
+import { LEVELS } from '../data/syllabus';
 import { useDecks } from '../logic/useDecks';
 import { getSavedCustomWords } from '../logic/storage';
 import { useProgress } from '../logic/useProgress';
@@ -40,6 +43,7 @@ export const PathPage = () => {
   const [tick, setTick] = useState(0);
   const [session, setSession] = useState(null);
   const [xp, setXp] = useState(() => getXPInfo());
+  const [grammarUnit, setGrammarUnit] = useState(null);
 
   /* The bundled library is big (1.6 MB) — load it after first paint so the
      path can include the built-in decks without slowing the entry bundle. */
@@ -234,11 +238,21 @@ export const PathPage = () => {
           />
         ) : (
           <div className="rc-stack rc-gap-12">
-            {units.map((unit) => {
+            {units.map((unit, idx) => {
               const prog = unitProgress(unit, pathState);
               const unlocked = unit.index === 0 || pathState.units[units[unit.index - 1]?.id]?.test?.passed;
+              const prev = units[idx - 1];
+              const showLevelHeader = !prev || prev.level !== unit.level;
+              const levelLabel =
+                (LEVELS.find((l) => l.id === unit.level) || {}).label || 'محتوى إضافي من مجموعاتك';
               return (
-                <div key={unit.id} className="rc-card" style={{ opacity: unlocked ? 1 : 0.62 }}>
+                <React.Fragment key={unit.id}>
+                  {showLevelHeader && (
+                    <div className="rc-eyebrow" style={{ margin: '10px 4px 0' }}>
+                      {levelLabel}
+                    </div>
+                  )}
+                  <div className="rc-card" style={{ opacity: unlocked ? 1 : 0.62 }}>
                   <div className="rc-row-between" style={{ marginBottom: 10 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
                       <div className="rc-deck__emoji" style={{ width: 38, height: 38, fontSize: 18 }}>
@@ -246,9 +260,10 @@ export const PathPage = () => {
                       </div>
                       <div style={{ minWidth: 0 }}>
                         <div className="rc-deck__title" style={{ fontSize: '0.94rem' }}>
-                          {unit.title}
+                          {unit.planTitle || unit.title}
                         </div>
                         <div className="rc-deck__meta">
+                          {unit.planTitle ? `${unit.title} · ` : ''}
                           {prog.done}/{prog.total} دروس · {unit.cards.length} بطاقة
                         </div>
                       </div>
@@ -265,6 +280,34 @@ export const PathPage = () => {
                       </span>
                     )}
                   </div>
+
+                  {unit.grammar && (
+                    <button
+                      type="button"
+                      onClick={() => setGrammarUnit(unit)}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        width: '100%',
+                        textAlign: 'right',
+                        background: 'var(--blue-soft)',
+                        border: 0,
+                        borderRadius: 'var(--r-sm)',
+                        padding: '9px 11px',
+                        marginBottom: 10,
+                        cursor: 'pointer',
+                        color: 'var(--blue-ink)',
+                        fontSize: '0.8rem',
+                        fontWeight: 700,
+                        fontFamily: 'inherit',
+                      }}
+                    >
+                      <Lightbulb size={15} />
+                      قاعدة الوحدة: {unit.grammar.title}
+                      <ChevronLeft size={15} style={{ marginInlineStart: 'auto' }} />
+                    </button>
+                  )}
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                     {unit.lessons.map((lesson) => {
@@ -330,6 +373,7 @@ export const PathPage = () => {
                     </button>
                   </div>
                 </div>
+                </React.Fragment>
               );
             })}
           </div>
@@ -337,6 +381,51 @@ export const PathPage = () => {
 
         <div style={{ height: 12 }} />
       </div>
+
+      {/* ---------- grammar micro-lesson ---------- */}
+      <Sheet
+        open={!!grammarUnit}
+        onClose={() => setGrammarUnit(null)}
+        title={grammarUnit?.grammar?.title || ''}
+        desc={grammarUnit?.planTitle || grammarUnit?.title}
+      >
+        {grammarUnit?.objective && (
+          <div className="rc-card rc-card--tint" style={{ marginBottom: 12 }}>
+            <div className="rc-eyebrow" style={{ marginBottom: 4 }}>
+              بنهاية هذه الوحدة
+            </div>
+            <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{grammarUnit.objective}</div>
+          </div>
+        )}
+
+        <div className="rc-stack rc-gap-8" style={{ marginBottom: 12 }}>
+          {(grammarUnit?.grammar?.rules || []).map((rule, i) => (
+            <div key={i} className="rc-card" style={{ padding: 12, display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+              <span className="rc-chip rc-chip--blue" style={{ minWidth: 26, justifyContent: 'center' }}>
+                {i + 1}
+              </span>
+              <span style={{ fontSize: '0.88rem', fontWeight: 600, lineHeight: 1.6 }} dir="auto">
+                {rule}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        {(grammarUnit?.grammar?.examples || []).map((ex, i) => (
+          <div key={i} className="rc-card rc-card--tint" style={{ marginBottom: 8 }}>
+            <div className="rc-es" style={{ fontWeight: 700, fontSize: '1rem' }}>
+              {ex.es}
+            </div>
+            <div className="rc-sub" style={{ marginTop: 2 }}>
+              {ex.ar}
+            </div>
+          </div>
+        ))}
+
+        <button type="button" className="rc-btn rc-btn--primary rc-btn--block" style={{ marginTop: 8 }} onClick={() => setGrammarUnit(null)}>
+          فهمت، لنبدأ
+        </button>
+      </Sheet>
     </div>
   );
 };

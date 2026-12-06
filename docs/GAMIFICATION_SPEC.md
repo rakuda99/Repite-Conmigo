@@ -541,3 +541,16 @@ Untouched:              decks · srs · stories · favorites · theme · prefs
 | Hearts | deliberately not built | — |
 
 Verification: 8/8 path+lesson checks, 12/12 SRS regression, 8/8 story reader, `vite build` clean.
+
+---
+
+## Appendix D — Study plan (syllabus) layer
+
+The path is now ordered by a real curriculum, not by deck size:
+
+- `data/syllabus.js` — 18 units across **A1.1 → A2.2**, each with one learning objective and one micro grammar lesson (3 rules + 2 examples). Metadata only; all vocabulary still comes from the learner's decks.
+- Decks are bound to units by title keywords (`عائلة → العائلة`, `ألوان → الألوان`, `قصص → القراءة`…). Unmatched decks are appended as "محتوى إضافي".
+- `logic/path.js` orders units by syllabus first, then extras; each unit carries `level`, `objective`, `grammar`.
+- The path UI groups units under level headers (`A1 · البدايات`) and shows a "قاعدة الوحدة" chip that opens the micro lesson before studying.
+
+Verified: 6 units bound to plan metadata in a fresh install, level headers render, grammar sheet opens with rules and examples.

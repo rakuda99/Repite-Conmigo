@@ -4,6 +4,7 @@
    ========================================================================= */
 
 import { readSrs, srsKey } from './srs';
+import { unitIdForDeck, UNIT_BY_ID, SYLLABUS, LEVEL_ORDER } from '../data/syllabus';
 
 const KEY = 'repite_path_v1';
 export const PATH_EVENT = 'repite_path_updated';
@@ -63,6 +64,7 @@ export function buildUnits(decks, srs = readSrs()) {
       title: pending.length === 1 ? deckTitle(pending[0].deck) : `${deckTitle(pending[0].deck)} +${pending.length - 1}`,
       emoji: pending[0].deck?.icon || '📘',
       deckIds: pending.map((p) => p.deck?.id),
+      deckTitles: pending.map((p) => deckTitle(p.deck)),
       cards,
     };
     merged.push(lessonUnit);
@@ -77,6 +79,7 @@ export function buildUnits(decks, srs = readSrs()) {
         title: deckTitle(p.deck),
         emoji: p.deck?.icon || '📘',
         deckIds: [p.deck?.id],
+        deckTitles: [deckTitle(p.deck)],
         cards: p.cards,
       });
     } else {
@@ -96,7 +99,34 @@ export function buildUnits(decks, srs = readSrs()) {
     return String(a.id).localeCompare(String(b.id));
   });
 
-  return merged.map((u, i) => {
+  /* bind units to the study plan, then order: syllabus first, extras last */
+  const withSyllabus = merged.map((u) => {
+    const titles = [u.title, ...(u.deckTitles || [])];
+    const syllabusId = titles.map((t) => unitIdForDeck(t)).find(Boolean) || null;
+    const meta = syllabusId ? UNIT_BY_ID[syllabusId] : null;
+    return {
+      ...u,
+      syllabusId,
+      level: meta ? meta.level : 'EXTRA',
+      planTitle: meta ? meta.title : null,
+      objective: meta ? meta.objective : null,
+      grammar: meta ? meta.grammar : null,
+      planOrder: meta ? SYLLABUS.findIndex((s) => s.id === syllabusId) : 9999,
+    };
+  });
+
+  withSyllabus.sort((a, b) => {
+    const aPlan = a.planOrder !== 9999;
+    const bPlan = b.planOrder !== 9999;
+    if (aPlan !== bPlan) return aPlan ? -1 : 1;
+    if (aPlan && bPlan && a.planOrder !== b.planOrder) return a.planOrder - b.planOrder;
+    const aLvl = LEVEL_ORDER.indexOf(a.level);
+    const bLvl = LEVEL_ORDER.indexOf(b.level);
+    if (aLvl !== bLvl) return (aLvl < 0 ? 99 : aLvl) - (bLvl < 0 ? 99 : bLvl);
+    return a.cards.length - b.cards.length;
+  });
+
+  return withSyllabus.map((u, i) => {
     const n = lessonCountFor(u.cards.length);
     const lessons = Array.from({ length: n }, (_, idx) => ({
       index: idx,
