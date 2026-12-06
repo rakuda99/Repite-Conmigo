@@ -787,15 +787,17 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                   );
                 })}
               </div>
-              <button
-                type="button"
-                className="rc-btn rc-btn--primary rc-btn--block"
-                style={{ marginTop: 'auto' }}
-                disabled={answerChips.length !== orderWords.length}
-                onClick={() => submit(answerChips.map((c) => c.word).join(' '))}
-              >
-                تحقق
-              </button>
+              {!verdict && (
+                <button
+                  type="button"
+                  className="rc-btn rc-btn--primary rc-btn--block"
+                  style={{ marginTop: 'auto' }}
+                  disabled={answerChips.length !== orderWords.length}
+                  onClick={() => submit(answerChips.map((c) => c.word).join(' '))}
+                >
+                  تحقق
+                </button>
+              )}
             </>
           ) : current.type === TYPES.TYPING ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
@@ -841,27 +843,19 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                   قريب جدًا — انتبه للحروف والإملاء
                 </div>
               )}
-              {verdict === 'wrong' && (
-                <div className="rc-card rc-card--tint" style={{ padding: 10, textAlign: 'right' }}>
-                  <div className="rc-sub" style={{ fontSize: '0.76rem', marginBottom: 2 }}>
-                    الصحيح:
-                  </div>
-                  <div className="rc-es" dir="ltr" style={{ fontWeight: 800 }}>
-                    {current.es}
-                  </div>
-                </div>
+              {!verdict && (
+                <button
+                  type="button"
+                  className="rc-btn rc-btn--primary rc-btn--block"
+                  disabled={!typed.trim()}
+                  onClick={() => {
+                    const sim = similarityFor(current, typed);
+                    submit(typed, { almost: sim >= 70 && sim < 85 });
+                  }}
+                >
+                  تحقق
+                </button>
               )}
-              <button
-                type="button"
-                className="rc-btn rc-btn--primary rc-btn--block"
-                disabled={!typed.trim() || Boolean(verdict)}
-                onClick={() => {
-                  const sim = similarityFor(current, typed);
-                  submit(typed, { almost: sim >= 70 && sim < 85 });
-                }}
-              >
-                تحقق
-              </button>
             </div>
           ) : (
             <div className="rc-stack rc-gap-10" style={{ marginTop: 4 }}>
@@ -893,13 +887,53 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           )}
         </div>
 
-        {verdict === 'wrong' && (
-          <div className="rc-card rc-card--tint" style={{ marginTop: 10, borderInlineStart: '3px solid var(--red)' }}>
-            <div style={{ fontWeight: 800, color: 'var(--red-ink)', marginBottom: 2 }}>الإجابة الصحيحة</div>
-            <div className="rc-es" style={{ fontSize: '1.05rem', fontWeight: 700 }}>
-              {current.es}
+        {/* verdict banner: the correction must be unmissable and readable */}
+        {verdict && (
+          <div
+            className="rc-card rc-slide-up"
+            style={{
+              marginTop: 12,
+              padding: 14,
+              borderColor: 'transparent',
+              background:
+                verdict === 'correct'
+                  ? 'var(--brand-soft)'
+                  : verdict === 'almost'
+                    ? 'var(--amber-soft)'
+                    : 'var(--red-soft)',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 8,
+                fontWeight: 800,
+                fontSize: '1rem',
+                color:
+                  verdict === 'correct'
+                    ? 'var(--brand-ink)'
+                    : verdict === 'almost'
+                      ? 'var(--amber-ink)'
+                      : 'var(--red-ink)',
+              }}
+            >
+              {verdict === 'correct' ? <Check size={20} /> : <X size={20} />}
+              {verdict === 'correct' ? 'إجابة صحيحة' : verdict === 'almost' ? 'قريب جدًا — راجع الإملاء' : 'إجابة غير صحيحة'}
             </div>
-            <div className="rc-sub">{current.ar}</div>
+            <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+              <span className="rc-sub" style={{ fontSize: '0.78rem' }}>
+                الإجابة:
+              </span>
+              <span className="rc-es" dir="ltr" style={{ fontWeight: 800, fontSize: '1.05rem' }}>
+                {current.es}
+              </span>
+            </div>
+            {current.ar && (
+              <div className="rc-sub" style={{ marginTop: 2 }}>
+                {current.ar}
+              </div>
+            )}
           </div>
         )}
 
@@ -942,6 +976,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
