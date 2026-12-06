@@ -152,19 +152,6 @@ export const PathPage = () => {
     else setSession(null);
   }, [decks]);
 
-  if (session) {
-    return (
-      <LessonPage
-        key={`${session.unit.id}:${session.lessonIndex}`}
-        unit={session.unit}
-        lessonIndex={session.lessonIndex}
-        units={units}
-        onExit={() => setSession(null)}
-        onNext={openNext}
-      />
-    );
-  }
-
   /* ---------- the guided "today" view ---------- */
   const currentUnit = step?.unit || null;
   const currentProgress = currentUnit ? unitProgress(currentUnit, pathState) : null;
@@ -189,10 +176,11 @@ export const PathPage = () => {
         ? 'مراجعة مختلطة لكل ما تعلّمته'
         : lessonDef?.kind === 'dialogue'
           ? `محادثة قصيرة · ${lessonDef.size || 6} ردود للاختيار`
-          : `${lessonDef?.items?.length || 8} عناصر جديدة · 3–5 دقائق`;
+          : `${
+              (currentUnit?.index ?? 0) < 5 ? 6 : 8
+            } عناصر جديدة · 3–5 دقائق`;
 
   const questsDone = quests.quests.filter((q) => q.done).length;
-
 
   /* an interrupted lesson is resumable in one tap (never for a finished one) */
   const inProgress = pathState.inProgress;
@@ -203,6 +191,59 @@ export const PathPage = () => {
     inProgress.lessonIndex === step.lessonIndex &&
     Number(inProgress.cursor) > 0 &&
     (!inProgress.total || Number(inProgress.cursor) < Number(inProgress.total));
+
+  /* ---- "where do I start / what comes after" ---- */
+  const ctaLabel = canResume
+    ? `أكمل التمرين ${Number(inProgress.cursor) + 1} من ${Number(inProgress.total) || ''}`.trim()
+    : !step
+      ? 'أضف كلمة لتبدأ'
+      : stepKind === 'test'
+        ? 'اختبر الوحدة'
+        : stepKind === 'checkpoint'
+          ? 'ابدأ المراجعة'
+          : stepNum !== null
+            ? `ابدأ ${stepNum === 0 ? 'الدرس الأول' : `الدرس ${stepNum + 1}`}`
+            : 'ابدأ';
+
+  const totalLessons = currentUnit?.lessons?.length || 0;
+  const positionLabel = !step
+    ? ''
+    : stepKind === 'test'
+      ? `اختبار الوحدة · ${currentUnit?.cards?.length || 0} عنصرًا`
+      : stepKind === 'checkpoint'
+        ? 'مراجعة كل ما تعلّمته'
+        : `الدرس ${Number(stepNum) + 1} من ${totalLessons}`;
+
+  /* the remaining steps after the current one, in order */
+  const roadmap = useMemo(() => {
+    if (!step || !currentUnit) return [];
+    const list = [];
+    if (stepKind === 'lesson') {
+      (currentUnit.lessons || [])
+        .filter((l) => l.index > Number(stepNum))
+        .forEach((l) => list.push(l.title || `الدرس ${l.index + 1}`));
+      list.push('اختبار الوحدة');
+      if (needsCheckpoint(currentUnit.index)) list.push('مراجعة تراكمية');
+    } else if (stepKind === 'test') {
+      if (needsCheckpoint(currentUnit.index)) list.push('مراجعة تراكمية');
+    }
+    const nextUnit = units[currentUnit.index + 1];
+    if (nextUnit) list.push(`الوحدة التالية: ${nextUnit.planTitle || nextUnit.title}`);
+    return list.slice(0, 4);
+  }, [step, currentUnit, stepKind, stepNum, units]);
+
+  if (session) {
+    return (
+      <LessonPage
+        key={`${session.unit.id}:${session.lessonIndex}`}
+        unit={session.unit}
+        lessonIndex={session.lessonIndex}
+        units={units}
+        onExit={() => setSession(null)}
+        onNext={openNext}
+      />
+    );
+  }
 
   return (
     <div className="rc-screen">
@@ -239,6 +280,11 @@ export const PathPage = () => {
             <div style={{ fontSize: '1.35rem', fontWeight: 800, lineHeight: 1.3 }}>
               {stepTitle}
             </div>
+            {positionLabel && (
+              <div style={{ fontSize: '0.76rem', fontWeight: 700, opacity: 0.85, marginTop: 3 }}>
+                {positionLabel}
+              </div>
+            )}
             <div style={{ fontSize: '0.86rem', opacity: 0.9, marginTop: 4 }}>
               {stepHint}
             </div>
@@ -260,7 +306,7 @@ export const PathPage = () => {
             }}
           >
             <Play size={17} fill="currentColor" />
-            {canResume ? `أكمل الدرس (${Number(inProgress.cursor) + 1})` : step ? 'ابدأ' : 'أضف كلمة لتبدأ'}
+            {ctaLabel}
             <ChevronLeft size={17} />
           </button>
         </section>
@@ -291,27 +337,48 @@ export const PathPage = () => {
           </div>
         </div>
 
-        {/* ---------- next step preview (not clickable) ---------- */}
-        {currentUnit && (
-          <div className="rc-card" style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 34, height: 34, borderRadius: 11, display: 'grid', placeItems: 'center', background: 'var(--surface-2)', color: 'var(--ink-3)', flexShrink: 0 }}>
-              <Lock size={16} />
+        {/* ---------- "what comes after" — explicit numbered map ---------- */}
+        {currentUnit && roadmap.length > 0 && (
+          <div className="rc-card" style={{ marginTop: 10 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+              <span className="rc-eyebrow" style={{ margin: 0 }}>
+                ماذا بعد هذا الدرس؟
+              </span>
+              {currentUnit.grammar && (
+                <button
+                  type="button"
+                  className="rc-btn rc-btn--ghost rc-btn--sm"
+                  style={{ marginInlineStart: 'auto' }}
+                  onClick={() => setGrammarUnit(currentUnit)}
+                >
+                  <Lightbulb size={14} /> القاعدة
+                </button>
+              )}
             </div>
-            <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-2)' }}>بعدها</div>
-              <div className="rc-sub" style={{ fontSize: '0.78rem' }}>
-                {currentProgress && !currentProgress.testPassed
-                  ? 'اختبار الوحدة ثم المراجعة التراكمية'
-                  : !currentProgress?.checkpointPassed
-                    ? 'المراجعة التراكمية — ثم الوحدة التالية'
-                    : 'الوحدة التالية'}
-              </div>
-            </div>
-            {currentUnit.grammar && (
-              <button type="button" className="rc-btn rc-btn--ghost rc-btn--sm" style={{ marginInlineStart: 'auto' }} onClick={() => setGrammarUnit(currentUnit)}>
-                <Lightbulb size={14} /> القاعدة
-              </button>
-            )}
+
+            <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {roadmap.map((item, i) => (
+                <li key={`${item}-${i}`} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                  <span
+                    style={{
+                      width: 22,
+                      height: 22,
+                      borderRadius: '50%',
+                      background: 'var(--surface-2)',
+                      color: 'var(--ink-3)',
+                      display: 'grid',
+                      placeItems: 'center',
+                      fontSize: '0.72rem',
+                      fontWeight: 800,
+                      flexShrink: 0,
+                    }}
+                  >
+                    {i + 1}
+                  </span>
+                  <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--ink-2)' }}>{item}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         )}
 
@@ -578,5 +645,9 @@ export const PathPage = () => {
     </div>
   );
 };
+
+
+
+
 
 
