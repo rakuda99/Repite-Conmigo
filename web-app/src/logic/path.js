@@ -160,7 +160,11 @@ export function savePath(next) {
 }
 
 function unitState(state, unitId) {
-  return state.units[unitId] || (state.units[unitId] = { lessons: {}, test: { passed: false, best: 0 } });
+  const u = state.units[unitId] || (state.units[unitId] = {});
+  if (!u.lessons) u.lessons = {};
+  if (!u.test) u.test = { passed: false, best: 0 };
+  if (!u.checkpoint) u.checkpoint = { passed: false, best: 0 };
+  return u;
 }
 
 export function lessonRecord(unitId, lessonIndex) {
@@ -196,6 +200,16 @@ export function recordTest(unitId, { accuracy }) {
   return u.test;
 }
 
+/** Cumulative review between units — must be passed to advance. */
+export function recordCheckpoint(unitId, { accuracy }) {
+  const s = readPath();
+  const u = unitState(s, unitId);
+  const best = Math.max(u.checkpoint?.best || 0, accuracy);
+  u.checkpoint = { passed: (u.checkpoint?.passed || false) || accuracy >= 70, best, at: today() };
+  savePath(s);
+  return u.checkpoint;
+}
+
 export function saveInProgress(payload) {
   const s = readPath();
   s.inProgress = payload;
@@ -213,7 +227,11 @@ export function isUnitUnlocked(units, unitIdx, state = readPath()) {
   if (unitIdx <= 0) return true;
   const prev = units[unitIdx - 1];
   if (!prev) return true;
-  return Boolean(state.units[prev.id]?.test?.passed);
+  const st = state.units[prev.id] || {};
+  if (!st.test?.passed) return false;
+  /* the authored course also requires the cumulative checkpoint */
+  if (prev.isPlan) return Boolean(st.checkpoint?.passed);
+  return true;
 }
 
 export function isLessonUnlocked(unit, lessonIdx, units, state = readPath()) {
@@ -230,7 +248,13 @@ export function isTestUnlocked(unit, state = readPath()) {
 export function unitProgress(unit, state = readPath()) {
   const done = (unit.lessons || []).filter((l) => state.units[unit.id]?.lessons?.[l.index]?.done).length;
   const total = (unit.lessons || []).length;
-  return { done, total, pct: total ? Math.round((done / total) * 100) : 0, testPassed: Boolean(state.units[unit.id]?.test?.passed) };
+  return {
+    done,
+    total,
+    pct: total ? Math.round((done / total) * 100) : 0,
+    testPassed: Boolean(state.units[unit.id]?.test?.passed),
+    checkpointPassed: Boolean(state.units[unit.id]?.checkpoint?.passed),
+  };
 }
 
 /** The single "do this now" step for the home CTA. */
@@ -245,6 +269,9 @@ export function nextStep(units, state = readPath()) {
     }
     if (!state.units[unit.id]?.test?.passed) {
       return { unit, lessonIndex: 'test', kind: 'test' };
+    }
+    if (unit.isPlan && !state.units[unit.id]?.checkpoint?.passed) {
+      return { unit, lessonIndex: 'checkpoint', kind: 'checkpoint' };
     }
   }
   return { unit: units[units.length - 1], lessonIndex: 'test', kind: 'reviewAll' };

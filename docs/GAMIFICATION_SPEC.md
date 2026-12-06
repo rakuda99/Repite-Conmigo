@@ -568,3 +568,14 @@ Verified: 6 units bound to plan metadata in a fresh install, level headers rende
 | Path composition | authored course first, learner decks appended as "محتوى إضافي" |
 
 Verification: 4/4 typing checks (4 typing exercises in one lesson), 5/5 curriculum, 8/8 path, 12/12 SRS, 8/8 story reader.
+
+---
+
+## Appendix F — Cumulative checkpoint
+
+- After a unit test passes, a **checkpoint** (purple shield) unlocks at the end of the unit and becomes the home CTA.
+- It generates **12 exercises sampled across every unit learned so far** (`buildCheckpoint(units, unitIndex)`), prioritising due/weak/failed cards.
+- Passing ≥70% unlocks the next unit; failing is free and unlimited, and the best score is kept.
+- `repite_path_v1` gains `units[id].checkpoint = { passed, best, at }` (additive).
+
+Verified: CTA switches to "المراجعة التراكمية", runner shows 12 mixed exercises, result recorded.

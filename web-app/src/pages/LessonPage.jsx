@@ -5,9 +5,9 @@ import { TopBar } from '../ui/TopBar';
 import { useToast } from '../ui/Toast';
 import { playTTS } from '../logic/speech';
 import { rate, readSrs } from '../logic/srs';
-import { buildLesson, buildTest, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
+import { buildLesson, buildTest, buildCheckpoint, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
 import { awardXP, starsFor, XP, noteExercise, comboBonus } from '../logic/xp';
-import { recordLesson, recordTest, saveInProgress, clearInProgress, readPath } from '../logic/path';
+import { recordLesson, recordTest, recordCheckpoint, saveInProgress, clearInProgress, readPath } from '../logic/path';
 
 const shuffleWords = (words) => {
   const a = [...words];
@@ -18,17 +18,20 @@ const shuffleWords = (words) => {
   return a;
 };
 
-export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
+export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) => {
   const toast = useToast();
   const isTest = lessonIndex === 'test';
+  const isCheckpoint = lessonIndex === 'checkpoint';
   const srs = useMemo(() => readSrs(), []);
 
   const built = useMemo(() => {
     if (!unit) return { exercises: [], seed: 0 };
+    if (isCheckpoint) return buildCheckpoint(units, unit.index, srs, 12);
     return isTest ? buildTest(unit, srs, unit.test?.size || 12) : buildLesson(unit, lessonIndex, srs, 10);
-  }, [unit, lessonIndex, srs, isTest]);
+  }, [unit, lessonIndex, srs, isTest, isCheckpoint, units]);
 
   const exercises = built.exercises;
+  const sessionLabel = isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`;
 
   const [cursor, setCursor] = useState(0);
   const [phase, setPhase] = useState('run'); // run | result
@@ -72,17 +75,18 @@ export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
       const perfect = finalCorrect === total;
 
       const bonus =
-        (isTest ? XP.unitTest : XP.lessonDone) +
+        (isCheckpoint ? XP.checkpoint : isTest ? XP.unitTest : XP.lessonDone) +
         (perfect ? XP.perfect : 0) +
-        (isTest ? 0 : XP.firstTime);
+        (isTest || isCheckpoint ? 0 : XP.firstTime);
 
       const gained = awardXP(bonus, { combo: bestCombo });
       setXpEarned((prev) => prev + gained);
 
-      if (isTest) recordTest(unit.id, { accuracy });
+      if (isCheckpoint) recordCheckpoint(unit.id, { accuracy });
+      else if (isTest) recordTest(unit.id, { accuracy });
       else recordLesson(unit.id, lessonIndex, { accuracy, xp: xpEarned + bonus, stars });
     },
-    [total, bestCombo, xpEarned, isTest, unit, lessonIndex]
+    [total, bestCombo, xpEarned, isTest, isCheckpoint, unit, lessonIndex]
   );
 
   const submit = useCallback(
@@ -158,7 +162,7 @@ export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
     const stars = starsFor(accuracy);
     return (
       <div className="rc-screen">
-        <TopBar title={isTest ? 'اختبار الوحدة' : 'نتيجة الدرس'} onBack={onExit} />
+        <TopBar title={isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : 'نتيجة الدرس'} onBack={onExit} />
         <div className="rc-wrap" style={{ paddingTop: 16, textAlign: 'center' }}>
           <div className="rc-card rc-slide-up" style={{ padding: 24 }}>
             <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginBottom: 10 }}>
@@ -176,7 +180,7 @@ export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
               {accuracy >= 100 ? 'ممتاز! 🎉' : accuracy >= 80 ? 'أحسنت!' : accuracy >= 60 ? 'جيد، واصل' : 'يحتاج مراجعة'}
             </div>
             <div className="rc-sub" style={{ marginBottom: 18 }}>
-              {isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`} · {unit?.title}
+              {sessionLabel} · {unit?.title}
             </div>
 
             <div className="rc-statgrid" style={{ marginBottom: 16 }}>
@@ -225,7 +229,7 @@ export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
   return (
     <div className="rc-screen" style={{ paddingBottom: 20 }}>
       <TopBar
-        title={isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`}
+        title={sessionLabel}
         sub={`${cursor + 1} من ${total}`}
         onBack={onExit}
         action={

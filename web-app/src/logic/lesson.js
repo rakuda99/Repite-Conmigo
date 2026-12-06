@@ -225,6 +225,37 @@ export function buildTest(unit, srs, size = 12) {
   return { seed, size: exercises.length, exercises };
 }
 
+/**
+ * Checkpoint: cumulative review of every unit up to (and including) `unitIndex`.
+ * This is the spaced-repetition gate between units — old material must come back.
+ */
+export function buildCheckpoint(units, unitIndex, srs, size = 12) {
+  const srsCards = srs?.cards || {};
+  const covered = (units || []).slice(0, unitIndex + 1).filter((u) => u.isPlan);
+  const seed = hashSeed(`checkpoint:${unitIndex}`);
+  const rng = mulberry32(seed);
+
+  const pool = covered.flatMap((u) => u.cards || []);
+  if (!pool.length) return { seed, size: 0, exercises: [] };
+
+  const withStats = pool.map((c) => ({ card: c, st: cardStats(c, srsCards) }));
+  const ordered = shuffleWith(withStats, rng).sort((a, b) => {
+    const score = (x) => (x.st.seen ? 1 : 0) + (x.st.box <= 2 ? 4 : 0) + x.st.errRate * 5;
+    return score(b) - score(a);
+  });
+
+  const exercises = [];
+  const seen = new Set();
+  for (const entry of ordered) {
+    if (exercises.length >= size) break;
+    if (seen.has(entry.card.key)) continue;
+    seen.add(entry.card.key);
+    exercises.push(makeExercise(entry.card, chooseType(entry.card, entry.st, rng), pool, rng, exercises.length));
+  }
+
+  return { seed, size: exercises.length, exercises };
+}
+
 /* ---------------- grading ---------------- */
 const normalizeText = (s) =>
   String(s || '')

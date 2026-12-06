@@ -13,6 +13,7 @@ import {
   BookOpen,
   MoreHorizontal,
   Lightbulb,
+  ShieldCheck,
 } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
@@ -25,7 +26,7 @@ import { useDecks } from '../logic/useDecks';
 import { getSavedCustomWords } from '../logic/storage';
 import { useProgress } from '../logic/useProgress';
 import { getXPInfo, XP_EVENT } from '../logic/xp';
-import { buildUnits, readPath, nextStep, isLessonUnlocked, unitProgress, PATH_EVENT } from '../logic/path';
+import { buildUnits, readPath, nextStep, isLessonUnlocked, isUnitUnlocked, unitProgress, PATH_EVENT } from '../logic/path';
 import { buildQuests } from '../logic/quests';
 import { isWord } from '../logic/wordClassifier';
 import { LessonPage } from './LessonPage';
@@ -131,6 +132,7 @@ export const PathPage = () => {
       <LessonPage
         unit={session.unit}
         lessonIndex={session.lessonIndex}
+        units={units}
         onExit={() => setSession(null)}
         onNext={openNext}
       />
@@ -138,6 +140,20 @@ export const PathPage = () => {
   }
 
   const goalPct = metrics.goalPct || 0;
+  const stepKindLabel = !step
+    ? 'كل الدروس مكتملة'
+    : step.lessonIndex === 'test'
+      ? 'اختبار الوحدة القادم'
+      : step.lessonIndex === 'checkpoint'
+        ? 'المراجعة التراكمية'
+        : 'الدرس القادم';
+  const stepLabel = !step
+    ? 'أضف محتوى جديدًا'
+    : step.lessonIndex === 'test'
+      ? 'اختبار الوحدة'
+      : step.lessonIndex === 'checkpoint'
+        ? 'مراجعة تراكمية'
+        : `الدرس ${Number(step.lessonIndex) + 1}`;
 
   return (
     <div className="rc-screen">
@@ -164,10 +180,10 @@ export const PathPage = () => {
 
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: '0.7rem', fontWeight: 800, opacity: 0.85 }}>
-                {step ? (step.kind === 'test' ? 'اختبار الوحدة القادم' : 'الدرس القادم') : 'كل الدروس مكتملة'}
+                {stepKindLabel}
               </div>
               <div style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, marginTop: 2 }}>
-                {step ? `${step.unit.title} · ${step.lessonIndex === 'test' ? 'اختبار' : `الدرس ${Number(step.lessonIndex) + 1}`}` : 'أضف محتوى جديدًا'}
+                {step ? `${step.unit.title} · ${stepLabel}` : 'أضف محتوى جديدًا'}
               </div>
               <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
                 <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center', background: 'rgba(255,255,255,0.18)', padding: '3px 9px', borderRadius: 99, fontSize: '0.7rem', fontWeight: 800 }}>
@@ -240,7 +256,7 @@ export const PathPage = () => {
           <div className="rc-stack rc-gap-12">
             {units.map((unit, idx) => {
               const prog = unitProgress(unit, pathState);
-              const unlocked = unit.index === 0 || pathState.units[units[unit.index - 1]?.id]?.test?.passed;
+              const unlocked = isUnitUnlocked(units, unit.index, pathState);
               const prev = units[idx - 1];
               const showLevelHeader = !prev || prev.level !== unit.level;
               const levelLabel =
@@ -377,6 +393,35 @@ export const PathPage = () => {
                     >
                       <Trophy size={18} />
                     </button>
+
+                    {unit.isPlan && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!prog.testPassed) {
+                            toast.show('اجتز اختبار الوحدة أولًا لفتح المراجعة التراكمية', 'error');
+                            return;
+                          }
+                          openLesson(unit, 'checkpoint');
+                        }}
+                        style={{
+                          width: 52,
+                          height: 52,
+                          borderRadius: '50%',
+                          border: '2px solid var(--purple)',
+                          background: prog.checkpointPassed ? 'var(--purple)' : 'var(--purple-soft)',
+                          color: prog.checkpointPassed ? '#fff' : 'var(--purple-ink)',
+                          display: 'grid',
+                          placeItems: 'center',
+                          cursor: prog.testPassed ? 'pointer' : 'not-allowed',
+                          opacity: prog.testPassed ? 1 : 0.55,
+                        }}
+                        aria-label="المراجعة التراكمية"
+                        title="مراجعة تراكمية لكل ما تعلمته"
+                      >
+                        <ShieldCheck size={18} />
+                      </button>
+                    )}
                   </div>
                 </div>
                 </React.Fragment>
