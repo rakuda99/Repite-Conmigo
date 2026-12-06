@@ -123,6 +123,11 @@ export async function playTTS(text, language = 'es-ES', onComplete = null, rate 
 
   if (isNative() && TextToSpeech) {
     try {
+      /* stop anything still queued, otherwise a previous word keeps speaking
+         over the new card (the «claro / vale» mismatch) */
+      try {
+        await TextToSpeech.stop();
+      } catch (e) {}
       const options = {
         text,
         lang: language,

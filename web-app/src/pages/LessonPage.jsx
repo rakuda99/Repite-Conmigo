@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { X, Volume2, Check, RotateCcw, ChevronLeft, ChevronRight, Flame, Star, Sparkles } from 'lucide-react';
+import { X, Volume2, Check, RotateCcw, RotateCw, ChevronLeft, ChevronRight, Flame, Star, Sparkles } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
 import { useToast } from '../ui/Toast';
@@ -8,6 +8,8 @@ import { DialogueRunner } from '../ui/DialogueRunner';
 import { playTTS } from '../logic/speech';
 import { getDynamicExamples } from '../logic/sentenceGenerator';
 import { exampleFor } from '../logic/exampleGenerator';
+import { emojiFor } from '../data/wordEmoji';
+import Mascot from '../ui/Mascot';
 import { rate, readSrs } from '../logic/srs';
 import { buildLesson, buildTest, buildCheckpoint, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
 import { awardXP, starsFor, XP, noteExercise, comboBonus } from '../logic/xp';
@@ -275,6 +277,9 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
         <TopBar title={unit?.title || ''} sub={sessionLabel} onBack={onExit} />
         <div className="rc-wrap" style={{ paddingTop: 14 }}>
           <div className="rc-card rc-slide-up" style={{ padding: 22 }}>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 4 }}>
+              <Mascot mood="idle" size={92} />
+            </div>
             <span className="rc-chip rc-chip--brand" style={{ marginBottom: 12 }}>
               {isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار' : 'درس جديد'}
             </span>
@@ -381,10 +386,18 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
             <div className="rc-progress__bar" style={{ width: `${((learnIdx + 1) / items.length) * 100}%` }} />
           </div>
 
-          <div className="rc-card rc-slide-up" key={item.es} style={{ padding: '26px 18px', textAlign: 'center' }}>
-            <span className="rc-chip rc-chip--brand" style={{ marginBottom: 14 }}>
+          <div className="rc-card rc-slide-up" key={item.es} style={{ padding: '22px 18px', textAlign: 'center' }}>
+            <span className="rc-chip rc-chip--brand" style={{ marginBottom: 10 }}>
               كلمة جديدة
             </span>
+
+            <div
+              role="img"
+              aria-hidden
+              style={{ fontSize: 58, lineHeight: 1.1, marginBottom: 6, userSelect: 'none' }}
+            >
+              {emojiFor(item.es, unit?.id, lessonDef?.title)}
+            </div>
 
             <div className="rc-es" style={{ fontSize: '2rem', fontWeight: 800, lineHeight: 1.3 }}>
               {item.es}
@@ -562,6 +575,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                 />
               ))}
             </div>
+
+            <Mascot mood={passedLesson ? 'happy' : 'sad'} size={104} style={{ margin: '0 auto 6px' }} />
 
             <div className="rc-h1" style={{ marginBottom: 4 }}>
               {accuracy >= 100 ? 'ممتاز! 🎉' : accuracy >= 80 ? 'أحسنت!' : accuracy >= 60 ? 'جيد، واصل' : 'يحتاج مراجعة'}
@@ -862,6 +877,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
