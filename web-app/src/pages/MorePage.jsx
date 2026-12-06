@@ -12,6 +12,7 @@ import {
   UserCircle2,
   Info,
   Database,
+  Sparkles,
 } from 'lucide-react';
 import { TopBar } from '../ui/TopBar';
 import { useSync } from '../logic/useSync';
@@ -77,6 +78,13 @@ export const MorePage = () => {
             title="تقدّمي"
             sub="المراجعات، السلسلة، وأضعف الكلمات"
             onClick={() => navigate('/progress')}
+          />
+          <Row
+            icon={<Sparkles size={20} />}
+            tone="amber"
+            title="لوحة اليوم"
+            sub="نظرة سريعة على هدفك وكلماتك وقصصك"
+            onClick={() => navigate('/dashboard')}
           />
         </div>
 

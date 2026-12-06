@@ -184,6 +184,7 @@ export const PathPage = () => {
 
   /* an interrupted lesson is resumable in one tap (never for a finished one) */
   const inProgress = pathState.inProgress;
+  const resumeUnit = inProgress ? units.find((u) => u.id === inProgress.unitId) || null : null;
   const canResume =
     inProgress &&
     step &&
@@ -229,7 +230,7 @@ export const PathPage = () => {
     }
     const nextUnit = units[currentUnit.index + 1];
     if (nextUnit) list.push(`الوحدة التالية: ${nextUnit.planTitle || nextUnit.title}`);
-    return list.slice(0, 4);
+    return list.slice(0, 3);
   }, [step, currentUnit, stepKind, stepNum, units]);
 
   if (session) {
@@ -247,17 +248,45 @@ export const PathPage = () => {
 
   return (
     <div className="rc-screen">
-      <TopBar
-        title={`المستوى ${xp.level}`}
-        sub={`${xp.into} من ${xp.need} XP · المجموع ${xp.total}`}
-        action={
-          <button type="button" className="rc-iconbtn rc-iconbtn--solid" onClick={() => navigate('/dashboard')} aria-label="لوحة اليوم">
-            <MoreHorizontal size={20} />
-          </button>
-        }
-      />
+      <TopBar title={`المستوى ${xp.level}`} sub={`${xp.into} من ${xp.need} XP · المجموع ${xp.total}`} />
 
       <div className="rc-wrap" style={{ paddingTop: 10 }}>
+        {/* ---------- resume banner: an interrupted lesson is never lost ---------- */}
+        {resumeUnit && !canResume && (
+          <button
+            type="button"
+            className="rc-card"
+            onClick={() => openLesson(resumeUnit, inProgress.lessonIndex)}
+            style={{
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              marginBottom: 10,
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+              color: 'inherit',
+              textAlign: 'right',
+              borderColor: 'var(--brand)',
+              background: 'var(--brand-soft)',
+            }}
+          >
+            <div className="rc-row__icon" style={{ background: 'var(--surface)', color: 'var(--brand-ink)' }}>
+              <Play size={16} fill="currentColor" />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title" style={{ color: 'var(--brand-ink)' }}>
+                أكمل الدرس الذي بدأته
+              </div>
+              <div className="rc-row__sub">
+                {resumeUnit.planTitle || resumeUnit.title} · التمرين {Number(inProgress.cursor) + 1}
+                {inProgress.total ? ` من ${inProgress.total}` : ''}
+              </div>
+            </div>
+            <ChevronLeft size={18} style={{ color: 'var(--brand-ink)' }} />
+          </button>
+        )}
+
         {/* ---------- ONE thing to do ---------- */}
         <section className="rc-hero rc-slide-up">
           {currentUnit && (
@@ -312,6 +341,7 @@ export const PathPage = () => {
         </section>
 
         {/* ---------- passive status (not choices) ---------- */}
+        {(metrics.totalCards > 0 || metrics.reviewsToday > 0) && (
         <div className="rc-card" style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
           <ProgressRing value={metrics.reviewsToday} max={metrics.goal} size={54} thickness={6} color="var(--brand)" track="var(--surface-3)">
             <div style={{ fontSize: '0.8rem', fontWeight: 800 }} className="rc-num">
@@ -336,6 +366,7 @@ export const PathPage = () => {
             </span>
           </div>
         </div>
+        )}
 
         {/* ---------- "what comes after" — explicit numbered map ---------- */}
         {currentUnit && roadmap.length > 0 && (
@@ -645,6 +676,7 @@ export const PathPage = () => {
     </div>
   );
 };
+
 
 
 

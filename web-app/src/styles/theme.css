@@ -23,7 +23,7 @@
   /* text */
   --ink: #0f2027;
   --ink-2: #54696f;
-  --ink-3: #8a9ca2;
+  --ink-3: #586e73; /* AA: 5.39:1 on surface (was #8a9ca2 · 2.85:1) */
 
   /* brand */
   --brand: #12a150;
@@ -81,7 +81,7 @@
 
   --ink: #e9f1f4;
   --ink-2: #a3b4bb;
-  --ink-3: #6f828a;
+  --ink-3: #8fa2a9; /* AA: 5.96:1 on surface-2 (was #6f828a · 3.95:1) */
 
   --brand: #2bc76e;
   --brand-2: #22a85c;
@@ -466,7 +466,7 @@ a { color: var(--blue); text-decoration: none; }
   gap: 3px;
   text-decoration: none;
   color: var(--ink-3);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 700;
   position: relative;
   transition: color 0.18s ease;
@@ -954,3 +954,4 @@ body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
   --gloss-active-text: var(--brand-ink);
   --surface-strong: var(--surface-3);
 }
+

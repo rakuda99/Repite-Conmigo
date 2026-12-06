@@ -438,6 +438,9 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     const rTotal = dialogueScore?.total || total;
     const rCorrect = dialogueScore ? dialogueScore.correct : correctCount;
     const accuracy = rTotal ? Math.round((rCorrect / rTotal) * 100) : 0;
+    const passMark = isTest || isCheckpoint ? 70 : 60;
+    const passedLesson = accuracy >= passMark;
+
     const stars = starsFor(accuracy);
     return (
       <div className="rc-screen">
@@ -485,9 +488,11 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               </div>
             </div>
 
-            {accuracy < 60 && (
+            {!passedLesson && (
               <div className="rc-card rc-card--tint" style={{ marginBottom: 14, textAlign: 'right' }}>
-                <div className="rc-sub">تحتاج 60% لإتمام الدرس. لا مشكلة — أعد المحاولة، البطاقات الصعبة ستُعاد عليك.</div>
+                <div className="rc-sub">
+                  {`تحتاج ${passMark}% لاجتياز ${isTest || isCheckpoint ? 'الاختبار' : 'الدرس'}. المحاولة مجانية — والبطاقات الصعبة ستُعاد عليك.`}
+                </div>
               </div>
             )}
 
@@ -505,7 +510,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               type="button"
               className="rc-btn rc-btn--primary rc-btn--block"
               onClick={() => {
-                if (accuracy >= 60) {
+                if (passedLesson) {
                   if (onNext) onNext();
                   else onExit();
                 } else {
@@ -752,6 +757,9 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
+
 
 
 
