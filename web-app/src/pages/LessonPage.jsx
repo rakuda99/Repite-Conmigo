@@ -32,7 +32,20 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     if (!unit) return { exercises: [], seed: 0 };
     if (isDialogue) return { exercises: [], seed: 0 };
     if (isCheckpoint) return buildCheckpoint(units, unit.index, srs, 12);
-    return isTest ? buildTest(unit, srs, unit.test?.size || 12) : buildLesson(unit, lessonIndex, srs, 10);
+    if (isTest) return buildTest(unit, srs, unit.test?.size || 12);
+
+    /* lesson size scales: 6/8 for the first lessons, 8/10 default, 8/12 advanced */
+    const unitCards = unit.cards || [];
+    const srsCards = srs.cards || {};
+    const strong = unitCards.filter((c) => (srsCards[c.key]?.b || 0) >= 3).length;
+    const advanced = unitCards.length > 0 && strong / unitCards.length >= 0.6;
+    const early = (unit.index ?? 0) < 5;
+    const opts = early
+      ? { items: 6, exercises: 8 }
+      : advanced
+        ? { items: 8, exercises: 12 }
+        : { items: 8, exercises: 10 };
+    return buildLesson(unit, lessonIndex, srs, opts.exercises, opts);
   }, [unit, lessonIndex, srs, isTest, isCheckpoint, units, isDialogue]);
 
   const exercises = built.exercises;
@@ -53,13 +66,33 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const startedAt = useRef(Date.now());
   const timerRef = useRef(null);
 
-  const current = exercises[cursor];
-  const total = exercises.length;
-  const progress = total ? Math.round((cursor / total) * 100) : 0;
+  /* resume an interrupted lesson exactly where the learner stopped */
+  const resumedRef = useRef(false);
+  useEffect(() => {
+    if (resumedRef.current || isDialogue) return;
+    resumedRef.current = true;
+    const saved = readPath().inProgress;
+    if (
+      saved &&
+      saved.unitId === unit?.id &&
+      saved.lessonIndex === lessonIndex &&
+      typeof saved.cursor === 'number' &&
+      saved.cursor > 0 &&
+      saved.cursor < exercises.length
+    ) {
+      setCursor(saved.cursor);
+      setPhase('run');
+      toast.show(`استكملنا من التمرين ${saved.cursor + 1}`);
+    }
+  }, [unit, lessonIndex, exercises.length, isDialogue, toast]);
 
   useEffect(() => {
     if (unit) saveInProgress({ unitId: unit.id, lessonIndex, cursor, at: Date.now() });
   }, [unit, lessonIndex, cursor]);
+  const current = exercises[cursor];
+  const total = exercises.length;
+  const progress = total ? Math.round((cursor / total) * 100) : 0;
+
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
@@ -265,7 +298,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   /* ---------------- learn (the actual teaching step) ---------------- */
   if (phase === 'learn') {
     const lessonDef = typeof lessonIndex === 'number' ? unit?.lessons?.[lessonIndex] : null;
-    const items = lessonDef?.items || [];
+    const items = built.items?.length ? built.items : lessonDef?.items || [];
     const item = items[Math.min(learnIdx, items.length - 1)];
 
     if (!item) {
@@ -686,7 +719,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
             type="button"
             className="rc-btn rc-btn--plain rc-btn--sm"
             onClick={() => {
-              clearInProgress();
+              /* keep inProgress: the home screen offers "أكمل الدرس" */
               onExit();
             }}
           >
@@ -697,5 +730,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
 
 

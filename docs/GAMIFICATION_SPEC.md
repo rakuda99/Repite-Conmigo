@@ -609,3 +609,14 @@ Verified: 11/11 guided-flow checks (collapsed by default, expands, intro renders
 Dialogues ship in: التحيات (التعريف بالنفس) · الصحة (في العيادة) · الملابس (في المتجر) · العمل (تعريف بالعمل) · السفر (محطة القطار).
 
 **Directions (unit 25):** `الاتجاهات والطريق` — right/left/straight/turn/near/far/in front/behind + asking-the-way phrases (`¿cómo llego a…?`, `la primera calle`, `el semáforo`, `estoy perdido`) with a dialogue at the station. (Places existed since unit 6; directions did not — now they do.)
+
+---
+
+## Appendix I — Retention fixes shipped (Must-Do from the review)
+
+| Fix | Behaviour |
+|---|---|
+| **Resume lesson** | `repite_path_v1.inProgress` is now read on mount: the home CTA becomes «أكمل الدرس (n)» and the lesson opens exactly at the saved exercise; the save effect was reordered so it can no longer overwrite the saved cursor before it is read |
+| **Checkpoint every 3 units** | only units 3, 6, 9, 12, 15, 18, 21, 24 carry a cumulative checkpoint (8 nodes instead of 25) |
+| **Streak freeze** | one missed day is forgiven while a token exists (max 2 banked); finishing all 3 daily quests grants one token, with a toast |
+| **Lesson size scaling** | first five units → 6 teaching cards / 8 exercises; default 8/10; advanced (60% of the unit at box ≥ 3) → 8/12 |

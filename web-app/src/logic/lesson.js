@@ -113,7 +113,7 @@ function makeExercise(card, type, pool, rng, idx) {
  * Build one lesson for a unit.
  * @returns {{seed:number, exercises:Array, size:number}}
  */
-export function buildLesson(unit, lessonIndex, srs, size = 10) {
+export function buildLesson(unit, lessonIndex, srs, size = 10, opts = {}) {
   const srsCards = srs?.cards || {};
   const lessonDef = unit?.lessons?.[lessonIndex];
   const cards = lessonDef?.items
@@ -121,10 +121,14 @@ export function buildLesson(unit, lessonIndex, srs, size = 10) {
         .map((i) => ({ key: srsKey(i.es), es: i.es, ar: i.ar, deckId: unit?.id }))
         .filter((c) => c.key)
     : unit?.cards || [];
+
+  /* lesson size scales: 6/8 for the first lessons, 8/10 default, 8/12 advanced */
+  const itemTarget = Math.max(4, Math.min(10, Number(opts.items) || 8));
+  const exTarget = Math.max(itemTarget, Math.min(14, Number(opts.exercises) || size || 10));
+
   const seed = hashSeed(`${unit?.id || 'unit'}:${lessonIndex}`);
   const rng = mulberry32(seed);
   const today = todayStr();
-
   const isReview = lessonDef?.isReview === true;
 
   const withStats = cards.map((c) => ({ card: c, st: cardStats(c, srsCards) }));
@@ -137,9 +141,11 @@ export function buildLesson(unit, lessonIndex, srs, size = 10) {
   );
   const poolStrong = shuffleWith(withStats.filter((x) => x.st.seen && x.st.box >= 3), rng);
 
-  const wanted = isReview ? { new: 0, due: 4, weak: 4 } : { new: 3, due: 3, weak: 2 };
-  const selected = [];
+  const wantNew = isReview ? 0 : Math.max(2, Math.round(itemTarget * 0.375));
+  const wantDue = Math.max(2, Math.round(itemTarget * 0.375));
+  const wantWeak = Math.max(1, itemTarget - wantNew - wantDue);
 
+  const selected = [];
   const takeFrom = (bucket, n) => {
     let remaining = n;
     for (const entry of bucket) {
@@ -151,56 +157,53 @@ export function buildLesson(unit, lessonIndex, srs, size = 10) {
     return remaining;
   };
 
-  let deficit = takeFrom(poolNew, wanted.new);
-  deficit = takeFrom(poolDue, wanted.due + deficit);
-  deficit = takeFrom(poolWeak, wanted.weak + deficit);
-  deficit = takeFrom(poolStrong, deficit);
-  while (selected.length < 8 && selected.length < withStats.length) {
-    const remaining = withStats.filter((x) => !selected.some((s) => s.card.key === x.card.key));
-    if (!remaining.length) break;
-    selected.push(remaining[0]);
+  let deficit = takeFrom(poolNew, wantNew);
+  deficit = takeFrom(poolDue, wantDue + deficit);
+  deficit = takeFrom(poolWeak, wantWeak + deficit);
+  takeFrom(poolStrong, deficit);
+  while (selected.length < itemTarget && selected.length < withStats.length) {
+    const rest = withStats.filter((x) => !selected.some((s) => s.card.key === x.card.key));
+    if (!rest.length) break;
+    selected.push(rest[0]);
   }
 
-  /* weakest first for reinforcement, strongest candidates later in the list */
-  const weakestTwo = [...selected].sort((a, b) => b.st.errRate - a.st.errRate).slice(0, 2);
-  const base = [...selected];
   const pool = cards;
+  const warm = [...selected].sort((a, b) =>
+    a.st.seen === b.st.seen ? b.st.errRate - a.st.errRate : a.st.seen ? -1 : 1
+  );
 
   const exercises = [];
-
-  /* positions 1-2: due/weak warm-up (no new material in the first 30 seconds) */
-  const warm = [...base].sort((a, b) => (a.st.seen === b.st.seen ? b.st.errRate - a.st.errRate : a.st.seen ? -1 : 1));
-  const ordered = [...warm.filter((x) => x.st.seen), ...warm.filter((x) => !x.st.seen)];
-
-  ordered.forEach((entry, i) => {
-    const type = chooseType(entry.card, entry.st, rng);
-    exercises.push(makeExercise(entry.card, type, pool, rng, i));
+  warm.forEach((entry, i) => {
+    exercises.push(makeExercise(entry.card, chooseType(entry.card, entry.st, rng), pool, rng, i));
   });
 
-  /* reinforcement: two weakest cards, different type, fixed positions 7 and 9 */
-  weakestTwo.forEach((entry, n) => {
-    const usedTypes = new Set(exercises.filter((e) => e.key === entry.card.key).map((e) => e.type));
-    let type = chooseType(entry.card, entry.st, rng);
-    for (let k = 0; k < 4 && usedTypes.has(type); k += 1) {
-      type = type === TYPES.MC_ES_AR ? TYPES.LISTEN : type === TYPES.LISTEN ? TYPES.MC_AR_ES : TYPES.MC_ES_AR;
+  /* reinforcement: extra exercises on the weakest cards, with a different type */
+  const reinfCount = Math.max(0, exTarget - exercises.length);
+  if (reinfCount > 0 && selected.length) {
+    const weakest = [...selected].sort(
+      (a, b) => b.st.errRate - a.st.errRate || (a.st.box || 0) - (b.st.box || 0)
+    );
+    for (let n = 0; n < reinfCount; n += 1) {
+      const entry = weakest[n % weakest.length];
+      const usedTypes = new Set(exercises.filter((e) => e.key === entry.card.key).map((e) => e.type));
+      let type = chooseType(entry.card, entry.st, rng);
+      for (let k = 0; k < 4 && usedTypes.has(type); k += 1) {
+        type = type === TYPES.MC_ES_AR ? TYPES.LISTEN : type === TYPES.LISTEN ? TYPES.MC_AR_ES : TYPES.MC_ES_AR;
+      }
+      exercises.push(makeExercise(entry.card, type, pool, rng, 100 + n));
     }
-    const ex = makeExercise(entry.card, type, pool, rng, 100 + n);
-    const pos = n === 0 ? 7 : 9;
-    exercises.splice(Math.min(pos, exercises.length), 0, ex);
-  });
+  }
 
-  /* trim / pad to the requested size, never adjacent duplicates */
   let final = [];
   for (const ex of exercises) {
     const prev = final[final.length - 1];
     if (prev && prev.key === ex.key && prev.type === ex.type) continue;
     final.push(ex);
   }
-  if (final.length > size) final = final.slice(0, size);
+  if (final.length > exTarget) final = final.slice(0, exTarget);
 
-  return { seed, size: final.length, exercises: final };
+  return { seed, size: final.length, exercises: final, items: selected.map((s) => s.card) };
 }
-
 /** Unit test: 12 exercises sampled across the whole unit, due/weak first. */
 export function buildTest(unit, srs, size = 12) {
   const srsCards = srs?.cards || {};
@@ -292,3 +295,5 @@ export function qualityFor(exercise, correct, almostCorrect = false) {
 }
 
 export const srsKeyOf = (exercise) => srsKey(exercise?.es || '');
+
+

@@ -33,10 +33,12 @@ import {
   nextStep,
   isLessonUnlocked,
   isUnitUnlocked,
+  needsCheckpoint,
   unitProgress,
   PATH_EVENT,
 } from '../logic/path';
 import { buildQuests } from '../logic/quests';
+import { grantFreezeToken, getFreezeTokens } from '../logic/srs';
 import { isWord } from '../logic/wordClassifier';
 import { LessonPage } from './LessonPage';
 
@@ -127,6 +129,19 @@ export const PathPage = () => {
   const step = useMemo(() => nextStep(units, pathState), [units, pathState]);
   const quests = useMemo(() => buildQuests(), [tick, xp]);
 
+  /* reward: completing all three quests banks one streak-freeze token (max 2) */
+  useEffect(() => {
+    if (!quests.allDone) return;
+    const day = new Date().toISOString().slice(0, 10);
+    try {
+      if (localStorage.getItem('repite_freeze_granted') === day) return;
+      localStorage.setItem('repite_freeze_granted', day);
+    } catch (e) {
+      return;
+    }
+    grantFreezeToken();
+    toast.show('أكملت مهام اليوم — حصلت على تجميد للسلسلة 🧊', 'success');
+  }, [quests.allDone, toast]);
   const openLesson = useCallback((unit, lessonIndex) => setSession({ unit, lessonIndex }), []);
 
   const openNext = useCallback(() => {
@@ -177,6 +192,16 @@ export const PathPage = () => {
           : `${lessonDef?.items?.length || 8} عناصر جديدة · 3–5 دقائق`;
 
   const questsDone = quests.quests.filter((q) => q.done).length;
+
+
+  /* an interrupted lesson is resumable in one tap */
+  const inProgress = pathState.inProgress;
+  const canResume =
+    inProgress &&
+    step &&
+    inProgress.unitId === step.unit?.id &&
+    inProgress.lessonIndex === step.lessonIndex &&
+    Number(inProgress.cursor) > 0;
 
   return (
     <div className="rc-screen">
@@ -234,7 +259,7 @@ export const PathPage = () => {
             }}
           >
             <Play size={17} fill="currentColor" />
-            {step ? 'ابدأ' : 'أضف كلمة لتبدأ'}
+            {canResume ? `أكمل الدرس (${Number(inProgress.cursor) + 1})` : step ? 'ابدأ' : 'أضف كلمة لتبدأ'}
             <ChevronLeft size={17} />
           </button>
         </section>
@@ -258,6 +283,9 @@ export const PathPage = () => {
             </span>
             <span className="rc-chip rc-chip--brand" title="XP اليوم">
               <Sparkles size={13} /> {xp.todayXP}
+            </span>
+            <span className="rc-chip" title="تجميد السلسلة">
+              🧊 {getFreezeTokens()}
             </span>
           </div>
         </div>
@@ -464,7 +492,7 @@ export const PathPage = () => {
                         <Trophy size={16} />
                       </button>
 
-                      {unit.isPlan && (
+                      {unit.isPlan && needsCheckpoint(unit.index) && (
                         <button
                           type="button"
                           onClick={() => {
@@ -549,3 +577,5 @@ export const PathPage = () => {
     </div>
   );
 };
+
+

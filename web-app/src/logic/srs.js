@@ -58,6 +58,7 @@ const emptyState = () => ({
   streak: { c: 0, last: '', best: 0 },
   goal: 20,
   totals: { r: 0 },
+  freeze: { tokens: 1, lastUsed: null },
 });
 
 let cache = null;
@@ -74,6 +75,7 @@ function normalize(raw) {
   out.days = raw.days && typeof raw.days === 'object' ? raw.days : {};
   out.streak = { ...base.streak, ...(raw.streak || {}) };
   out.totals = { ...base.totals, ...(raw.totals || {}) };
+  out.freeze = { ...base.freeze, ...(raw.freeze || {}) };
   out.goal = Number(raw.goal) > 0 ? Math.min(200, Math.max(5, Math.round(Number(raw.goal)))) : 20;
   return out;
 }
@@ -183,9 +185,34 @@ function bumpStreak(state) {
   const st = state.streak;
   if (st.last === t) return;
   const yesterday = addDays(t, -1);
-  st.c = st.last === yesterday ? (Number(st.c) || 0) + 1 : 1;
+
+  if (st.last === yesterday) {
+    st.c = (Number(st.c) || 0) + 1;
+  } else if (st.last && Number(state.freeze?.tokens) > 0) {
+    /* one missed day is forgiven — the streak survives instead of restarting */
+    state.freeze.tokens = Number(state.freeze.tokens) - 1;
+    state.freeze.lastUsed = t;
+    st.c = Math.max(1, Number(st.c) || 0);
+  } else {
+    st.c = 1;
+  }
   st.last = t;
   st.best = Math.max(Number(st.best) || 0, st.c);
+}
+
+export function getFreezeTokens() {
+  const s = readSrs();
+  return Number(s.freeze?.tokens) || 0;
+}
+
+/** Grant a freeze token (max 2 banked). Used by the all-quests-complete reward. */
+export function grantFreezeToken() {
+  const s = readSrs();
+  const tokens = Math.min(2, (Number(s.freeze?.tokens) || 0) + 1);
+  s.freeze = { ...(s.freeze || {}), tokens };
+  saveSrs();
+  flushSrs();
+  return tokens;
 }
 
 /**

@@ -246,14 +246,17 @@ export function clearInProgress() {
 }
 
 /* ---------------- unlock rules ---------------- */
+/** A cumulative checkpoint closes every third authored unit (3, 6, 9 …). */
+export const needsCheckpoint = (unitIndex) => (Number(unitIndex) + 1) % 3 === 0;
+
 export function isUnitUnlocked(units, unitIdx, state = readPath()) {
   if (unitIdx <= 0) return true;
   const prev = units[unitIdx - 1];
   if (!prev) return true;
   const st = state.units[prev.id] || {};
   if (!st.test?.passed) return false;
-  /* the authored course also requires the cumulative checkpoint */
-  if (prev.isPlan) return Boolean(st.checkpoint?.passed);
+  /* only units 3, 6, 9… require the cumulative checkpoint */
+  if (prev.isPlan && needsCheckpoint(prev.index)) return Boolean(st.checkpoint?.passed);
   return true;
 }
 
@@ -293,7 +296,7 @@ export function nextStep(units, state = readPath()) {
     if (!state.units[unit.id]?.test?.passed) {
       return { unit, lessonIndex: 'test', kind: 'test' };
     }
-    if (unit.isPlan && !state.units[unit.id]?.checkpoint?.passed) {
+    if (unit.isPlan && needsCheckpoint(unit.index) && !state.units[unit.id]?.checkpoint?.passed) {
       return { unit, lessonIndex: 'checkpoint', kind: 'checkpoint' };
     }
   }
