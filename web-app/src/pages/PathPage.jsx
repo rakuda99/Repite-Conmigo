@@ -182,16 +182,22 @@ export const PathPage = () => {
 
   const questsDone = quests.quests.filter((q) => q.done).length;
 
-  /* an interrupted lesson is resumable in one tap (never for a finished one) */
+  /* resume only when there is real progress AND it is not the lesson the hero
+     already offers (otherwise two buttons compete for the same action) */
   const inProgress = pathState.inProgress;
   const resumeUnit = inProgress ? units.find((u) => u.id === inProgress.unitId) || null : null;
+  const resumeCursor = Number(inProgress?.cursor) || 0;
+  const isSameStep =
+    !step ||
+    (resumeUnit && step.unit && resumeUnit.id === step.unit.id && inProgress.lessonIndex === step.lessonIndex);
+  const showResumeBanner = Boolean(resumeUnit && resumeCursor > 0 && !isSameStep);
   const canResume =
     inProgress &&
     step &&
     inProgress.unitId === step.unit?.id &&
     inProgress.lessonIndex === step.lessonIndex &&
-    Number(inProgress.cursor) > 0 &&
-    (!inProgress.total || Number(inProgress.cursor) < Number(inProgress.total));
+    resumeCursor > 0 &&
+    (!inProgress.total || resumeCursor < Number(inProgress.total));
 
   /* ---- "where do I start / what comes after" ---- */
   const ctaLabel = canResume
@@ -250,9 +256,18 @@ export const PathPage = () => {
     <div className="rc-screen">
       <TopBar title={`المستوى ${xp.level}`} sub={`${xp.into} من ${xp.need} XP · المجموع ${xp.total}`} />
 
-      <div className="rc-wrap" style={{ paddingTop: 10 }}>
+      <div className="rc-wrap" style={{ paddingTop: 6 }}>
+        <div className="rc-eyebrow" style={{ margin: '2px 4px 8px' }}>
+          {canResume
+            ? 'تابع من حيث توقفت'
+            : showResumeBanner
+              ? 'لديك درس غير مكتمل — أو ابدأ من هنا'
+              : metrics.reviewsToday > 0 || metrics.totalCards > 0
+                ? 'الخطوة التالية'
+                : 'ابدأ من هنا'}
+        </div>
         {/* ---------- resume banner: an interrupted lesson is never lost ---------- */}
-        {resumeUnit && !canResume && (
+        {showResumeBanner && (
           <button
             type="button"
             className="rc-card"
@@ -267,23 +282,23 @@ export const PathPage = () => {
               fontFamily: 'inherit',
               color: 'inherit',
               textAlign: 'right',
-              borderColor: 'var(--brand)',
-              background: 'var(--brand-soft)',
+              background: 'var(--surface-2)',
+              borderColor: 'var(--line)',
             }}
           >
-            <div className="rc-row__icon" style={{ background: 'var(--surface)', color: 'var(--brand-ink)' }}>
-              <Play size={16} fill="currentColor" />
+            <div className="rc-row__icon" style={{ background: 'var(--surface)', color: 'var(--ink-2)' }}>
+              <Play size={15} />
             </div>
             <div className="rc-row__main">
-              <div className="rc-row__title" style={{ color: 'var(--brand-ink)' }}>
-                أكمل الدرس الذي بدأته
+              <div className="rc-row__title" style={{ fontSize: '0.86rem' }}>
+                درس غير مكتمل
               </div>
               <div className="rc-row__sub">
-                {resumeUnit.planTitle || resumeUnit.title} · التمرين {Number(inProgress.cursor) + 1}
+                {resumeUnit.planTitle || resumeUnit.title} · التمرين {resumeCursor + 1}
                 {inProgress.total ? ` من ${inProgress.total}` : ''}
               </div>
             </div>
-            <ChevronLeft size={18} style={{ color: 'var(--brand-ink)' }} />
+            <ChevronLeft size={17} style={{ color: 'var(--ink-3)' }} />
           </button>
         )}
 
