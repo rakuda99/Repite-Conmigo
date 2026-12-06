@@ -6,6 +6,8 @@ import { useToast } from '../ui/Toast';
 import { PronounceButton } from '../ui/PronounceButton';
 import { DialogueRunner } from '../ui/DialogueRunner';
 import { playTTS } from '../logic/speech';
+import { getDynamicExamples } from '../logic/sentenceGenerator';
+import { exampleFor } from '../logic/exampleGenerator';
 import { rate, readSrs } from '../logic/srs';
 import { buildLesson, buildTest, buildCheckpoint, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
 import { awardXP, starsFor, XP, noteExercise, comboBonus } from '../logic/xp';
@@ -54,6 +56,10 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [cursor, setCursor] = useState(0);
   const [phase, setPhase] = useState('intro'); // intro | learn | run | result
   const [learnIdx, setLearnIdx] = useState(0);
+  const [showLearnExamples, setShowLearnExamples] = useState(false);
+  const [learnExamples, setLearnExamples] = useState([]);
+  const [learnExIdx, setLearnExIdx] = useState(0);
+  const [learnExLoading, setLearnExLoading] = useState(false);
   const [dialogueScore, setDialogueScore] = useState(null);
   const [picked, setPicked] = useState(null);
   const [verdict, setVerdict] = useState(null); // correct | wrong
@@ -72,6 +78,46 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     markLessonStarted(unit.id, lessonIndex);
   }, [unit, lessonIndex, isTest, isCheckpoint, isDialogue]);
 
+  /* the teaching card plays its own word as soon as it appears */
+  const learnItem =
+    phase === 'learn' && built.items?.length
+      ? built.items[Math.min(learnIdx, built.items.length - 1)]
+      : null;
+  useEffect(() => {
+    if (learnItem?.es) playTTS(learnItem.es, 'es-ES');
+  }, [learnItem]);
+
+  /* examples for the teaching card: stored bank first, then one generated
+     example (cached forever) so the button is never empty */
+  useEffect(() => {
+    let cancelled = false;
+    if (!showLearnExamples || !learnItem?.es) return undefined;
+    setLearnExLoading(true);
+    setLearnExamples([]);
+    setLearnExIdx(0);
+
+    (async () => {
+      try {
+        const bank = await getDynamicExamples(learnItem.es, {});
+        const list = Array.isArray(bank) ? bank.filter((e) => e && e.es) : [];
+        if (cancelled) return;
+        if (list.length) {
+          setLearnExamples(list);
+          return;
+        }
+        const generated = await exampleFor(learnItem.es, learnItem.ar);
+        if (!cancelled && generated?.es) setLearnExamples([generated]);
+      } catch (e) {
+        /* keep the empty state */
+      } finally {
+        if (!cancelled) setLearnExLoading(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [showLearnExamples, learnItem?.es, learnItem?.ar]);
   /* resume an interrupted lesson exactly where the learner stopped */
   const resumedRef = useRef(false);
   useEffect(() => {
@@ -111,9 +157,11 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     return () => document.body.classList.remove('rc-studying');
   }, []);
 
+  /* auto-play only while solving a listening exercise — never during the
+     teaching step, where audio used to fire before the word was shown */
   useEffect(() => {
-    if (current?.type === TYPES.LISTEN) playTTS(current.es, 'es-ES');
-  }, [current]);
+    if (phase === 'run' && current?.type === TYPES.LISTEN) playTTS(current.es, 'es-ES');
+  }, [current, phase]);
 
   const finish = useCallback(
     (finalCorrect) => {
@@ -260,15 +308,12 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
 
             {!isTest && !isCheckpoint && items.length > 0 && (
               <div style={{ marginBottom: 14 }}>
-                <div className="rc-eyebrow" style={{ marginBottom: 8 }}>
-                  ستتعلم
-                </div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                  {items.slice(0, 8).map((it) => (
-                    <span key={it.es} className="rc-chip rc-es" style={{ fontSize: '0.76rem' }}>
-                      {it.es}
-                    </span>
-                  ))}
+                {/* no word list here: the vocabulary is revealed inside the lesson,
+                    not before it (a spoiler makes the first exercise trivial) */}
+                <div className="rc-card rc-card--tint" style={{ padding: 12 }}>
+                  <div className="rc-sub" style={{ fontSize: '0.8rem', lineHeight: 1.7 }}>
+                    ستتعلّم {items.length} كلمة جديدة خطوة بخطوة: نعرضها أولًا ثم تختبر نفسك فيها.
+                  </div>
                 </div>
               </div>
             )}
@@ -317,6 +362,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
 
     const isLast = learnIdx >= items.length - 1;
 
+
     return (
       <div className="rc-screen">
         <TopBar
@@ -363,7 +409,60 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               >
                 0.65x بطيء
               </button>
+              <button
+                type="button"
+                className={`rc-btn rc-btn--sm ${showLearnExamples ? 'rc-btn--soft' : 'rc-btn--ghost'}`}
+                onClick={() => setShowLearnExamples((v) => !v)}
+              >
+                <Sparkles size={16} /> أمثلة
+              </button>
             </div>
+
+            {showLearnExamples && (
+              <div
+                className="rc-card rc-card--tint"
+                style={{ marginTop: 12, textAlign: 'right', width: '100%' }}
+              >
+                {learnExLoading ? (
+                  <div className="rc-sub" style={{ textAlign: 'center', fontSize: '0.82rem' }}>
+                    جاري جلب مثال…
+                  </div>
+                ) : learnExamples.length === 0 ? (
+                  <div className="rc-sub" style={{ textAlign: 'center', fontSize: '0.82rem' }}>
+                    لا يوجد مثال محفوظ لهذه الكلمة بعد.
+                  </div>
+                ) : (
+                  <>
+                    <div className="rc-es" style={{ fontSize: '1.02rem', fontWeight: 700, lineHeight: 1.55 }} dir="ltr">
+                      {learnExamples[learnExIdx % learnExamples.length].es}
+                    </div>
+                    {learnExamples[learnExIdx % learnExamples.length].ar && (
+                      <div className="rc-sub" style={{ marginTop: 4 }}>
+                        {learnExamples[learnExIdx % learnExamples.length].ar}
+                      </div>
+                    )}
+                    <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
+                      <button
+                        type="button"
+                        className="rc-btn rc-btn--ghost rc-btn--sm"
+                        onClick={() => playTTS(learnExamples[learnExIdx % learnExamples.length].es, 'es-ES')}
+                      >
+                        <Volume2 size={14} /> استمع
+                      </button>
+                      {learnExamples.length > 1 && (
+                        <button
+                          type="button"
+                          className="rc-btn rc-btn--ghost rc-btn--sm"
+                          onClick={() => setLearnExIdx((i) => (i + 1) % learnExamples.length)}
+                        >
+                          <RotateCw size={14} /> مثال آخر ({learnExamples.length})
+                        </button>
+                      )}
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
 
             <div style={{ marginTop: 16, borderTop: '1px dashed var(--line)', paddingTop: 14 }}>
               <PronounceButton text={item.es} label="تدرّب على النطق" compact />
@@ -763,6 +862,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
