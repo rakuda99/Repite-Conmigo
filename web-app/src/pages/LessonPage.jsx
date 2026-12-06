@@ -5,7 +5,7 @@ import { TopBar } from '../ui/TopBar';
 import { useToast } from '../ui/Toast';
 import { playTTS } from '../logic/speech';
 import { rate, readSrs } from '../logic/srs';
-import { buildLesson, buildTest, isCorrect, qualityFor, TYPES } from '../logic/lesson';
+import { buildLesson, buildTest, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
 import { awardXP, starsFor, XP, noteExercise, comboBonus } from '../logic/xp';
 import { recordLesson, recordTest, saveInProgress, clearInProgress, readPath } from '../logic/path';
 
@@ -39,6 +39,7 @@ export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
   const [correctCount, setCorrectCount] = useState(0);
   const [xpEarned, setXpEarned] = useState(0);
   const [answerChips, setAnswerChips] = useState([]);
+  const [typed, setTyped] = useState('');
   const startedAt = useRef(Date.now());
   const timerRef = useRef(null);
 
@@ -85,33 +86,36 @@ export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
   );
 
   const submit = useCallback(
-    (value) => {
+    (value, opts = {}) => {
       if (!current || verdict) return;
       const correct = isCorrect(current, value);
+      const almost = Boolean(opts.almost);
       setPicked(value);
-      setVerdict(correct ? 'correct' : 'wrong');
+      setVerdict(correct ? 'correct' : almost ? 'almost' : 'wrong');
 
-      const quality = qualityFor(current, correct);
+      const quality = qualityFor(current, correct, almost);
       rate(current.es, quality, { es: current.es, ar: current.ar, deckId: unit?.deckIds?.[0] });
       noteExercise(correct);
 
-      const base = correct ? XP.correct : XP.wrong;
+      const countsAsCorrect = correct || (almost && current.type === TYPES.TYPING);
+      const base = correct ? XP.correct : almost ? 5 : XP.wrong;
       const nextCombo = correct ? combo + 1 : 0;
       const bonus = correct ? comboBonus(nextCombo) : 0;
       const gained = awardXP(base + bonus, { combo: nextCombo });
       setXpEarned((v) => v + gained);
       setCombo(nextCombo);
       setBestCombo((b) => Math.max(b, nextCombo));
-      const finalCorrect = correctCount + (correct ? 1 : 0);
+      const finalCorrect = correctCount + (countsAsCorrect ? 1 : 0);
       setCorrectCount(finalCorrect);
 
       timerRef.current = setTimeout(() => {
         setVerdict(null);
         setPicked(null);
         setAnswerChips([]);
+        setTyped('');
         if (cursor + 1 >= total) finish(finalCorrect);
         else setCursor(cursor + 1);
-      }, correct ? 520 : 1050);
+      }, correct ? 520 : almost ? 800 : 1050);
     },
     [current, verdict, unit, combo, correctCount, cursor, total, finish]
   );
@@ -246,7 +250,9 @@ export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
                 ? 'اختر بالإسبانية'
                 : current.type === TYPES.ORDER
                   ? 'رتّب الجملة'
-                  : 'اختر المعنى بالعربية'}
+                  : current.type === TYPES.TYPING
+                    ? 'اكتب بالإسبانية'
+                    : 'اختر المعنى بالعربية'}
           </span>
 
           {current.type === TYPES.LISTEN ? (
@@ -272,8 +278,14 @@ export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
             </button>
           ) : (
             <div
-              className={current.type === TYPES.MC_AR_ES ? '' : 'rc-es'}
-              style={{ fontSize: '1.7rem', fontWeight: 800, textAlign: 'center', lineHeight: 1.4, direction: current.type === TYPES.MC_AR_ES ? 'rtl' : 'ltr' }}
+              className={current.type === TYPES.MC_AR_ES || current.type === TYPES.TYPING ? '' : 'rc-es'}
+              style={{
+                fontSize: '1.7rem',
+                fontWeight: 800,
+                textAlign: 'center',
+                lineHeight: 1.4,
+                direction: current.type === TYPES.MC_AR_ES || current.type === TYPES.TYPING ? 'rtl' : 'ltr',
+              }}
             >
               {current.prompt}
             </div>
@@ -326,6 +338,57 @@ export const LessonPage = ({ unit, lessonIndex, onExit, onNext }) => {
                 تحقق
               </button>
             </>
+          ) : current.type === TYPES.TYPING ? (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
+              <div className="rc-sub" style={{ textAlign: 'center', fontSize: '0.8rem' }}>
+                اكتب الترجمة بالإسبانية
+              </div>
+              <input
+                className="rc-input rc-es"
+                dir="ltr"
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && typed.trim() && !verdict) {
+                    const sim = similarityFor(current, typed);
+                    submit(typed, { almost: sim >= 70 && sim < 85 });
+                  }
+                }}
+                placeholder="escribe en español…"
+                disabled={Boolean(verdict)}
+                autoComplete="off"
+                autoCapitalize="none"
+                style={
+                  verdict
+                    ? {
+                        background:
+                          verdict === 'correct'
+                            ? 'var(--brand-soft)'
+                            : verdict === 'almost'
+                              ? 'var(--amber-soft)'
+                              : 'var(--red-soft)',
+                        borderColor: 'transparent',
+                      }
+                    : undefined
+                }
+              />
+              {verdict === 'almost' && (
+                <div className="rc-sub" style={{ color: 'var(--amber-ink)', fontWeight: 700, fontSize: '0.8rem' }}>
+                  قريب جدًا — انتبه للحروف والإملاء
+                </div>
+              )}
+              <button
+                type="button"
+                className="rc-btn rc-btn--primary rc-btn--block"
+                disabled={!typed.trim() || Boolean(verdict)}
+                onClick={() => {
+                  const sim = similarityFor(current, typed);
+                  submit(typed, { almost: sim >= 70 && sim < 85 });
+                }}
+              >
+                تحقق
+              </button>
+            </div>
           ) : (
             <div className="rc-stack rc-gap-10" style={{ marginTop: 4 }}>
               {current.options.map((opt) => {

@@ -4,8 +4,8 @@
    lesson, so retries and resumes are stable.
    ========================================================================= */
 
-import { srsKey } from './srs';
-import { QUALITY } from './srs';
+import { srsKey, QUALITY } from './srs';
+import { calculateSimilarity } from './levenshtein';
 
 /* ---------------- seeded RNG ---------------- */
 export function hashSeed(str) {
@@ -44,6 +44,7 @@ export const TYPES = {
   MC_AR_ES: 'mc_ar_es', // show Arabic  → choose Spanish
   LISTEN: 'listen_mc', // hear Spanish → choose Arabic
   ORDER: 'order', // build the sentence (phrases)
+  TYPING: 'typing', // produce the Spanish (recall)
 };
 
 const todayStr = () => new Date().toISOString().slice(0, 10);
@@ -65,10 +66,10 @@ function cardStats(card, srsCards) {
 function chooseType(card, stats, rng) {
   const isPhrase = card.es.trim().split(/\s+/).length >= 3;
   const r = rng();
-  if (isPhrase) return r < 0.65 ? TYPES.ORDER : TYPES.MC_AR_ES;
-  if (!stats.seen || stats.box <= 1) return r < 0.55 ? TYPES.MC_ES_AR : TYPES.LISTEN;
-  if (stats.box === 2) return r < 0.4 ? TYPES.LISTEN : r < 0.7 ? TYPES.MC_ES_AR : TYPES.MC_AR_ES;
-  return r < 0.35 ? TYPES.LISTEN : r < 0.7 ? TYPES.MC_AR_ES : TYPES.MC_ES_AR;
+  if (isPhrase) return r < 0.55 ? TYPES.ORDER : r < 0.8 ? TYPES.MC_AR_ES : TYPES.TYPING;
+  if (!stats.seen || stats.box <= 1) return r < 0.6 ? TYPES.MC_ES_AR : TYPES.LISTEN;
+  if (stats.box === 2) return r < 0.25 ? TYPES.LISTEN : r < 0.6 ? TYPES.MC_ES_AR : r < 0.85 ? TYPES.MC_AR_ES : TYPES.TYPING;
+  return r < 0.22 ? TYPES.LISTEN : r < 0.55 ? TYPES.TYPING : r < 0.8 ? TYPES.MC_AR_ES : TYPES.MC_ES_AR;
 }
 
 function buildOptions(card, type, pool, rng) {
@@ -91,9 +92,9 @@ function buildOptions(card, type, pool, rng) {
 }
 
 function makeExercise(card, type, pool, rng, idx) {
-  const options = type === TYPES.LISTEN || type === TYPES.MC_ES_AR || type === TYPES.MC_AR_ES
-    ? buildOptions(card, type, pool, rng)
-    : [];
+  const needsOptions = type === TYPES.LISTEN || type === TYPES.MC_ES_AR || type === TYPES.MC_AR_ES;
+  const options = needsOptions ? buildOptions(card, type, pool, rng) : [];
+  const promptArabic = type === TYPES.MC_AR_ES || type === TYPES.TYPING;
 
   return {
     id: `${card.key}:${idx}`,
@@ -102,8 +103,8 @@ function makeExercise(card, type, pool, rng, idx) {
     ar: card.ar,
     type,
     options,
-    prompt: type === TYPES.MC_AR_ES ? card.ar : card.es,
-    answer: type === TYPES.MC_AR_ES ? card.es : card.ar,
+    prompt: promptArabic ? card.ar : card.es,
+    answer: promptArabic ? card.es : card.ar,
     words: card.es.split(/\s+/),
   };
 }
@@ -225,12 +226,28 @@ export function buildTest(unit, srs, size = 12) {
 }
 
 /* ---------------- grading ---------------- */
+const normalizeText = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[¿?¡!.,;:'"()]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/** 0..100 similarity between the expected Spanish and what the learner wrote. */
+export function similarityFor(exercise, answer) {
+  if (!exercise) return 0;
+  return calculateSimilarity(normalizeText(exercise.es), normalizeText(answer));
+}
+
 export function isCorrect(exercise, answer) {
   if (!exercise) return false;
   if (exercise.type === TYPES.ORDER) {
-    const a = String(answer || '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const b = String(exercise.es || '').replace(/\s+/g, ' ').trim().toLowerCase();
-    return a === b;
+    return normalizeText(answer) === normalizeText(exercise.es);
+  }
+  if (exercise.type === TYPES.TYPING) {
+    return similarityFor(exercise, answer) >= 85;
   }
   return String(answer || '').trim() === String(exercise.answer || '').trim();
 }
@@ -239,6 +256,7 @@ export function isCorrect(exercise, answer) {
 export function qualityFor(exercise, correct, almostCorrect = false) {
   if (exercise?.type === TYPES.LISTEN) return correct ? QUALITY.EASY : QUALITY.HARD;
   if (exercise?.type === TYPES.ORDER) return correct ? QUALITY.EASY : almostCorrect ? QUALITY.HARD : QUALITY.AGAIN;
+  if (exercise?.type === TYPES.TYPING) return correct ? QUALITY.EASY : almostCorrect ? QUALITY.HARD : QUALITY.AGAIN;
   return correct ? QUALITY.GOOD : QUALITY.AGAIN;
 }
 

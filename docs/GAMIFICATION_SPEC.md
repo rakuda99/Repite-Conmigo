@@ -554,3 +554,17 @@ The path is now ordered by a real curriculum, not by deck size:
 - The path UI groups units under level headers (`A1 · البدايات`) and shows a "قاعدة الوحدة" chip that opens the micro lesson before studying.
 
 Verified: 6 units bound to plan metadata in a fresh install, level headers render, grammar sheet opens with rules and examples.
+
+---
+
+## Appendix E — Curriculum v2 (16 units) + production exercise
+
+| Addition | Detail |
+|---|---|
+| Units 9–16 | أدوات التعريف · الضمائر وحروف الجر · المجاملات · الروتين اليومي · الماضي · الخطط · السؤال · حوار المقهى |
+| Sentence lessons | units 12–15 carry full sentences (order/typing exercises are generated from them automatically) |
+| Typing exercise | `TYPES.TYPING` — learner produces the Spanish; graded by accent-insensitive similarity (≥85 correct, 70–85 "almost" → SRS *hard*) |
+| Total content | 16 units · 32 lessons · 256 curated items (words + phrases + sentences) |
+| Path composition | authored course first, learner decks appended as "محتوى إضافي" |
+
+Verification: 4/4 typing checks (4 typing exercises in one lesson), 5/5 curriculum, 8/8 path, 12/12 SRS, 8/8 story reader.

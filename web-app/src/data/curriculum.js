@@ -1,12 +1,13 @@
 /* =========================================================================
    curriculum.js — the actual A1 course.
-   Authored sequence: 8 units × 2 lessons × 8 items (+ objective + grammar).
-   This is the teaching plan; the learner's decks remain extra practice.
+   Units 1–8 are authored here; units 9–16 live in curriculum-extra.js.
    ========================================================================= */
+
+import { EXTRA_UNITS } from './curriculum-extra';
 
 const I = (es, ar) => ({ es, ar });
 
-export const CURRICULUM = [
+const BASE_UNITS = [
   {
     id: 'greetings',
     title: 'التحيات والتعريف',
@@ -352,6 +353,8 @@ export const CURRICULUM = [
     ],
   },
 ];
+
+export const CURRICULUM = [...BASE_UNITS, ...EXTRA_UNITS];
 
 export const CURRICULUM_ITEMS = CURRICULUM.reduce(
   (n, u) => n + u.lessons.reduce((m, l) => m + l.items.length, 0),
