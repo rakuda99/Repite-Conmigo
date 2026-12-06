@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { X, Volume2, Check, RotateCcw, ChevronLeft, Flame, Star, Sparkles } from 'lucide-react';
+import { X, Volume2, Check, RotateCcw, ChevronLeft, ChevronRight, Flame, Star, Sparkles } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
 import { useToast } from '../ui/Toast';
+import { PronounceButton } from '../ui/PronounceButton';
 import { playTTS } from '../logic/speech';
 import { rate, readSrs } from '../logic/srs';
 import { buildLesson, buildTest, buildCheckpoint, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
@@ -34,7 +35,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const sessionLabel = isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`;
 
   const [cursor, setCursor] = useState(0);
-  const [phase, setPhase] = useState('intro'); // intro | run | result
+  const [phase, setPhase] = useState('intro'); // intro | learn | run | result
+  const [learnIdx, setLearnIdx] = useState(0);
   const [picked, setPicked] = useState(null);
   const [verdict, setVerdict] = useState(null); // correct | wrong
   const [combo, setCombo] = useState(0);
@@ -156,6 +158,19 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     );
   }
 
+  const retrySame = useCallback(() => {
+    clearInProgress();
+    setCursor(0);
+    setCorrectCount(0);
+    setXpEarned(0);
+    setCombo(0);
+    setBestCombo(0);
+    setVerdict(null);
+    setPicked(null);
+    setTyped('');
+    setAnswerChips([]);
+    setPhase('intro');
+  }, []);
   /* ---------------- intro (narrative start) ---------------- */
   if (phase === 'intro') {
     const lessonDef = typeof lessonIndex === 'number' ? unit?.lessons?.[lessonIndex] : null;
@@ -219,15 +234,130 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               </div>
             )}
 
-            <button type="button" className="rc-btn rc-btn--primary rc-btn--lg rc-btn--block" onClick={() => setPhase('run')}>
-              {isTest ? 'ابدأ الاختبار' : isCheckpoint ? 'ابدأ المراجعة' : 'ابدأ الدرس'}
+            <button
+              type="button"
+              className="rc-btn rc-btn--primary rc-btn--lg rc-btn--block"
+              onClick={() => {
+                if (isTest || isCheckpoint) setPhase('run');
+                else if (items.length) setPhase('learn');
+                else setPhase('run');
+              }}
+            >
+              {isTest ? 'ابدأ الاختبار' : isCheckpoint ? 'ابدأ المراجعة' : 'تعلّم الكلمات'}
               <ChevronLeft size={18} />
+            </button>
+            {!isTest && !isCheckpoint && (
+              <button type="button" className="rc-btn rc-btn--plain rc-btn--sm rc-btn--block" style={{ marginTop: 6 }} onClick={() => setPhase('run')}>
+                تخطّي التعليم وابدأ التمارين
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------------- learn (the actual teaching step) ---------------- */
+  if (phase === 'learn') {
+    const lessonDef = typeof lessonIndex === 'number' ? unit?.lessons?.[lessonIndex] : null;
+    const items = lessonDef?.items || [];
+    const item = items[Math.min(learnIdx, items.length - 1)];
+
+    if (!item) {
+      setPhase('run');
+      return null;
+    }
+
+    const isLast = learnIdx >= items.length - 1;
+
+    return (
+      <div className="rc-screen">
+        <TopBar
+          title={lessonDef?.title || unit?.title || ''}
+          sub={`تعلّم ${learnIdx + 1} من ${items.length}`}
+          onBack={() => setPhase('intro')}
+          action={
+            <button type="button" className="rc-btn rc-btn--plain rc-btn--sm" onClick={() => setPhase('run')}>
+              تخطّي
+            </button>
+          }
+        />
+
+        <div className="rc-wrap" style={{ paddingTop: 10 }}>
+          <div className="rc-progress" style={{ height: 5, marginBottom: 16 }}>
+            <div className="rc-progress__bar" style={{ width: `${((learnIdx + 1) / items.length) * 100}%` }} />
+          </div>
+
+          <div className="rc-card rc-slide-up" key={item.es} style={{ padding: '26px 18px', textAlign: 'center' }}>
+            <span className="rc-chip rc-chip--brand" style={{ marginBottom: 14 }}>
+              كلمة جديدة
+            </span>
+
+            <div className="rc-es" style={{ fontSize: '2rem', fontWeight: 800, lineHeight: 1.3 }}>
+              {item.es}
+            </div>
+
+            <div style={{ fontSize: '1.15rem', fontWeight: 700, color: 'var(--ink-2)', marginTop: 8 }}>
+              {item.ar}
+            </div>
+
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 10, marginTop: 18, flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="rc-btn rc-btn--ghost rc-btn--sm"
+                onClick={() => playTTS(item.es, 'es-ES')}
+              >
+                <Volume2 size={16} /> استمع
+              </button>
+              <button
+                type="button"
+                className="rc-btn rc-btn--ghost rc-btn--sm"
+                onClick={() => playTTS(item.es, 'es-ES', null, 0.65)}
+              >
+                0.65x بطيء
+              </button>
+            </div>
+
+            <div style={{ marginTop: 16, borderTop: '1px dashed var(--line)', paddingTop: 14 }}>
+              <PronounceButton text={item.es} label="تدرّب على النطق" compact />
+            </div>
+          </div>
+
+          <div style={{ display: 'flex', gap: 8, marginTop: 14 }}>
+            <button
+              type="button"
+              className="rc-btn rc-btn--ghost"
+              style={{ flex: 1 }}
+              disabled={learnIdx === 0}
+              onClick={() => setLearnIdx((i) => Math.max(0, i - 1))}
+            >
+              <ChevronRight size={16} /> السابق
+            </button>
+            <button
+              type="button"
+              className="rc-btn rc-btn--primary"
+              style={{ flex: 2 }}
+              onClick={() => {
+                if (isLast) setPhase('run');
+                else setLearnIdx((i) => i + 1);
+              }}
+            >
+              {isLast ? 'ابدأ التمارين' : 'التالي'}
+              <ChevronLeft size={16} />
+            </button>
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: 12 }}>
+            <button type="button" className="rc-btn rc-btn--plain rc-btn--sm" onClick={() => setPhase('run')}>
+              انتقل مباشرة إلى التمارين
             </button>
           </div>
         </div>
       </div>
     );
   }
+
+
 
   /* ---------------- result ---------------- */
   if (phase === 'result') {
@@ -285,7 +415,18 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               </div>
             )}
 
-            <button type="button" className="rc-btn rc-btn--primary rc-btn--block" onClick={() => (onNext ? onNext() : onExit())}>
+            <button
+              type="button"
+              className="rc-btn rc-btn--primary rc-btn--block"
+              onClick={() => {
+                if (accuracy >= 60) {
+                  if (onNext) onNext();
+                  else onExit();
+                } else {
+                  retrySame();
+                }
+              }}
+            >
               {accuracy >= 60 ? 'متابعة' : 'إعادة المحاولة'}
               <ChevronLeft size={18} />
             </button>
@@ -525,3 +666,5 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+

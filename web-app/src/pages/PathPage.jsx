@@ -140,6 +140,7 @@ export const PathPage = () => {
   if (session) {
     return (
       <LessonPage
+        key={`${session.unit.id}:${session.lessonIndex}`}
         unit={session.unit}
         lessonIndex={session.lessonIndex}
         units={units}
