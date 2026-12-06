@@ -34,15 +34,64 @@ const deckTitle = (d) =>
 /* ---------------- the authored course ---------------- */
 const LEVEL_RANK = { 'A1.1': 0, 'A1.2': 1, 'A2.1': 2, 'A2.2': 3 };
 
-/** Curriculum ordered by CEFR level, preserving the authored order inside a level. */
+/**
+ * Official syllabus order (see docs/SYLLABUS.md).
+ * Prerequisite-driven, not alphabetical and not by CEFR string alone:
+ * articles before any noun unit, copulas + present tense before the units that
+ * produce sentences, survival language in week 1, dialogues spread across levels.
+ */
+export const SYLLABUS_ORDER = [
+  'greetings',
+  'politeness',
+  'articles',
+  'numbers',
+  'verbs',
+  'family',
+  'adjectives',
+  'food',
+  'cafe',
+  'home',
+  'places',
+  'prepositions',
+  'directions',
+  'time',
+  'weather',
+  'questions',
+  'routine',
+  'past',
+  'plans',
+  'clothes',
+  'health',
+  'animals',
+  'work',
+  'travel',
+  'hobbies',
+];
+
+const ORDER_INDEX = SYLLABUS_ORDER.reduce((acc, id, i) => {
+  acc[id] = i;
+  return acc;
+}, {});
+
+/** Curriculum ordered by the official syllabus, then by CEFR level for anything new. */
 export function orderedCurriculum() {
   return CURRICULUM.map((u, i) => ({ u, i }))
-    .sort((a, b) => (LEVEL_RANK[a.u.level] ?? 9) - (LEVEL_RANK[b.u.level] ?? 9) || a.i - b.i)
+    .sort((a, b) => {
+      const ai = ORDER_INDEX[a.u.id];
+      const bi = ORDER_INDEX[b.u.id];
+      if (ai !== undefined && bi !== undefined) return ai - bi;
+      if (ai !== undefined) return -1;
+      if (bi !== undefined) return 1;
+      return (LEVEL_RANK[a.u.level] ?? 9) - (LEVEL_RANK[b.u.level] ?? 9) || a.i - b.i;
+    })
     .map((x) => x.u);
 }
 
+/** CEFR band implied by position in the syllabus (keeps the path monotonic). */
+const levelForPosition = (i) => (i < 6 ? 'A1.1' : i < 13 ? 'A1.2' : i < 19 ? 'A2.1' : 'A2.2');
+
 export function buildPlanUnits() {
-  return orderedCurriculum().map((u) => {
+  return orderedCurriculum().map((u, position) => {
     const lessons = u.lessons.map((lesson, idx) => ({
       index: idx,
       isReview: false,
@@ -68,7 +117,7 @@ export function buildPlanUnits() {
       id: `plan_${u.id}`,
       title: u.title,
       emoji: u.emoji,
-      level: u.level,
+      level: levelForPosition(position),
       planTitle: u.title,
       objective: u.objective,
       grammar: u.grammar,
