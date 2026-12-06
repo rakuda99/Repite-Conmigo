@@ -3,17 +3,18 @@ import { useNavigate } from 'react-router-dom';
 import {
   Play,
   Flame,
-  Target,
   Star,
   Lock,
   Check,
   ChevronLeft,
+  ChevronDown,
   Sparkles,
   Trophy,
   BookOpen,
   MoreHorizontal,
   Lightbulb,
   ShieldCheck,
+  Target,
 } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
@@ -26,7 +27,15 @@ import { useDecks } from '../logic/useDecks';
 import { getSavedCustomWords } from '../logic/storage';
 import { useProgress } from '../logic/useProgress';
 import { getXPInfo, XP_EVENT } from '../logic/xp';
-import { buildUnits, readPath, nextStep, isLessonUnlocked, isUnitUnlocked, unitProgress, PATH_EVENT } from '../logic/path';
+import {
+  buildUnits,
+  readPath,
+  nextStep,
+  isLessonUnlocked,
+  isUnitUnlocked,
+  unitProgress,
+  PATH_EVENT,
+} from '../logic/path';
 import { buildQuests } from '../logic/quests';
 import { isWord } from '../logic/wordClassifier';
 import { LessonPage } from './LessonPage';
@@ -34,20 +43,23 @@ import { LessonPage } from './LessonPage';
 const deckTitle = (d) =>
   d?.title?.['ar-SA'] || d?.title?.['en-US'] || (typeof d?.title === 'string' ? d.title : '') || 'بدون عنوان';
 
+const levelLabelOf = (level) => (LEVELS.find((l) => l.id === level) || {}).label || 'محتوى إضافي';
+
 export const PathPage = () => {
   const navigate = useNavigate();
   const toast = useToast();
   const metrics = useProgress();
   const { allDecks } = useDecks([]);
+
   const [savedWords, setSavedWords] = useState(() => getSavedCustomWords());
   const [libraryDecks, setLibraryDecks] = useState([]);
   const [tick, setTick] = useState(0);
   const [session, setSession] = useState(null);
   const [xp, setXp] = useState(() => getXPInfo());
   const [grammarUnit, setGrammarUnit] = useState(null);
+  const [showFullPath, setShowFullPath] = useState(false);
+  const [showQuests, setShowQuests] = useState(false);
 
-  /* The bundled library is big (1.6 MB) — load it after first paint so the
-     path can include the built-in decks without slowing the entry bundle. */
   useEffect(() => {
     let cancelled = false;
     import('../library.json')
@@ -115,9 +127,7 @@ export const PathPage = () => {
   const step = useMemo(() => nextStep(units, pathState), [units, pathState]);
   const quests = useMemo(() => buildQuests(), [tick, xp]);
 
-  const openLesson = useCallback((unit, lessonIndex) => {
-    setSession({ unit, lessonIndex });
-  }, []);
+  const openLesson = useCallback((unit, lessonIndex) => setSession({ unit, lessonIndex }), []);
 
   const openNext = useCallback(() => {
     const fresh = readPath();
@@ -139,21 +149,31 @@ export const PathPage = () => {
     );
   }
 
-  const goalPct = metrics.goalPct || 0;
-  const stepKindLabel = !step
-    ? 'كل الدروس مكتملة'
-    : step.lessonIndex === 'test'
-      ? 'اختبار الوحدة القادم'
-      : step.lessonIndex === 'checkpoint'
-        ? 'المراجعة التراكمية'
-        : 'الدرس القادم';
-  const stepLabel = !step
-    ? 'أضف محتوى جديدًا'
-    : step.lessonIndex === 'test'
+  /* ---------- the guided "today" view ---------- */
+  const currentUnit = step?.unit || null;
+  const currentProgress = currentUnit ? unitProgress(currentUnit, pathState) : null;
+  const stepKind =
+    !step ? 'done' : step.lessonIndex === 'test' ? 'test' : step.lessonIndex === 'checkpoint' ? 'checkpoint' : 'lesson';
+  const stepNum = step && typeof step.lessonIndex === 'number' ? step.lessonIndex : null;
+  const lessonDef = currentUnit && stepNum !== null ? currentUnit.lessons?.[stepNum] : null;
+
+  const stepTitle = !step
+    ? 'أضفت كل شيء'
+    : stepKind === 'test'
       ? 'اختبار الوحدة'
-      : step.lessonIndex === 'checkpoint'
-        ? 'مراجعة تراكمية'
-        : `الدرس ${Number(step.lessonIndex) + 1}`;
+      : stepKind === 'checkpoint'
+        ? 'المراجعة التراكمية'
+        : lessonDef?.title || `الدرس ${stepNum + 1}`;
+
+  const stepHint = !step
+    ? 'يمكنك مراجعة أي وحدة من المسار الكامل'
+    : stepKind === 'test'
+      ? `${currentUnit.cards.length} عنصرًا من الوحدة — النجاح 70%`
+      : stepKind === 'checkpoint'
+        ? 'مراجعة مختلطة لكل ما تعلّمته'
+        : `${lessonDef?.items?.length || 8} عناصر جديدة · 3–5 دقائق`;
+
+  const questsDone = quests.quests.filter((q) => q.done).length;
 
   return (
     <div className="rc-screen">
@@ -168,32 +188,37 @@ export const PathPage = () => {
       />
 
       <div className="rc-wrap" style={{ paddingTop: 10 }}>
-        {/* ---------- hero: one obvious next step ---------- */}
+        {/* ---------- ONE thing to do ---------- */}
         <section className="rc-hero rc-slide-up">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, position: 'relative', zIndex: 1 }}>
-            <ProgressRing value={metrics.reviewsToday} max={metrics.goal} size={78} thickness={7}>
-              <div style={{ fontSize: '1.05rem', fontWeight: 800 }} className="rc-num">
-                {metrics.reviewsToday}
-              </div>
-              <div style={{ fontSize: '0.58rem', opacity: 0.85, fontWeight: 700 }}>من {metrics.goal}</div>
-            </ProgressRing>
-
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: '0.7rem', fontWeight: 800, opacity: 0.85 }}>
-                {stepKindLabel}
-              </div>
-              <div style={{ fontSize: '1.15rem', fontWeight: 800, lineHeight: 1.3, marginTop: 2 }}>
-                {step ? `${step.unit.title} · ${stepLabel}` : 'أضف محتوى جديدًا'}
-              </div>
-              <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
-                <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center', background: 'rgba(255,255,255,0.18)', padding: '3px 9px', borderRadius: 99, fontSize: '0.7rem', fontWeight: 800 }}>
-                  <Flame size={12} /> {metrics.streak} يوم
+          {currentUnit && (
+            <div style={{ display: 'flex', gap: 6, marginBottom: 8, position: 'relative', zIndex: 1, flexWrap: 'wrap' }}>
+              <span style={{ background: 'rgba(255,255,255,0.18)', padding: '3px 9px', borderRadius: 99, fontSize: '0.68rem', fontWeight: 800 }}>
+                {levelLabelOf(currentUnit.level)}
+              </span>
+              <span style={{ background: 'rgba(255,255,255,0.18)', padding: '3px 9px', borderRadius: 99, fontSize: '0.68rem', fontWeight: 800 }}>
+                الوحدة {currentUnit.index + 1}
+              </span>
+              {currentProgress && (
+                <span style={{ background: 'rgba(255,255,255,0.18)', padding: '3px 9px', borderRadius: 99, fontSize: '0.68rem', fontWeight: 800 }}>
+                  {currentProgress.done}/{currentProgress.total} دروس
                 </span>
-                <span style={{ display: 'inline-flex', gap: 4, alignItems: 'center', background: 'rgba(255,255,255,0.18)', padding: '3px 9px', borderRadius: 99, fontSize: '0.7rem', fontWeight: 800 }}>
-                  <Sparkles size={12} /> {xp.todayXP} XP اليوم
-                </span>
-              </div>
+              )}
             </div>
+          )}
+
+          <div style={{ position: 'relative', zIndex: 1 }}>
+            <div style={{ fontSize: '1.35rem', fontWeight: 800, lineHeight: 1.3 }}>
+              {stepTitle}
+            </div>
+            <div style={{ fontSize: '0.86rem', opacity: 0.9, marginTop: 4 }}>
+              {stepHint}
+            </div>
+            {currentUnit?.objective && (
+              <div style={{ fontSize: '0.8rem', opacity: 0.85, marginTop: 8, display: 'flex', gap: 6, alignItems: 'flex-start' }}>
+                <Target size={14} style={{ flexShrink: 0, marginTop: 2 }} />
+                <span>{currentUnit.objective}</span>
+              </div>
+            )}
           </div>
 
           <button
@@ -206,231 +231,272 @@ export const PathPage = () => {
             }}
           >
             <Play size={17} fill="currentColor" />
-            {step ? 'ابدأ الآن' : 'أضف كلمة لتبدأ'}
+            {step ? 'ابدأ' : 'أضف كلمة لتبدأ'}
             <ChevronLeft size={17} />
           </button>
         </section>
 
-        {/* ---------- daily quests ---------- */}
-        <div className="rc-section">
-          <div className="rc-section__title">
-            <Trophy size={16} /> مهام اليوم
+        {/* ---------- passive status (not choices) ---------- */}
+        <div className="rc-card" style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
+          <ProgressRing value={metrics.reviewsToday} max={metrics.goal} size={54} thickness={6} color="var(--brand)" track="var(--surface-3)">
+            <div style={{ fontSize: '0.8rem', fontWeight: 800 }} className="rc-num">
+              {metrics.reviewsToday}
+            </div>
+          </ProgressRing>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: '0.82rem', fontWeight: 800 }}>هدف اليوم</div>
+            <div className="rc-sub" style={{ fontSize: '0.74rem' }}>
+              {metrics.reviewsToday >= metrics.goal ? 'أتممت هدفك اليوم 🎉' : `${metrics.goal - metrics.reviewsToday} مراجعة متبقية`}
+            </div>
           </div>
-          <span className="rc-chip rc-chip--brand">{quests.quests.filter((q) => q.done).length}/3</span>
+          <div style={{ display: 'flex', gap: 6 }}>
+            <span className="rc-chip" title="سلسلة الأيام">
+              <Flame size={13} /> {metrics.streak}
+            </span>
+            <span className="rc-chip rc-chip--brand" title="XP اليوم">
+              <Sparkles size={13} /> {xp.todayXP}
+            </span>
+          </div>
         </div>
-        <div className="rc-stack rc-gap-8" style={{ marginBottom: 18 }}>
-          {quests.quests.map((q) => (
-            <div key={q.id} className="rc-card" style={{ padding: 12 }}>
-              <div className="rc-row-between" style={{ marginBottom: 6 }}>
-                <span style={{ fontSize: '0.86rem', fontWeight: 700 }}>{q.label}</span>
-                <span className="rc-num" style={{ fontSize: '0.78rem', fontWeight: 800, color: q.done ? 'var(--brand)' : 'var(--ink-3)' }}>
-                  {q.current}/{q.target}
-                </span>
-              </div>
-              <div className="rc-progress" style={{ height: 6 }}>
-                <div className="rc-progress__bar" style={{ width: `${q.pct}%` }} />
+
+        {/* ---------- next step preview (not clickable) ---------- */}
+        {currentUnit && (
+          <div className="rc-card" style={{ marginTop: 10, display: 'flex', alignItems: 'center', gap: 10 }}>
+            <div style={{ width: 34, height: 34, borderRadius: 11, display: 'grid', placeItems: 'center', background: 'var(--surface-2)', color: 'var(--ink-3)', flexShrink: 0 }}>
+              <Lock size={16} />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-2)' }}>بعدها</div>
+              <div className="rc-sub" style={{ fontSize: '0.78rem' }}>
+                {currentProgress && !currentProgress.testPassed
+                  ? 'اختبار الوحدة ثم المراجعة التراكمية'
+                  : !currentProgress?.checkpointPassed
+                    ? 'المراجعة التراكمية — ثم الوحدة التالية'
+                    : 'الوحدة التالية'}
               </div>
             </div>
-          ))}
-        </div>
-
-        {/* ---------- path ---------- */}
-        <div className="rc-section">
-          <div className="rc-section__title">
-            <BookOpen size={16} /> مسارك
-          </div>
-        </div>
-
-        {units.length === 0 ? (
-          <EmptyState
-            icon={<BookOpen size={26} />}
-            title="لا يوجد مسار بعد"
-            text="أضف كلمات أو استورد مجموعة، وسنبني لك مسارًا تلقائيًا من دروس قصيرة."
-            action={
-              <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={() => navigate('/words')}>
-                إضافة كلمات
+            {currentUnit.grammar && (
+              <button type="button" className="rc-btn rc-btn--ghost rc-btn--sm" style={{ marginInlineStart: 'auto' }} onClick={() => setGrammarUnit(currentUnit)}>
+                <Lightbulb size={14} /> القاعدة
               </button>
-            }
-          />
-        ) : (
-          <div className="rc-stack rc-gap-12">
+            )}
+          </div>
+        )}
+
+        {/* ---------- quests, collapsed by default ---------- */}
+        <button
+          type="button"
+          onClick={() => setShowQuests((v) => !v)}
+          style={{
+            width: '100%',
+            marginTop: 10,
+            background: 'var(--surface)',
+            border: '1px solid var(--line)',
+            borderRadius: 'var(--r-md)',
+            padding: '12px 14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 10,
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+            color: 'inherit',
+          }}
+        >
+          <Trophy size={16} style={{ color: 'var(--amber)' }} />
+          <span style={{ fontSize: '0.84rem', fontWeight: 700 }}>مهام اليوم</span>
+          <span className="rc-chip" style={{ marginInlineStart: 'auto' }}>
+            {questsDone}/3
+          </span>
+          <ChevronDown size={16} style={{ transform: showQuests ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }} />
+        </button>
+
+        {showQuests && (
+          <div className="rc-stack rc-gap-8" style={{ marginTop: 8 }}>
+            {quests.quests.map((q) => (
+              <div key={q.id} className="rc-card" style={{ padding: 12 }}>
+                <div className="rc-row-between" style={{ marginBottom: 6 }}>
+                  <span style={{ fontSize: '0.84rem', fontWeight: 700 }}>{q.label}</span>
+                  <span className="rc-num" style={{ fontSize: '0.76rem', fontWeight: 800, color: q.done ? 'var(--brand)' : 'var(--ink-3)' }}>
+                    {q.current}/{q.target}
+                  </span>
+                </div>
+                <div className="rc-progress" style={{ height: 6 }}>
+                  <div className="rc-progress__bar" style={{ width: `${q.pct}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* ---------- the whole path, collapsed ---------- */}
+        <button
+          type="button"
+          onClick={() => setShowFullPath((v) => !v)}
+          className="rc-btn rc-btn--ghost rc-btn--block"
+          style={{ marginTop: 14 }}
+        >
+          <BookOpen size={16} />
+          {showFullPath ? 'إخفاء المسار' : `المسار الكامل (${units.length} وحدة)`}
+          <ChevronDown size={16} style={{ transform: showFullPath ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }} />
+        </button>
+
+        {showFullPath && (
+          <div className="rc-stack rc-gap-12" style={{ marginTop: 12 }}>
             {units.map((unit, idx) => {
               const prog = unitProgress(unit, pathState);
               const unlocked = isUnitUnlocked(units, unit.index, pathState);
               const prev = units[idx - 1];
               const showLevelHeader = !prev || prev.level !== unit.level;
-              const levelLabel =
-                (LEVELS.find((l) => l.id === unit.level) || {}).label || 'محتوى إضافي من مجموعاتك';
+              const isCurrent = currentUnit?.id === unit.id;
               return (
                 <React.Fragment key={unit.id}>
                   {showLevelHeader && (
                     <div className="rc-eyebrow" style={{ margin: '10px 4px 0' }}>
-                      {levelLabel}
+                      {levelLabelOf(unit.level)}
                     </div>
                   )}
-                  <div className="rc-card" style={{ opacity: unlocked ? 1 : 0.62 }}>
-                  <div className="rc-row-between" style={{ marginBottom: 10 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
-                      <div className="rc-deck__emoji" style={{ width: 38, height: 38, fontSize: 18 }}>
-                        {unit.emoji}
-                      </div>
-                      <div style={{ minWidth: 0 }}>
-                        <div className="rc-deck__title" style={{ fontSize: '0.94rem' }}>
-                          {unit.planTitle || unit.title}
+                  <div
+                    className="rc-card"
+                    style={{
+                      opacity: unlocked ? 1 : 0.6,
+                      borderColor: isCurrent ? 'var(--brand)' : 'var(--line)',
+                      boxShadow: isCurrent ? '0 0 0 3px var(--brand-ring)' : 'var(--shadow-1)',
+                    }}
+                  >
+                    <div className="rc-row-between" style={{ marginBottom: 8 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+                        <div className="rc-deck__emoji" style={{ width: 36, height: 36, fontSize: 17 }}>
+                          {unit.emoji}
                         </div>
-                        <div className="rc-deck__meta">
-                          {unit.isPlan ? '' : `${unit.title} · `}
-                          {prog.done}/{prog.total} دروس · {unit.cards.length} بطاقة
+                        <div style={{ minWidth: 0 }}>
+                          <div className="rc-deck__title" style={{ fontSize: '0.92rem' }}>
+                            {unit.planTitle || unit.title}
+                          </div>
+                          <div className="rc-deck__meta">
+                            {prog.done}/{prog.total} دروس
+                          </div>
                         </div>
                       </div>
+                      {prog.checkpointPassed ? (
+                        <span className="rc-chip rc-chip--brand">
+                          <Check size={12} /> مكتملة
+                        </span>
+                      ) : isCurrent ? (
+                        <span className="rc-chip rc-chip--blue">الحالية</span>
+                      ) : !unlocked ? (
+                        <span className="rc-chip">
+                          <Lock size={12} />
+                        </span>
+                      ) : (
+                        <span className="rc-chip rc-chip--blue">{prog.pct}%</span>
+                      )}
                     </div>
-                    {prog.testPassed ? (
-                      <span className="rc-chip rc-chip--brand">
-                        <Check size={13} /> مكتملة
-                      </span>
-                    ) : unlocked ? (
-                      <span className="rc-chip rc-chip--blue">{prog.pct}%</span>
-                    ) : (
-                      <span className="rc-chip">
-                        <Lock size={13} />
-                      </span>
+
+                    {unit.isPlan && unit.lessons?.some((l) => l.title) && (
+                      <div className="rc-sub" style={{ marginBottom: 8, fontSize: '0.76rem' }}>
+                        {unit.lessons.filter((l) => l.title).map((l) => l.title).join(' · ')}
+                      </div>
                     )}
-                  </div>
 
-                  {unit.isPlan && unit.lessons?.some((l) => l.title) && (
-                    <div className="rc-sub" style={{ marginBottom: 10, fontSize: '0.78rem' }}>
-                      {unit.lessons.filter((l) => l.title).map((l) => l.title).join(' · ')}
-                    </div>
-                  )}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
+                      {unit.lessons.map((lesson) => {
+                        const rec = pathState.units[unit.id]?.lessons?.[lesson.index];
+                        const lessonUnlocked = isLessonUnlocked(unit, lesson.index, units, pathState);
+                        const isNextLesson = step && step.unit?.id === unit.id && step.lessonIndex === lesson.index;
+                        const done = Boolean(rec?.done);
+                        return (
+                          <button
+                            key={lesson.index}
+                            type="button"
+                            onClick={() => {
+                              if (!lessonUnlocked) {
+                                toast.show('أكمل الدرس السابق أولًا', 'error');
+                                return;
+                              }
+                              openLesson(unit, lesson.index);
+                            }}
+                            style={{
+                              width: 46,
+                              height: 46,
+                              borderRadius: '50%',
+                              border: isNextLesson ? '2px solid var(--brand)' : '1px solid var(--line)',
+                              background: done ? 'var(--brand)' : lessonUnlocked ? 'var(--surface)' : 'var(--surface-2)',
+                              color: done ? '#fff' : lessonUnlocked ? 'var(--ink)' : 'var(--ink-3)',
+                              display: 'grid',
+                              placeItems: 'center',
+                              cursor: lessonUnlocked ? 'pointer' : 'not-allowed',
+                              fontWeight: 800,
+                              boxShadow: isNextLesson ? '0 0 0 4px var(--brand-ring)' : 'none',
+                            }}
+                            aria-label={`الدرس ${lesson.index + 1}`}
+                          >
+                            {done ? <Check size={18} /> : !lessonUnlocked ? <Lock size={14} /> : lesson.index + 1}
+                          </button>
+                        );
+                      })}
 
-                  {unit.grammar && (
-                    <button
-                      type="button"
-                      onClick={() => setGrammarUnit(unit)}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 8,
-                        width: '100%',
-                        textAlign: 'right',
-                        background: 'var(--blue-soft)',
-                        border: 0,
-                        borderRadius: 'var(--r-sm)',
-                        padding: '9px 11px',
-                        marginBottom: 10,
-                        cursor: 'pointer',
-                        color: 'var(--blue-ink)',
-                        fontSize: '0.8rem',
-                        fontWeight: 700,
-                        fontFamily: 'inherit',
-                      }}
-                    >
-                      <Lightbulb size={15} />
-                      قاعدة الوحدة: {unit.grammar.title}
-                      <ChevronLeft size={15} style={{ marginInlineStart: 'auto' }} />
-                    </button>
-                  )}
-
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                    {unit.lessons.map((lesson) => {
-                      const rec = pathState.units[unit.id]?.lessons?.[lesson.index];
-                      const lessonUnlocked = isLessonUnlocked(unit, lesson.index, units, pathState);
-                      const isNext = step && step.unit?.id === unit.id && step.lessonIndex === lesson.index;
-                      const done = Boolean(rec?.done);
-                      return (
-                        <button
-                          key={lesson.index}
-                          type="button"
-                          onClick={() => {
-                            if (!lessonUnlocked) {
-                              toast.show('أكمل الدرس السابق أولًا', 'error');
-                              return;
-                            }
-                            openLesson(unit, lesson.index);
-                          }}
-                          style={{
-                            width: 52,
-                            height: 52,
-                            borderRadius: '50%',
-                            border: isNext ? '2px solid var(--brand)' : '1px solid var(--line)',
-                            background: done ? 'var(--brand)' : lessonUnlocked ? 'var(--surface)' : 'var(--surface-2)',
-                            color: done ? '#fff' : lessonUnlocked ? 'var(--ink)' : 'var(--ink-3)',
-                            display: 'grid',
-                            placeItems: 'center',
-                            cursor: lessonUnlocked ? 'pointer' : 'not-allowed',
-                            fontWeight: 800,
-                            boxShadow: isNext ? '0 0 0 4px var(--brand-ring)' : 'none',
-                          }}
-                          aria-label={`الدرس ${lesson.index + 1}`}
-                        >
-                          {done ? <Check size={20} /> : !lessonUnlocked ? <Lock size={16} /> : lesson.index + 1}
-                        </button>
-                      );
-                    })}
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const unlockedTest = unit.lessons.every((l) => pathState.units[unit.id]?.lessons?.[l.index]?.done);
-                        if (!unlockedTest) {
-                          toast.show('أكمل كل دروس الوحدة لفتح الاختبار', 'error');
-                          return;
-                        }
-                        openLesson(unit, 'test');
-                      }}
-                      style={{
-                        width: 52,
-                        height: 52,
-                        borderRadius: '50%',
-                        border: '1px dashed var(--line-2)',
-                        background: prog.testPassed ? 'var(--amber-soft)' : 'var(--surface-2)',
-                        color: prog.testPassed ? 'var(--amber-ink)' : 'var(--ink-3)',
-                        display: 'grid',
-                        placeItems: 'center',
-                        cursor: 'pointer',
-                      }}
-                      aria-label="اختبار الوحدة"
-                    >
-                      <Trophy size={18} />
-                    </button>
-
-                    {unit.isPlan && (
                       <button
                         type="button"
                         onClick={() => {
-                          if (!prog.testPassed) {
-                            toast.show('اجتز اختبار الوحدة أولًا لفتح المراجعة التراكمية', 'error');
+                          const unlockedTest = unit.lessons.every((l) => pathState.units[unit.id]?.lessons?.[l.index]?.done);
+                          if (!unlockedTest) {
+                            toast.show('أكمل كل دروس الوحدة لفتح الاختبار', 'error');
                             return;
                           }
-                          openLesson(unit, 'checkpoint');
+                          openLesson(unit, 'test');
                         }}
                         style={{
-                          width: 52,
-                          height: 52,
+                          width: 46,
+                          height: 46,
                           borderRadius: '50%',
-                          border: '2px solid var(--purple)',
-                          background: prog.checkpointPassed ? 'var(--purple)' : 'var(--purple-soft)',
-                          color: prog.checkpointPassed ? '#fff' : 'var(--purple-ink)',
+                          border: '1px dashed var(--line-2)',
+                          background: prog.testPassed ? 'var(--amber-soft)' : 'var(--surface-2)',
+                          color: prog.testPassed ? 'var(--amber-ink)' : 'var(--ink-3)',
                           display: 'grid',
                           placeItems: 'center',
-                          cursor: prog.testPassed ? 'pointer' : 'not-allowed',
-                          opacity: prog.testPassed ? 1 : 0.55,
+                          cursor: 'pointer',
                         }}
-                        aria-label="المراجعة التراكمية"
-                        title="مراجعة تراكمية لكل ما تعلمته"
+                        aria-label="اختبار الوحدة"
                       >
-                        <ShieldCheck size={18} />
+                        <Trophy size={16} />
                       </button>
-                    )}
+
+                      {unit.isPlan && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (!prog.testPassed) {
+                              toast.show('اجتز اختبار الوحدة أولًا', 'error');
+                              return;
+                            }
+                            openLesson(unit, 'checkpoint');
+                          }}
+                          style={{
+                            width: 46,
+                            height: 46,
+                            borderRadius: '50%',
+                            border: '1px solid var(--purple)',
+                            background: prog.checkpointPassed ? 'var(--purple)' : 'var(--purple-soft)',
+                            color: prog.checkpointPassed ? '#fff' : 'var(--purple-ink)',
+                            display: 'grid',
+                            placeItems: 'center',
+                            cursor: prog.testPassed ? 'pointer' : 'not-allowed',
+                            opacity: prog.testPassed ? 1 : 0.55,
+                          }}
+                          aria-label="المراجعة التراكمية"
+                        >
+                          <ShieldCheck size={16} />
+                        </button>
+                      )}
+                    </div>
                   </div>
-                </div>
                 </React.Fragment>
               );
             })}
           </div>
         )}
 
-        <div style={{ height: 12 }} />
+        <div style={{ height: 14 }} />
       </div>
 
       {/* ---------- grammar micro-lesson ---------- */}

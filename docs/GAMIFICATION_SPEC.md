@@ -579,3 +579,17 @@ Verification: 4/4 typing checks (4 typing exercises in one lesson), 5/5 curricul
 - `repite_path_v1` gains `units[id].checkpoint = { passed, best, at }` (additive).
 
 Verified: CTA switches to "المراجعة التراكمية", runner shows 12 mixed exercises, result recorded.
+
+---
+
+## Appendix G — Guided home (Duolingo-style single decision)
+
+The home is no longer a catalogue. It answers one question: *"what do I do now?"*
+
+- **Hero**: current unit chip (level · unit 1 · 0/2 lessons) → the next lesson title → item count + expected minutes → the unit objective → one button: **ابدأ**.
+- **Passive status only**: daily-goal ring, streak, today's XP (no actions competing with the CTA).
+- **"بعدها"** preview: what comes after this lesson (unit test → cumulative checkpoint), with a shortcut to the grammar note.
+- **Everything else is collapsed**: quests behind a single "مهام اليوم 0/3" row, the full 28-unit path behind "المسار الكامل".
+- **Lesson intro screen**: every lesson now opens on a narrative page (what you will learn, how many items, 3–5 minutes, the objective) before the first exercise. Tests and checkpoints show the pass threshold instead.
+
+Verified: 11/11 guided-flow checks (collapsed by default, expands, intro renders, exercise starts), plus 8/8 path, 5/5 checkpoint, 4/4 typing, 12/12 SRS, 8/8 story.

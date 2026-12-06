@@ -34,7 +34,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const sessionLabel = isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`;
 
   const [cursor, setCursor] = useState(0);
-  const [phase, setPhase] = useState('run'); // run | result
+  const [phase, setPhase] = useState('intro'); // intro | run | result
   const [picked, setPicked] = useState(null);
   const [verdict, setVerdict] = useState(null); // correct | wrong
   const [combo, setCombo] = useState(0);
@@ -149,6 +149,79 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
             <div className="rc-empty__title">لا توجد بطاقات كافية لهذا الدرس</div>
             <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={onExit}>
               رجوع
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ---------------- intro (narrative start) ---------------- */
+  if (phase === 'intro') {
+    const lessonDef = typeof lessonIndex === 'number' ? unit?.lessons?.[lessonIndex] : null;
+    const items = lessonDef?.items || [];
+    return (
+      <div className="rc-screen">
+        <TopBar title={unit?.title || ''} sub={sessionLabel} onBack={onExit} />
+        <div className="rc-wrap" style={{ paddingTop: 14 }}>
+          <div className="rc-card rc-slide-up" style={{ padding: 22 }}>
+            <span className="rc-chip rc-chip--brand" style={{ marginBottom: 12 }}>
+              {isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار' : 'درس جديد'}
+            </span>
+
+            <div className="rc-h1" style={{ marginBottom: 6 }}>
+              {isCheckpoint || isTest ? (isCheckpoint ? 'مراجعة كل ما تعلّمته' : 'اختبار الوحدة') : lessonDef?.title || sessionLabel}
+            </div>
+
+            {unit?.objective && (
+              <div className="rc-sub" style={{ marginBottom: 14, lineHeight: 1.7 }}>
+                {unit.objective}
+              </div>
+            )}
+
+            <div className="rc-card rc-card--tint" style={{ padding: 14, marginBottom: 14 }}>
+              <div className="rc-row-between" style={{ marginBottom: 8 }}>
+                <span className="rc-sub" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                  {isCheckpoint || isTest ? 'عدد الأسئلة' : 'عدد العناصر'}
+                </span>
+                <span style={{ fontWeight: 800 }} className="rc-num">
+                  {isCheckpoint || isTest ? total : items.length}
+                </span>
+              </div>
+              <div className="rc-row-between">
+                <span className="rc-sub" style={{ fontSize: '0.78rem', fontWeight: 700 }}>
+                  المدة المتوقعة
+                </span>
+                <span style={{ fontWeight: 800 }}>{isCheckpoint || isTest ? '6–8' : '3–5'} دقائق</span>
+              </div>
+            </div>
+
+            {!isTest && !isCheckpoint && items.length > 0 && (
+              <div style={{ marginBottom: 14 }}>
+                <div className="rc-eyebrow" style={{ marginBottom: 8 }}>
+                  ستتعلم
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {items.slice(0, 8).map((it) => (
+                    <span key={it.es} className="rc-chip rc-es" style={{ fontSize: '0.76rem' }}>
+                      {it.es}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {(isTest || isCheckpoint) && (
+              <div className="rc-card rc-card--tint" style={{ padding: 12, marginBottom: 14 }}>
+                <div className="rc-sub" style={{ fontSize: '0.8rem' }}>
+                  تحتاج {isCheckpoint ? '70%' : '70%'} للنجاح. المحاولة مجانية وغير محدودة.
+                </div>
+              </div>
+            )}
+
+            <button type="button" className="rc-btn rc-btn--primary rc-btn--lg rc-btn--block" onClick={() => setPhase('run')}>
+              {isTest ? 'ابدأ الاختبار' : isCheckpoint ? 'ابدأ المراجعة' : 'ابدأ الدرس'}
+              <ChevronLeft size={18} />
             </button>
           </div>
         </div>
