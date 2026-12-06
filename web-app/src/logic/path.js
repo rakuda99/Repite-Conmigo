@@ -32,8 +32,17 @@ const deckTitle = (d) =>
   d?.title?.['ar-SA'] || d?.title?.['en-US'] || (typeof d?.title === 'string' ? d.title : '') || 'بدون عنوان';
 
 /* ---------------- the authored course ---------------- */
+const LEVEL_RANK = { 'A1.1': 0, 'A1.2': 1, 'A2.1': 2, 'A2.2': 3 };
+
+/** Curriculum ordered by CEFR level, preserving the authored order inside a level. */
+export function orderedCurriculum() {
+  return CURRICULUM.map((u, i) => ({ u, i }))
+    .sort((a, b) => (LEVEL_RANK[a.u.level] ?? 9) - (LEVEL_RANK[b.u.level] ?? 9) || a.i - b.i)
+    .map((x) => x.u);
+}
+
 export function buildPlanUnits() {
-  return CURRICULUM.map((u) => {
+  return orderedCurriculum().map((u) => {
     const lessons = u.lessons.map((lesson, idx) => ({
       index: idx,
       isReview: false,
