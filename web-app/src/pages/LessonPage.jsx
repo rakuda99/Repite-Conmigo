@@ -32,25 +32,40 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const isDialogue = lessonDesc?.kind === 'dialogue';
   const srs = useMemo(() => readSrs(), []);
 
+  /* The exercise list must be built ONCE per session. It used to recompute
+     whenever `units`/`srs` changed identity — and answering an exercise mutates
+     the SRS and fires events, so the lesson was rebuilt mid-answer and the
+     screen jumped to a different exercise (the correction seemed to vanish).
+     The cache key is the session only. */
+  const builtKey = `${unit?.id || 'none'}:${lessonIndex}:${isTest ? 't' : ''}${isCheckpoint ? 'c' : ''}${isDialogue ? 'd' : ''}`;
+  const builtRef = useRef({ key: null, value: null });
   const built = useMemo(() => {
-    if (!unit) return { exercises: [], seed: 0 };
-    if (isDialogue) return { exercises: [], seed: 0 };
-    if (isCheckpoint) return buildCheckpoint(units, unit.index, srs, 12);
-    if (isTest) return buildTest(unit, srs, unit.test?.size || 12);
+    if (builtRef.current.key === builtKey && builtRef.current.value) return builtRef.current.value;
 
-    /* lesson size scales: 6/8 for the first lessons, 8/10 default, 8/12 advanced */
-    const unitCards = unit.cards || [];
-    const srsCards = srs.cards || {};
-    const strong = unitCards.filter((c) => (srsCards[c.key]?.b || 0) >= 3).length;
-    const advanced = unitCards.length > 0 && strong / unitCards.length >= 0.6;
-    const early = (unit.index ?? 0) < 5;
-    const opts = early
-      ? { items: 6, exercises: 8 }
-      : advanced
-        ? { items: 8, exercises: 12 }
-        : { items: 8, exercises: 10 };
-    return buildLesson(unit, lessonIndex, srs, opts.exercises, opts);
-  }, [unit, lessonIndex, srs, isTest, isCheckpoint, units, isDialogue]);
+    let value;
+    if (!unit) value = { exercises: [], seed: 0 };
+    else if (isDialogue) value = { exercises: [], seed: 0 };
+    else if (isCheckpoint) value = buildCheckpoint(units, unit.index, srs, 12);
+    else if (isTest) value = buildTest(unit, srs, unit.test?.size || 12);
+    else {
+      /* lesson size scales: 6/8 for the first lessons, 8/10 default, 8/12 advanced */
+      const unitCards = unit.cards || [];
+      const srsCards = srs.cards || {};
+      const strong = unitCards.filter((c) => (srsCards[c.key]?.b || 0) >= 3).length;
+      const advanced = unitCards.length > 0 && strong / unitCards.length >= 0.6;
+      const early = (unit.index ?? 0) < 5;
+      const opts = early
+        ? { items: 6, exercises: 8 }
+        : advanced
+          ? { items: 8, exercises: 12 }
+          : { items: 8, exercises: 10 };
+      value = buildLesson(unit, lessonIndex, srs, opts.exercises, opts);
+    }
+
+    builtRef.current = { key: builtKey, value };
+    return value;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [builtKey]);
 
   const exercises = built.exercises;
   const sessionLabel = isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`;
@@ -72,6 +87,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [answerChips, setAnswerChips] = useState([]);
   const [typed, setTyped] = useState('');
   const startedAt = useRef(Date.now());
+  const pendingNextRef = useRef(null);
   const timerRef = useRef(null);
 
   /* opening a lesson marks it as started → the home CTA switches to «أكمل» */
@@ -211,19 +227,13 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
       const finalCorrect = correctCount + (countsAsCorrect ? 1 : 0);
       setCorrectCount(finalCorrect);
 
-      /* typing needs time to read the correction, recognition does not */
-      const isTyping = current.type === TYPES.TYPING;
-      const delay = isTyping
-        ? correct
-          ? 1500
-          : almost
-            ? 1900
-            : 2400
-        : correct
-          ? 520
-          : almost
-            ? 800
-            : 1050;
+      /* production exercises (typing, word order) wait for a tap so the learner
+         can actually read the correction; recognition types keep the rhythm */
+      const isProduction = current.type === TYPES.TYPING || current.type === TYPES.ORDER;
+      if (isProduction) {
+        pendingNextRef.current = finalCorrect;
+        return;
+      }
 
       timerRef.current = setTimeout(() => {
         setVerdict(null);
@@ -232,7 +242,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
         setTyped('');
         if (cursor + 1 >= total) finish(finalCorrect);
         else setCursor(cursor + 1);
-      }, delay);
+      }, correct ? 520 : almost ? 800 : 1050);
     },
     [current, verdict, unit, combo, correctCount, cursor, total, finish]
   );
@@ -893,6 +903,26 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           </div>
         )}
 
+        {verdict && (current.type === TYPES.TYPING || current.type === TYPES.ORDER) && (
+          <button
+            type="button"
+            className="rc-btn rc-btn--primary rc-btn--block rc-btn--lg"
+            style={{ marginTop: 14 }}
+            onClick={() => {
+              const finalCorrect = pendingNextRef.current ?? correctCount;
+              pendingNextRef.current = null;
+              setVerdict(null);
+              setPicked(null);
+              setAnswerChips([]);
+              setTyped('');
+              if (cursor + 1 >= total) finish(finalCorrect);
+              else setCursor(cursor + 1);
+            }}
+          >
+            متابعة <ChevronLeft size={18} />
+          </button>
+        )}
+
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 14 }}>
           <span className="rc-chip">
             <Sparkles size={13} /> +{xpEarned} XP
@@ -912,6 +942,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
