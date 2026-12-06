@@ -24,6 +24,7 @@ import { useProgress } from '../logic/useProgress';
 import { getXPInfo, XP_EVENT } from '../logic/xp';
 import { buildUnits, readPath, nextStep, isLessonUnlocked, unitProgress, PATH_EVENT } from '../logic/path';
 import { buildQuests } from '../logic/quests';
+import { isWord } from '../logic/wordClassifier';
 import { LessonPage } from './LessonPage';
 
 const deckTitle = (d) =>
@@ -35,9 +36,34 @@ export const PathPage = () => {
   const metrics = useProgress();
   const { allDecks } = useDecks([]);
   const [savedWords, setSavedWords] = useState(() => getSavedCustomWords());
+  const [libraryDecks, setLibraryDecks] = useState([]);
   const [tick, setTick] = useState(0);
   const [session, setSession] = useState(null);
   const [xp, setXp] = useState(() => getXPInfo());
+
+  /* The bundled library is big (1.6 MB) — load it after first paint so the
+     path can include the built-in decks without slowing the entry bundle. */
+  useEffect(() => {
+    let cancelled = false;
+    import('../library.json')
+      .then((mod) => {
+        if (cancelled) return;
+        const data = mod.default || mod;
+        const words = (Array.isArray(data) ? data : [])
+          .filter((d) => d?.sentences?.length)
+          .map((deck) => {
+            const title = deck.title?.['ar-SA'] || deck.title?.['en-US'] || '';
+            return { ...deck, sentences: deck.sentences.filter((s) => isWord(s, title)) };
+          })
+          .filter((d) => d.sentences.length >= 8)
+          .slice(0, 12);
+        setLibraryDecks(words);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const refresh = () => setSavedWords(getSavedCustomWords());
@@ -71,13 +97,13 @@ export const PathPage = () => {
       sentences: savedWords,
     };
     const seen = new Set();
-    return [mainDeck, ...allDecks].filter((d) => {
+    return [mainDeck, ...allDecks, ...libraryDecks].filter((d) => {
       const id = d?.id || deckTitle(d);
       if (seen.has(id)) return false;
       seen.add(id);
       return (d?.sentences || []).length > 0;
     });
-  }, [allDecks, savedWords]);
+  }, [allDecks, savedWords, libraryDecks]);
 
   const pathState = useMemo(() => readPath(), [tick]);
   const units = useMemo(() => buildUnits(decks), [decks, tick]);

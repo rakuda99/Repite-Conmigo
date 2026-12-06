@@ -38,6 +38,7 @@ import { WordTranslationModal } from '../components/WordTranslationModal';
 import { translateSpanishWord, cleanSpanishWord } from '../logic/wordTranslator';
 import { rate, undoRate, addStudySeconds, srsKey, flushSrs } from '../logic/srs';
 import { getPrefs, PREFS_EVENT } from '../logic/prefs';
+import { awardXP, noteExercise, comboBonus, XP } from '../logic/xp';
 import { Sheet } from '../ui/Sheet';
 import { TopBar } from '../ui/TopBar';
 import { RatingBar } from '../ui/RatingBar';
@@ -115,6 +116,7 @@ export const LearningPage = ({ deck, onBack }) => {
   const [showMenu, setShowMenu] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
   const [undoStack, setUndoStack] = useState([]);
+  const comboRef = useRef(0);
   const sessionStartRef = useRef(Date.now());
   const [sessionStats, setSessionStats] = useState({ reviews: 0, ok: 0, newWords: 0 });
 
@@ -307,6 +309,14 @@ export const LearningPage = ({ deck, onBack }) => {
         advance(order);
         return;
       }
+
+      /* XP + quest counters also move from the classic study screen */
+      const correct = quality >= 2;
+      comboRef.current = correct ? comboRef.current + 1 : 0;
+      noteExercise(correct);
+      awardXP((correct ? XP.correct : XP.wrong) + (correct ? comboBonus(comboRef.current) : 0), {
+        combo: comboRef.current,
+      });
       setUndoStack((s) => [...s.slice(-19), { key, pos, order, snapshot: res }]);
       setAnswered((a) => a + 1);
       setSessionStats((s) => ({
