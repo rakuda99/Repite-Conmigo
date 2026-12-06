@@ -114,12 +114,17 @@ function makeExercise(card, type, pool, rng, idx) {
  */
 export function buildLesson(unit, lessonIndex, srs, size = 10) {
   const srsCards = srs?.cards || {};
-  const cards = unit?.cards || [];
+  const lessonDef = unit?.lessons?.[lessonIndex];
+  const cards = lessonDef?.items
+    ? lessonDef.items
+        .map((i) => ({ key: srsKey(i.es), es: i.es, ar: i.ar, deckId: unit?.id }))
+        .filter((c) => c.key)
+    : unit?.cards || [];
   const seed = hashSeed(`${unit?.id || 'unit'}:${lessonIndex}`);
   const rng = mulberry32(seed);
   const today = todayStr();
 
-  const isReview = unit?.lessons?.[lessonIndex]?.isReview === true;
+  const isReview = lessonDef?.isReview === true;
 
   const withStats = cards.map((c) => ({ card: c, st: cardStats(c, srsCards) }));
   const poolNew = shuffleWith(withStats.filter((x) => !x.st.seen), rng);

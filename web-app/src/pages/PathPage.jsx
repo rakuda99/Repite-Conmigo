@@ -263,7 +263,7 @@ export const PathPage = () => {
                           {unit.planTitle || unit.title}
                         </div>
                         <div className="rc-deck__meta">
-                          {unit.planTitle ? `${unit.title} · ` : ''}
+                          {unit.isPlan ? '' : `${unit.title} · `}
                           {prog.done}/{prog.total} دروس · {unit.cards.length} بطاقة
                         </div>
                       </div>
@@ -280,6 +280,12 @@ export const PathPage = () => {
                       </span>
                     )}
                   </div>
+
+                  {unit.isPlan && unit.lessons?.some((l) => l.title) && (
+                    <div className="rc-sub" style={{ marginBottom: 10, fontSize: '0.78rem' }}>
+                      {unit.lessons.filter((l) => l.title).map((l) => l.title).join(' · ')}
+                    </div>
+                  )}
 
                   {unit.grammar && (
                     <button

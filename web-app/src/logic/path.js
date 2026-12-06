@@ -1,10 +1,10 @@
 /* =========================================================================
-   path.js — the learning path: units derived from decks, lessons derived from
-   cards. No authored curriculum, no network, fully deterministic.
+   path.js — the learning path: the authored A1 course first, then the
+   learner's own decks as extra practice units.
    ========================================================================= */
 
 import { readSrs, srsKey } from './srs';
-import { unitIdForDeck, UNIT_BY_ID, SYLLABUS, LEVEL_ORDER } from '../data/syllabus';
+import { CURRICULUM } from '../data/curriculum';
 
 const KEY = 'repite_path_v1';
 export const PATH_EVENT = 'repite_path_updated';
@@ -31,43 +31,55 @@ export function usableCards(deck) {
 const deckTitle = (d) =>
   d?.title?.['ar-SA'] || d?.title?.['en-US'] || (typeof d?.title === 'string' ? d.title : '') || 'بدون عنوان';
 
-/* ---------------- units ---------------- */
-function avgBox(cards, srsCards) {
-  if (!cards.length) return 0;
-  const sum = cards.reduce((a, c) => a + ((srsCards[c.key] && srsCards[c.key].b) || 0), 0);
-  return sum / cards.length;
+/* ---------------- the authored course ---------------- */
+export function buildPlanUnits() {
+  return CURRICULUM.map((u) => {
+    const lessons = u.lessons.map((lesson, idx) => ({
+      index: idx,
+      isReview: false,
+      size: lesson.items.length,
+      title: lesson.title,
+      items: lesson.items,
+    }));
+    const cards = lessons.flatMap((l) => l.items.map((it) => cardOf(it, `plan_${u.id}`)).filter(Boolean));
+    return {
+      id: `plan_${u.id}`,
+      title: u.title,
+      emoji: u.emoji,
+      level: u.level,
+      planTitle: u.title,
+      objective: u.objective,
+      grammar: u.grammar,
+      cards,
+      lessons,
+      test: { size: Math.min(12, Math.max(6, cards.length)) },
+      isPlan: true,
+      deckIds: [],
+      deckTitles: [],
+    };
+  });
 }
 
-function lessonCountFor(size) {
-  return Math.min(6, Math.max(2, Math.ceil(size / 8)));
-}
-
-/**
- * Build the ordered unit list from the learner's decks.
- * Deterministic: same decks + same SRS → same path.
- */
-export function buildUnits(decks, srs = readSrs()) {
+/* ---------------- the learner's own decks (extra) ---------------- */
+function buildDeckUnits(decks, srs) {
   const srsCards = srs?.cards || {};
-
   const prepared = (decks || [])
     .map((d) => ({ deck: d, cards: usableCards(d) }))
     .filter((x) => x.cards.length > 0);
 
-  /* merge tiny decks so every unit has at least 8 cards */
   const merged = [];
   let pending = [];
   const flush = () => {
     if (!pending.length) return;
-    const cards = pending.flatMap((p) => p.cards);
-    const lessonUnit = {
+    merged.push({
       id: `unit_${pending.map((p) => p.deck?.id || deckTitle(p.deck)).join('__')}`,
       title: pending.length === 1 ? deckTitle(pending[0].deck) : `${deckTitle(pending[0].deck)} +${pending.length - 1}`,
       emoji: pending[0].deck?.icon || '📘',
       deckIds: pending.map((p) => p.deck?.id),
       deckTitles: pending.map((p) => deckTitle(p.deck)),
-      cards,
-    };
-    merged.push(lessonUnit);
+      cards: pending.flatMap((p) => p.cards),
+      isPlan: false,
+    });
     pending = [];
   };
 
@@ -81,6 +93,7 @@ export function buildUnits(decks, srs = readSrs()) {
         deckIds: [p.deck?.id],
         deckTitles: [deckTitle(p.deck)],
         cards: p.cards,
+        isPlan: false,
       });
     } else {
       const wouldBe = pending.reduce((a, x) => a + x.cards.length, 0) + p.cards.length;
@@ -91,49 +104,30 @@ export function buildUnits(decks, srs = readSrs()) {
   });
   flush();
 
-  /* easiest first: higher average box means already more familiar */
-  merged.sort((a, b) => {
-    const byBox = avgBox(b.cards, srsCards) - avgBox(a.cards, srsCards);
-    if (Math.abs(byBox) > 0.01) return byBox;
-    if (a.cards.length !== b.cards.length) return a.cards.length - b.cards.length;
-    return String(a.id).localeCompare(String(b.id));
-  });
+  const avgBox = (cards) =>
+    cards.length ? cards.reduce((a, c) => a + ((srsCards[c.key] && srsCards[c.key].b) || 0), 0) / cards.length : 0;
 
-  /* bind units to the study plan, then order: syllabus first, extras last */
-  const withSyllabus = merged.map((u) => {
-    const titles = [u.title, ...(u.deckTitles || [])];
-    const syllabusId = titles.map((t) => unitIdForDeck(t)).find(Boolean) || null;
-    const meta = syllabusId ? UNIT_BY_ID[syllabusId] : null;
-    return {
-      ...u,
-      syllabusId,
-      level: meta ? meta.level : 'EXTRA',
-      planTitle: meta ? meta.title : null,
-      objective: meta ? meta.objective : null,
-      grammar: meta ? meta.grammar : null,
-      planOrder: meta ? SYLLABUS.findIndex((s) => s.id === syllabusId) : 9999,
-    };
-  });
+  merged.sort((a, b) => avgBox(b.cards) - avgBox(a.cards) || a.cards.length - b.cards.length);
 
-  withSyllabus.sort((a, b) => {
-    const aPlan = a.planOrder !== 9999;
-    const bPlan = b.planOrder !== 9999;
-    if (aPlan !== bPlan) return aPlan ? -1 : 1;
-    if (aPlan && bPlan && a.planOrder !== b.planOrder) return a.planOrder - b.planOrder;
-    const aLvl = LEVEL_ORDER.indexOf(a.level);
-    const bLvl = LEVEL_ORDER.indexOf(b.level);
-    if (aLvl !== bLvl) return (aLvl < 0 ? 99 : aLvl) - (bLvl < 0 ? 99 : bLvl);
-    return a.cards.length - b.cards.length;
-  });
+  return merged.map((u) => ({ ...u, level: 'EXTRA', planTitle: null, objective: null, grammar: null }));
+}
 
-  return withSyllabus.map((u, i) => {
-    const n = lessonCountFor(u.cards.length);
-    const lessons = Array.from({ length: n }, (_, idx) => ({
-      index: idx,
-      isReview: idx === n - 1,
-      size: Math.min(8, Math.ceil(u.cards.length / n)),
-    }));
-    return { ...u, index: i, lessons, test: { size: Math.min(12, Math.max(6, Math.round(u.cards.length * 0.5))) } };
+/* ---------------- assembly ---------------- */
+const lessonCountFor = (size) => Math.min(6, Math.max(2, Math.ceil(size / 8)));
+
+export function buildUnits(decks, srs = readSrs()) {
+  const plan = buildPlanUnits();
+  const extras = buildDeckUnits(decks, srs);
+
+  return [...plan, ...extras].map((u, i) => {
+    const lessons =
+      u.lessons ||
+      Array.from({ length: lessonCountFor(u.cards.length) }, (_, idx) => ({
+        index: idx,
+        isReview: false,
+        size: Math.min(8, Math.ceil(u.cards.length / lessonCountFor(u.cards.length))),
+      }));
+    return { ...u, index: i, lessons };
   });
 }
 
@@ -230,8 +224,7 @@ export function isLessonUnlocked(unit, lessonIdx, units, state = readPath()) {
 }
 
 export function isTestUnlocked(unit, state = readPath()) {
-  const lessons = unit.lessons || [];
-  return lessons.every((l) => state.units[unit.id]?.lessons?.[l.index]?.done);
+  return (unit.lessons || []).every((l) => state.units[unit.id]?.lessons?.[l.index]?.done);
 }
 
 export function unitProgress(unit, state = readPath()) {
@@ -254,7 +247,6 @@ export function nextStep(units, state = readPath()) {
       return { unit, lessonIndex: 'test', kind: 'test' };
     }
   }
-  /* everything done → offer a review unit at the end */
   return { unit: units[units.length - 1], lessonIndex: 'test', kind: 'reviewAll' };
 }
 
