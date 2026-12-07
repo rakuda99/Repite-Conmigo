@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { X, Volume2, Check, RotateCcw, RotateCw, ChevronLeft, ChevronRight, Flame, Star, Sparkles, BookOpen } from 'lucide-react';
+import { X, Volume2, Check, RotateCcw, RotateCw, ChevronLeft, ChevronRight, Flame, Star, Sparkles, BookOpen, Plus } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
 import { useToast } from '../ui/Toast';
@@ -11,6 +11,7 @@ import { exampleFor } from '../logic/exampleGenerator';
 import { storyForLesson } from '../logic/miniStory';
 import { emojiFor } from '../data/wordEmoji';
 import Mascot from '../ui/Mascot';
+import { saveWordToDeck } from '../logic/storage';
 
 /* test-only: ?auto=1 restores the old auto-advance for the automated suites */
 const AUTO_ADVANCE = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('auto');
@@ -490,6 +491,22 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                       >
                         <Volume2 size={14} /> استمع
                       </button>
+                      <PronounceButton
+                        text={learnExamples[learnExIdx % learnExamples.length].es}
+                        label="تدرّب على النطق"
+                        compact
+                      />
+                      <button
+                        type="button"
+                        className="rc-btn rc-btn--ghost rc-btn--sm"
+                        onClick={() => {
+                          const ex = learnExamples[learnExIdx % learnExamples.length];
+                          saveWordToDeck('جمل للمراجعة', ex.es, ex.ar);
+                          toast.show('أُضيفت إلى «جمل للمراجعة» في تبويب الجمل', 'success');
+                        }}
+                      >
+                        <Plus size={14} /> أضف للمراجعة
+                      </button>
                       {learnExamples.length > 1 && (
                         <button
                           type="button"
@@ -705,7 +722,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                   {story.title || 'قصة قصيرة'}
                 </div>
                 {story.lines.map((line, i) => (
-                  <div key={`${line.es}-${i}`} style={{ marginBottom: 10 }}>
+                  <div key={`${line.es}-${i}`} style={{ marginBottom: 12 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                       <button
                         type="button"
@@ -724,6 +741,19 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                         {line.ar}
                       </div>
                     )}
+                    <div style={{ display: 'flex', gap: 6, marginInlineStart: 42, marginTop: 6, flexWrap: 'wrap' }}>
+                      <PronounceButton text={line.es} label="تدرّب على النطق" compact />
+                      <button
+                        type="button"
+                        className="rc-btn rc-btn--ghost rc-btn--sm"
+                        onClick={() => {
+                          saveWordToDeck('جمل للمراجعة', line.es, line.ar);
+                          toast.show('أُضيفت إلى «جمل للمراجعة» في تبويب الجمل', 'success');
+                        }}
+                      >
+                        <Plus size={14} /> أضف للمراجعة
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -1085,6 +1115,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
 
 
 
