@@ -827,7 +827,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
 
   /* ---------------- runner ---------------- */
   return (
-    <div className="rc-screen" style={{ paddingBottom: 20 }}>
+      <div className="rc-screen" style={{ display: 'flex', flexDirection: 'column', height: '100dvh', paddingBottom: 0 }}>
       <TopBar
         title={sessionLabel}
         sub={`${cursor + 1} من ${total}`}
@@ -841,7 +841,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
         }
       />
 
-      <div className="rc-wrap" style={{ paddingTop: 8 }}>
+        <div className="rc-wrap" style={{ paddingTop: 8, flex: 1, minHeight: 0, overflowY: 'auto', display: 'flex', flexDirection: 'column' }}>
         <div className="rc-progress" style={{ height: 7, marginBottom: 16 }}>
           <div className="rc-progress__bar" style={{ width: `${progress}%` }} />
         </div>
@@ -1040,6 +1040,32 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           )}
         </div>
 
+        {!verdict && (
+          <div className="rc-fill">
+            <Mascot mood="idle" size={72} />
+            <div className="rc-sub" style={{ fontSize: '0.8rem', textAlign: 'center', maxWidth: 290 }}>
+              {current.type === TYPES.LISTEN
+                ? 'استمع جيدًا ثم اختر المعنى — يمكنك إعادة الاستماع كما تشاء.'
+                : current.type === TYPES.CLOZE
+                  ? 'الكلمة الناقصة من الجملة نفسها — اقرأ ما حول الفراغ.'
+                  : current.type === TYPES.ORDER
+                    ? 'رتّب الكلمات لتكوّن جملة صحيحة بالترتيب.'
+                    : current.type === TYPES.TYPING
+                      ? 'اكتب بالإسبانية — الحروف الكبيرة والصغيرة لا تهم.'
+                      : current.type === TYPES.MC_AR_ES
+                        ? 'اختر الكلمة الإسبانية الصحيحة للمعنى الظاهر.'
+                        : 'اختر المعنى العربي الصحيح للكلمة.'}
+            </div>
+            <div className="rc-dots" aria-hidden>
+              {Array.from({ length: total }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`rc-dot ${i < cursor ? 'is-done' : ''} ${i === cursor ? 'is-now' : ''}`}
+                />
+              ))}
+            </div>
+          </div>
+        )}
         {/* verdict banner: the correction must be unmissable and readable */}
         {verdict && (
           <div
@@ -1093,6 +1119,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           </div>
         )}
 
+      </div>
         {/* sticky action bar: the primary action is always reachable without
             scrolling, even when the exercise card is tall */}
         <div className="rc-actionbar">
@@ -1132,10 +1159,10 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
             </button>
           </div>
         </div>
-      </div>
     </div>
   );
 };
+
 
 
 
