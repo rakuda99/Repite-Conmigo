@@ -997,8 +997,8 @@ body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
    Accent palettes — user-selectable, applied via data-accent on <html>
    ========================================================================= */
 :root[data-accent="sand"] {
-  --bg: #faf6ef;
-  --bg-grad: radial-gradient(120% 60% at 50% 0%, #fffdf8 0%, #faf6ef 55%, #f3ece0 100%);
+  --bg: #f7efe3;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #fffaf2 0%, #f7efe3 55%, #efe3d0 100%);
   --surface-2: #f7f1e7;
   --surface-3: #efe6d8;
   --line: #ebe2d4;
@@ -1033,8 +1033,8 @@ body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
 }
 
 :root[data-accent="indigo"] {
-  --bg: #f4f5fb;
-  --bg-grad: radial-gradient(120% 60% at 50% 0%, #ffffff 0%, #f4f5fb 55%, #ecedf8 100%);
+  --bg: #eef1fb;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #fbfcff 0%, #eef1fb 55%, #e3e7f7 100%);
   --surface-2: #f1f2fa;
   --surface-3: #e5e7f4;
   --line: #e1e3f0;
@@ -1074,4 +1074,5 @@ body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
   background: linear-gradient(135deg, #4a5aa8 0%, #3d4b91 45%, #31407f 100%);
   box-shadow: 0 12px 26px rgba(49, 64, 127, 0.22);
 }
+
 

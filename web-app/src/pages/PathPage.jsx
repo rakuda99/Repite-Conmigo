@@ -40,6 +40,7 @@ import {
 } from '../logic/path';
 import { buildQuests } from '../logic/quests';
 import { grantFreezeToken, getFreezeTokens } from '../logic/srs';
+import { ACCENTS, getAccent, setAccent } from '../logic/theme';
 import { isWord } from '../logic/wordClassifier';
 import { LessonPage } from './LessonPage';
 
@@ -61,6 +62,8 @@ export const PathPage = () => {
   const [xp, setXp] = useState(() => getXPInfo());
   const [grammarUnit, setGrammarUnit] = useState(null);
   const [showFullPath, setShowFullPath] = useState(false);
+  const [accentId, setAccentId] = useState(() => getAccent());
+  const [accentTick, setAccentTick] = useState(0);
   const [showQuests, setShowQuests] = useState(false);
 
   useEffect(() => {
@@ -262,16 +265,44 @@ export const PathPage = () => {
       <TopBar title={`المستوى ${xp.level}`} sub={`${xp.into} من ${xp.need} XP · المجموع ${xp.total}`} />
 
       <div className="rc-wrap" style={{ paddingTop: 6 }}>
-        <div className="rc-eyebrow" style={{ margin: '2px 4px 8px' }}>
-          {canResume
-            ? 'تابع من حيث توقفت'
-            : currentStarted
-              ? 'أكمل درسك'
-              : showResumeBanner
-                ? 'لديك درس غير مكتمل — أو ابدأ من هنا'
-                : metrics.reviewsToday > 0 || metrics.totalCards > 0
-                  ? 'الخطوة التالية'
-                  : 'ابدأ من هنا'}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '2px 4px 8px' }}>
+          <div className="rc-eyebrow" style={{ margin: 0, flex: 1 }}>
+            {canResume
+              ? 'تابع من حيث توقفت'
+              : currentStarted
+                ? 'أكمل درسك'
+                : showResumeBanner
+                  ? 'لديك درس غير مكتمل — أو ابدأ من هنا'
+                  : metrics.reviewsToday > 0 || metrics.totalCards > 0
+                    ? 'الخطوة التالية'
+                    : 'ابدأ من هنا'}
+          </div>
+          {/* one-tap colour switcher (same value as الإعدادات → لون التطبيق) */}
+          <div style={{ display: 'flex', gap: 6 }} aria-label="لون التطبيق">
+            {ACCENTS.map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                aria-label={`اللون ${opt.label}`}
+                onClick={() => {
+                  setAccent(opt.id);
+                  setAccentId(opt.id);
+                  setAccentTick((t) => t + 1);
+                  toast.show(`اللون: ${opt.label}`);
+                }}
+                style={{
+                  width: 22,
+                  height: 22,
+                  borderRadius: '50%',
+                  border: accentId === opt.id ? '2px solid var(--ink-2)' : '2px solid transparent',
+                  background: opt.dot,
+                  padding: 0,
+                  cursor: 'pointer',
+                  boxShadow: accentId === opt.id ? '0 0 0 3px var(--ring, rgba(0,0,0,.06))' : 'none',
+                }}
+              />
+            ))}
+          </div>
         </div>
         {/* ---------- resume banner: an interrupted lesson is never lost ---------- */}
         {showResumeBanner && (
@@ -698,6 +729,8 @@ export const PathPage = () => {
     </div>
   );
 };
+
+
 
 
 
