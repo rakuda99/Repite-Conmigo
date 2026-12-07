@@ -10,6 +10,9 @@ import { getDynamicExamples } from '../logic/sentenceGenerator';
 import { exampleFor } from '../logic/exampleGenerator';
 import { emojiFor } from '../data/wordEmoji';
 import Mascot from '../ui/Mascot';
+
+/* test-only: ?auto=1 restores the old auto-advance for the automated suites */
+const AUTO_ADVANCE = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('auto');
 import { rate, readSrs } from '../logic/srs';
 import { buildLesson, buildTest, buildCheckpoint, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
 import { awardXP, starsFor, XP, noteExercise, comboBonus } from '../logic/xp';
@@ -227,22 +230,19 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
       const finalCorrect = correctCount + (countsAsCorrect ? 1 : 0);
       setCorrectCount(finalCorrect);
 
-      /* production exercises (typing, word order) wait for a tap so the learner
-         can actually read the correction; recognition types keep the rhythm */
-      const isProduction = current.type === TYPES.TYPING || current.type === TYPES.ORDER;
-      if (isProduction) {
-        pendingNextRef.current = finalCorrect;
-        return;
+      /* every exercise holds its correction until the learner taps «متابعة».
+         `?auto=1` is a test-only escape hatch used by the automated suites. */
+      pendingNextRef.current = finalCorrect;
+      if (AUTO_ADVANCE) {
+        timerRef.current = setTimeout(() => {
+          setVerdict(null);
+          setPicked(null);
+          setAnswerChips([]);
+          setTyped('');
+          if (cursor + 1 >= total) finish(finalCorrect);
+          else setCursor(cursor + 1);
+        }, 60);
       }
-
-      timerRef.current = setTimeout(() => {
-        setVerdict(null);
-        setPicked(null);
-        setAnswerChips([]);
-        setTyped('');
-        if (cursor + 1 >= total) finish(finalCorrect);
-        else setCursor(cursor + 1);
-      }, correct ? 520 : almost ? 800 : 1050);
     },
     [current, verdict, unit, combo, correctCount, cursor, total, finish]
   );
@@ -587,20 +587,20 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     return (
       <div className="rc-screen">
         <TopBar title={isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : 'نتيجة الدرس'} onBack={onExit} />
-        <div className="rc-wrap" style={{ paddingTop: 16, textAlign: 'center' }}>
+        <div className="rc-wrap" style={{ paddingTop: 20, textAlign: 'center' }}>
           <div className="rc-card rc-slide-up" style={{ padding: 24 }}>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginBottom: 10 }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginBottom: 6 }}>
               {[0, 1, 2].map((i) => (
                 <Star
                   key={i}
-                  size={34}
+                  size={32}
                   fill={i < stars ? 'var(--amber)' : 'transparent'}
                   color={i < stars ? 'var(--amber)' : 'var(--line-2)'}
                 />
               ))}
             </div>
 
-            <Mascot mood={passedLesson ? 'happy' : 'sad'} size={104} style={{ margin: '0 auto 6px' }} />
+            <Mascot mood={passedLesson ? 'happy' : 'sad'} size={92} style={{ margin: '0 auto 2px', display: 'block' }} />
 
             <div className="rc-h1" style={{ marginBottom: 4 }}>
               {accuracy >= 100 ? 'ممتاز! 🎉' : accuracy >= 80 ? 'أحسنت!' : accuracy >= 60 ? 'جيد، واصل' : 'يحتاج مراجعة'}
@@ -645,9 +645,9 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               style={{ marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}
             >
               <span className="rc-sub" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
-                التالي في مسارك:
+                {passedLesson ? 'التالي في مسارك:' : 'لن يُفتح التالي قبل الاجتياز:'}
               </span>
-              <span style={{ fontSize: '0.86rem', fontWeight: 800 }}>{nextUp}</span>
+              <span style={{ fontSize: '0.86rem', fontWeight: 800 }}>{passedLesson ? nextUp : nextUp}</span>
             </div>
 
             <button
@@ -662,12 +662,23 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                 }
               }}
             >
-              {accuracy >= 60 ? `متابعة إلى ${nextUp}` : 'إعادة المحاولة'}
+              {passedLesson ? `متابعة إلى ${nextUp}` : 'أعد هذا الدرس (نفس الكلمات)'}
               <ChevronLeft size={18} />
             </button>
-            <button type="button" className="rc-btn rc-btn--ghost rc-btn--block" style={{ marginTop: 8 }} onClick={onExit}>
-              العودة إلى المسار
+            <div className="rc-sub" style={{ marginTop: 6, fontSize: '0.72rem' }}>
+              {passedLesson
+                ? 'ينتقل بك إلى الخطوة التالية في المسار.'
+                : 'يبدأ الدرس من أوله بالكلمات نفسها — تقدّمك محفوظ دائمًا.'}
+            </div>
+
+            <button type="button" className="rc-btn rc-btn--ghost rc-btn--block" style={{ marginTop: 10 }} onClick={onExit}>
+              {passedLesson ? 'العودة إلى المسار بدون متابعة' : 'الخروج إلى الرئيسية الآن'}
             </button>
+            <div className="rc-sub" style={{ marginTop: 6, fontSize: '0.72rem' }}>
+              {passedLesson
+                ? 'تحفظ النتيجة وتعيدك للرئيسية — يمكنك المتابعة لاحقًا.'
+                : 'تحفظ ما أجبت عنه؛ ستحتاج إعادة الدرس لتفتح الدرس التالي.'}
+            </div>
           </div>
         </div>
       </div>
@@ -940,7 +951,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           </div>
         )}
 
-        {verdict && (current.type === TYPES.TYPING || current.type === TYPES.ORDER) && (
+        {verdict && (
           <button
             type="button"
             className="rc-btn rc-btn--primary rc-btn--block rc-btn--lg"
@@ -979,6 +990,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
 
 
 
