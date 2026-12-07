@@ -109,3 +109,39 @@ export function setAccent(id) {
   } catch (e) {}
   applyAccent(id);
 }
+
+/* ---------------- background tints ---------------- */
+const BG_KEY = 'repite_bg_v1';
+
+export const BG_TINTS = [
+  { id: 'default', label: 'افتراضي', dot: '#f4f6f2' },
+  { id: 'warm', label: 'دافئ', dot: '#faf1e3' },
+  { id: 'cool', label: 'بارد', dot: '#eef3fb' },
+  { id: 'rose', label: 'وردي', dot: '#fbf0f3' },
+  { id: 'grey', label: 'رمادي', dot: '#f1f2f4' },
+];
+
+export function getBgTint() {
+  if (!isBrowser) return 'default';
+  try {
+    const v = localStorage.getItem(BG_KEY);
+    return BG_TINTS.some((b) => b.id === v) ? v : 'default';
+  } catch (e) {
+    return 'default';
+  }
+}
+
+export function applyBgTint(id) {
+  if (!isBrowser) return;
+  const tint = BG_TINTS.some((b) => b.id === id) ? id : 'default';
+  if (tint === 'default') document.documentElement.removeAttribute('data-bg');
+  else document.documentElement.setAttribute('data-bg', tint);
+}
+
+export function setBgTint(id) {
+  if (!isBrowser) return;
+  try {
+    localStorage.setItem(BG_KEY, id);
+  } catch (e) {}
+  applyBgTint(id);
+}

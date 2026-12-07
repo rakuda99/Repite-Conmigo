@@ -37,7 +37,7 @@ import { unhideAllTemporarilyHidden } from '../logic/storage';
 import { WordDuplicatesModal } from '../components/WordDuplicatesModal';
 import { getStoredSpeechRate, setStoredSpeechRate, playTTS, getSpanishVoices, previewVoice } from '../logic/speech';
 import { DEFAULT_GROQ_KEY } from '../logic/pronunciationEvaluator';
-import { getThemePref, setThemePref, ACCENTS, getAccent, setAccent } from '../logic/theme';
+import { getThemePref, setThemePref, ACCENTS, getAccent, setAccent, BG_TINTS, getBgTint, setBgTint } from '../logic/theme';
 import { getGoal, setGoal, exportSrs, importSrs, getMetrics } from '../logic/srs';
 import {
   getPrefs,
@@ -79,6 +79,7 @@ export const SettingsPage = () => {
 
   const [themePref, setThemePrefState] = useState(() => getThemePref());
   const [accent, setAccentState] = useState(() => getAccent());
+  const [bgTint, setBgTintState] = useState(() => getBgTint());
   const [speechRate, setSpeechRate] = useState(() => getStoredSpeechRate());
   const [goal, setGoalState] = useState(() => getGoal());
   const [autoplay, setAutoplay] = useState(() => {
@@ -393,6 +394,41 @@ export const SettingsPage = () => {
                 </button>
               ))}
             </div>
+            <div style={{ marginTop: 14, marginBottom: 6, fontSize: '0.74rem', fontWeight: 700, color: 'var(--ink-2)' }}>
+              خلفية الشاشة
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              {BG_TINTS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  aria-label={`الخلفية ${opt.label}`}
+                  onClick={() => {
+                    setBgTint(opt.id);
+                    setBgTintState(opt.id);
+                    toast.show(`الخلفية: ${opt.label}`);
+                  }}
+                  style={{
+                    flex: 1,
+                    height: 40,
+                    borderRadius: 'var(--r-sm)',
+                    border: `2px solid ${bgTint === opt.id ? 'var(--brand)' : 'var(--line)'}`,
+                    background: opt.dot,
+                    cursor: 'pointer',
+                    display: 'grid',
+                    placeItems: 'center',
+                    fontFamily: 'inherit',
+                    fontSize: '0.64rem',
+                    fontWeight: 700,
+                    color: 'var(--ink-2)',
+                    padding: 0,
+                  }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
           </div>
         </Group>
         {/* ---------------- study ---------------- */}
@@ -854,6 +890,7 @@ export const SettingsPage = () => {
     </div>
   );
 };
+
 
 
 

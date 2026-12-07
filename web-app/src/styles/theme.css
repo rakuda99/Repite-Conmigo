@@ -1076,3 +1076,39 @@ body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
 }
 
 
+
+/* =========================================================================
+   Background tints — independent of the accent (data-bg on <html>)
+   ========================================================================= */
+:root[data-bg="warm"] {
+  --bg: #faf1e3;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #fffbf4 0%, #faf1e3 55%, #f3e7d3 100%);
+}
+:root[data-bg="cool"] {
+  --bg: #eef3fb;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #fbfdff 0%, #eef3fb 55%, #e4ebf7 100%);
+}
+:root[data-bg="rose"] {
+  --bg: #fbf0f3;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #fffafb 0%, #fbf0f3 55%, #f5e4e9 100%);
+}
+:root[data-bg="grey"] {
+  --bg: #f1f2f4;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #fbfbfc 0%, #f1f2f4 55%, #e8eaee 100%);
+}
+:root.dark[data-bg="warm"] {
+  --bg: #17130e;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #221b13 0%, #17130e 55%, #120f0b 100%);
+}
+:root.dark[data-bg="cool"] {
+  --bg: #0e1219;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #182030 0%, #0e1219 55%, #0a0e14 100%);
+}
+:root.dark[data-bg="rose"] {
+  --bg: #171014;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #241a20 0%, #171014 55%, #110b0f 100%);
+}
+:root.dark[data-bg="grey"] {
+  --bg: #101214;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #1a1d21 0%, #101214 55%, #0c0e10 100%);
+}

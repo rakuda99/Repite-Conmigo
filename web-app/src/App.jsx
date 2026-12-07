@@ -5,7 +5,7 @@ import './index.css';
 
 import { ToastProvider } from './ui/Toast';
 import { ConfirmProvider } from './ui/Confirm';
-import { initTheme, applyAccent, getAccent } from './logic/theme';
+import { initTheme, applyAccent, getAccent, applyBgTint, getBgTint } from './logic/theme';
 import { repairMissingTranslationsInDecks } from './logic/storage';
 
 import { PathPage } from './pages/PathPage';
@@ -75,6 +75,7 @@ function App() {
   useEffect(() => {
     const cleanupTheme = initTheme();
   applyAccent(getAccent());
+  applyBgTint(getBgTint());
     try {
       repairMissingTranslationsInDecks();
     } catch (e) {
@@ -111,4 +112,5 @@ function App() {
 }
 
 export default App;
+
 
