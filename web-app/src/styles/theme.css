@@ -598,7 +598,7 @@ a { color: var(--blue); text-decoration: none; }
 }
 .rc-hero__btn {
   background: #fff;
-  color: #22604d;
+  color: var(--brand-ink);
   border: 0;
   height: 46px;
   padding: 0 20px;
@@ -992,3 +992,86 @@ body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
   background: linear-gradient(135deg, #2a6b58 0%, #235a49 45%, #1b4638 100%);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
 }
+
+/* =========================================================================
+   Accent palettes — user-selectable, applied via data-accent on <html>
+   ========================================================================= */
+:root[data-accent="sand"] {
+  --bg: #faf6ef;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #fffdf8 0%, #faf6ef 55%, #f3ece0 100%);
+  --surface-2: #f7f1e7;
+  --surface-3: #efe6d8;
+  --line: #ebe2d4;
+  --line-2: #dccfbc;
+  --ink: #2b2318;
+  --ink-2: #6b5844;
+  --ink-3: #7a6751;
+  --brand: #a2683f;
+  --brand-2: #87522f;
+  --brand-ink: #714326;
+  --brand-soft: #f6ece1;
+  --brand-ring: rgba(162, 104, 63, 0.18);
+  --amber: #b9832f;
+  --amber-soft: #f9f0dc;
+  --amber-ink: #7a5518;
+}
+:root.dark[data-accent="sand"] {
+  --bg: #16120d;
+  --surface: #201a13;
+  --surface-2: #282017;
+  --surface-3: #33281c;
+  --line: #352a1e;
+  --line-2: #46372a;
+  --ink: #f2e9dd;
+  --ink-2: #c4b39e;
+  --ink-3: #a99680;
+  --brand: #d99a68;
+  --brand-2: #c3834f;
+  --brand-ink: #f3cba6;
+  --brand-soft: rgba(217, 154, 104, 0.16);
+  --brand-ring: rgba(217, 154, 104, 0.26);
+}
+
+:root[data-accent="indigo"] {
+  --bg: #f4f5fb;
+  --bg-grad: radial-gradient(120% 60% at 50% 0%, #ffffff 0%, #f4f5fb 55%, #ecedf8 100%);
+  --surface-2: #f1f2fa;
+  --surface-3: #e5e7f4;
+  --line: #e1e3f0;
+  --line-2: #cdd1e5;
+  --ink: #1c2136;
+  --ink-2: #4f577a;
+  --ink-3: #5d6688;
+  --brand: #4a5aa8;
+  --brand-2: #3b4a90;
+  --brand-ink: #31407f;
+  --brand-soft: #eaeef9;
+  --brand-ring: rgba(74, 90, 168, 0.18);
+}
+:root.dark[data-accent="indigo"] {
+  --bg: #0e1017;
+  --surface: #151826;
+  --surface-2: #1b1f30;
+  --surface-3: #232840;
+  --line: #262b40;
+  --line-2: #333a55;
+  --ink: #e9ecf7;
+  --ink-2: #b0b8d4;
+  --ink-3: #98a1c2;
+  --brand: #8b9ce8;
+  --brand-2: #7183d6;
+  --brand-ink: #c3ccf7;
+  --brand-soft: rgba(139, 156, 232, 0.16);
+  --brand-ring: rgba(139, 156, 232, 0.26);
+}
+
+/* hero follows the accent */
+:root[data-accent="sand"] .rc-hero {
+  background: linear-gradient(135deg, #a2683f 0%, #8b5732 45%, #714326 100%);
+  box-shadow: 0 12px 26px rgba(113, 67, 38, 0.22);
+}
+:root[data-accent="indigo"] .rc-hero {
+  background: linear-gradient(135deg, #4a5aa8 0%, #3d4b91 45%, #31407f 100%);
+  box-shadow: 0 12px 26px rgba(49, 64, 127, 0.22);
+}
+

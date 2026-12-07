@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Moon,
+  Palette,
   Sun,
   Monitor,
   Volume2,
@@ -36,7 +37,7 @@ import { unhideAllTemporarilyHidden } from '../logic/storage';
 import { WordDuplicatesModal } from '../components/WordDuplicatesModal';
 import { getStoredSpeechRate, setStoredSpeechRate, playTTS, getSpanishVoices, previewVoice } from '../logic/speech';
 import { DEFAULT_GROQ_KEY } from '../logic/pronunciationEvaluator';
-import { getThemePref, setThemePref } from '../logic/theme';
+import { getThemePref, setThemePref, ACCENTS, getAccent, setAccent } from '../logic/theme';
 import { getGoal, setGoal, exportSrs, importSrs, getMetrics } from '../logic/srs';
 import {
   getPrefs,
@@ -77,6 +78,7 @@ export const SettingsPage = () => {
   const { user, syncStatus, lastSync, login, loginAnonymously, logout, resetPassword, forceSync } = useSync();
 
   const [themePref, setThemePrefState] = useState(() => getThemePref());
+  const [accent, setAccentState] = useState(() => getAccent());
   const [speechRate, setSpeechRate] = useState(() => getStoredSpeechRate());
   const [goal, setGoalState] = useState(() => getGoal());
   const [autoplay, setAutoplay] = useState(() => {
@@ -343,8 +345,56 @@ export const SettingsPage = () => {
               ))}
             </div>
           </div>
-        </Group>
 
+          <div style={{ padding: '2px 14px 14px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
+              <div className="rc-row__icon" style={{ background: 'var(--brand-soft)', color: 'var(--brand-ink)' }}>
+                <Palette size={18} />
+              </div>
+              <div className="rc-row__main">
+                <div className="rc-row__title">لون التطبيق</div>
+                <div className="rc-row__sub">اختر اللون الذي يريحك — يُطبّق فورًا</div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              {ACCENTS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    setAccent(opt.id);
+                    setAccentState(opt.id);
+                    toast.show(`اللون: ${opt.label}`);
+                  }}
+                  style={{
+                    flex: 1,
+                    padding: '10px 6px',
+                    borderRadius: 'var(--r-sm)',
+                    border: `2px solid ${accent === opt.id ? 'var(--brand)' : 'var(--line)'}`,
+                    background: 'var(--surface)',
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: 6,
+                  }}
+                >
+                  <span
+                    style={{
+                      width: 26,
+                      height: 26,
+                      borderRadius: '50%',
+                      background: opt.dot,
+                      boxShadow: accent === opt.id ? '0 0 0 3px var(--brand-ring)' : 'none',
+                    }}
+                  />
+                  <span style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-2)' }}>{opt.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </Group>
         {/* ---------------- study ---------------- */}
         <Group title="الدراسة">
           <div className="rc-row" style={{ cursor: 'default' }}>
@@ -804,3 +854,6 @@ export const SettingsPage = () => {
     </div>
   );
 };
+
+
+

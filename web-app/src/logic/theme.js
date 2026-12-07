@@ -76,3 +76,36 @@ export function initTheme() {
 }
 
 export const THEME_KEY = KEY;
+
+/* ---------------- accent palettes ---------------- */
+const ACCENT_KEY = 'repite_accent_v1';
+
+export const ACCENTS = [
+  { id: 'sage', label: 'مريمي', dot: '#2f7d66', bg: '#f4f6f2' },
+  { id: 'sand', label: 'رملي', dot: '#a2683f', bg: '#faf6ef' },
+  { id: 'indigo', label: 'نيلي', dot: '#4a5aa8', bg: '#f4f5fb' },
+];
+
+export function getAccent() {
+  if (!isBrowser) return 'sage';
+  try {
+    const v = localStorage.getItem(ACCENT_KEY);
+    return ACCENTS.some((a) => a.id === v) ? v : 'sage';
+  } catch (e) {
+    return 'sage';
+  }
+}
+
+export function applyAccent(id) {
+  if (!isBrowser) return;
+  const accent = ACCENTS.some((a) => a.id === id) ? id : 'sage';
+  document.documentElement.setAttribute('data-accent', accent);
+}
+
+export function setAccent(id) {
+  if (!isBrowser) return;
+  try {
+    localStorage.setItem(ACCENT_KEY, id);
+  } catch (e) {}
+  applyAccent(id);
+}
