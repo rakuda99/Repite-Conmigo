@@ -83,6 +83,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [learnExLoading, setLearnExLoading] = useState(false);
   const [story, setStory] = useState(null);
   const [storyLoading, setStoryLoading] = useState(false);
+  const [storyError, setStoryError] = useState('');
   const [dialogueScore, setDialogueScore] = useState(null);
   const [picked, setPicked] = useState(null);
   const [verdict, setVerdict] = useState(null); // correct | wrong
@@ -662,10 +663,27 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                 disabled={storyLoading}
                 onClick={async () => {
                   setStoryLoading(true);
+                  setStoryError('');
                   try {
-                    const items = built.items?.length ? built.items : unit?.lessons?.[lessonIndex]?.items || [];
-                    const s = await storyForLesson(unit?.id, lessonIndex, items);
-                    setStory(s);
+                    /* a test or checkpoint has no items of its own — fall back to
+                       the unit lessons, then to the unit's cards */
+                    const lessonItems =
+                      typeof lessonIndex === 'number' ? unit?.lessons?.[lessonIndex]?.items : null;
+                    const items =
+                      built.items?.length
+                        ? built.items
+                        : lessonItems?.length
+                          ? lessonItems
+                          : (unit?.cards || []).slice(0, 6);
+                    const s = await storyForLesson(
+                      unit?.id,
+                      typeof lessonIndex === 'number' ? lessonIndex : `t${Date.now() % 1000}`,
+                      items
+                    );
+                    if (s) setStory(s);
+                    else setStoryError('تعذّر تجهيز القصة الآن — تحقق من الاتصال وأعد المحاولة.');
+                  } catch (e) {
+                    setStoryError('تعذّر تجهيز القصة الآن — تحقق من الاتصال وأعد المحاولة.');
                   } finally {
                     setStoryLoading(false);
                   }
@@ -673,6 +691,12 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               >
                 <BookOpen size={16} /> {storyLoading ? 'جاري تجهيز القصة…' : 'قصة قصيرة بكلمات هذا الدرس'}
               </button>
+            )}
+
+            {storyError && !story && (
+              <div className="rc-sub" style={{ marginBottom: 12, fontSize: '0.78rem', color: 'var(--red-ink)' }}>
+                {storyError}
+              </div>
             )}
 
             {story && (
@@ -1061,6 +1085,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
