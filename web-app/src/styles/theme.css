@@ -716,7 +716,8 @@ a { color: var(--blue); text-decoration: none; }
   box-shadow: var(--shadow-1);
 }
 .rc-stat__val { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
-.rc-stat__label { font-size: 0.76rem; color: var(--ink-3); font-weight: 700; margin-top: 3px; }
+.rc-stat__label { font-size: 0.78rem; color: var(--ink-2); font-weight: 700; margin-top: 3px; }
+.rc-stat__hint { font-size: 0.68rem; color: var(--ink-3); font-weight: 600; margin-top: 2px; line-height: 1.5; }
 .rc-stat__icon { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; margin-bottom: 9px; }
 
 /* ---------- Chart ---------- */
@@ -954,4 +955,5 @@ body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
   --gloss-active-text: var(--brand-ink);
   --surface-strong: var(--surface-3);
 }
+
 

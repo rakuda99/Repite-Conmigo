@@ -12,8 +12,10 @@ const BEAK = '#f2a33c';
 const DARK = '#12312a';
 
 export default function Mascot({ mood = 'idle', size = 96, className = '', style }) {
-  const eyeY = mood === 'happy' ? 44 : 46;
-  const mouthOpen = mood === 'happy';
+  const party = mood === 'party';
+  const happy = mood === 'happy' || party;
+  const eyeY = happy ? 44 : 46;
+  const mouthOpen = happy;
   const tilt = mood === 'sad' ? 'rotate(6 60 70)' : mood === 'think' ? 'rotate(-6 60 70)' : undefined;
 
   return (
@@ -23,7 +25,7 @@ export default function Mascot({ mood = 'idle', size = 96, className = '', style
       height={size}
       viewBox="0 0 120 120"
       role="img"
-      aria-label="بيكو"
+      aria-label={party ? 'بيكو يحتفل' : mood === 'sad' ? 'بيكو حزين' : 'بيكو'}
       style={style}
     >
       <defs>
@@ -33,12 +35,25 @@ export default function Mascot({ mood = 'idle', size = 96, className = '', style
         </linearGradient>
       </defs>
 
+      {/* celebration confetti */}
+      {party && (
+        <g>
+          <circle cx="18" cy="26" r="3.2" fill="#f2a33c" />
+          <circle cx="100" cy="22" r="3.6" fill="#2f7df6" />
+          <circle cx="108" cy="46" r="2.8" fill="#e0474c" />
+          <circle cx="12" cy="52" r="2.6" fill="#8b5cf6" />
+          <path d="M30 14 l4 7 -8 1 z" fill="#f2a33c" />
+          <path d="M88 12 l4 7 -8 1 z" fill="#12a150" />
+          <circle cx="66" cy="10" r="2.4" fill="#e0474c" />
+        </g>
+      )}
+
       <ellipse cx="60" cy="108" rx="26" ry="5" fill="rgba(0,0,0,0.12)" />
 
       <g transform={tilt}>
-        {/* wings */}
-        <ellipse cx="24" cy="72" rx="9" ry="17" fill="#0f9c47" transform="rotate(18 24 72)" />
-        <ellipse cx="96" cy="72" rx="9" ry="17" fill="#0f9c47" transform="rotate(-18 96 72)" />
+        {/* wings — raised while celebrating */}
+        <ellipse cx="24" cy={party ? 60 : 72} rx="9" ry="17" fill="#0f9c47" transform={party ? 'rotate(38 24 60)' : 'rotate(18 24 72)'} />
+        <ellipse cx="96" cy={party ? 60 : 72} rx="9" ry="17" fill="#0f9c47" transform={party ? 'rotate(-38 96 60)' : 'rotate(-18 96 72)'} />
 
         {/* body */}
         <ellipse cx="60" cy="68" rx="34" ry="38" fill="url(#pico-body)" />
@@ -51,7 +66,7 @@ export default function Mascot({ mood = 'idle', size = 96, className = '', style
         {/* eyes */}
         <circle cx="47" cy={eyeY} r="7.5" fill="#fff" />
         <circle cx="73" cy={eyeY} r="7.5" fill="#fff" />
-        {mood === 'happy' ? (
+        {happy ? (
           <>
             <path d="M42 46 q5 -6 10 0" stroke={DARK} strokeWidth="3" fill="none" strokeLinecap="round" />
             <path d="M68 46 q5 -6 10 0" stroke={DARK} strokeWidth="3" fill="none" strokeLinecap="round" />
@@ -87,3 +102,4 @@ export default function Mascot({ mood = 'idle', size = 96, className = '', style
     </svg>
   );
 }
+

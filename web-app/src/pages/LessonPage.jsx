@@ -600,7 +600,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               ))}
             </div>
 
-            <Mascot mood={passedLesson ? 'happy' : 'sad'} size={92} style={{ margin: '0 auto 2px', display: 'block' }} />
+            <Mascot mood={accuracy >= 100 ? 'party' : accuracy >= 80 ? 'happy' : passedLesson ? 'idle' : 'sad'} size={accuracy >= 100 ? 104 : 92} style={{ margin: '0 auto 2px', display: 'block' }} />
 
             <div className="rc-h1" style={{ marginBottom: 4 }}>
               {accuracy >= 100 ? 'ممتاز! 🎉' : accuracy >= 80 ? 'أحسنت!' : accuracy >= 60 ? 'جيد، واصل' : 'يحتاج مراجعة'}
@@ -609,27 +609,37 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               {sessionLabel} · {unit?.title}
             </div>
 
-            <div className="rc-statgrid" style={{ marginBottom: 16 }}>
+            <div className="rc-statgrid" style={{ marginBottom: 10 }}>
               <div className="rc-stat">
-                <div className="rc-stat__val rc-num">+{xpEarned}</div>
-                <div className="rc-stat__label">XP مكتسبة</div>
+                <div className="rc-stat__val rc-num">{rCorrect}/{rTotal}</div>
+                <div className="rc-stat__label">إجابات صحيحة</div>
+                <div className="rc-stat__hint">من أصل {rTotal} سؤالًا</div>
               </div>
               <div className="rc-stat">
                 <div className="rc-stat__val rc-num">{accuracy}%</div>
-                <div className="rc-stat__label">دقة</div>
+                <div className="rc-stat__label">نسبة الدقة</div>
+                <div className="rc-stat__hint">
+                  {rCorrect} ÷ {rTotal} — تحتاج {passMark}%
+                </div>
               </div>
               <div className="rc-stat">
-                <div className="rc-stat__val rc-num">
-                  {rCorrect}/{rTotal}
-                </div>
-                <div className="rc-stat__label">إجابات صحيحة</div>
+                <div className="rc-stat__val rc-num">+{xpEarned}</div>
+                <div className="rc-stat__label">نقاط XP</div>
+                <div className="rc-stat__hint">تُضاف إلى مستواك</div>
               </div>
               <div className="rc-stat">
                 <div className="rc-stat__val rc-num">
                   <Flame size={16} style={{ color: 'var(--amber)', verticalAlign: '-2px' }} /> {bestCombo}
                 </div>
-                <div className="rc-stat__label">أفضل تتابع</div>
+                <div className="rc-stat__label">أطول تتابع</div>
+                <div className="rc-stat__hint">إجابات متتالية بلا خطأ</div>
               </div>
+            </div>
+
+            <div className="rc-sub" style={{ marginBottom: 14, fontSize: '0.78rem' }}>
+              {rCorrect === rTotal
+                ? 'أجبت على كل الأسئلة بشكل صحيح — لا شيء لتصحيحه.'
+                : `أخطأت في ${rTotal - rCorrect} ${rTotal - rCorrect === 1 ? 'سؤال' : 'أسئلة'} — ستعود إليك في المراجعة القادمة.`}
             </div>
 
             {!passedLesson && (
@@ -990,6 +1000,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
