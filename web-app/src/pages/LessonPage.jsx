@@ -934,6 +934,9 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                 {current.ar}
               </div>
             )}
+            <div className="rc-sub" style={{ marginTop: 8, fontSize: '0.72rem', opacity: 0.9 }}>
+              التصحيح يبقى معروضًا — لن ينتقل الدرس حتى تضغط «متابعة».
+            </div>
           </div>
         )}
 
