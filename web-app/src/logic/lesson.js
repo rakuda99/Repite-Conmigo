@@ -65,12 +65,69 @@ function cardStats(card, srsCards) {
 }
 
 function chooseType(card, stats, rng) {
-  const isPhrase = card.es.trim().split(/\s+/).length >= 3;
+  const words = card.es.trim().split(/\s+/).filter(Boolean);
+  const isPhrase = words.length >= 3;
   const r = rng();
-  if (isPhrase) return r < 0.4 ? TYPES.ORDER : r < 0.65 ? TYPES.CLOZE : r < 0.85 ? TYPES.MC_AR_ES : TYPES.TYPING;
-  if (!stats.seen || stats.box <= 1) return r < 0.6 ? TYPES.MC_ES_AR : TYPES.LISTEN;
-  if (stats.box === 2) return r < 0.2 ? TYPES.LISTEN : r < 0.5 ? TYPES.MC_ES_AR : r < 0.75 ? TYPES.MC_AR_ES : r < 0.88 ? TYPES.TYPING : TYPES.CLOZE;
-  return r < 0.18 ? TYPES.LISTEN : r < 0.45 ? TYPES.TYPING : r < 0.7 ? TYPES.CLOZE : r < 0.85 ? TYPES.MC_AR_ES : TYPES.MC_ES_AR;
+  const pick = (pairs) => {
+    let acc = 0;
+    for (const [type, weight] of pairs) {
+      acc += weight;
+      if (r < acc) return type;
+    }
+    return pairs[pairs.length - 1][0];
+  };
+
+  /* «أكمل الفراغ» and «رتّب الجملة» need a real sentence: a single word would
+     leave a blank with no context («____» means nothing). */
+  if (isPhrase) {
+    return pick([
+      [TYPES.ORDER, 0.4],
+      [TYPES.CLOZE, 0.25],
+      [TYPES.MC_AR_ES, 0.2],
+      [TYPES.TYPING, 0.15],
+    ]);
+  }
+
+  /* two-word items («con permiso») can take a cloze because one word stays
+     visible as context; a single word never can */
+  if (words.length === 2) {
+    if (!stats.seen || stats.box <= 1) return pick([[TYPES.MC_ES_AR, 0.55], [TYPES.LISTEN, 0.45]]);
+    if (stats.box === 2) {
+      return pick([
+        [TYPES.LISTEN, 0.2],
+        [TYPES.MC_ES_AR, 0.3],
+        [TYPES.MC_AR_ES, 0.25],
+        [TYPES.CLOZE, 0.25],
+      ]);
+    }
+    return pick([
+      [TYPES.LISTEN, 0.2],
+      [TYPES.CLOZE, 0.2],
+      [TYPES.MC_AR_ES, 0.3],
+      [TYPES.TYPING, 0.3],
+    ]);
+  }
+
+  if (!stats.seen || stats.box <= 1) {
+    return pick([
+      [TYPES.MC_ES_AR, 0.6],
+      [TYPES.LISTEN, 0.4],
+    ]);
+  }
+  if (stats.box === 2) {
+    return pick([
+      [TYPES.LISTEN, 0.2],
+      [TYPES.MC_ES_AR, 0.3],
+      [TYPES.MC_AR_ES, 0.25],
+      [TYPES.TYPING, 0.25],
+    ]);
+  }
+  return pick([
+    [TYPES.LISTEN, 0.18],
+    [TYPES.TYPING, 0.32],
+    [TYPES.MC_AR_ES, 0.3],
+    [TYPES.MC_ES_AR, 0.2],
+  ]);
 }
 
 function buildOptions(card, type, pool, rng) {
