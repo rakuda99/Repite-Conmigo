@@ -85,6 +85,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [story, setStory] = useState(null);
   const [storyLoading, setStoryLoading] = useState(false);
   const [storyError, setStoryError] = useState('');
+  const [savedWords, setSavedWords] = useState({});
   const [dialogueScore, setDialogueScore] = useState(null);
   const [picked, setPicked] = useState(null);
   const [verdict, setVerdict] = useState(null); // correct | wrong
@@ -522,8 +523,28 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               </div>
             )}
 
-            <div style={{ marginTop: 16, borderTop: '1px dashed var(--line)', paddingTop: 14 }}>
+            <div style={{ marginTop: 16, borderTop: '1px dashed var(--line)', paddingTop: 14, display: 'flex', gap: 8, justifyContent: 'center', flexWrap: 'wrap' }}>
               <PronounceButton text={item.es} label="تدرّب على النطق" compact />
+              <button
+                type="button"
+                className={`rc-btn rc-btn--sm ${savedWords[item.es] ? 'rc-btn--soft' : 'rc-btn--ghost'}`}
+                onClick={() => {
+                  if (savedWords[item.es]) return;
+                  saveWordToDeck('كلمات للحفظ', item.es, item.ar);
+                  setSavedWords((prev) => ({ ...prev, [item.es]: true }));
+                  toast.show('أُضيفت إلى «كلمات للحفظ» في تبويب الكلمات', 'success');
+                }}
+              >
+                {savedWords[item.es] ? (
+                  <>
+                    <Check size={15} /> في «كلمات للحفظ»
+                  </>
+                ) : (
+                  <>
+                    <Plus size={15} /> احفظ الكلمة
+                  </>
+                )}
+              </button>
             </div>
           </div>
 
@@ -1115,6 +1136,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
