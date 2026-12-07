@@ -6,8 +6,8 @@
 
 import React from 'react';
 
-const BODY = '#12a150';
-const BELLY = '#eaf7ef';
+const BODY = '#2f7d66';
+const BELLY = '#eef5f0';
 const BEAK = '#f2a33c';
 const DARK = '#12312a';
 
@@ -30,7 +30,7 @@ export default function Mascot({ mood = 'idle', size = 96, className = '', style
     >
       <defs>
         <linearGradient id="pico-body" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#16b45a" />
+          <stop offset="0%" stopColor="#3b9479" />
           <stop offset="100%" stopColor={BODY} />
         </linearGradient>
       </defs>
@@ -52,8 +52,8 @@ export default function Mascot({ mood = 'idle', size = 96, className = '', style
 
       <g transform={tilt}>
         {/* wings — raised while celebrating */}
-        <ellipse cx="24" cy={party ? 60 : 72} rx="9" ry="17" fill="#0f9c47" transform={party ? 'rotate(38 24 60)' : 'rotate(18 24 72)'} />
-        <ellipse cx="96" cy={party ? 60 : 72} rx="9" ry="17" fill="#0f9c47" transform={party ? 'rotate(-38 96 60)' : 'rotate(-18 96 72)'} />
+        <ellipse cx="24" cy={party ? 60 : 72} rx="9" ry="17" fill="#276956" transform={party ? 'rotate(38 24 60)' : 'rotate(18 24 72)'} />
+        <ellipse cx="96" cy={party ? 60 : 72} rx="9" ry="17" fill="#276956" transform={party ? 'rotate(-38 96 60)' : 'rotate(-18 96 72)'} />
 
         {/* body */}
         <ellipse cx="60" cy="68" rx="34" ry="38" fill="url(#pico-body)" />
@@ -102,4 +102,5 @@ export default function Mascot({ mood = 'idle', size = 96, className = '', style
     </svg>
   );
 }
+
 
