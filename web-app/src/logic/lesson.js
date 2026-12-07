@@ -94,7 +94,10 @@ function buildOptions(card, type, pool, rng) {
 function makeExercise(card, type, pool, rng, idx) {
   const needsOptions = type === TYPES.LISTEN || type === TYPES.MC_ES_AR || type === TYPES.MC_AR_ES;
   const options = needsOptions ? buildOptions(card, type, pool, rng) : [];
-  const promptArabic = type === TYPES.MC_AR_ES || type === TYPES.TYPING;
+  /* word-order asks the learner to BUILD the Spanish sentence from its Arabic
+     meaning — showing the Spanish prompt would hand over the answer */
+  const promptArabic =
+    type === TYPES.MC_AR_ES || type === TYPES.TYPING || type === TYPES.ORDER;
 
   return {
     id: `${card.key}:${idx}`,

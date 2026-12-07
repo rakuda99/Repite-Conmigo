@@ -731,13 +731,13 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
             </button>
           ) : (
             <div
-              className={current.type === TYPES.MC_AR_ES || current.type === TYPES.TYPING ? '' : 'rc-es'}
+              className={current.type === TYPES.MC_AR_ES || current.type === TYPES.TYPING || current.type === TYPES.ORDER ? '' : 'rc-es'}
               style={{
                 fontSize: '1.7rem',
                 fontWeight: 800,
                 textAlign: 'center',
                 lineHeight: 1.4,
-                direction: current.type === TYPES.MC_AR_ES || current.type === TYPES.TYPING ? 'rtl' : 'ltr',
+                direction: current.type === TYPES.MC_AR_ES || current.type === TYPES.TYPING || current.type === TYPES.ORDER ? 'rtl' : 'ltr',
               }}
             >
               {current.prompt}
@@ -976,6 +976,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
