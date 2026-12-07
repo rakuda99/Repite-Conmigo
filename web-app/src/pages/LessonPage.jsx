@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { X, Volume2, Check, RotateCcw, RotateCw, ChevronLeft, ChevronRight, Flame, Star, Sparkles } from 'lucide-react';
+import { X, Volume2, Check, RotateCcw, RotateCw, ChevronLeft, ChevronRight, Flame, Star, Sparkles, BookOpen } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
 import { useToast } from '../ui/Toast';
@@ -8,6 +8,7 @@ import { DialogueRunner } from '../ui/DialogueRunner';
 import { playTTS } from '../logic/speech';
 import { getDynamicExamples } from '../logic/sentenceGenerator';
 import { exampleFor } from '../logic/exampleGenerator';
+import { storyForLesson } from '../logic/miniStory';
 import { emojiFor } from '../data/wordEmoji';
 import Mascot from '../ui/Mascot';
 
@@ -80,6 +81,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [learnExamples, setLearnExamples] = useState([]);
   const [learnExIdx, setLearnExIdx] = useState(0);
   const [learnExLoading, setLearnExLoading] = useState(false);
+  const [story, setStory] = useState(null);
+  const [storyLoading, setStoryLoading] = useState(false);
   const [dialogueScore, setDialogueScore] = useState(null);
   const [picked, setPicked] = useState(null);
   const [verdict, setVerdict] = useState(null); // correct | wrong
@@ -650,6 +653,58 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               </div>
             )}
 
+            {/* a short story built from the words of this lesson */}
+            {!story && (
+              <button
+                type="button"
+                className="rc-btn rc-btn--ghost rc-btn--block"
+                style={{ marginBottom: 12 }}
+                disabled={storyLoading}
+                onClick={async () => {
+                  setStoryLoading(true);
+                  try {
+                    const items = built.items?.length ? built.items : unit?.lessons?.[lessonIndex]?.items || [];
+                    const s = await storyForLesson(unit?.id, lessonIndex, items);
+                    setStory(s);
+                  } finally {
+                    setStoryLoading(false);
+                  }
+                }}
+              >
+                <BookOpen size={16} /> {storyLoading ? 'جاري تجهيز القصة…' : 'قصة قصيرة بكلمات هذا الدرس'}
+              </button>
+            )}
+
+            {story && (
+              <div className="rc-card rc-card--tint" style={{ marginBottom: 14, textAlign: 'right' }}>
+                <div className="rc-eyebrow" style={{ margin: '0 0 8px' }}>
+                  {story.title || 'قصة قصيرة'}
+                </div>
+                {story.lines.map((line, i) => (
+                  <div key={`${line.es}-${i}`} style={{ marginBottom: 10 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <button
+                        type="button"
+                        className="rc-btn rc-btn--ghost rc-btn--sm"
+                        aria-label="استمع للسطر"
+                        onClick={() => playTTS(line.es, 'es-ES')}
+                      >
+                        <Volume2 size={14} />
+                      </button>
+                      <span className="rc-es" dir="ltr" style={{ fontWeight: 700, lineHeight: 1.5 }}>
+                        {line.es}
+                      </span>
+                    </div>
+                    {line.ar && (
+                      <div className="rc-sub" style={{ marginInlineStart: 42, fontSize: '0.8rem' }}>
+                        {line.ar}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
             <div
               className="rc-card rc-card--tint"
               style={{ marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}
@@ -720,13 +775,15 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           <span className="rc-chip" style={{ alignSelf: 'center' }}>
             {current.type === TYPES.LISTEN
               ? 'استمع واختر المعنى'
-              : current.type === TYPES.MC_AR_ES
-                ? 'اختر بالإسبانية'
-                : current.type === TYPES.ORDER
-                  ? 'رتّب الجملة'
-                  : current.type === TYPES.TYPING
-                    ? 'اكتب بالإسبانية'
-                    : 'اختر المعنى بالعربية'}
+              : current.type === TYPES.CLOZE
+                ? 'أكمل الفراغ'
+                : current.type === TYPES.MC_AR_ES
+                  ? 'اختر بالإسبانية'
+                  : current.type === TYPES.ORDER
+                    ? 'رتّب الجملة'
+                    : current.type === TYPES.TYPING
+                      ? 'اكتب بالإسبانية'
+                      : 'اختر المعنى بالعربية'}
           </span>
 
           {current.type === TYPES.LISTEN ? (
@@ -1000,6 +1057,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
 
 
 

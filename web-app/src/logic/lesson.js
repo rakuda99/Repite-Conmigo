@@ -45,6 +45,7 @@ export const TYPES = {
   LISTEN: 'listen_mc', // hear Spanish → choose Arabic
   ORDER: 'order', // build the sentence (phrases)
   TYPING: 'typing', // produce the Spanish (recall)
+  CLOZE: 'cloze', // fill in the missing word
 };
 
 const todayStr = () => new Date().toISOString().slice(0, 10);
@@ -66,10 +67,10 @@ function cardStats(card, srsCards) {
 function chooseType(card, stats, rng) {
   const isPhrase = card.es.trim().split(/\s+/).length >= 3;
   const r = rng();
-  if (isPhrase) return r < 0.55 ? TYPES.ORDER : r < 0.8 ? TYPES.MC_AR_ES : TYPES.TYPING;
+  if (isPhrase) return r < 0.4 ? TYPES.ORDER : r < 0.65 ? TYPES.CLOZE : r < 0.85 ? TYPES.MC_AR_ES : TYPES.TYPING;
   if (!stats.seen || stats.box <= 1) return r < 0.6 ? TYPES.MC_ES_AR : TYPES.LISTEN;
-  if (stats.box === 2) return r < 0.25 ? TYPES.LISTEN : r < 0.6 ? TYPES.MC_ES_AR : r < 0.85 ? TYPES.MC_AR_ES : TYPES.TYPING;
-  return r < 0.22 ? TYPES.LISTEN : r < 0.55 ? TYPES.TYPING : r < 0.8 ? TYPES.MC_AR_ES : TYPES.MC_ES_AR;
+  if (stats.box === 2) return r < 0.2 ? TYPES.LISTEN : r < 0.5 ? TYPES.MC_ES_AR : r < 0.75 ? TYPES.MC_AR_ES : r < 0.88 ? TYPES.TYPING : TYPES.CLOZE;
+  return r < 0.18 ? TYPES.LISTEN : r < 0.45 ? TYPES.TYPING : r < 0.7 ? TYPES.CLOZE : r < 0.85 ? TYPES.MC_AR_ES : TYPES.MC_ES_AR;
 }
 
 function buildOptions(card, type, pool, rng) {
@@ -92,12 +93,42 @@ function buildOptions(card, type, pool, rng) {
 }
 
 function makeExercise(card, type, pool, rng, idx) {
-  const needsOptions = type === TYPES.LISTEN || type === TYPES.MC_ES_AR || type === TYPES.MC_AR_ES;
+  const needsOptions =
+    type === TYPES.LISTEN ||
+    type === TYPES.MC_ES_AR ||
+    type === TYPES.MC_AR_ES ||
+    type === TYPES.CLOZE;
   const options = needsOptions ? buildOptions(card, type, pool, rng) : [];
   /* word-order asks the learner to BUILD the Spanish sentence from its Arabic
      meaning — showing the Spanish prompt would hand over the answer */
   const promptArabic =
     type === TYPES.MC_AR_ES || type === TYPES.TYPING || type === TYPES.ORDER;
+
+  /* cloze («أكمل الفراغ»): blank the longest word and offer word choices */
+  let cloze = null;
+  if (type === TYPES.CLOZE) {
+    const words = card.es.split(/\s+/).filter(Boolean);
+    const clean = (w) => String(w || '').replace(/[^\p{L}]/gu, '');
+    let targetIdx = 0;
+    words.forEach((w, i) => {
+      if (clean(w).length > clean(words[targetIdx]).length) targetIdx = i;
+    });
+    const missing = words[targetIdx];
+    const masked = words.map((w, i) => (i === targetIdx ? '____' : w)).join(' ');
+    const distractors = [];
+    for (const other of shuffleWith(pool.filter((c) => c.key !== card.key), rng)) {
+      for (const w of String(other.es || '').split(/\s+/)) {
+        if (!w || clean(w) === clean(missing)) continue;
+        if (distractors.some((d) => d.toLowerCase() === w.toLowerCase())) continue;
+        distractors.push(w);
+        if (distractors.length >= 3) break;
+      }
+      if (distractors.length >= 3) break;
+    }
+    cloze = { masked, missing, sentence: card.es };
+    options.length = 0;
+    options.push(...shuffleWith([missing, ...distractors].slice(0, 4), rng));
+  }
 
   return {
     id: `${card.key}:${idx}`,
@@ -106,8 +137,9 @@ function makeExercise(card, type, pool, rng, idx) {
     ar: card.ar,
     type,
     options,
-    prompt: promptArabic ? card.ar : card.es,
-    answer: promptArabic ? card.es : card.ar,
+    cloze,
+    prompt: cloze ? cloze.masked : promptArabic ? card.ar : card.es,
+    answer: cloze ? cloze.missing : promptArabic ? card.es : card.ar,
     words: card.es.split(/\s+/),
   };
 }
@@ -298,6 +330,7 @@ export function qualityFor(exercise, correct, almostCorrect = false) {
 }
 
 export const srsKeyOf = (exercise) => srsKey(exercise?.es || '');
+
 
 
 
