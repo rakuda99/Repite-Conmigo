@@ -771,7 +771,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           <div className="rc-progress__bar" style={{ width: `${progress}%` }} />
         </div>
 
-        <div className="rc-card" style={{ minHeight: 300, display: 'flex', flexDirection: 'column', gap: 14 }}>
+        <div className="rc-card" style={{ minHeight: 250, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <span className="rc-chip" style={{ alignSelf: 'center' }}>
             {current.type === TYPES.LISTEN
               ? 'استمع واختر المعنى'
@@ -1018,45 +1018,50 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           </div>
         )}
 
-        {verdict && (
-          <button
-            type="button"
-            className="rc-btn rc-btn--primary rc-btn--block rc-btn--lg"
-            style={{ marginTop: 14 }}
-            onClick={() => {
-              const finalCorrect = pendingNextRef.current ?? correctCount;
-              pendingNextRef.current = null;
-              setVerdict(null);
-              setPicked(null);
-              setAnswerChips([]);
-              setTyped('');
-              if (cursor + 1 >= total) finish(finalCorrect);
-              else setCursor(cursor + 1);
-            }}
-          >
-            متابعة <ChevronLeft size={18} />
-          </button>
-        )}
+        {/* sticky action bar: the primary action is always reachable without
+            scrolling, even when the exercise card is tall */}
+        <div className="rc-actionbar">
+          {verdict && (
+            <button
+              type="button"
+              className="rc-btn rc-btn--primary rc-btn--block rc-btn--lg"
+              style={{ marginBottom: 8 }}
+              onClick={() => {
+                const finalCorrect = pendingNextRef.current ?? correctCount;
+                pendingNextRef.current = null;
+                setVerdict(null);
+                setPicked(null);
+                setAnswerChips([]);
+                setTyped('');
+                if (cursor + 1 >= total) finish(finalCorrect);
+                else setCursor(cursor + 1);
+              }}
+            >
+              متابعة <ChevronLeft size={18} />
+            </button>
+          )}
 
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 14 }}>
-          <span className="rc-chip">
-            <Sparkles size={13} /> +{xpEarned} XP
-          </span>
-          <button
-            type="button"
-            className="rc-btn rc-btn--plain rc-btn--sm"
-            onClick={() => {
-              /* keep inProgress: the home screen offers "أكمل الدرس" */
-              onExit();
-            }}
-          >
-            <RotateCcw size={15} /> إنهاء مؤقت
-          </button>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span className="rc-chip">
+              <Sparkles size={13} /> +{xpEarned} XP
+            </span>
+            <button
+              type="button"
+              className="rc-btn rc-btn--plain rc-btn--sm"
+              onClick={() => {
+                /* keep inProgress: the home screen offers "أكمل الدرس" */
+                onExit();
+              }}
+            >
+              <RotateCcw size={15} /> إنهاء مؤقت
+            </button>
+          </div>
         </div>
       </div>
     </div>
   );
 };
+
 
 
 
