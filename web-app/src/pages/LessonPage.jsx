@@ -678,82 +678,76 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     return (
       <div className="rc-screen">
         <TopBar title={isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : 'نتيجة الدرس'} onBack={onExit} />
-        <div className="rc-wrap" style={{ paddingTop: 20, textAlign: 'center' }}>
-          <div className="rc-card rc-slide-up" style={{ padding: 24 }}>
-            <div style={{ display: 'flex', justifyContent: 'center', gap: 6, marginBottom: 6 }}>
-              {[0, 1, 2].map((i) => (
-                <Star
-                  key={i}
-                  size={32}
-                  fill={i < stars ? 'var(--amber)' : 'transparent'}
-                  color={i < stars ? 'var(--amber)' : 'var(--line-2)'}
-                />
-              ))}
+        <div className="rc-wrap" style={{ paddingTop: 10, textAlign: 'center' }}>
+          <div className="rc-card rc-slide-up" style={{ padding: 16 }}>
+            {/* stars + Pico share one compact row */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}>
+              <div style={{ display: 'flex', gap: 2 }}>
+                {[0, 1, 2].map((i) => (
+                  <Star
+                    key={i}
+                    size={22}
+                    fill={i < stars ? 'var(--amber)' : 'transparent'}
+                    color={i < stars ? 'var(--amber)' : 'var(--line-2)'}
+                  />
+                ))}
+              </div>
+              <Mascot
+                mood={accuracy >= 100 ? 'party' : accuracy >= 80 ? 'happy' : passedLesson ? 'idle' : 'sad'}
+                size={accuracy >= 100 ? 76 : 64}
+              />
             </div>
 
-            <Mascot mood={accuracy >= 100 ? 'party' : accuracy >= 80 ? 'happy' : passedLesson ? 'idle' : 'sad'} size={accuracy >= 100 ? 104 : 92} style={{ margin: '0 auto 2px', display: 'block' }} />
-
-            <div className="rc-h1" style={{ marginBottom: 4 }}>
-              {accuracy >= 100 ? 'ممتاز! 🎉' : accuracy >= 80 ? 'أحسنت!' : accuracy >= 60 ? 'جيد، واصل' : 'يحتاج مراجعة'}
+            <div style={{ fontSize: '1.2rem', fontWeight: 800, marginTop: 2 }}>
+              {accuracy >= 100 ? 'ممتاز! 🎉' : accuracy >= 80 ? 'أحسنت!' : passedLesson ? 'جيد، واصل' : 'يحتاج مراجعة'}
             </div>
-            <div className="rc-sub" style={{ marginBottom: 18 }}>
+            <div className="rc-sub" style={{ fontSize: '0.76rem', marginBottom: 10 }}>
               {sessionLabel} · {unit?.title}
             </div>
 
-            <div className="rc-statgrid" style={{ marginBottom: 10 }}>
-              <div className="rc-stat">
-                <div className="rc-stat__val rc-num">{rCorrect}/{rTotal}</div>
-                <div className="rc-stat__label">إجابات صحيحة</div>
-                <div className="rc-stat__hint">من أصل {rTotal} سؤالًا</div>
-              </div>
-              <div className="rc-stat">
-                <div className="rc-stat__val rc-num">{accuracy}%</div>
-                <div className="rc-stat__label">نسبة الدقة</div>
-                <div className="rc-stat__hint">
-                  {rCorrect} ÷ {rTotal} — تحتاج {passMark}%
+            {/* four stats in a single row — no scrolling */}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, marginBottom: 8 }}>
+              {[
+                { v: `${rCorrect}/${rTotal}`, l: 'صحيحة' },
+                { v: `${accuracy}%`, l: 'الدقة' },
+                { v: `+${xpEarned}`, l: 'XP' },
+                { v: `${bestCombo}`, l: 'تتابع' },
+              ].map((s) => (
+                <div
+                  key={s.l}
+                  style={{
+                    background: 'var(--surface-2)',
+                    borderRadius: 'var(--r-sm)',
+                    padding: '8px 4px',
+                  }}
+                >
+                  <div className="rc-num" style={{ fontSize: '1.05rem', fontWeight: 800 }}>
+                    {s.v}
+                  </div>
+                  <div className="rc-sub" style={{ fontSize: '0.66rem', fontWeight: 700 }}>
+                    {s.l}
+                  </div>
                 </div>
-              </div>
-              <div className="rc-stat">
-                <div className="rc-stat__val rc-num">+{xpEarned}</div>
-                <div className="rc-stat__label">نقاط XP</div>
-                <div className="rc-stat__hint">تُضاف إلى مستواك</div>
-              </div>
-              <div className="rc-stat">
-                <div className="rc-stat__val rc-num">
-                  <Flame size={16} style={{ color: 'var(--amber)', verticalAlign: '-2px' }} /> {bestCombo}
-                </div>
-                <div className="rc-stat__label">أطول تتابع</div>
-                <div className="rc-stat__hint">إجابات متتالية بلا خطأ</div>
-              </div>
+              ))}
             </div>
 
-            <div className="rc-sub" style={{ marginBottom: 14, fontSize: '0.78rem' }}>
+            <div className="rc-sub" style={{ fontSize: '0.74rem', marginBottom: 10 }}>
               {rCorrect === rTotal
-                ? 'أجبت على كل الأسئلة بشكل صحيح — لا شيء لتصحيحه.'
-                : `أخطأت في ${rTotal - rCorrect} ${rTotal - rCorrect === 1 ? 'سؤال' : 'أسئلة'} — ستعود إليك في المراجعة القادمة.`}
+                ? 'أجبت على كل الأسئلة بشكل صحيح 🎯'
+                : `أخطأت في ${rTotal - rCorrect} ${rTotal - rCorrect === 1 ? 'سؤال' : 'أسئلة'} — ستعود في المراجعة`}
+              {!passedLesson ? ` · تحتاج ${passMark}% للاجتياز` : ''}
             </div>
 
-            {!passedLesson && (
-              <div className="rc-card rc-card--tint" style={{ marginBottom: 14, textAlign: 'right' }}>
-                <div className="rc-sub">
-                  {`تحتاج ${passMark}% لاجتياز ${isTest || isCheckpoint ? 'الاختبار' : 'الدرس'}. المحاولة مجانية — والبطاقات الصعبة ستُعاد عليك.`}
-                </div>
-              </div>
-            )}
-
-            {/* a short story built from the words of this lesson */}
             {!story && (
               <button
                 type="button"
-                className="rc-btn rc-btn--ghost rc-btn--block"
-                style={{ marginBottom: 12 }}
+                className="rc-btn rc-btn--ghost rc-btn--sm"
+                style={{ marginBottom: 8 }}
                 disabled={storyLoading}
                 onClick={async () => {
                   setStoryLoading(true);
                   setStoryError('');
                   try {
-                    /* a test or checkpoint has no items of its own — fall back to
-                       the unit lessons, then to the unit's cards */
                     const lessonItems =
                       typeof lessonIndex === 'number' ? unit?.lessons?.[lessonIndex]?.items : null;
                     const items =
@@ -762,81 +756,27 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                         : lessonItems?.length
                           ? lessonItems
                           : (unit?.cards || []).slice(0, 6);
-                    const s = await storyForLesson(
-                      unit?.id,
-                      lessonIndex,
-                      items
-                    );
+                    const s = await storyForLesson(unit?.id, lessonIndex, items);
                     if (s) setStory(s);
-                    else setStoryError('تعذّر تجهيز القصة الآن — تحقق من الاتصال وأعد المحاولة.');
+                    else setStoryError('تعذّر تجهيز القصة الآن — تحقق من الاتصال.');
                   } catch {
-                    setStoryError('تعذّر تجهيز القصة الآن — تحقق من الاتصال وأعد المحاولة.');
+                    setStoryError('تعذّر تجهيز القصة الآن — تحقق من الاتصال.');
                   } finally {
                     setStoryLoading(false);
                   }
                 }}
               >
-                <BookOpen size={16} /> {storyLoading ? 'جاري تجهيز القصة…' : 'قصة قصيرة بكلمات هذا الدرس'}
+                <BookOpen size={14} /> {storyLoading ? 'جاري تجهيز القصة…' : 'قصة قصيرة بكلمات الدرس'}
               </button>
             )}
-
             {storyError && !story && (
-              <div className="rc-sub" style={{ marginBottom: 12, fontSize: '0.78rem', color: 'var(--red-ink)' }}>
+              <div className="rc-sub" style={{ marginBottom: 8, fontSize: '0.72rem', color: 'var(--red-ink)' }}>
                 {storyError}
               </div>
             )}
 
-            {story && (
-              <div className="rc-card rc-card--tint" style={{ marginBottom: 14, textAlign: 'right' }}>
-                <div className="rc-eyebrow" style={{ margin: '0 0 8px' }}>
-                  {story.title || 'قصة قصيرة'}
-                </div>
-                {story.lines.map((line, i) => (
-                  <div key={`${line.es}-${i}`} style={{ marginBottom: 12 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <button
-                        type="button"
-                        className="rc-btn rc-btn--ghost rc-btn--sm"
-                        aria-label="استمع للسطر"
-                        onClick={() => playTTS(line.es, 'es-ES')}
-                      >
-                        <Volume2 size={14} />
-                      </button>
-                      <span className="rc-es" dir="ltr" style={{ fontWeight: 700, lineHeight: 1.5 }}>
-                        {line.es}
-                      </span>
-                    </div>
-                    {line.ar && (
-                      <div className="rc-sub" style={{ marginInlineStart: 42, fontSize: '0.8rem' }}>
-                        {line.ar}
-                      </div>
-                    )}
-                    <div style={{ display: 'flex', gap: 6, marginInlineStart: 42, marginTop: 6, flexWrap: 'wrap' }}>
-                      <PronounceButton text={line.es} label="تدرّب على النطق" compact />
-                      <button
-                        type="button"
-                        className="rc-btn rc-btn--ghost rc-btn--sm"
-                        onClick={() => {
-                          saveSentenceToDeck('جمل للمراجعة', line.es, line.ar);
-                          toast.show('أُضيفت إلى «جمل للمراجعة» في تبويب الجمل', 'success');
-                        }}
-                      >
-                        <Plus size={14} /> أضف للمراجعة
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div
-              className="rc-card rc-card--tint"
-              style={{ marginBottom: 14, display: 'flex', alignItems: 'center', gap: 8, justifyContent: 'center' }}
-            >
-              <span className="rc-sub" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
-                {passedLesson ? 'التالي في مسارك:' : 'لن يُفتح التالي قبل الاجتياز:'}
-              </span>
-              <span style={{ fontSize: '0.86rem', fontWeight: 800 }}>{passedLesson ? nextUp : nextUp}</span>
+            <div className="rc-sub" style={{ fontSize: '0.76rem', marginBottom: 6 }}>
+              {passedLesson ? `التالي: ${nextUp}` : `لن يُفتح ${nextUp} قبل الاجتياز`}
             </div>
 
             <button
@@ -854,21 +794,60 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               {passedLesson ? `متابعة إلى ${nextUp}` : 'أعد هذا الدرس (نفس الكلمات)'}
               <ChevronLeft size={18} />
             </button>
-            <div className="rc-sub" style={{ marginTop: 6, fontSize: '0.72rem' }}>
-              {passedLesson
-                ? 'ينتقل بك إلى الخطوة التالية في المسار.'
-                : 'يبدأ الدرس من أوله بالكلمات نفسها — تقدّمك محفوظ دائمًا.'}
-            </div>
 
-            <button type="button" className="rc-btn rc-btn--ghost rc-btn--block" style={{ marginTop: 10 }} onClick={onExit}>
-              {passedLesson ? 'العودة إلى المسار بدون متابعة' : 'الخروج إلى الرئيسية الآن'}
+            <button
+              type="button"
+              className="rc-btn rc-btn--ghost rc-btn--block"
+              style={{ marginTop: 8 }}
+              onClick={onExit}
+            >
+              {passedLesson ? 'العودة إلى المسار' : 'الخروج إلى الرئيسية'}
             </button>
-            <div className="rc-sub" style={{ marginTop: 6, fontSize: '0.72rem' }}>
-              {passedLesson
-                ? 'تحفظ النتيجة وتعيدك للرئيسية — يمكنك المتابعة لاحقًا.'
-                : 'تحفظ ما أجبت عنه؛ ستحتاج إعادة الدرس لتفتح الدرس التالي.'}
-            </div>
           </div>
+
+          {/* the story, when opened, lives below the card */}
+          {story && (
+            <div className="rc-card rc-card--tint" style={{ marginTop: 10, textAlign: 'right' }}>
+              <div className="rc-eyebrow" style={{ margin: '0 0 8px' }}>
+                {story.title || 'قصة قصيرة'}
+              </div>
+              {story.lines.map((line, i) => (
+                <div key={`${line.es}-${i}`} style={{ marginBottom: 10 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <button
+                      type="button"
+                      className="rc-btn rc-btn--ghost rc-btn--sm"
+                      aria-label="استمع للسطر"
+                      onClick={() => playTTS(line.es, 'es-ES')}
+                    >
+                      <Volume2 size={14} />
+                    </button>
+                    <span className="rc-es" dir="ltr" style={{ fontWeight: 700, lineHeight: 1.5 }}>
+                      {line.es}
+                    </span>
+                  </div>
+                  {line.ar && (
+                    <div className="rc-sub" style={{ marginInlineStart: 42, fontSize: '0.78rem' }}>
+                      {line.ar}
+                    </div>
+                  )}
+                  <div style={{ display: 'flex', gap: 6, marginInlineStart: 42, marginTop: 4, flexWrap: 'wrap' }}>
+                    <PronounceButton text={line.es} label="تدرّب على النطق" compact />
+                    <button
+                      type="button"
+                      className="rc-btn rc-btn--ghost rc-btn--sm"
+                      onClick={() => {
+                        saveSentenceToDeck('جمل للمراجعة', line.es, line.ar);
+                        toast.show('أُضيفت إلى «جمل للمراجعة» في تبويب الجمل', 'success');
+                      }}
+                    >
+                      <Plus size={14} /> أضف للمراجعة
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     );
