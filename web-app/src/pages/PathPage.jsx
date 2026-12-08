@@ -272,8 +272,8 @@ export const PathPage = () => {
       <TopBar title={`المستوى ${xp.level}`} sub={`${xp.into} من ${xp.need} XP · المجموع ${xp.total}`} />
 
       <div className="rc-wrap" style={{ paddingTop: 6 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '2px 4px 8px' }}>
-          <div className="rc-eyebrow" style={{ margin: 0, flex: 1 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '2px 4px 8px', minWidth: 0 }}>
+          <div className="rc-eyebrow" style={{ margin: 0, flex: 1, minWidth: 0 }}>
             {canResume
               ? 'تابع من حيث توقفت'
               : currentStarted
@@ -414,19 +414,25 @@ export const PathPage = () => {
 
         {/* ---------- passive status (not choices) ---------- */}
         {(metrics.totalCards > 0 || metrics.reviewsToday > 0) && (
-        <div className="rc-card" style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 12 }}>
-          <ProgressRing value={metrics.reviewsToday} max={metrics.goal} size={54} thickness={6} color="var(--brand)" track="var(--surface-3)">
-            <div style={{ fontSize: '0.8rem', fontWeight: 800 }} className="rc-num">
-              {metrics.reviewsToday}
+        <div className="rc-card" style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <div style={{ flexShrink: 0 }}>
+              <ProgressRing value={metrics.reviewsToday} max={metrics.goal} size={54} thickness={6} color="var(--brand)" track="var(--surface-3)">
+                <div style={{ fontSize: '0.8rem', fontWeight: 800 }} className="rc-num">
+                  {metrics.reviewsToday}
+                </div>
+              </ProgressRing>
             </div>
-          </ProgressRing>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontSize: '0.82rem', fontWeight: 800 }}>هدف اليوم</div>
-            <div className="rc-sub" style={{ fontSize: '0.74rem' }}>
-              {metrics.reviewsToday >= metrics.goal ? 'أتممت هدفك اليوم 🎉' : `${metrics.goal - metrics.reviewsToday} مراجعة متبقية`}
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: 800 }}>هدف اليوم</div>
+              <div className="rc-sub" style={{ fontSize: '0.74rem' }}>
+                {metrics.reviewsToday >= metrics.goal ? 'أتممت هدفك اليوم 🎉' : `${metrics.goal - metrics.reviewsToday} مراجعة متبقية`}
+              </div>
             </div>
           </div>
-          <div style={{ display: 'flex', gap: 6 }}>
+          {/* the three counters get their own wrapping row so a 3-digit XP
+              never squeezes the label on a 360px screen */}
+          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
             <span className="rc-chip" title="سلسلة الأيام">
               <Flame size={13} /> {metrics.streak}
             </span>
