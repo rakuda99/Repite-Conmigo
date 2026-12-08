@@ -23,7 +23,7 @@ function load() {
     const raw = localStorage.getItem(KEY);
     cache = raw ? JSON.parse(raw) : {};
     if (!cache || typeof cache !== 'object') cache = {};
-  } catch (e) {
+  } catch {
     cache = {};
   }
   return cache;
@@ -35,7 +35,7 @@ function persist() {
     const keys = Object.keys(cache);
     if (keys.length > LIMIT) keys.slice(0, keys.length - LIMIT).forEach((k) => delete cache[k]);
     localStorage.setItem(KEY, JSON.stringify(cache));
-  } catch (e) {}
+  } catch {}
 }
 
 export function getCachedExample(word) {
@@ -47,47 +47,55 @@ export function getCachedExample(word) {
  * Returns { es, ar } for the word — from cache, or generated once through the
  * free AI budget. Returns null when nothing is available.
  */
-export async function exampleFor(word, arabicHint = '') {
+/** Returns a list of { es, ar } examples for the word (cached, generated once). */
+export async function examplesFor(word, arabicHint = '') {
   const k = norm(word);
-  if (!k) return null;
-  const cached = getCachedExample(k);
-  if (cached) return cached;
+  if (!k) return [];
+  const cached = load()[k];
+  if (Array.isArray(cached) && cached.length) return cached;
+  if (cached && cached.es) return [cached];
 
   const key = getGroqApiKey();
-  if (!key || !canSpendAI()) return null;
+  if (!key || !canSpendAI()) return [];
 
   const raw = await groqChat({
     key,
-    maxTokens: 140,
+    maxTokens: 320,
     messages: [
       {
         role: 'user',
         content:
-          `اكتب جملة إسبانية قصيرة (4 إلى 8 كلمات) من مستوى A1 تستخدم الكلمة "${word}"` +
+          `اكتب 3 جمل إسبانية قصيرة (4 إلى 8 كلمات) من مستوى A1، كل واحدة تستخدم الكلمة "${word}"` +
           (arabicHint ? ` (معناها: ${arabicHint})` : '') +
-          '. ثم أعطِ ترجمتها العربية. أخرج JSON فقط بهذا الشكل: {"es":"...","ar":"..."}',
+          '، وجملًا مختلفة عن بعضها. ثم أعطِ ترجمة كل جملة إلى العربية. ' +
+          'أخرج JSON فقط: {"items":[{"es":"...","ar":"..."}]}',
       },
     ],
   });
-
-  if (!raw) return null;
+  if (!raw) return [];
 
   try {
     const cleaned = raw.replace(/^```json/i, '').replace(/^```/, '').replace(/```$/, '').trim();
     const match = cleaned.match(/\{[\s\S]*\}/);
-    if (!match) return null;
+    if (!match) return [];
     const parsed = JSON.parse(match[0]);
-    const es = String(parsed.es || '').trim();
-    const ar = String(parsed.ar || '').trim();
-    if (!es) return null;
-    const value = { es, ar };
-    load()[k] = value;
+    const items = (parsed.items || [])
+      .map((x) => ({ es: String(x.es || '').trim(), ar: String(x.ar || '').trim() }))
+      .filter((x) => x.es)
+      .slice(0, 3);
+    if (!items.length) return [];
+    load()[k] = items;
     persist();
     spendAI();
-    return value;
-  } catch (e) {
-    return null;
+    return items;
+  } catch {
+    return [];
   }
 }
 
-export const EXAMPLE_CACHE_KEY = KEY;
+/** Single-example helper kept for callers that only need one. */
+export async function exampleFor(word, arabicHint = '') {
+  const list = await examplesFor(word, arabicHint);
+  return list[0] || null;
+}
+

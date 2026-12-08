@@ -1,10 +1,10 @@
 /* =========================================================================
    MatchBoard.jsx — «اختر الزوج المطابق»
-   Pick one Spanish word and one meaning, then press «تحقق». Nothing is matched
-   automatically: the learner confirms every pair.
+   Pick a Spanish word and its meaning: a correct pair disappears at once, a wrong
+   pair flashes red. There is no confirm button.
    ========================================================================= */
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Check, X } from 'lucide-react';
 
 const shuffle = (list, seed) => {
@@ -27,6 +27,8 @@ export default function MatchBoard({ pairs, onDone }) {
   const [done, setDone] = useState([]);
   const [wrong, setWrong] = useState([]);
   const [mistakes, setMistakes] = useState(0);
+  /* a ref mirrors the picks so two taps in the same frame still pair */
+  const selRef = useRef({ left: null, right: null });
 
   const finish = (nextDone, nextMistakes) => {
     if (nextDone.length === pairs.length) {
@@ -38,23 +40,37 @@ export default function MatchBoard({ pairs, onDone }) {
   };
 
   const pick = (item, side) => {
-    if (done.includes(item.key)) return;
-    setWrong([]);
-    if (side === 'es') setSelLeft(item.key);
-    else setSelRight(item.key);
+    if (done.includes(item.key) || wrong.length) return;
+    if (side === 'es') {
+      selRef.current.left = item.key;
+      setSelLeft(item.key);
+    } else {
+      selRef.current.right = item.key;
+      setSelRight(item.key);
+    }
+    const { left, right } = selRef.current;
+    if (left && right) resolve(left, right);
   };
 
-  const check = () => {
-    if (!selLeft || !selRight) return;
-    if (selLeft === selRight) {
-      const next = [...done, selLeft];
+  /* no confirm button: a correct pair disappears the moment both sides are
+     tapped, a wrong pair flashes red */
+  const resolve = (leftKey, rightKey) => {
+    if (leftKey === rightKey) {
+      const next = [...done, leftKey];
       setDone(next);
+      selRef.current = { left: null, right: null };
       setSelLeft(null);
       setSelRight(null);
       finish(next, mistakes);
     } else {
-      setWrong([selLeft, selRight]);
+      setWrong([leftKey, rightKey]);
       setMistakes((m) => m + 1);
+      window.setTimeout(() => {
+        setWrong([]);
+        selRef.current = { left: null, right: null };
+        setSelLeft(null);
+        setSelRight(null);
+      }, 520);
     }
   };
 
@@ -120,16 +136,10 @@ export default function MatchBoard({ pairs, onDone }) {
         </div>
       </div>
 
-      <button
-        type="button"
-        data-match-check="true"
-        className="rc-btn rc-btn--primary rc-btn--block"
-        disabled={!selLeft || !selRight}
-        onClick={check}
-        style={{ opacity: selLeft && selRight ? 1 : 0.55 }}
-      >
-        تحقق
-      </button>
     </div>
   );
 }
+
+
+
+

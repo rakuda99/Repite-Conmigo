@@ -7,7 +7,7 @@ import { PronounceButton } from '../ui/PronounceButton';
 import { DialogueRunner } from '../ui/DialogueRunner';
 import { playTTS } from '../logic/speech';
 import { getDynamicExamples } from '../logic/sentenceGenerator';
-import { exampleFor } from '../logic/exampleGenerator';
+import { examplesFor } from '../logic/exampleGenerator';
 import { storyForLesson } from '../logic/miniStory';
 import { emojiFor } from '../data/wordEmoji';
 import Mascot from '../ui/Mascot';
@@ -132,8 +132,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           setLearnExamples(list);
           return;
         }
-        const generated = await exampleFor(learnItem.es, learnItem.ar);
-        if (!cancelled && generated?.es) setLearnExamples([generated]);
+        const generated = await examplesFor(learnItem.es, learnItem.ar);
+        if (!cancelled && generated?.length) setLearnExamples(generated);
       } catch {
         /* keep the empty state */
       } finally {
@@ -1263,6 +1263,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
 
 
 
