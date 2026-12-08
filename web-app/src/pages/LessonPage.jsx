@@ -895,7 +895,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
           <div className="rc-progress__bar" style={{ width: `${progress}%` }} />
         </div>
 
-        <div className="rc-card" style={{ minHeight: 250, display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="rc-card" style={{ minHeight: 250, flexShrink: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
           <span className="rc-chip" style={{ alignSelf: 'center' }}>
             {current.type === TYPES.LISTEN
               ? 'استمع واختر المعنى'
@@ -1274,6 +1274,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
