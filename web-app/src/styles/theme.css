@@ -1126,3 +1126,46 @@ body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
 
 
 
+
+/* ---------- Pico inside the exercise card ---------- */
+.rc-pico-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.rc-bubble {
+  position: relative;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+  flex: 1;
+  min-width: 0;
+}
+.rc-bubble::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -5px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: var(--surface-2);
+}
+.rc-bubble--good { background: var(--brand-soft); color: var(--brand-ink); }
+.rc-bubble--good::after { background: var(--brand-soft); }
+.rc-bubble--bad { background: var(--red-soft); color: var(--red-ink); }
+.rc-bubble--bad::after { background: var(--red-soft); }
+.rc-bubble--almost { background: var(--amber-soft); color: var(--amber-ink); }
+.rc-bubble--almost::after { background: var(--amber-soft); }
+
+@keyframes rc-pico-pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.rc-pico-pop { animation: rc-pico-pop 260ms cubic-bezier(0.22, 1, 0.36, 1); }

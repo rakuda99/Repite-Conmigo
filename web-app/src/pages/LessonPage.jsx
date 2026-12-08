@@ -914,6 +914,43 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                       : 'اختر المعنى بالعربية'}
           </span>
 
+          {/* Pico reacts to the answer, in the card, Duolingo-style */}
+          <div className="rc-pico-row" key={verdict || 'idle'}>
+            <span className={verdict ? 'rc-pico-pop' : ''}>
+              <Mascot
+                mood={
+                  verdict === 'correct'
+                    ? 'happy'
+                    : verdict === 'almost'
+                      ? 'think'
+                      : verdict === 'wrong'
+                        ? 'sad'
+                        : 'idle'
+                }
+                size={48}
+              />
+            </span>
+            <div
+              className={
+                verdict === 'correct'
+                  ? 'rc-bubble rc-bubble--good'
+                  : verdict === 'almost'
+                    ? 'rc-bubble rc-bubble--almost'
+                    : verdict === 'wrong'
+                      ? 'rc-bubble rc-bubble--bad'
+                      : 'rc-bubble'
+              }
+            >
+              {verdict === 'correct'
+                ? 'أحسنت! 🎉'
+                : verdict === 'almost'
+                  ? 'قريب جدًا — انتبه لحرف واحد'
+                  : verdict === 'wrong'
+                    ? 'لا بأس — راجع الإجابة'
+                    : 'فكّر قليلًا ثم اختر 👇'}
+            </div>
+          </div>
+
           {current.type === TYPES.MATCH ? (
             <MatchBoard pairs={current.pairs} onDone={(correct, totalPairs) => handleMatchDone(correct, totalPairs)} />
           ) : current.type === TYPES.LISTEN ? (
@@ -1110,7 +1147,6 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
 
         {!verdict && (
           <div className="rc-fill">
-            <Mascot mood="idle" size={72} />
             <div className="rc-sub" style={{ fontSize: '0.8rem', textAlign: 'center', maxWidth: 290 }}>
               {current.type === TYPES.LISTEN
                 ? 'استمع جيدًا ثم اختر المعنى — يمكنك إعادة الاستماع كما تشاء.'
@@ -1238,6 +1274,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 
