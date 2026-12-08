@@ -11,6 +11,7 @@ import { exampleFor } from '../logic/exampleGenerator';
 import { storyForLesson } from '../logic/miniStory';
 import { emojiFor } from '../data/wordEmoji';
 import Mascot from '../ui/Mascot';
+import MatchBoard from '../ui/MatchBoard';
 import { saveWordToDeck, saveSentenceToDeck } from '../logic/storage';
 
 /* test-only: ?auto=1 restores the old auto-advance for the automated suites */
@@ -261,6 +262,22 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
       }
     },
     [current, verdict, unit, combo, correctCount, cursor, total, finish]
+  );
+
+  /* matching round: one exercise covers four pairs */
+  const handleMatchDone = useCallback(
+    (correct, totalPairs) => {
+      if (verdict) return;
+      const perfect = correct >= totalPairs;
+      setVerdict(perfect ? 'correct' : correct >= totalPairs - 1 ? 'almost' : 'wrong');
+      noteExercise(perfect);
+      const gained = awardXP(perfect ? XP.correct : XP.wrong, { combo: 0 });
+      setXpEarned((v) => v + gained);
+      const finalCorrect = correctCount + (perfect ? 1 : 0);
+      setCorrectCount(finalCorrect);
+      pendingNextRef.current = finalCorrect;
+    },
+    [verdict, correctCount]
   );
 
   /* word-order exercise */
@@ -884,8 +901,12 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               ? 'استمع واختر المعنى'
               : current.type === TYPES.CLOZE
                 ? 'أكمل الفراغ'
-                : current.type === TYPES.MC_AR_ES
-                  ? 'اختر بالإسبانية'
+                : current.type === TYPES.MATCH
+                  ? 'اختر الزوج المطابق'
+                  : current.type === TYPES.IMAGE
+                    ? 'أي صورة تطابق الكلمة؟'
+                    : current.type === TYPES.MC_AR_ES
+                      ? 'اختر بالإسبانية'
                   : current.type === TYPES.ORDER
                     ? 'رتّب الجملة'
                     : current.type === TYPES.TYPING
@@ -893,7 +914,9 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                       : 'اختر المعنى بالعربية'}
           </span>
 
-          {current.type === TYPES.LISTEN ? (
+          {current.type === TYPES.MATCH ? (
+            <MatchBoard pairs={current.pairs} onDone={(correct, totalPairs) => handleMatchDone(correct, totalPairs)} />
+          ) : current.type === TYPES.LISTEN ? (
             <button
               type="button"
               onClick={() => playTTS(current.es, 'es-ES')}
@@ -1042,8 +1065,15 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                 </button>
               )}
             </div>
-          ) : (
-            <div className="rc-stack rc-gap-10" style={{ marginTop: 4 }}>
+          ) : current.type === TYPES.MATCH ? null : (
+            <div
+              className={current.type === TYPES.IMAGE ? '' : 'rc-stack rc-gap-10'}
+              style={
+                current.type === TYPES.IMAGE
+                  ? { marginTop: 4, display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 8 }
+                  : { marginTop: 4 }
+              }
+            >
               {current.options.map((opt) => {
                 const isAnswer = opt === current.answer;
                 const isPicked = picked === opt;
@@ -1062,7 +1092,13 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                     disabled={Boolean(verdict)}
                     onClick={() => submit(opt)}
                   >
-                    <span className={current.type === TYPES.MC_AR_ES ? 'rc-es' : undefined}>{opt}</span>
+                    {current.type === TYPES.IMAGE ? (
+                      <span role="img" aria-label={opt} style={{ fontSize: 34, lineHeight: 1.2 }}>
+                        {opt}
+                      </span>
+                    ) : (
+                      <span className={current.type === TYPES.MC_AR_ES ? 'rc-es' : undefined}>{opt}</span>
+                    )}
                     {verdict && isAnswer && <Check size={18} />}
                     {verdict && isPicked && !isAnswer && <X size={18} />}
                   </button>
@@ -1132,18 +1168,26 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               {verdict === 'correct' ? <Check size={20} /> : <X size={20} />}
               {verdict === 'correct' ? 'إجابة صحيحة' : verdict === 'almost' ? 'قريب جدًا — راجع الإملاء' : 'إجابة غير صحيحة'}
             </div>
-            <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
-              <span className="rc-sub" style={{ fontSize: '0.78rem' }}>
-                الإجابة:
-              </span>
-              <span className="rc-es" dir="ltr" style={{ fontWeight: 800, fontSize: '1.05rem' }}>
-                {current.es}
-              </span>
-            </div>
-            {current.ar && (
-              <div className="rc-sub" style={{ marginTop: 2 }}>
-                {current.ar}
+            {current.type === TYPES.MATCH ? (
+              <div className="rc-sub" style={{ marginTop: 8, fontSize: '0.8rem' }}>
+                ربطت الأزواج الأربعة — أحسنت.
               </div>
+            ) : (
+              <>
+                <div style={{ marginTop: 8, display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
+                  <span className="rc-sub" style={{ fontSize: '0.78rem' }}>
+                    الإجابة:
+                  </span>
+                  <span className="rc-es" dir="ltr" style={{ fontWeight: 800, fontSize: '1.05rem' }}>
+                    {current.es}
+                  </span>
+                </div>
+                {current.ar && (
+                  <div className="rc-sub" style={{ marginTop: 2 }}>
+                    {current.ar}
+                  </div>
+                )}
+              </>
             )}
             <div className="rc-sub" style={{ marginTop: 8, fontSize: '0.72rem', opacity: 0.9 }}>
               التصحيح يبقى معروضًا — لن ينتقل الدرس حتى تضغط «متابعة».
@@ -1194,6 +1238,9 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
+
 
 
 

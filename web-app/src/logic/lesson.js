@@ -6,6 +6,7 @@
 
 import { srsKey, QUALITY } from './srs';
 import { calculateSimilarity } from './levenshtein';
+import { emojiFor } from '../data/wordEmoji';
 
 /* ---------------- seeded RNG ---------------- */
 export function hashSeed(str) {
@@ -36,7 +37,6 @@ const shuffleWith = (arr, rng) => {
   return a;
 };
 
-const pick = (arr, rng) => arr[Math.floor(rng() * arr.length)];
 
 /* ---------------- exercise types ---------------- */
 export const TYPES = {
@@ -46,6 +46,8 @@ export const TYPES = {
   ORDER: 'order', // build the sentence (phrases)
   TYPING: 'typing', // produce the Spanish (recall)
   CLOZE: 'cloze', // fill in the missing word
+  IMAGE: 'image_mc', // which picture is this word?
+  MATCH: 'match', // match 4 Spanish words with their meanings
 };
 
 const todayStr = () => new Date().toISOString().slice(0, 10);
@@ -110,23 +112,25 @@ function chooseType(card, stats, rng) {
 
   if (!stats.seen || stats.box <= 1) {
     return pick([
-      [TYPES.MC_ES_AR, 0.6],
-      [TYPES.LISTEN, 0.4],
+      [TYPES.MC_ES_AR, 0.55],
+      [TYPES.LISTEN, 0.45],
     ]);
   }
   if (stats.box === 2) {
     return pick([
-      [TYPES.LISTEN, 0.2],
-      [TYPES.MC_ES_AR, 0.3],
-      [TYPES.MC_AR_ES, 0.25],
-      [TYPES.TYPING, 0.25],
+      [TYPES.LISTEN, 0.18],
+      [TYPES.IMAGE, 0.18],
+      [TYPES.MC_ES_AR, 0.24],
+      [TYPES.MC_AR_ES, 0.2],
+      [TYPES.TYPING, 0.2],
     ]);
   }
   return pick([
-    [TYPES.LISTEN, 0.18],
-    [TYPES.TYPING, 0.32],
-    [TYPES.MC_AR_ES, 0.3],
-    [TYPES.MC_ES_AR, 0.2],
+    [TYPES.LISTEN, 0.16],
+    [TYPES.IMAGE, 0.16],
+    [TYPES.TYPING, 0.28],
+    [TYPES.MC_AR_ES, 0.24],
+    [TYPES.MC_ES_AR, 0.16],
   ]);
 }
 
@@ -160,6 +164,34 @@ function makeExercise(card, type, pool, rng, idx) {
      meaning — showing the Spanish prompt would hand over the answer */
   const promptArabic =
     type === TYPES.MC_AR_ES || type === TYPES.TYPING || type === TYPES.ORDER;
+
+  /* image multiple choice («أي واحدة من هذه؟»): pick the picture for the word */
+  if (type === TYPES.IMAGE) {
+    const correctEmoji = emojiFor(card.es, card.deckId || '');
+    const seenEmoji = new Set([correctEmoji]);
+    const emojiOptions = [correctEmoji];
+    for (const other of shuffleWith(pool.filter((c) => c.key !== card.key), rng)) {
+      const e = emojiFor(other.es, other.deckId || '');
+      if (!e || seenEmoji.has(e)) continue;
+      seenEmoji.add(e);
+      emojiOptions.push(e);
+      if (emojiOptions.length >= 3) break;
+    }
+    options.length = 0;
+    options.push(...emojiOptions);
+    return {
+      id: `${card.key}:${idx}`,
+      key: card.key,
+      es: card.es,
+      ar: card.ar,
+      type,
+      options,
+      cloze: null,
+      prompt: card.es,
+      answer: correctEmoji,
+      words: card.es.split(/\s+/),
+    };
+  }
 
   /* cloze («أكمل الفراغ»): blank the longest word and offer word choices */
   let cloze = null;
@@ -292,6 +324,28 @@ export function buildLesson(unit, lessonIndex, srs, size = 10, opts = {}) {
     if (prev && prev.key === ex.key && prev.type === ex.type) continue;
     final.push(ex);
   }
+  /* one «match the pairs» round on some sessions — four words, tap both sides */
+  /* every lesson with enough cards includes one matching round */
+  if (selected.length >= 4 && final.length >= 5) {
+    const pairs = shuffleWith(selected, rng)
+      .slice(0, 4)
+      .map((s) => ({ key: s.card.key, es: s.card.es, ar: s.card.ar }));
+    const matchEx = {
+      id: `match:${seed}`,
+      key: '__match__',
+      type: TYPES.MATCH,
+      pairs,
+      options: [],
+      prompt: '',
+      answer: '',
+      es: '',
+      ar: '',
+      words: [],
+    };
+    const slot = 2 + Math.floor(rng() * Math.max(1, final.length - 4));
+    final[slot] = matchEx;
+  }
+
   if (final.length > exTarget) final = final.slice(0, exTarget);
 
   return { seed, size: final.length, exercises: final, items: selected.map((s) => s.card) };
@@ -387,6 +441,13 @@ export function qualityFor(exercise, correct, almostCorrect = false) {
 }
 
 export const srsKeyOf = (exercise) => srsKey(exercise?.es || '');
+
+
+
+
+
+
+
 
 
 
