@@ -12,7 +12,6 @@ import {
   Target,
   Download,
   UploadCloud,
-  Database,
   Wrench,
   Search,
   RotateCcw,
@@ -35,7 +34,7 @@ import { useConfirm } from '../ui/Confirm';
 import { useSync } from '../logic/useSync';
 import { unhideAllTemporarilyHidden } from '../logic/storage';
 import { WordDuplicatesModal } from '../components/WordDuplicatesModal';
-import { getStoredSpeechRate, setStoredSpeechRate, playTTS, getSpanishVoices, previewVoice } from '../logic/speech';
+import { getStoredSpeechRate, playTTS, getSpanishVoices, previewVoice } from '../logic/speech';
 import { DEFAULT_GROQ_KEY } from '../logic/pronunciationEvaluator';
 import { getThemePref, setThemePref, ACCENTS, getAccent, setAccent, BG_TINTS, getBgTint, setBgTint } from '../logic/theme';
 import { getGoal, setGoal, exportSrs, importSrs, getMetrics } from '../logic/srs';
@@ -85,14 +84,14 @@ export const SettingsPage = () => {
   const [autoplay, setAutoplay] = useState(() => {
     try {
       return localStorage.getItem('repite_autoplay_tts') !== '0';
-    } catch (e) {
+    } catch {
       return true;
     }
   });
   const [notifications, setNotifications] = useState(() => {
     try {
       return localStorage.getItem('repite_notifications') !== '0';
-    } catch (e) {
+    } catch {
       return true;
     }
   });
@@ -146,7 +145,7 @@ export const SettingsPage = () => {
     try {
       await loginAnonymously();
       toast.show('تم تفعيل المزامنة السحابية ☁️', 'success');
-    } catch (e) {
+    } catch {
       toast.show('تعذر التفعيل: ' + e.message, 'error');
     } finally {
       setLoadingAnon(false);
@@ -161,7 +160,7 @@ export const SettingsPage = () => {
       setEmail('');
       setPassword('');
       toast.show('تم تسجيل الدخول والمزامنة ☁️', 'success');
-    } catch (e) {
+    } catch {
       toast.show('خطأ في تسجيل الدخول: ' + e.message, 'error');
     }
   };
@@ -171,7 +170,7 @@ export const SettingsPage = () => {
     try {
       await resetPassword(email.trim());
       toast.show('تم إرسال رابط إعادة التعيين إلى بريدك', 'success');
-    } catch (e) {
+    } catch {
       toast.show('تعذر الإرسال: ' + (e.message || e), 'error');
     }
   };
@@ -201,7 +200,7 @@ export const SettingsPage = () => {
       a.click();
       URL.revokeObjectURL(url);
       toast.show('تم تصدير النسخة الاحتياطية مع التقدم', 'success');
-    } catch (e) {
+    } catch {
       toast.show('خطأ في التصدير: ' + e.message, 'error');
     }
   };
@@ -226,7 +225,7 @@ export const SettingsPage = () => {
         }
         if (data.progress) importSrs(data.progress);
         toast.show('تم استيراد النسخة الاحتياطية', 'success');
-      } catch (err) {
+      } catch {
         toast.show('ملف غير صالح', 'error');
       }
     };
@@ -239,7 +238,7 @@ export const SettingsPage = () => {
     try {
       await forceSync();
       toast.show('تمت المزامنة الشاملة ☁️', 'success');
-    } catch (e) {
+    } catch {
       toast.show('خطأ أثناء المزامنة: ' + e.message, 'error');
     }
   };
@@ -290,7 +289,7 @@ export const SettingsPage = () => {
       window.dispatchEvent(new Event('repite_decks_updated'));
       if (user) await forceSync();
       toast.show(`تم حذف ${removedCount} عنصر مكرر`, 'success');
-    } catch (e) {
+    } catch {
       toast.show('خطأ: ' + e.message, 'error');
     }
   };
@@ -418,17 +417,26 @@ export const SettingsPage = () => {
                     display: 'grid',
                     placeItems: 'center',
                     fontFamily: 'inherit',
-                    fontSize: '0.64rem',
-                    fontWeight: 700,
-                    color: 'var(--ink-2)',
                     padding: 0,
                   }}
                 >
-                  {opt.label}
+                  {/* a surface pill keeps the label readable on any swatch colour */}
+                  <span
+                    style={{
+                      background: 'var(--surface)',
+                      color: 'var(--ink)',
+                      borderRadius: 6,
+                      padding: '2px 6px',
+                      fontSize: '0.64rem',
+                      fontWeight: 800,
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    {opt.label}
+                  </span>
                 </button>
               ))}
             </div>
-
           </div>
         </Group>
         {/* ---------------- study ---------------- */}
@@ -890,6 +898,10 @@ export const SettingsPage = () => {
     </div>
   );
 };
+
+
+
+
 
 
 

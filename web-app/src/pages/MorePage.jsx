@@ -6,8 +6,6 @@ import {
   Settings as SettingsIcon,
   Cloud,
   Download,
-  UploadCloud,
-  Wrench,
   ChevronLeft,
   UserCircle2,
   Info,
@@ -141,3 +139,4 @@ export const MorePage = () => {
     </div>
   );
 };
+

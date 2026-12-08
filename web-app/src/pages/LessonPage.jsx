@@ -11,7 +11,7 @@ import { exampleFor } from '../logic/exampleGenerator';
 import { storyForLesson } from '../logic/miniStory';
 import { emojiFor } from '../data/wordEmoji';
 import Mascot from '../ui/Mascot';
-import { saveWordToDeck } from '../logic/storage';
+import { saveWordToDeck, saveSentenceToDeck } from '../logic/storage';
 
 /* test-only: ?auto=1 restores the old auto-advance for the automated suites */
 const AUTO_ADVANCE = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('auto');
@@ -95,7 +95,6 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [xpEarned, setXpEarned] = useState(0);
   const [answerChips, setAnswerChips] = useState([]);
   const [typed, setTyped] = useState('');
-  const startedAt = useRef(Date.now());
   const pendingNextRef = useRef(null);
   const timerRef = useRef(null);
 
@@ -134,7 +133,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
         }
         const generated = await exampleFor(learnItem.es, learnItem.ar);
         if (!cancelled && generated?.es) setLearnExamples([generated]);
-      } catch (e) {
+      } catch {
         /* keep the empty state */
       } finally {
         if (!cancelled) setLearnExLoading(false);
@@ -168,9 +167,20 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     }
   }, [unit, lessonIndex, exercises.length, isDialogue, toast]);
 
+  /* persist the resume pointer only while actually solving, so an intro or a
+     finished result never looks like an interrupted lesson */
   useEffect(() => {
-    if (unit) saveInProgress({ unitId: unit.id, lessonIndex, cursor, at: Date.now(), total: exercises.length });
-  }, [unit, lessonIndex, cursor, exercises.length]);
+    if (!unit) return;
+    if (phase !== 'run') return;
+    saveInProgress({ unitId: unit.id, lessonIndex, cursor, at: Date.now(), total: exercises.length });
+  }, [unit, lessonIndex, cursor, exercises.length, phase]);
+
+  /* moving to another word must not keep the previous word's examples open */
+  useEffect(() => {
+    setShowLearnExamples(false);
+    setLearnExIdx(0);
+    setLearnExamples([]);
+  }, [learnIdx]);
   const current = exercises[cursor];
   const total = exercises.length;
   const progress = total ? Math.round((cursor / total) * 100) : 0;
@@ -254,7 +264,6 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   );
 
   /* word-order exercise */
-  const orderTarget = current?.type === TYPES.ORDER ? current.es : '';
   const orderWords = useMemo(
     () => (current?.type === TYPES.ORDER ? shuffleWords(current.es.split(/\s+/)) : []),
     [current]
@@ -268,6 +277,30 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     if (verdict) return;
     setAnswerChips((prev) => prev.filter((_, i) => i !== pos));
   };
+
+  /* ---------------- retry (must stay above every early return) ---------------- */
+  const retrySame = useCallback(() => {
+    clearInProgress();
+    setCursor(0);
+    setCorrectCount(0);
+    setXpEarned(0);
+    setCombo(0);
+    setBestCombo(0);
+    setVerdict(null);
+    setPicked(null);
+    setTyped('');
+    setAnswerChips([]);
+    setLearnIdx(0);
+    setShowLearnExamples(false);
+    setLearnExamples([]);
+    setLearnExIdx(0);
+    setStory(null);
+    setStoryError('');
+    setSavedWords({});
+    setDialogueScore(null);
+    pendingNextRef.current = null;
+    setPhase('intro');
+  }, []);
 
   if (!total && !isDialogue) {
     return (
@@ -285,19 +318,6 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     );
   }
 
-  const retrySame = useCallback(() => {
-    clearInProgress();
-    setCursor(0);
-    setCorrectCount(0);
-    setXpEarned(0);
-    setCombo(0);
-    setBestCombo(0);
-    setVerdict(null);
-    setPicked(null);
-    setTyped('');
-    setAnswerChips([]);
-    setPhase('intro');
-  }, []);
   /* ---------------- intro (narrative start) ---------------- */
   if (phase === 'intro') {
     const lessonDef = typeof lessonIndex === 'number' ? unit?.lessons?.[lessonIndex] : null;
@@ -390,9 +410,21 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     const items = built.items?.length ? built.items : lessonDef?.items || [];
     const item = items[Math.min(learnIdx, items.length - 1)];
 
+    /* no teaching material: move on through an effect, never during render */
     if (!item) {
-      setPhase('run');
-      return null;
+      return (
+        <div className="rc-screen">
+          <TopBar title={unit?.title || ''} sub={sessionLabel} onBack={onExit} />
+          <div className="rc-wrap" style={{ paddingTop: 40 }}>
+            <div className="rc-empty">
+              <div className="rc-empty__title">لا توجد كلمات للتعليم في هذا الدرس</div>
+              <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" onClick={() => setPhase('run')}>
+                ابدأ التمارين
+              </button>
+            </div>
+          </div>
+        </div>
+      );
     }
 
     const isLast = learnIdx >= items.length - 1;
@@ -502,7 +534,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                         className="rc-btn rc-btn--ghost rc-btn--sm"
                         onClick={() => {
                           const ex = learnExamples[learnExIdx % learnExamples.length];
-                          saveWordToDeck('جمل للمراجعة', ex.es, ex.ar);
+                          saveSentenceToDeck('جمل للمراجعة', ex.es, ex.ar);
                           toast.show('أُضيفت إلى «جمل للمراجعة» في تبويب الجمل', 'success');
                         }}
                       >
@@ -715,12 +747,12 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                           : (unit?.cards || []).slice(0, 6);
                     const s = await storyForLesson(
                       unit?.id,
-                      typeof lessonIndex === 'number' ? lessonIndex : `t${Date.now() % 1000}`,
+                      lessonIndex,
                       items
                     );
                     if (s) setStory(s);
                     else setStoryError('تعذّر تجهيز القصة الآن — تحقق من الاتصال وأعد المحاولة.');
-                  } catch (e) {
+                  } catch {
                     setStoryError('تعذّر تجهيز القصة الآن — تحقق من الاتصال وأعد المحاولة.');
                   } finally {
                     setStoryLoading(false);
@@ -768,7 +800,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                         type="button"
                         className="rc-btn rc-btn--ghost rc-btn--sm"
                         onClick={() => {
-                          saveWordToDeck('جمل للمراجعة', line.es, line.ar);
+                          saveSentenceToDeck('جمل للمراجعة', line.es, line.ar);
                           toast.show('أُضيفت إلى «جمل للمراجعة» في تبويب الجمل', 'success');
                         }}
                       >
@@ -1162,6 +1194,9 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
+
 
 
 

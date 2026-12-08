@@ -11,7 +11,7 @@ export function getThemePref() {
   try {
     const v = localStorage.getItem(KEY);
     if (v === 'light' || v === 'dark' || v === 'system') return v;
-  } catch (e) {}
+  } catch {}
   return 'system';
 }
 
@@ -19,7 +19,7 @@ function systemIsDark() {
   if (!isBrowser || !window.matchMedia) return false;
   try {
     return window.matchMedia(DARK_QUERY).matches;
-  } catch (e) {
+  } catch {
     return false;
   }
 }
@@ -28,11 +28,10 @@ function paint(isDark) {
   if (!isBrowser) return;
   const root = document.documentElement;
   root.classList.toggle('dark', isDark);
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#0b1115' : '#f2f6f7');
+  updateThemeColorMeta();
   try {
     window.dispatchEvent(new CustomEvent('repite_theme', { detail: { isDark } }));
-  } catch (e) {}
+  } catch {}
 }
 
 export function applyTheme(pref = getThemePref()) {
@@ -46,7 +45,7 @@ export function setThemePref(pref) {
   if (!isBrowser) return;
   try {
     localStorage.setItem(KEY, pref);
-  } catch (e) {}
+  } catch {}
   applyTheme(pref);
 }
 
@@ -65,13 +64,13 @@ export function initTheme() {
     mql = window.matchMedia(DARK_QUERY);
     if (mql.addEventListener) mql.addEventListener('change', onChange);
     else if (mql.addListener) mql.addListener(onChange);
-  } catch (e) {}
+  } catch {}
 
   return () => {
     try {
       if (mql && mql.removeEventListener) mql.removeEventListener('change', onChange);
       else if (mql && mql.removeListener) mql.removeListener(onChange);
-    } catch (e) {}
+    } catch {}
   };
 }
 
@@ -91,7 +90,7 @@ export function getAccent() {
   try {
     const v = localStorage.getItem(ACCENT_KEY);
     return ACCENTS.some((a) => a.id === v) ? v : 'sage';
-  } catch (e) {
+  } catch {
     return 'sage';
   }
 }
@@ -100,13 +99,14 @@ export function applyAccent(id) {
   if (!isBrowser) return;
   const accent = ACCENTS.some((a) => a.id === id) ? id : 'sage';
   document.documentElement.setAttribute('data-accent', accent);
+  updateThemeColorMeta();
 }
 
 export function setAccent(id) {
   if (!isBrowser) return;
   try {
     localStorage.setItem(ACCENT_KEY, id);
-  } catch (e) {}
+  } catch {}
   applyAccent(id);
 }
 
@@ -126,7 +126,7 @@ export function getBgTint() {
   try {
     const v = localStorage.getItem(BG_KEY);
     return BG_TINTS.some((b) => b.id === v) ? v : 'default';
-  } catch (e) {
+  } catch {
     return 'default';
   }
 }
@@ -136,12 +136,28 @@ export function applyBgTint(id) {
   const tint = BG_TINTS.some((b) => b.id === id) ? id : 'default';
   if (tint === 'default') document.documentElement.removeAttribute('data-bg');
   else document.documentElement.setAttribute('data-bg', tint);
+  updateThemeColorMeta();
 }
 
 export function setBgTint(id) {
   if (!isBrowser) return;
   try {
     localStorage.setItem(BG_KEY, id);
-  } catch (e) {}
+  } catch {}
   applyBgTint(id);
 }
+
+/** Keeps the Android status bar / PWA chrome in sync with the active tokens. */
+export function updateThemeColorMeta() {
+  if (!isBrowser) return;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) return;
+  try {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    if (bg) meta.setAttribute('content', bg);
+  } catch {}
+}
+
+
+
+

@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import {
   Play,
   Flame,
-  Star,
   Lock,
   Check,
   ChevronLeft,
@@ -11,7 +10,6 @@ import {
   Sparkles,
   Trophy,
   BookOpen,
-  MoreHorizontal,
   Lightbulb,
   ShieldCheck,
   Target,
@@ -19,7 +17,6 @@ import {
 
 import { TopBar } from '../ui/TopBar';
 import { ProgressRing } from '../ui/ProgressRing';
-import { EmptyState } from '../ui/EmptyState';
 import { Sheet } from '../ui/Sheet';
 import { useToast } from '../ui/Toast';
 import { LEVELS } from '../data/syllabus';
@@ -63,7 +60,6 @@ export const PathPage = () => {
   const [grammarUnit, setGrammarUnit] = useState(null);
   const [showFullPath, setShowFullPath] = useState(false);
   const [accentId, setAccentId] = useState(() => getAccent());
-  const [accentTick, setAccentTick] = useState(0);
   const [showQuests, setShowQuests] = useState(false);
 
   useEffect(() => {
@@ -128,10 +124,21 @@ export const PathPage = () => {
     });
   }, [allDecks, savedWords, libraryDecks]);
 
-  const pathState = useMemo(() => readPath(), [tick]);
-  const units = useMemo(() => buildUnits(decks), [decks, tick]);
+  /* 	ick is a deliberate refresh trigger for the storage-backed reads */
+  const pathState = useMemo(() => {
+    void tick;
+    return readPath();
+  }, [tick]);
+  const units = useMemo(() => {
+    void tick;
+    return buildUnits(decks);
+  }, [decks, tick]);
   const step = useMemo(() => nextStep(units, pathState), [units, pathState]);
-  const quests = useMemo(() => buildQuests(), [tick, xp]);
+  const quests = useMemo(() => {
+    void tick;
+    void xp;
+    return buildQuests();
+  }, [tick, xp]);
 
   /* reward: completing all three quests banks one streak-freeze token (max 2) */
   useEffect(() => {
@@ -140,7 +147,7 @@ export const PathPage = () => {
     try {
       if (localStorage.getItem('repite_freeze_granted') === day) return;
       localStorage.setItem('repite_freeze_granted', day);
-    } catch (e) {
+    } catch {
       return;
     }
     grantFreezeToken();
@@ -287,20 +294,32 @@ export const PathPage = () => {
                 onClick={() => {
                   setAccent(opt.id);
                   setAccentId(opt.id);
-                  setAccentTick((t) => t + 1);
                   toast.show(`اللون: ${opt.label}`);
                 }}
                 style={{
-                  width: 22,
-                  height: 22,
-                  borderRadius: '50%',
-                  border: accentId === opt.id ? '2px solid var(--ink-2)' : '2px solid transparent',
-                  background: opt.dot,
+                  /* 40px tap target around a 22px visual dot (mobile guidance) */
+                  width: 40,
+                  height: 40,
+                  display: 'grid',
+                  placeItems: 'center',
+                  background: 'transparent',
+                  border: 0,
                   padding: 0,
                   cursor: 'pointer',
-                  boxShadow: accentId === opt.id ? '0 0 0 3px var(--ring, rgba(0,0,0,.06))' : 'none',
                 }}
-              />
+              >
+                <span
+                  aria-hidden
+                  style={{
+                    width: 22,
+                    height: 22,
+                    borderRadius: '50%',
+                    border: accentId === opt.id ? '2px solid var(--ink-2)' : '2px solid transparent',
+                    background: opt.dot,
+                    boxShadow: accentId === opt.id ? '0 0 0 3px var(--ring, rgba(0,0,0,.06))' : 'none',
+                  }}
+                />
+              </button>
             ))}
           </div>
         </div>
@@ -729,6 +748,11 @@ export const PathPage = () => {
     </div>
   );
 };
+
+
+
+
+
 
 
 

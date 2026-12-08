@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { determineContentType } from './wordClassifier';
-import { getDeletedCards, recordDeletedDeck, isDeckDeleted, deleteDeckFromLocalStorage } from './storage';
+import { getDeletedCards, isDeckDeleted, deleteDeckFromLocalStorage } from './storage';
 
 const defaultMixDeck = {
   id: 'custom_mix_deck',
@@ -45,7 +45,11 @@ const cleanCustomDecks = (decks) => {
         const text = s.es || s.translation || s.text || '';
         return {
           ...s,
-          contentType: s.savedFromStory ? 'word' : (s.contentType || determineContentType(text, title))
+          contentType: s.contentType === 'sentence' || s.type === 'sentences'
+            ? 'sentence'
+            : s.savedFromStory
+              ? 'word'
+              : s.contentType || determineContentType(text, title)
         };
       });
     return { ...d, sentences: deduplicateSentences(sanitizedSentences) };
@@ -77,7 +81,7 @@ const mergeDuplicateCustomDecks = (decks) => {
   return Array.from(mergedMap.values());
 };
 export function useDecks(initialDecks = []) {
-  const [storageTick, setStorageTick] = useState(0);
+  const [, setStorageTick] = useState(0);
   const [customDecks, setCustomDecks] = useState(() => {
     try {
       const saved = localStorage.getItem('repite_custom_decks');
@@ -86,7 +90,7 @@ export function useDecks(initialDecks = []) {
       const cleaned = cleanCustomDecks(decks);
       localStorage.setItem('repite_custom_decks', JSON.stringify(cleaned));
       return cleaned;
-    } catch (e) {
+    } catch {
       return [defaultMixDeck];
     }
   });
@@ -95,7 +99,7 @@ export function useDecks(initialDecks = []) {
     try {
       const saved = localStorage.getItem('repite_favorites');
       return saved ? JSON.parse(saved) : [];
-    } catch (e) {
+    } catch {
       return [];
     }
   });
@@ -115,7 +119,7 @@ export function useDecks(initialDecks = []) {
           const cleaned = cleanCustomDecks(decks);
           setCustomDecks(cleaned);
         }
-      } catch (e) {}
+      } catch {}
     };
     window.addEventListener('repite_decks_updated', handleStorageUpdate);
     window.addEventListener('repite_words_updated', handleStorageUpdate);
@@ -297,3 +301,5 @@ export function useDecks(initialDecks = []) {
     isFavorite
   };
 }
+
+
