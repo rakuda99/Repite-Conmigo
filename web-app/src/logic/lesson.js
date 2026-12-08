@@ -48,6 +48,7 @@ export const TYPES = {
   CLOZE: 'cloze', // fill in the missing word
   IMAGE: 'image_mc', // which picture is this word?
   MATCH: 'match', // match 4 Spanish words with their meanings
+  AR_ORDER: 'ar_order', // rebuild the Arabic translation from word chips
 };
 
 const todayStr = () => new Date().toISOString().slice(0, 10);
@@ -83,10 +84,11 @@ function chooseType(card, stats, rng) {
      leave a blank with no context («____» means nothing). */
   if (isPhrase) {
     return pick([
-      [TYPES.ORDER, 0.4],
-      [TYPES.CLOZE, 0.25],
-      [TYPES.MC_AR_ES, 0.2],
-      [TYPES.TYPING, 0.15],
+      [TYPES.ORDER, 0.28],
+      [TYPES.AR_ORDER, 0.24],
+      [TYPES.CLOZE, 0.2],
+      [TYPES.MC_AR_ES, 0.16],
+      [TYPES.TYPING, 0.12],
     ]);
   }
 
@@ -96,17 +98,19 @@ function chooseType(card, stats, rng) {
     if (!stats.seen || stats.box <= 1) return pick([[TYPES.MC_ES_AR, 0.55], [TYPES.LISTEN, 0.45]]);
     if (stats.box === 2) {
       return pick([
-        [TYPES.LISTEN, 0.2],
-        [TYPES.MC_ES_AR, 0.3],
-        [TYPES.MC_AR_ES, 0.25],
-        [TYPES.CLOZE, 0.25],
+        [TYPES.LISTEN, 0.18],
+        [TYPES.AR_ORDER, 0.24],
+        [TYPES.MC_ES_AR, 0.24],
+        [TYPES.MC_AR_ES, 0.2],
+        [TYPES.CLOZE, 0.14],
       ]);
     }
     return pick([
-      [TYPES.LISTEN, 0.2],
-      [TYPES.CLOZE, 0.2],
-      [TYPES.MC_AR_ES, 0.3],
-      [TYPES.TYPING, 0.3],
+      [TYPES.LISTEN, 0.18],
+      [TYPES.AR_ORDER, 0.24],
+      [TYPES.CLOZE, 0.18],
+      [TYPES.MC_AR_ES, 0.2],
+      [TYPES.TYPING, 0.2],
     ]);
   }
 
@@ -165,6 +169,32 @@ function makeExercise(card, type, pool, rng, idx) {
   const promptArabic =
     type === TYPES.MC_AR_ES || type === TYPES.TYPING || type === TYPES.ORDER;
 
+  /* Arabic word bank: the learner rebuilds the translation from chips */
+  if (type === TYPES.AR_ORDER) {
+    const arWords = String(card.ar || '').split(/\s+/).filter(Boolean);
+    const distractors = [];
+    for (const other of shuffleWith(pool.filter((c) => c.key !== card.key), rng)) {
+      for (const w of String(other.ar || '').split(/\s+/)) {
+        if (!w || arWords.includes(w)) continue;
+        if (distractors.some((d) => d === w)) continue;
+        distractors.push(w);
+        if (distractors.length >= 2) break;
+      }
+      if (distractors.length >= 2) break;
+    }
+    return {
+      id: `${card.key}:${idx}`,
+      key: card.key,
+      es: card.es,
+      ar: card.ar,
+      type,
+      options: shuffleWith([...arWords, ...distractors], rng),
+      cloze: null,
+      prompt: card.es,
+      answer: card.ar,
+      words: arWords,
+    };
+  }
   /* image multiple choice («أي واحدة من هذه؟»): pick the picture for the word */
   if (type === TYPES.IMAGE) {
     const correctEmoji = emojiFor(card.es, card.deckId || '');
@@ -426,6 +456,9 @@ export function isCorrect(exercise, answer) {
   if (exercise.type === TYPES.ORDER) {
     return normalizeText(answer) === normalizeText(exercise.es);
   }
+  if (exercise.type === TYPES.AR_ORDER) {
+    return normalizeText(answer) === normalizeText(exercise.answer);
+  }
   if (exercise.type === TYPES.TYPING) {
     return similarityFor(exercise, answer) >= 85;
   }
@@ -441,6 +474,7 @@ export function qualityFor(exercise, correct, almostCorrect = false) {
 }
 
 export const srsKeyOf = (exercise) => srsKey(exercise?.es || '');
+
 
 
 

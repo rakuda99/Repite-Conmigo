@@ -282,7 +282,12 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
 
   /* word-order exercise */
   const orderWords = useMemo(
-    () => (current?.type === TYPES.ORDER ? shuffleWords(current.es.split(/\s+/)) : []),
+    () =>
+      current?.type === TYPES.ORDER
+        ? shuffleWords(current.es.split(/\s+/))
+        : current?.type === TYPES.AR_ORDER
+          ? shuffleWords(current.options || [])
+          : [],
     [current]
   );
 
@@ -888,9 +893,11 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                       ? 'اختر بالإسبانية'
                   : current.type === TYPES.ORDER
                     ? 'رتّب الجملة'
-                    : current.type === TYPES.TYPING
-                      ? 'اكتب بالإسبانية'
-                      : 'اختر المعنى بالعربية'}
+                    : current.type === TYPES.AR_ORDER
+                      ? 'رتّب الترجمة العربية'
+                      : current.type === TYPES.TYPING
+                        ? 'اكتب بالإسبانية'
+                        : 'اختر المعنى بالعربية'}
           </span>
 
           {/* Pico reacts to the answer, in the card, Duolingo-style */}
@@ -974,9 +981,12 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
             </div>
           )}
 
-          {current.type === TYPES.ORDER ? (
+          {current.type === TYPES.ORDER || current.type === TYPES.AR_ORDER ? (
             <>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, minHeight: 54, padding: 8, border: '1px dashed var(--line-2)', borderRadius: 12 }} dir="ltr">
+              <div
+                style={{ display: 'flex', flexWrap: 'wrap', gap: 6, minHeight: 54, padding: 8, border: '1px dashed var(--line-2)', borderRadius: 12 }}
+                dir={current.type === TYPES.AR_ORDER ? 'rtl' : 'ltr'}
+              >
                 {answerChips.length === 0 && (
                   <span className="rc-sub" style={{ margin: 'auto' }}>
                     اضغط الكلمات بالترتيب
