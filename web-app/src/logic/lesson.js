@@ -67,7 +67,7 @@ function cardStats(card, srsCards) {
   };
 }
 
-function chooseType(card, stats, rng) {
+function chooseType(card, stats, rng, pool = []) {
   const words = card.es.trim().split(/\s+/).filter(Boolean);
   const isPhrase = words.length >= 3;
   const r = rng();
@@ -79,6 +79,20 @@ function chooseType(card, stats, rng) {
     }
     return pairs[pairs.length - 1][0];
   };
+
+  /* IMAGE needs three distinct pictures from the pool, otherwise it would render
+     fewer than three choices */
+  const imageSafe = () => {
+    const seen = new Set([emojiFor(card.es, card.deckId || '')]);
+    for (const other of pool) {
+      if (!other || other.key === card.key) continue;
+      const e = emojiFor(other.es, other.deckId || '');
+      if (e) seen.add(e);
+      if (seen.size >= 3) return true;
+    }
+    return false;
+  };
+  const safe = (type) => (type === TYPES.IMAGE && !imageSafe() ? TYPES.MC_ES_AR : type);
 
   /* «أكمل الفراغ» and «رتّب الجملة» need a real sentence: a single word would
      leave a blank with no context («____» means nothing). */
@@ -121,21 +135,25 @@ function chooseType(card, stats, rng) {
     ]);
   }
   if (stats.box === 2) {
-    return pick([
-      [TYPES.LISTEN, 0.18],
-      [TYPES.IMAGE, 0.18],
-      [TYPES.MC_ES_AR, 0.24],
-      [TYPES.MC_AR_ES, 0.2],
-      [TYPES.TYPING, 0.2],
-    ]);
+    return safe(
+      pick([
+        [TYPES.LISTEN, 0.18],
+        [TYPES.IMAGE, 0.18],
+        [TYPES.MC_ES_AR, 0.24],
+        [TYPES.MC_AR_ES, 0.2],
+        [TYPES.TYPING, 0.2],
+      ])
+    );
   }
-  return pick([
-    [TYPES.LISTEN, 0.16],
-    [TYPES.IMAGE, 0.16],
-    [TYPES.TYPING, 0.28],
-    [TYPES.MC_AR_ES, 0.24],
-    [TYPES.MC_ES_AR, 0.16],
-  ]);
+  return safe(
+    pick([
+      [TYPES.LISTEN, 0.16],
+      [TYPES.IMAGE, 0.16],
+      [TYPES.TYPING, 0.28],
+      [TYPES.MC_AR_ES, 0.24],
+      [TYPES.MC_ES_AR, 0.16],
+    ])
+  );
 }
 
 function buildOptions(card, type, pool, rng) {
@@ -328,7 +346,7 @@ export function buildLesson(unit, lessonIndex, srs, size = 10, opts = {}) {
 
   const exercises = [];
   warm.forEach((entry, i) => {
-    exercises.push(makeExercise(entry.card, chooseType(entry.card, entry.st, rng), pool, rng, i));
+    exercises.push(makeExercise(entry.card, chooseType(entry.card, entry.st, rng, pool), pool, rng, i));
   });
 
   /* reinforcement: extra exercises on the weakest cards, with a different type */
@@ -340,7 +358,7 @@ export function buildLesson(unit, lessonIndex, srs, size = 10, opts = {}) {
     for (let n = 0; n < reinfCount; n += 1) {
       const entry = weakest[n % weakest.length];
       const usedTypes = new Set(exercises.filter((e) => e.key === entry.card.key).map((e) => e.type));
-      let type = chooseType(entry.card, entry.st, rng);
+      let type = chooseType(entry.card, entry.st, rng, pool);
       for (let k = 0; k < 4 && usedTypes.has(type); k += 1) {
         type = type === TYPES.MC_ES_AR ? TYPES.LISTEN : type === TYPES.LISTEN ? TYPES.MC_AR_ES : TYPES.MC_ES_AR;
       }
@@ -398,7 +416,7 @@ export function buildTest(unit, srs, size = 12) {
   const limit = Math.min(size, ordered.length);
   for (let i = 0; i < limit; i += 1) {
     const entry = ordered[i % ordered.length];
-    const type = chooseType(entry.card, entry.st, rng);
+    const type = chooseType(entry.card, entry.st, rng, pool);
     exercises.push(makeExercise(entry.card, type, pool, rng, i));
   }
   return { seed, size: exercises.length, exercises };
@@ -429,7 +447,7 @@ export function buildCheckpoint(units, unitIndex, srs, size = 12) {
     if (exercises.length >= size) break;
     if (seen.has(entry.card.key)) continue;
     seen.add(entry.card.key);
-    exercises.push(makeExercise(entry.card, chooseType(entry.card, entry.st, rng), pool, rng, exercises.length));
+    exercises.push(makeExercise(entry.card, chooseType(entry.card, entry.st, rng, pool), pool, rng, exercises.length));
   }
 
   return { seed, size: exercises.length, exercises };
@@ -440,8 +458,11 @@ const normalizeText = (s) =>
   String(s || '')
     .toLowerCase()
     .normalize('NFD')
+    /* Arabic diacritics (harakat) and tatweel never change the answer */
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[¿?¡!.,;:'"()]/g, '')
+    /* Latin and Arabic punctuation alike */
+    .replace(/[¿?¡!.,;:'"()،؛؟«»]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 
@@ -474,6 +495,7 @@ export function qualityFor(exercise, correct, almostCorrect = false) {
 }
 
 export const srsKeyOf = (exercise) => srsKey(exercise?.es || '');
+
 
 
 

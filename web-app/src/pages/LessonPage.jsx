@@ -930,15 +930,23 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               {verdict === 'correct'
                 ? 'أحسنت! 🎉'
                 : verdict === 'almost'
-                  ? 'قريب جدًا — انتبه لحرف واحد'
+                  ? current.type === TYPES.MATCH
+                    ? 'جيد — مع خطأ بسيط في المطابقة'
+                    : 'قريب جدًا — انتبه لحرف واحد'
                   : verdict === 'wrong'
-                    ? 'لا بأس — راجع الإجابة'
+                    ? current.type === TYPES.MATCH
+                      ? 'أكملت المطابقة — راجع الأزواج الصعبة'
+                      : 'لا بأس — راجع الإجابة'
                     : 'فكّر قليلًا ثم اختر 👇'}
             </div>
           </div>
 
           {current.type === TYPES.MATCH ? (
-            <MatchBoard pairs={current.pairs} onDone={(correct, totalPairs) => handleMatchDone(correct, totalPairs)} />
+            <MatchBoard
+              key={current.id}
+              pairs={current.pairs}
+              onDone={(correct, totalPairs) => handleMatchDone(correct, totalPairs)}
+            />
           ) : current.type === TYPES.LISTEN ? (
             <button
               type="button"
@@ -951,7 +959,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                 borderRadius: '50%',
                 border: 0,
                 background: 'var(--brand)',
-                color: '#fff',
+                color: 'var(--on-brand)',
                 display: 'grid',
                 placeItems: 'center',
                 boxShadow: '0 10px 26px var(--brand-ring)',
@@ -996,25 +1004,32 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                   <button
                     key={`${c.word}-${i}`}
                     type="button"
-                    className="rc-word-chip"
+                    className={`rc-word-chip${current.type === TYPES.AR_ORDER ? ' rc-word-chip--ar' : ''}`}
                     onClick={() => removeChip(i)}
-                    style={{ fontFamily: 'var(--font-es)' }}
+                    style={current.type === TYPES.AR_ORDER ? undefined : { fontFamily: 'var(--font-es)' }}
                   >
                     {c.word}
                   </button>
                 ))}
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }} dir="ltr">
+              <div
+                style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center' }}
+                dir={current.type === TYPES.AR_ORDER ? 'rtl' : 'ltr'}
+              >
                 {orderWords.map((w, i) => {
                   const used = answerChips.filter((c) => c.idx === i).length;
                   return (
                     <button
                       key={`${w}-${i}`}
                       type="button"
-                      className="rc-word-chip"
+                      className={`rc-word-chip${current.type === TYPES.AR_ORDER ? ' rc-word-chip--ar' : ''}`}
                       disabled={used >= 1}
                       onClick={() => addChip(w, i)}
-                      style={{ opacity: used >= 1 ? 0.35 : 1, fontFamily: 'var(--font-es)', minHeight: 40 }}
+                      style={{
+                        opacity: used >= 1 ? 0.35 : 1,
+                        fontFamily: current.type === TYPES.AR_ORDER ? 'var(--font-ar)' : 'var(--font-es)',
+                        minHeight: 40,
+                      }}
                     >
                       {w}
                     </button>
@@ -1026,7 +1041,13 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                   type="button"
                   className="rc-btn rc-btn--primary rc-btn--block"
                   style={{ marginTop: 'auto' }}
-                  disabled={answerChips.length !== orderWords.length}
+                  /* the Arabic bank carries distractors, so the learner never has to
+                     place every chip: at least one is enough to submit */
+                  disabled={
+                    current.type === TYPES.AR_ORDER
+                      ? answerChips.length === 0
+                      : answerChips.length !== orderWords.length
+                  }
                   onClick={() => submit(answerChips.map((c) => c.word).join(' '))}
                 >
                   تحقق
@@ -1103,7 +1124,10 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               {current.options.map((opt) => {
                 const isAnswer = opt === current.answer;
                 const isPicked = picked === opt;
-                let style = { justifyContent: 'space-between', minHeight: 54 };
+                let style = {
+                  justifyContent: current.type === TYPES.IMAGE ? 'center' : 'space-between',
+                  minHeight: 54,
+                };
                 if (verdict) {
                   if (isAnswer) style = { ...style, background: 'var(--brand-soft)', color: 'var(--brand-ink)', borderColor: 'transparent' };
                   else if (isPicked) style = { ...style, background: 'var(--red-soft)', color: 'var(--red-ink)', borderColor: 'transparent' };
@@ -1139,15 +1163,21 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
             <div className="rc-sub" style={{ fontSize: '0.8rem', textAlign: 'center', maxWidth: 290 }}>
               {current.type === TYPES.LISTEN
                 ? 'استمع جيدًا ثم اختر المعنى — يمكنك إعادة الاستماع كما تشاء.'
-                : current.type === TYPES.CLOZE
-                  ? 'الكلمة الناقصة من الجملة نفسها — اقرأ ما حول الفراغ.'
-                  : current.type === TYPES.ORDER
-                    ? 'رتّب الكلمات لتكوّن جملة صحيحة بالترتيب.'
-                    : current.type === TYPES.TYPING
-                      ? 'اكتب بالإسبانية — الحروف الكبيرة والصغيرة لا تهم.'
-                      : current.type === TYPES.MC_AR_ES
-                        ? 'اختر الكلمة الإسبانية الصحيحة للمعنى الظاهر.'
-                        : 'اختر المعنى العربي الصحيح للكلمة.'}
+                : current.type === TYPES.MATCH
+                  ? 'اختر كل كلمة إسبانية وما يقابلها بالعربية.'
+                  : current.type === TYPES.AR_ORDER
+                    ? 'رتّب الكلمات العربية لتكوين الترجمة الصحيحة (تجاهل الكلمات الزائدة).'
+                    : current.type === TYPES.IMAGE
+                      ? 'اختر الصورة التي تعبّر عن الكلمة الإسبانية.'
+                      : current.type === TYPES.CLOZE
+                        ? 'الكلمة الناقصة من الجملة نفسها — اقرأ ما حول الفراغ.'
+                        : current.type === TYPES.ORDER
+                          ? 'رتّب الكلمات لتكوّن جملة صحيحة بالترتيب.'
+                          : current.type === TYPES.TYPING
+                            ? 'اكتب بالإسبانية — الحروف الكبيرة والصغيرة لا تهم.'
+                            : current.type === TYPES.MC_AR_ES
+                              ? 'اختر الكلمة الإسبانية الصحيحة للمعنى الظاهر.'
+                              : 'اختر المعنى العربي الصحيح للكلمة.'}
             </div>
             <div className="rc-dots" aria-hidden>
               {Array.from({ length: total }).map((_, i) => (
@@ -1191,7 +1221,15 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               }}
             >
               {verdict === 'correct' ? <Check size={20} /> : <X size={20} />}
-              {verdict === 'correct' ? 'إجابة صحيحة' : verdict === 'almost' ? 'قريب جدًا — راجع الإملاء' : 'إجابة غير صحيحة'}
+              {verdict === 'correct'
+                ? 'إجابة صحيحة'
+                : verdict === 'almost'
+                  ? current.type === TYPES.MATCH
+                    ? 'مطابقة جيدة — خطأ واحد'
+                    : 'قريب جدًا — راجع الإملاء'
+                  : current.type === TYPES.MATCH
+                    ? 'المطابقة تحتاج مراجعة'
+                    : 'إجابة غير صحيحة'}
             </div>
             {current.type === TYPES.MATCH ? (
               <div className="rc-sub" style={{ marginTop: 8, fontSize: '0.8rem' }}>
@@ -1263,6 +1301,10 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
+
+
 
 
 

@@ -4,7 +4,7 @@
    pair flashes red. There is no confirm button.
    ========================================================================= */
 
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, X } from 'lucide-react';
 
 const shuffle = (list, seed) => {
@@ -29,15 +29,26 @@ export default function MatchBoard({ pairs, onDone }) {
   const [mistakes, setMistakes] = useState(0);
   /* a ref mirrors the picks so two taps in the same frame still pair */
   const selRef = useRef({ left: null, right: null });
+  const flashRef = useRef(null);
+  const doneRef = useRef(null);
 
   const finish = (nextDone, nextMistakes) => {
     if (nextDone.length === pairs.length) {
-      window.setTimeout(
+      doneRef.current = window.setTimeout(
         () => onDone?.(pairs.length - Math.min(nextMistakes, pairs.length), pairs.length),
         300
       );
     }
   };
+
+  /* clear any pending flash/finish timer when the board unmounts */
+  useEffect(
+    () => () => {
+      window.clearTimeout(flashRef.current);
+      window.clearTimeout(doneRef.current);
+    },
+    []
+  );
 
   const pick = (item, side) => {
     if (done.includes(item.key) || wrong.length) return;
@@ -65,7 +76,7 @@ export default function MatchBoard({ pairs, onDone }) {
     } else {
       setWrong([leftKey, rightKey]);
       setMistakes((m) => m + 1);
-      window.setTimeout(() => {
+      flashRef.current = window.setTimeout(() => {
         setWrong([]);
         selRef.current = { left: null, right: null };
         setSelLeft(null);
@@ -102,7 +113,7 @@ export default function MatchBoard({ pairs, onDone }) {
               : isDone
                 ? 'var(--surface-2)'
                 : 'var(--surface)',
-          color: isWrong ? 'var(--red-ink)' : selected ? 'var(--brand-on-light)' : isDone ? 'var(--ink-3)' : 'var(--ink)',
+          color: isWrong ? 'var(--red-ink)' : selected ? 'var(--brand-ink)' : isDone ? 'var(--ink-3)' : 'var(--ink)',
           fontFamily: 'inherit',
           fontWeight: selected || isDone ? 800 : 700,
           fontSize: '0.86rem',
@@ -139,6 +150,8 @@ export default function MatchBoard({ pairs, onDone }) {
     </div>
   );
 }
+
+
 
 
 

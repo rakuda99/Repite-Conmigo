@@ -59,7 +59,7 @@ export function determineContentType(text, category = '') {
 
   // Clean text: strip emojis, punctuation, brackets, quotes
   // Clean the text completely of punctuation before applying length checks
-  const cleanText = trimmedText.replace(/[🔴🟢⚪⚫!¡?¿.,;:"'()[\]{}«»]/g, ' ').trim();
+  const cleanText = trimmedText.replace(/[🔴🟢⚪⚫!¡?¿.,;:"'()[\]{}«»]/gu, ' ').trim();
   const words = cleanText.split(/\s+/).filter(Boolean);
 
   // Single word: ALWAYS a word (e.g. 'Hola', 'adiós', 'gracias', 'casa')
@@ -135,6 +135,8 @@ export function determineContentType(text, category = '') {
 
 export function isWord(item, category = '') {
   if (!item) return false;
+  /* an explicit sentence is never a word */
+  if (item.contentType === 'sentence' || item.type === 'sentences') return false;
   if (item.savedFromStory) return true;
   if (item.contentType === 'word') return true;
   const cat = typeof category === 'string' ? category : (category?.['ar-SA'] || category?.['en-US'] || '');
@@ -149,6 +151,8 @@ export function isSentence(item, category = '') {
   if (item.savedFromStory) return false;
   const esText = (item.es || item.translation || item.text || '').trim();
   if (!esText) return false;
+  /* respect an explicit sentence tag before guessing from the text */
+  if (item.contentType === 'sentence' || item.type === 'sentences') return true;
   return determineContentType(esText, category || item.category || '') === 'sentence';
 }
 
@@ -157,3 +161,5 @@ export function isPassage(item, category = '') {
   const esText = (item.es || item.translation || item.text || '').trim();
   return determineContentType(esText, category || item.category || '') === 'passage';
 }
+
+

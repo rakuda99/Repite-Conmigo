@@ -121,5 +121,8 @@ export function emojiFor(word, unitId = '', lessonTitle = '') {
   if (/طقس|فصول/.test(category)) return '🌦️';
   if (/أفعال|ماض|مستقبل|روتين/.test(category)) return '🔧';
 
-  return CATEGORY_FALLBACK[unitId] || '📘';
+  /* path.js passes plan_<id>; the fallback table is keyed by the bare id */
+  const bare = String(unitId || '').replace(/^plan_/, '');
+  return CATEGORY_FALLBACK[bare] || CATEGORY_FALLBACK[unitId] || '📘';
 }
+
