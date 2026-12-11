@@ -36,7 +36,19 @@ import { unhideAllTemporarilyHidden } from '../logic/storage';
 import { WordDuplicatesModal } from '../components/WordDuplicatesModal';
 import { getStoredSpeechRate, playTTS, getSpanishVoices, previewVoice } from '../logic/speech';
 import { DEFAULT_GROQ_KEY } from '../logic/pronunciationEvaluator';
-import { getThemePref, setThemePref, ACCENTS, getAccent, setAccent, BG_TINTS, getBgTint, setBgTint } from '../logic/theme';
+import {
+  getThemePref,
+  setThemePref,
+  ACCENTS,
+  getAccent,
+  setAccent,
+  BG_TINTS,
+  getBgTint,
+  setBgTint,
+  FONT_SCALES,
+  getFontScale,
+  setFontScale,
+} from '../logic/theme';
 import { getGoal, setGoal, exportSrs, importSrs, getMetrics } from '../logic/srs';
 import {
   getPrefs,
@@ -79,6 +91,7 @@ export const SettingsPage = () => {
   const [themePref, setThemePrefState] = useState(() => getThemePref());
   const [accent, setAccentState] = useState(() => getAccent());
   const [bgTint, setBgTintState] = useState(() => getBgTint());
+  const [fontScale, setFontScaleState] = useState(() => getFontScale());
   const [speechRate, setSpeechRate] = useState(() => getStoredSpeechRate());
   const [goal, setGoalState] = useState(() => getGoal());
   const [autoplay, setAutoplay] = useState(() => {
@@ -436,6 +449,41 @@ export const SettingsPage = () => {
                   </span>
                 </button>
               ))}
+            </div>
+            <div style={{ marginTop: 14, marginBottom: 6, fontSize: '0.74rem', fontWeight: 700, color: 'var(--ink-2)' }}>
+              حجم الخط
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              {FONT_SCALES.map((opt) => {
+                const active = fontScale === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    data-font-scale={opt.id}
+                    aria-pressed={active}
+                    onClick={() => {
+                      setFontScale(opt.id);
+                      setFontScaleState(opt.id);
+                      toast.show(`حجم الخط: ${opt.label}`);
+                    }}
+                    style={{
+                      flex: 1,
+                      height: 40,
+                      borderRadius: 'var(--r-sm)',
+                      border: `2px solid ${active ? 'var(--brand)' : 'var(--line)'}`,
+                      background: active ? 'var(--brand-soft)' : 'var(--surface)',
+                      color: active ? 'var(--brand-ink)' : 'var(--ink-2)',
+                      cursor: 'pointer',
+                      fontFamily: 'inherit',
+                      fontWeight: 800,
+                      fontSize: `${0.66 + opt.scale * 0.12}rem`,
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </Group>
@@ -898,6 +946,7 @@ export const SettingsPage = () => {
     </div>
   );
 };
+
 
 
 

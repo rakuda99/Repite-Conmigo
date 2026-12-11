@@ -17,7 +17,8 @@ import { saveWordToDeck, saveSentenceToDeck } from '../logic/storage';
 /* test-only: ?auto=1 restores the old auto-advance for the automated suites */
 const AUTO_ADVANCE = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('auto');
 import { rate, readSrs } from '../logic/srs';
-import { buildLesson, buildTest, buildCheckpoint, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
+import { buildLesson, buildTest, buildCheckpoint,
+  buildReview, isCorrect, qualityFor, similarityFor, TYPES } from '../logic/lesson';
 import { awardXP, starsFor, XP, noteExercise, comboBonus } from '../logic/xp';
 import { recordLesson, recordTest, recordCheckpoint, saveInProgress, clearInProgress, readPath, needsCheckpoint, markLessonStarted } from '../logic/path';
 
@@ -73,8 +74,18 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [builtKey]);
 
-  const exercises = built.exercises;
-  const sessionLabel = isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : `الدرس ${Number(lessonIndex) + 1}`;
+  /* declared before any derived value that reads them (avoids a TDZ crash) */
+  const [missed, setMissed] = useState([]);
+  const [review, setReview] = useState(null);
+
+  const exercises = review?.exercises?.length ? review.exercises : built.exercises;
+  const sessionLabel = review
+    ? 'مراجعة الأخطاء'
+    : isCheckpoint
+      ? 'مراجعة تراكمية'
+      : isTest
+        ? 'اختبار الوحدة'
+        : `الدرس ${Number(lessonIndex) + 1}`;
 
   const [cursor, setCursor] = useState(0);
   const [phase, setPhase] = useState('intro'); // intro | learn | run | result
@@ -96,6 +107,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [xpEarned, setXpEarned] = useState(0);
   const [answerChips, setAnswerChips] = useState([]);
   const [typed, setTyped] = useState('');
+  /* words missed in this session → a short drill of just those, different types */
   const pendingNextRef = useRef(null);
   const timerRef = useRef(null);
 
@@ -205,6 +217,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     (finalCorrect) => {
       setPhase('result');
       clearInProgress();
+      /* a mistake drill is practice only: no lesson record and no completion XP */
+      if (review) return;
       const accuracy = total ? Math.round((finalCorrect / total) * 100) : 0;
       const stars = starsFor(accuracy);
       const perfect = finalCorrect === total;
@@ -221,7 +235,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
       else if (isTest) recordTest(unit.id, { accuracy });
       else recordLesson(unit.id, lessonIndex, { accuracy, xp: xpEarned + bonus, stars });
     },
-    [total, bestCombo, xpEarned, isTest, isCheckpoint, unit, lessonIndex]
+    [total, bestCombo, xpEarned, isTest, isCheckpoint, unit, lessonIndex, review]
   );
 
   const submit = useCallback(
@@ -231,6 +245,11 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
       const almost = Boolean(opts.almost);
       setPicked(value);
       setVerdict(correct ? 'correct' : almost ? 'almost' : 'wrong');
+      if (!correct && !almost) {
+        setMissed((prev) =>
+          prev.some((m) => m.key === current.key) ? prev : [...prev, { key: current.key, type: current.type }]
+        );
+      }
 
       const quality = qualityFor(current, correct, almost);
       rate(current.es, quality, { es: current.es, ar: current.ar, deckId: unit?.deckIds?.[0] });
@@ -270,6 +289,11 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
       if (verdict) return;
       const perfect = correct >= totalPairs;
       setVerdict(perfect ? 'correct' : correct >= totalPairs - 1 ? 'almost' : 'wrong');
+      if (!perfect) {
+        setMissed((prev) =>
+          prev.some((m) => m.key === current?.key) ? prev : [...prev, { key: current?.key, type: TYPES.MATCH }]
+        );
+      }
       noteExercise(perfect);
       const gained = awardXP(perfect ? XP.correct : XP.wrong, { combo: 0 });
       setXpEarned((v) => v + gained);
@@ -277,7 +301,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
       setCorrectCount(finalCorrect);
       pendingNextRef.current = finalCorrect;
     },
-    [verdict, correctCount]
+    [verdict, correctCount, current]
   );
 
   /* word-order exercise */
@@ -778,6 +802,37 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               <div className="rc-sub" style={{ marginBottom: 8, fontSize: '0.72rem', color: 'var(--red-ink)' }}>
                 {storyError}
               </div>
+            )}
+
+            {/* a short drill over exactly the words just missed, using different
+                exercise types so the learner has to retrieve them another way */}
+            {missed.length > 0 && !review && (
+              <button
+                type="button"
+                data-review-mistakes="true"
+                className="rc-btn rc-btn--soft rc-btn--block"
+                style={{ marginBottom: 8 }}
+                onClick={() => {
+                  const drill = buildReview(unit, missed, srs, 6);
+                  if (!drill.exercises.length) {
+                    toast.show('لا توجد كلمات كافية للمراجعة');
+                    return;
+                  }
+                  setReview(drill);
+                  setMissed([]);
+                  setCursor(0);
+                  setCorrectCount(0);
+                  setBestCombo(0);
+                  setCombo(0);
+                  setVerdict(null);
+                  setPicked(null);
+                  setAnswerChips([]);
+                  setTyped('');
+                  setPhase('run');
+                }}
+              >
+                <RotateCcw size={15} /> راجع الكلمات التي أخطأت فيها ({missed.length})
+              </button>
             )}
 
             <div className="rc-sub" style={{ fontSize: '0.76rem', marginBottom: 6 }}>
@@ -1314,6 +1369,13 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
+
+
+
+
+
 
 
 

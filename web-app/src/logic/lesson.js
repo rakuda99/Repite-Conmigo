@@ -469,6 +469,55 @@ export function buildTest(unit, srs, size = 12) {
 }
 
 /**
+ * Mistake review: one short drill over the words that were just missed, always
+ * with a *different* exercise type than the one that failed.
+ * `missed` = [{ key, type }]
+ */
+export function buildReview(unit, missed, srs, size = 6) {
+  const srsCards = srs?.cards || {};
+  const fromCards = unit?.cards || [];
+  const fromLessons = (unit?.lessons || []).flatMap((l) =>
+    (l.items || []).map((i) => ({ key: srsKey(i.es), es: i.es, ar: i.ar, deckId: unit?.id }))
+  );
+  const pool = fromCards.length ? fromCards : fromLessons;
+  const byKey = new Map([...fromCards, ...fromLessons].map((c) => [c.key, c]));
+
+  const seed = hashSeed(`review:${unit?.id || 'unit'}:${missed.map((m) => m.key).join(',')}`);
+  const rng = mulberry32(seed);
+
+  const alternatives = {
+    [TYPES.MC_ES_AR]: [TYPES.TYPING, TYPES.LISTEN],
+    [TYPES.MC_AR_ES]: [TYPES.TYPING, TYPES.MC_ES_AR],
+    [TYPES.LISTEN]: [TYPES.MC_AR_ES, TYPES.TYPING],
+    [TYPES.TYPING]: [TYPES.MC_ES_AR, TYPES.LISTEN],
+    [TYPES.CLOZE]: [TYPES.MC_ES_AR, TYPES.TYPING],
+    [TYPES.ORDER]: [TYPES.CLOZE, TYPES.TYPING],
+    [TYPES.AR_ORDER]: [TYPES.ORDER, TYPES.MC_AR_ES],
+    [TYPES.IMAGE]: [TYPES.MC_ES_AR, TYPES.LISTEN],
+    [TYPES.MATCH]: [TYPES.MC_ES_AR, TYPES.TYPING],
+  };
+
+  const exercises = [];
+  const seen = new Set();
+  for (const m of missed) {
+    if (exercises.length >= Math.max(3, size)) break;
+    if (seen.has(m.key)) continue;
+    seen.add(m.key);
+    const card = byKey.get(m.key);
+    if (!card) continue;
+    const st = cardStats(card, srsCards);
+    let type = chooseType(card, st, rng, pool);
+    if (type === m.type) {
+      const alts = alternatives[m.type] || [TYPES.MC_ES_AR];
+      type = alts[0];
+      if (type === m.type) type = alts[1] || TYPES.MC_ES_AR;
+    }
+    exercises.push(makeExercise(card, type, pool, rng, exercises.length));
+  }
+  return { seed, size: exercises.length, exercises };
+}
+
+/**
  * Checkpoint: cumulative review of every unit up to (and including) `unitIndex`.
  * This is the spaced-repetition gate between units — old material must come back.
  */

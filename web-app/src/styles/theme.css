@@ -131,7 +131,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   font-family: var(--font-ar);
-  font-size: 15px;
+  font-size: 0.9375rem; /* 15px at the default scale, grows with the setting */
   line-height: 1.55;
   color: var(--ink);
   background: var(--bg);
@@ -1231,6 +1231,8 @@ body.rc-studying .rc-screen { padding-bottom: calc(16px + var(--safe-b)); }
   100% { transform: scale(1); }
 }
 .rc-pico-pop { animation: rc-pico-pop 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+
 
 
 

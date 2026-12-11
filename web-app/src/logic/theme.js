@@ -54,6 +54,7 @@ export function initTheme() {
   if (!isBrowser) return () => {};
   const pref = getThemePref();
   applyTheme(pref);
+  applyFontScale(getFontScale());
 
   let mql = null;
   const onChange = () => {
@@ -158,6 +159,39 @@ export function updateThemeColorMeta() {
   } catch {}
 }
 
+/* ---------- text size ---------- */
+const FS_KEY = 'repite_font_scale_v1';
 
+export const FONT_SCALES = [
+  { id: 'sm', label: 'صغير', scale: 0.92 },
+  { id: 'md', label: 'عادي', scale: 1 },
+  { id: 'lg', label: 'كبير', scale: 1.08 },
+  { id: 'xl', label: 'كبير جدًا', scale: 1.16 },
+];
+
+export function getFontScale() {
+  if (!isBrowser) return 'md';
+  try {
+    const v = localStorage.getItem(FS_KEY);
+    return FONT_SCALES.some((f) => f.id === v) ? v : 'md';
+  } catch {
+    return 'md';
+  }
+}
+
+export function applyFontScale(id) {
+  if (!isBrowser) return;
+  const pref = FONT_SCALES.find((f) => f.id === id) || FONT_SCALES[1];
+  document.documentElement.style.fontSize = `${16 * pref.scale}px`;
+  document.documentElement.setAttribute('data-fs', pref.id);
+}
+
+export function setFontScale(id) {
+  if (!isBrowser) return;
+  try {
+    localStorage.setItem(FS_KEY, id);
+  } catch {}
+  applyFontScale(id);
+}
 
 
