@@ -38,7 +38,10 @@ const ENDPOINT = value('endpoint', process.env.LOCAL_LLM_URL || 'http://127.0.0.
 const MODEL = value('model', process.env.LOCAL_LLM_MODEL || 'tinyllama');
 const LIMIT = Number(value('limit', 30));
 const TRANSLATE = flag('translate');
+const NO_THINK = flag('no-think') || process.env.NO_THINK === '1';
+const MAX_TOKENS = Number(value('max-tokens', 900));
 const GROQ_KEY = process.env.GROQ_API_KEY || readGroqKey();
+const GROQ_MODEL = value('translate-model', process.env.GROQ_MODEL || 'openai/gpt-oss-20b');
 
 function readGroqKey() {
   try {
@@ -91,16 +94,22 @@ function validSentence({ es, ar }, word) {
   if (!es.toLowerCase().includes(word.toLowerCase().slice(0, 4))) return 'missing-word';
   if (!ar || !hasArabic(ar)) return 'no-arabic';
   if (ar.length < 4) return 'short-arabic';
+  /* «Sí, sí, sí, sí» is not a sentence: demand variety */
+  const unique = new Set(words.map((w) => w.toLowerCase().replace(/[^\p{L}]/gu, '')));
+  if (unique.size < 3) return 'no-variety';
+  const counts = new Map();
+  for (const w of words.map((x) => x.toLowerCase())) counts.set(w, (counts.get(w) || 0) + 1);
+  if ([...counts.values()].some((n) => n >= 3)) return 'repetitive';
   return '';
 }
 
-async function localChat(prompt, maxTokens = 220) {
+async function localChat(prompt, maxTokens = MAX_TOKENS) {
   const res = await fetch(`${ENDPOINT}/v1/chat/completions`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model: MODEL,
-      messages: [{ role: 'user', content: prompt }],
+      messages: [{ role: 'user', content: NO_THINK ? `/no_think\n${prompt}` : prompt }],
       temperature: 0.4,
       max_tokens: maxTokens,
       stream: false,
@@ -109,7 +118,14 @@ async function localChat(prompt, maxTokens = 220) {
   });
   if (!res.ok) throw new Error(`local ${res.status}`);
   const json = await res.json();
-  return json.choices?.[0]?.message?.content || '';
+  const msg = json.choices?.[0]?.message || {};
+  /* Qwen3-style thinking models put the answer in content and the reasoning in
+     reasoning_content; sometimes the tags leak into content */
+  const raw = [msg.reasoning_content, msg.content]
+    .filter(Boolean)
+    .join('\n')
+    .replace(/<think>[\s\S]*?<\/think>/g, ' ');
+  return raw || '';
 }
 
 async function groqTranslate(sentences) {
@@ -118,7 +134,7 @@ async function groqTranslate(sentences) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${GROQ_KEY}` },
     body: JSON.stringify({
-      model: 'llama-3.1-8b-instant',
+      model: GROQ_MODEL,
       messages: [
         {
           role: 'user',
@@ -159,8 +175,8 @@ async function main() {
     const t0 = Date.now();
     try {
       const raw = await localChat(
-        `Write 3 different short A1 Spanish sentences (4 to 7 words) that use the word "${word}". ` +
-          `Reply with JSON only: {"items":["...","...","..."]}`
+        `Write 4 different short A1 Spanish sentences (4 to 7 words) that use the word "${word}". ` +
+          'Reply with JSON only: {"items":["...","...","...","..."]}'
       );
       const jsonMatch = raw.match(/\{[\s\S]*\}/);
       let items = [];
@@ -185,11 +201,17 @@ async function main() {
       if (TRANSLATE && items.length) arabic = await groqTranslate(items);
 
       const accepted = [];
+      const seenText = new Set();
       for (let i = 0; i < items.length; i += 1) {
         const candidate = { es: items[i].trim(), ar: (arabic[i] || '').trim() };
+        const key = candidate.es.toLowerCase();
         const why = validSentence(candidate, word);
-        if (!why) accepted.push(candidate);
-        else report.rejected += 1;
+        if (why || seenText.has(key)) {
+          report.rejected += 1;
+          continue;
+        }
+        seenText.add(key);
+        if (accepted.length < 3) accepted.push(candidate);
       }
 
       const secs = Math.round((Date.now() - t0) / 1000);
@@ -215,8 +237,33 @@ async function main() {
   console.log(`\nkept ${report.accepted} · rejected ${report.rejected} · words ${report.attempts.length}`);
 }
 
+/* --prune-only: re-validate what is already stored and drop the bad ones */
+if (flag('prune-only')) {
+  const bank = loadJson(BANK_FILE, {});
+  let before = 0;
+  let after = 0;
+  const clean = {};
+  for (const [word, items] of Object.entries(bank)) {
+    before += items.length;
+    const kept = items.filter((it) => !validSentence(it, word));
+    if (kept.length) {
+      clean[word] = kept;
+      after += kept.length;
+    }
+  }
+  saveJson(BANK_FILE, clean);
+  console.log(`pruned ${before - after} of ${before} sentences · ${Object.keys(clean).length} words kept`);
+  process.exit(0);
+}
+
 main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
+
+
+
+
+
+
 

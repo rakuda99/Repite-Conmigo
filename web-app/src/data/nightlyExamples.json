@@ -1,1 +1,824 @@
-{}
+{
+  "hola": [
+    {
+      "es": "¡Hola! ¿En qué puedo ayudarte?",
+      "ar": "مرحبًا! كيف يمكنني مساعدتك؟"
+    },
+    {
+      "es": "¡Hola! ¿En qué puedo ayudarte hoy?",
+      "ar": "مرحبًا! كيف يمكنني مساعدتك اليوم؟"
+    }
+  ],
+  "gracias": [
+    {
+      "es": "¡Gracias por tu ayuda!",
+      "ar": "شكراً لمساعدتك!"
+    },
+    {
+      "es": "Gracias por tu paciencia!",
+      "ar": "شكراً لصبرك!"
+    }
+  ],
+  "no": [
+    {
+      "es": "No puedo hacer eso",
+      "ar": "لا أستطيع فعل ذلك"
+    }
+  ],
+  "uno": [
+    {
+      "es": "Uno es un número.",
+      "ar": "الواحد هو رقم."
+    },
+    {
+      "es": "Uno es la primera persona.",
+      "ar": "الواحد هو الشخص الأول."
+    },
+    {
+      "es": "Uno es el primer día.",
+      "ar": "الواحد هو اليوم الأول."
+    }
+  ],
+  "dos": [
+    {
+      "es": "Tengo dos libros en mi biblioteca.",
+      "ar": "لديّ كتابان في مكتبي."
+    },
+    {
+      "es": "Mi hermana tiene dos hijos.",
+      "ar": "أختي لديها طفلان."
+    },
+    {
+      "es": "El perro tiene dos patas.",
+      "ar": "الكلب لديه ساقان."
+    }
+  ],
+  "tres": [
+    {
+      "es": "Tres es el número más pequeño.",
+      "ar": "الثلاثة هو الرقم الأصغر."
+    },
+    {
+      "es": "Tres es el número más grande.",
+      "ar": "الثلاثة هو الرقم الأكبر."
+    },
+    {
+      "es": "Tres es el número central.",
+      "ar": "الثلاثة هو الرقم المركزي."
+    }
+  ],
+  "cuatro": [
+    {
+      "es": "Mi casa tiene cuatro cuartos.",
+      "ar": "منزلي يحتوي على أربعة غرف."
+    },
+    {
+      "es": "El parque tiene cuatro árboles.",
+      "ar": "الحديقة تحتوي على أربعة أشجار."
+    },
+    {
+      "es": "El gato tiene cuatro patas.",
+      "ar": "القط لديه أربعة أرجل."
+    }
+  ],
+  "seis": [
+    {
+      "es": "¿Te gustaría comer seis pastas de pan?",
+      "ar": "هل ترغب في تناول ستة معجنات خبز؟"
+    },
+    {
+      "es": "¿Seis años son suficientes para aprender español?",
+      "ar": "هل ستة سنوات كافية لتعلم الإسبانية؟"
+    },
+    {
+      "es": "¿Seis años es demasiado para aprender español?",
+      "ar": "هل ستة سنوات كثيرة جدًا لتعلم الإسبانية؟"
+    }
+  ],
+  "ocho": [
+    {
+      "es": "He tenido ocho años.",
+      "ar": "لقد كان لدي ثمانية أعوام."
+    },
+    {
+      "es": "Mi hermana tiene ocho años.",
+      "ar": "أختي تبلغ من العمر ثمانية أعوام."
+    },
+    {
+      "es": "El niño tiene ocho años.",
+      "ar": "الولد يبلغ من العمر ثمانية أعوام."
+    }
+  ],
+  "diez": [
+    {
+      "es": "Marko tiene diez años.",
+      "ar": "ماركو يبلغ من العمر عشر سنوات."
+    }
+  ],
+  "veinte": [
+    {
+      "es": "Mi hermana tiene veinte años.",
+      "ar": "أختي تبلغ عشرين سنة"
+    },
+    {
+      "es": "El niño tiene veinte años.",
+      "ar": "الولد يبلغ عشرين سنة"
+    },
+    {
+      "es": "La niña tiene veinte años.",
+      "ar": "البنت تبلغ عشرين سنة"
+    }
+  ],
+  "cien": [
+    {
+      "es": "Mi casa tiene cien metros cuadrados.",
+      "ar": "منزلي مساحته مئة متر مربع."
+    },
+    {
+      "es": "El libro tiene cien páginas.",
+      "ar": "الكتاب يحتوي على مئة صفحة."
+    },
+    {
+      "es": "El clima de la ciudad es cien grados Fahrenheit.",
+      "ar": "درجة حرارة المدينة هي مئة درجة فهرنهايت."
+    }
+  ],
+  "rojo": [
+    {
+      "es": "El rojo es la capa de la noche.",
+      "ar": "الأحمر هو طبقة الليل."
+    },
+    {
+      "es": "El rojo es el color de la mañana.",
+      "ar": "الأحمر هو لون الصباح."
+    },
+    {
+      "es": "El rojo es el color de la noche.",
+      "ar": "الأحمر هو لون الليل."
+    }
+  ],
+  "azul": [
+    {
+      "es": "El azul es un color brillante.",
+      "ar": "الأزرق هو لون لامع."
+    },
+    {
+      "es": "El agua azul es limpio.",
+      "ar": "الماء الأزرق نظيف."
+    },
+    {
+      "es": "El azul es el color de los ojos.",
+      "ar": "الأزرق هو لون العيون."
+    }
+  ],
+  "verde": [
+    {
+      "es": "La planta verde se encuentra en el jardín.",
+      "ar": "النبات الأخضر موجود في الحديقة."
+    },
+    {
+      "es": "Las flores verde son muy bonitas.",
+      "ar": "الزهور الخضراء جميلة جدًا."
+    },
+    {
+      "es": "El verde es una paleta de colores.",
+      "ar": "الأخضر هو لوحة ألوان."
+    }
+  ],
+  "amarillo": [
+    {
+      "es": "Amarillo es el color de la flor.",
+      "ar": "الأصفر هو لون الزهرة."
+    },
+    {
+      "es": "El amarillo es el color de la mañana.",
+      "ar": "الأصفر هو لون الصباح."
+    },
+    {
+      "es": "El amarillo es el color de la vida.",
+      "ar": "الأصفر هو لون الحياة."
+    }
+  ],
+  "negro": [
+    {
+      "es": "El negro es un color.",
+      "ar": "الأسود هو لون."
+    },
+    {
+      "es": "El negro es una figura.",
+      "ar": "الأسود هو شكل."
+    },
+    {
+      "es": "El negro es una palabra.",
+      "ar": "الأسود هو كلمة."
+    }
+  ],
+  "grande": [
+    {
+      "es": "El gran libro de historias me encanta.",
+      "ar": "الكتاب الكبير للقصص يعجبني"
+    },
+    {
+      "es": "La gran ciudad de París es fascinante.",
+      "ar": "المدينة الكبرى في باريس رائعة"
+    },
+    {
+      "es": "El gran número de amigos me alegra.",
+      "ar": "عدد كبير من الأصدقاء يفرحني"
+    }
+  ],
+  "viejo": [
+    {
+      "es": "El viejo es un amigo de mi familia.",
+      "ar": "العجوز هو صديق لعائلتي."
+    },
+    {
+      "es": "El viejo libro está en el armario.",
+      "ar": "الكتاب القديم في الخزانة."
+    },
+    {
+      "es": "La vieja fiesta es una tradición de mi familia.",
+      "ar": "الاحتفال القديم هو تقليد لعائلتي."
+    }
+  ],
+  "feliz": [
+    {
+      "es": "¡Feliz día de navidad!",
+      "ar": "عيد ميلاد سعيد!"
+    },
+    {
+      "es": "¡Feliz cumpleaños para tus hijos!",
+      "ar": "عيد ميلاد سعيد لأطفالك!"
+    },
+    {
+      "es": "¡Feliz cumpleaños para tu familia!",
+      "ar": "عيد ميلاد سعيد لعائلتك!"
+    }
+  ],
+  "hoy": [
+    {
+      "es": "Hoy estoy muy contento",
+      "ar": "أنا سعيد جدًا اليوم"
+    },
+    {
+      "es": "Hoy voy a hacer una pausa para relajarme",
+      "ar": "سأخذ استراحة اليوم لأسترخي"
+    },
+    {
+      "es": "Hoy es un gran día para celebrar un cumpleaños",
+      "ar": "اليوم يوم رائع للاحتفال بعيد ميلاد"
+    }
+  ],
+  "mañana": [
+    {
+      "es": "Mañana es un día nuevo",
+      "ar": "غدًا يوم جديد"
+    },
+    {
+      "es": "Mañana es para empezar",
+      "ar": "غدًا للبدء"
+    },
+    {
+      "es": "Mañana es para disfrutar",
+      "ar": "غدًا للاستمتاع"
+    }
+  ],
+  "ahora": [
+    {
+      "es": "Ahora estoy en la escuela.",
+      "ar": "أنا الآن في المدرسة."
+    },
+    {
+      "es": "Ahora voy a comer.",
+      "ar": "أنا الآن ذاهب لتناول الطعام."
+    },
+    {
+      "es": "Ahora tengo que ir a la cama.",
+      "ar": "الآن يجب أن أذهب إلى السرير."
+    }
+  ],
+  "luego": [
+    {
+      "es": "Luego, el libro fue leído.",
+      "ar": "بعد ذلك، تم قراءة الكتاب."
+    },
+    {
+      "es": "Luego, se decidió hacer una comida.",
+      "ar": "بعد ذلك، قرروا إعداد وجبة."
+    },
+    {
+      "es": "Luego, se tomó un café.",
+      "ar": "بعد ذلك، شربوا قهوة."
+    }
+  ],
+  "siempre": [
+    {
+      "es": "Siempre estoy aquí para ayudarte.",
+      "ar": "أنا دائمًا هنا لمساعدتك."
+    }
+  ],
+  "ir": [
+    {
+      "es": "Ir a la tienda",
+      "ar": "الذهاب إلى المتجر"
+    },
+    {
+      "es": "Ir a la escuela",
+      "ar": "الذهاب إلى المدرسة"
+    }
+  ],
+  "comer": [
+    {
+      "es": "¿Quieres comer una pizza?",
+      "ar": "هل تريد أن تأكل بيتزا؟"
+    },
+    {
+      "es": "¿Qué te gustaría comer hoy?",
+      "ar": "ما الذي تود أن تأكله اليوم؟"
+    }
+  ],
+  "beber": [
+    {
+      "es": "¿Qué te gusta beber?",
+      "ar": "ما الذي تحب أن تشربه؟"
+    }
+  ],
+  "hablar": [
+    {
+      "es": "Quiero hablar con alguien.",
+      "ar": "أريد التحدث مع أحد."
+    },
+    {
+      "es": "¿Podrías hablar en español?",
+      "ar": "هل يمكنك التحدث بالإسبانية؟"
+    }
+  ],
+  "vivir": [
+    {
+      "es": "Vivir en un nuevo lugar es una experiencia única.",
+      "ar": "العيش في مكان جديد هو تجربة فريدة."
+    },
+    {
+      "es": "Vivir en un nuevo país puede ser emocionante.",
+      "ar": "العيش في بلد جديد قد يكون مثيرًا."
+    },
+    {
+      "es": "Vivir en una nueva ciudad es una oportunidad única.",
+      "ar": "العيش في مدينة جديدة هو فرصة فريدة."
+    }
+  ],
+  "trabajar": [
+    {
+      "es": "Trabajo en el centro de la ciudad.",
+      "ar": "أعمل في مركز المدينة."
+    },
+    {
+      "es": "Trabajo en la industria de la tecnología.",
+      "ar": "أعمل في صناعة التكنولوجيا."
+    },
+    {
+      "es": "Trabajo en la empresa de servicios.",
+      "ar": "أعمل في شركة الخدمات."
+    }
+  ],
+  "estudiar": [
+    {
+      "es": "Estoy aprendiendo a estudiar español.",
+      "ar": "أنا أتعلم كيف أدرس الإسبانية."
+    },
+    {
+      "es": "Estoy buscando formas de mejorar mi estudio.",
+      "ar": "أنا أبحث عن طرق لتحسين دراستي."
+    },
+    {
+      "es": "Estoy intentando estudiar español para un examen.",
+      "ar": "أنا أحاول دراسة الإسبانية للامتحان."
+    }
+  ],
+  "decir": [
+    {
+      "es": "¿Decirás que eres inteligente?",
+      "ar": "هل ستقول إنك ذكي؟"
+    },
+    {
+      "es": "¿Decirás que estás encantado?",
+      "ar": "هل ستقول إنك مسرور؟"
+    },
+    {
+      "es": "¿Decirás que te gusta la música?",
+      "ar": "هل ستقول إنك تحب الموسيقى؟"
+    }
+  ],
+  "venir": [
+    {
+      "es": "Venimos a la playa.",
+      "ar": "نحن نأتي إلى الشاطئ."
+    }
+  ],
+  "yo": [
+    {
+      "es": "Yo quiero comer un helado.",
+      "ar": "أريد أن أتناول آيس كريم."
+    },
+    {
+      "es": "Yo no puedo dormir hoy.",
+      "ar": "لا أستطيع النوم اليوم."
+    },
+    {
+      "es": "Yo estoy trabajando hoy.",
+      "ar": "أنا أعمل اليوم."
+    }
+  ],
+  "él": [
+    {
+      "es": "Él es un médico.",
+      "ar": "هو طبيب."
+    },
+    {
+      "es": "Él es un escritor.",
+      "ar": "هو كاتب."
+    },
+    {
+      "es": "Él es un músico.",
+      "ar": "هو موسيقي."
+    }
+  ],
+  "ella": [
+    {
+      "es": "Ella es la dueña de la casa.",
+      "ar": "هي صاحبة المنزل."
+    },
+    {
+      "es": "Ella es una estudiante.",
+      "ar": "هي طالبة."
+    },
+    {
+      "es": "Ella es un trabajador.",
+      "ar": "هي عاملة."
+    }
+  ],
+  "nosotros": [
+    {
+      "es": "Nosotros disfrutamos de los libros.",
+      "ar": "نحن نستمتع بالكتب."
+    },
+    {
+      "es": "Nosotros aprendemos a leer.",
+      "ar": "نحن نتعلم القراءة."
+    },
+    {
+      "es": "Nosotros estamos trabajando en el proyecto.",
+      "ar": "نحن نعمل على المشروع."
+    }
+  ],
+  "ellos": [
+    {
+      "es": "Ellos juegan al fútbol.",
+      "ar": "هم يلعبون كرة القدم."
+    }
+  ],
+  "de": [
+    {
+      "es": "¿Qué es de la noche?",
+      "ar": "ما هو الليل؟"
+    },
+    {
+      "es": "¿Qué es de la mañana?",
+      "ar": "ما هو الصباح؟"
+    },
+    {
+      "es": "¿Qué es de la tarde?",
+      "ar": "ما هو العصر؟"
+    }
+  ],
+  "en": [
+    {
+      "es": "En la casa, hay un perro.",
+      "ar": "في البيت، يوجد كلب."
+    },
+    {
+      "es": "En la cocina, hay una taza.",
+      "ar": "في المطبخ، يوجد كوب."
+    },
+    {
+      "es": "En el trabajo, hay un computador.",
+      "ar": "في العمل، يوجد كمبيوتر."
+    }
+  ],
+  "a": [
+    {
+      "es": "¿En qué puedo ayudarte?",
+      "ar": "كيف يمكنني مساعدتك؟"
+    }
+  ],
+  "con": [
+    {
+      "es": "Estoy con mi familia en el parque",
+      "ar": "أنا مع عائلتي في الحديقة"
+    },
+    {
+      "es": "Tengo un libro con mi amigo",
+      "ar": "لدي كتاب مع صديقي"
+    },
+    {
+      "es": "Me gusta la música con mi banda",
+      "ar": "أحب الموسيقى مع فرقتي"
+    }
+  ],
+  "claro": [
+    {
+      "es": "Claro, puedo ayudarte hoy.",
+      "ar": "بالطبع، يمكنني مساعدتك اليوم."
+    },
+    {
+      "es": "Claro, ¿en qué puedo ayudarte?",
+      "ar": "بالطبع، كيف يمكنني مساعدتك؟"
+    },
+    {
+      "es": "Claro, ¿estás listo para empezar?",
+      "ar": "بالطبع، هل أنت مستعد للبدء؟"
+    }
+  ],
+  "desayunar": [
+    {
+      "es": "Me gusta desayunar en el parque",
+      "ar": "أحب تناول الإفطار في الحديقة"
+    },
+    {
+      "es": "Desayuno rápido en el restaurante",
+      "ar": "أفطر بسرعة في المطعم"
+    },
+    {
+      "es": "Desayuno en la cafetería",
+      "ar": "أفطر في الكافيتيريا"
+    }
+  ],
+  "dormirse": [
+    {
+      "es": "Dormir es una parte importante de la vida diaria.",
+      "ar": "النوم هو جزء مهم من الحياة اليومية."
+    }
+  ],
+  "fui": [
+    {
+      "es": "Fui a la universidad",
+      "ar": "ذهبت إلى الجامعة"
+    },
+    {
+      "es": "Fui a la tienda",
+      "ar": "ذهبت إلى المتجر"
+    },
+    {
+      "es": "Fui a la playa",
+      "ar": "ذهبت إلى الشاطئ"
+    }
+  ],
+  "comí": [
+    {
+      "es": "Comí una taza de café.",
+      "ar": "أكلت فنجانًا من القهوة."
+    },
+    {
+      "es": "Comí una tortilla de maíz.",
+      "ar": "أكلت تورتيلا من الذرة."
+    }
+  ],
+  "hablé": [
+    {
+      "es": "Hablo mucho en español.",
+      "ar": "أنا أتحدث كثيرًا بالإسبانية."
+    },
+    {
+      "es": "Estoy hablando con mi amigo.",
+      "ar": "أنا أتحدث مع صديقي."
+    },
+    {
+      "es": "Soy hablando con mi familia.",
+      "ar": "أنا أتحدث مع عائلتي."
+    }
+  ],
+  "trabajé": [
+    {
+      "es": "Trabajo en el centro de la ciudad.",
+      "ar": "أعمل في مركز المدينة."
+    }
+  ],
+  "llegué": [
+    {
+      "es": "Llegué a la playa.",
+      "ar": "وصلت إلى الشاطئ"
+    },
+    {
+      "es": "Llegué a la casa.",
+      "ar": "وصلت إلى المنزل"
+    }
+  ],
+  "quiero": [
+    {
+      "es": "Quiero comer un desayuno saludable.",
+      "ar": "أريد أن أتناول فطورًا صحيًا."
+    },
+    {
+      "es": "Quiero viajar a otro país.",
+      "ar": "أريد أن أسافر إلى بلد آخر."
+    },
+    {
+      "es": "Quiero comprar un libro.",
+      "ar": "أريد أن أشتري كتابًا."
+    }
+  ],
+  "espero": [
+    {
+      "es": "Espero que tengas un buen día.",
+      "ar": "أتمنى لك يومًا سعيدًا."
+    },
+    {
+      "es": "Espero que tengas una buena noche.",
+      "ar": "أتمنى لك ليلةً سعيدة."
+    }
+  ],
+  "qué": [
+    {
+      "es": "¿Qué es lo que te gusta hacer?",
+      "ar": "ما الذي تحب أن تفعله؟"
+    },
+    {
+      "es": "¿Qué es lo que te gusta comer?",
+      "ar": "ما الذي تحب أن تأكله؟"
+    }
+  ],
+  "cómo": [
+    {
+      "es": "¿Cómo puedo ayudarte hoy?",
+      "ar": "كيف يمكنني مساعدتك اليوم؟"
+    },
+    {
+      "es": "¿Cómo puedo ayudarte mañana?",
+      "ar": "كيف يمكنني مساعدتك غدًا؟"
+    },
+    {
+      "es": "¿Cómo puedo ayudarte hoy y mañana?",
+      "ar": "كيف يمكنني مساعدتك اليوم وغدًا؟"
+    }
+  ],
+  "dónde": [
+    {
+      "es": "¿Dónde está el baño?",
+      "ar": "أين الحمام؟"
+    },
+    {
+      "es": "¿Dónde está el café?",
+      "ar": "أين القهوة؟"
+    },
+    {
+      "es": "¿Dónde está el escritorio?",
+      "ar": "أين المكتب؟"
+    }
+  ],
+  "quién": [
+    {
+      "es": "¿Quién es tu abuela?",
+      "ar": "من جدتك؟"
+    },
+    {
+      "es": "¿Quién es tu hermana?",
+      "ar": "من أختك؟"
+    },
+    {
+      "es": "¿Quién es tu amigo?",
+      "ar": "من صديقك؟"
+    }
+  ],
+  "cuánto": [
+    {
+      "es": "¿Cuánto es el precio del café?",
+      "ar": "ما هو سعر القهوة؟"
+    },
+    {
+      "es": "¿Cuánto tiempo lleva el viaje?",
+      "ar": "كم يستغرق الرحلة؟"
+    },
+    {
+      "es": "¿Cuánto tiempo falta para el evento?",
+      "ar": "كم من الوقت تبقى حتى الحدث؟"
+    }
+  ],
+  "cuál": [
+    {
+      "es": "¿Cuál es tu nombre?",
+      "ar": "ما اسمك؟"
+    },
+    {
+      "es": "¿Cuál es tu edad?",
+      "ar": "كم عمرك؟"
+    },
+    {
+      "es": "¿Cuál es tu país?",
+      "ar": "ما بلدك؟"
+    }
+  ],
+  "mejor": [
+    {
+      "es": "Mejor es aprender español",
+      "ar": "الأفضل هو تعلم الإسبانية"
+    },
+    {
+      "es": "Mejor es ser inteligente",
+      "ar": "الأفضل هو أن تكون ذكيًا"
+    },
+    {
+      "es": "Mejor es ser feliz",
+      "ar": "الأفضل هو أن تكون سعيدًا"
+    }
+  ],
+  "barato": [
+    {
+      "es": "El café es barato.",
+      "ar": "القهوة رخيصة."
+    },
+    {
+      "es": "La comida es barata.",
+      "ar": "الطعام رخيص."
+    },
+    {
+      "es": "El libro es barato.",
+      "ar": "الكتاب رخيص."
+    }
+  ],
+  "nieva": [
+    {
+      "es": "La nieve cae ligeramente",
+      "ar": "يسقط الثلج برفق"
+    },
+    {
+      "es": "Las nievas brumas se desvanecen",
+      "ar": "تختفي الضبابات الكثيفة"
+    },
+    {
+      "es": "El viento sopla con nieve",
+      "ar": "يلفّ الريح بالثلج"
+    }
+  ],
+  "correr": [
+    {
+      "es": "Corre por el camino.",
+      "ar": "اركض على الطريق."
+    }
+  ],
+  "jugar": [
+    {
+      "es": "Estoy jugando a la baloncesto.",
+      "ar": "أنا ألعب كرة السلة."
+    },
+    {
+      "es": "Tengo una partida de fútbol que estoy jugando.",
+      "ar": "لدي مباراة كرة قدم أُلعبها."
+    },
+    {
+      "es": "Me gusta jugar a la natación.",
+      "ar": "أحب السباحة."
+    }
+  ],
+  "bailar": [
+    {
+      "es": "Voy a bailar en el parque.",
+      "ar": "سأذهب للرقص في الحديقة."
+    },
+    {
+      "es": "Me gusta bailar con mi familia.",
+      "ar": "أحب الرقص مع عائلتي."
+    },
+    {
+      "es": "La bailar es una actividad muy popular.",
+      "ar": "الرقص هو نشاط شائع جدًا."
+    }
+  ],
+  "cerca": [
+    {
+      "es": "La tienda está cerca de aquí.",
+      "ar": "المتجر قريب من هنا."
+    },
+    {
+      "es": "El hotel está cerca de la playa.",
+      "ar": "الفندق قريب من الشاطئ."
+    },
+    {
+      "es": "El centro comercial está cerca de la universidad.",
+      "ar": "المركز التجاري قريب من الجامعة."
+    }
+  ],
+  "lejos": [
+    {
+      "es": "El libro está lejos del estante.",
+      "ar": "الكتاب بعيد عن الرف"
+    },
+    {
+      "es": "La ciudad está lejos de la playa.",
+      "ar": "المدينة بعيدة عن الشاطئ"
+    },
+    {
+      "es": "El café está lejos de la tienda.",
+      "ar": "القهوة بعيدة عن المتجر"
+    }
+  ]
+}

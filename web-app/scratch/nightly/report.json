@@ -1,0 +1,741 @@
+{
+  "startedAt": "2026-12-11T22:12:49.870Z",
+  "endpoint": "http://127.0.0.1:8101",
+  "attempts": [
+    {
+      "word": "adiós",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "gracias",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 2
+    },
+    {
+      "word": "bien",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "mal",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "sí",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "no",
+      "secs": 5,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "perdón",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "uno",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "dos",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "tres",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "cuatro",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "cinco",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "seis",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "siete",
+      "secs": 7,
+      "raw": 0,
+      "accepted": 0
+    },
+    {
+      "word": "ocho",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "nueve",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "diez",
+      "secs": 3,
+      "raw": 1,
+      "accepted": 1
+    },
+    {
+      "word": "once",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "doce",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "veinte",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "treinta",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "cincuenta",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "cien",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "rojo",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "azul",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "verde",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "amarillo",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "negro",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "blanco",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "gris",
+      "secs": 7,
+      "raw": 0,
+      "accepted": 0
+    },
+    {
+      "word": "marrón",
+      "secs": 11,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "grande",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "pequeño",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "bueno",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "malo",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "nuevo",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "viejo",
+      "secs": 11,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "feliz",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "triste",
+      "secs": 8,
+      "raw": 0,
+      "accepted": 0
+    },
+    {
+      "word": "hoy",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "ayer",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "mañana",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "ahora",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "luego",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "siempre",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "nunca",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "temprano",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "tener",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "hacer",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "ir",
+      "secs": 5,
+      "raw": 4,
+      "accepted": 2
+    },
+    {
+      "word": "comer",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 2
+    },
+    {
+      "word": "beber",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "hablar",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 2
+    },
+    {
+      "word": "vivir",
+      "secs": 11,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "trabajar",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "estudiar",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "querer",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "poder",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "ver",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "decir",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "venir",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "yo",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "tú",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "él",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "ella",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "nosotros",
+      "secs": 13,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "vosotros",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "ellos",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "de",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "en",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "a",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "con",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "sin",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "para",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "por",
+      "secs": 5,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "entre",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "claro",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "vale",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "levantarse",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "ducharse",
+      "secs": 8,
+      "raw": 0,
+      "accepted": 0
+    },
+    {
+      "word": "desayunar",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "trabajar",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "almorzar",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "cenar",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "dormirse",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "fui",
+      "secs": 6,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "comí",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 2
+    },
+    {
+      "word": "hablé",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "trabajé",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "viajé",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "vi",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "llegué",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 2
+    },
+    {
+      "word": "compré",
+      "secs": 11,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "mañana",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "quiero",
+      "secs": 12,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "pienso",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "espero",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 2
+    },
+    {
+      "word": "qué",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 2
+    },
+    {
+      "word": "cómo",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "dónde",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "cuándo",
+      "secs": 11,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "quién",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "cuánto",
+      "secs": 11,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "cuál",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "mejor",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "peor",
+      "secs": 13,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "caro",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "barato",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "nublado",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "llueve",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "nieva",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "nadar",
+      "secs": 7,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "correr",
+      "secs": 8,
+      "raw": 4,
+      "accepted": 1
+    },
+    {
+      "word": "jugar",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "ganar",
+      "secs": 41,
+      "raw": 0,
+      "accepted": 0
+    },
+    {
+      "word": "leer",
+      "secs": 8,
+      "raw": 0,
+      "accepted": 0
+    },
+    {
+      "word": "viajar",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "bailar",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "cocinar",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "girar",
+      "secs": 9,
+      "raw": 4,
+      "accepted": 0
+    },
+    {
+      "word": "cerca",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 3
+    },
+    {
+      "word": "lejos",
+      "secs": 10,
+      "raw": 4,
+      "accepted": 3
+    }
+  ],
+  "accepted": 171,
+  "rejected": 257,
+  "finishedAt": "2026-12-11T22:29:41.575Z"
+}

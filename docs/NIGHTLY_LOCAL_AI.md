@@ -89,3 +89,34 @@ Design:
 3. Use TinyLlama only for English-side chores (e.g. generating cloze distractors
    from a fixed word list) where a wrong answer costs nothing because the
    validator rejects it.
+
+---
+
+## Run of 2026-12-12 (overnight, while you slept)
+
+Model choice after testing:
+
+| Model | Result |
+|---|---|
+| TinyLlama-1.1B | unusable (ignores JSON, wrong Spanish/Arabic) |
+| Qwen3-4B-Thinking | 291 s for one word, spends the whole budget in the reasoning
+channel, content empty — not viable on this machine |
+| **Qwen2.5-Coder-1.5B** | **chosen**: valid JSON in ~11 s, ~4 t/s |
+
+Translation model note: `llama-3.1-8b-instant` is not available on this key
+(Groq returned 404). The script now defaults to `openai/gpt-oss-20b`, verified.
+
+Result of the run:
+
+- words processed: **122**
+- sentences kept: **171** (after dedupe + the `no-variety`/`repetitive` rules: **172** in 67 words)
+- rejected: **257** — the validator is doing real work, not decoration
+- speed: **~10 s per word** (local Spanish + one small Groq translation)
+
+The bank ships inside the app: `src/data/nightlyExamples.json` is imported by
+`exampleGenerator.js` and consulted **before** any network call. Verified with
+every AI/Tatoeba request blocked in the browser: «hola» renders
+«¡Hola! ¿En qué puedo ayudarte? / مرحبًا! كيف يمكنني مساعدتك؟» with no network.
+
+Phrases (e.g. «buenos días») are not in the bank — the worker only fills single
+words. Running it again with `--limit 200` will pick up the remaining 56 words.
