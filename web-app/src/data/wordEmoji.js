@@ -6,8 +6,8 @@
 
 const MAP = {
   /* greetings & politeness */
-  hola: '👋', 'buenos días': '🌅', 'buenas tardes': '🌤️', 'buenas noches': '🌙',
-  adiós: '👋', 'hasta luego': '👋', 'por favor': '🙏', gracias: '🙏',
+  hola: '🙋', 'buenos días': '🌅', 'buenas tardes': '🌤️', 'buenas noches': '🌙',
+  adiós: '👋', 'hasta luego': '🚶', 'por favor': '🙏', gracias: '🤝',
   'muchas gracias': '🙏', perdón: '🙇', 'lo siento': '😔', 'de nada': '😊',
   'con permiso': '🚪', 'no pasa nada': '🤷', vale: '👌', claro: '💡',
   'me llamo': '🙋', '¿cómo estás?': '❓', bien: '👍', mal: '👎',
@@ -125,4 +125,5 @@ export function emojiFor(word, unitId = '', lessonTitle = '') {
   const bare = String(unitId || '').replace(/^plan_/, '');
   return CATEGORY_FALLBACK[bare] || CATEGORY_FALLBACK[unitId] || '📘';
 }
+
 

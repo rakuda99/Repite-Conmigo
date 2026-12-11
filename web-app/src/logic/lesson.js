@@ -83,11 +83,17 @@ function chooseType(card, stats, rng, pool = []) {
   /* IMAGE needs three distinct pictures from the pool, otherwise it would render
      fewer than three choices */
   const imageSafe = () => {
-    const seen = new Set([emojiFor(card.es, card.deckId || '')]);
+    const answerEmoji = emojiFor(card.es, card.deckId || '');
+    if (!answerEmoji) return false;
+    const seen = new Set([answerEmoji]);
     for (const other of pool) {
       if (!other || other.key === card.key) continue;
       const e = emojiFor(other.es, other.deckId || '');
-      if (e) seen.add(e);
+      if (!e) continue;
+      /* the same picture must not stand for two different words, otherwise the
+         question has more than one right answer (e.g. hola / adiós both 👋) */
+      if (e === answerEmoji) return false;
+      seen.add(e);
       if (seen.size >= 3) return true;
     }
     return false;
