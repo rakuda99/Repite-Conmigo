@@ -186,8 +186,8 @@ export const EXTRA_UNITS = [
     emoji: '⏪',
     objective: 'تحكي ما فعلته أمس.',
     grammar: {
-      title: 'pretérito -ar',
-      rules: ['hablé / hablaste / habló', 'hablamos / hablasteis / hablaron', 'ayer = أمس'],
+      title: 'الماضي: -ar و -er/-ir',
+      rules: ['hablé / hablaste / habló', 'hablamos / hablasteis / hablaron', 'comí / comiste / comió (فعل -er)', 'ayer = أمس'],
       examples: [
         { es: 'Ayer trabajé mucho.', ar: 'أمس عملت كثيرًا.' },
         { es: '¿Comiste paella?', ar: 'هل أكلت باييا؟' },
@@ -352,3 +352,4 @@ export const EXTRA_UNITS = [
     ],
   },
 ];
+

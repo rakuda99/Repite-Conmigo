@@ -20,7 +20,8 @@ const BASE_UNITS = [
       rules: ['yo soy = أنا أكون', 'tú eres = أنت تكون', 'él/ella es = هو / هي يكون'],
       examples: [
         { es: 'Yo soy Ahmed.', ar: 'أنا أحمد.' },
-        { es: '¿Cómo estás?', ar: 'كيف حالك؟' },
+        { es: 'Eres muy amable.', ar: 'أنت لطيف جدًا.' },
+        { es: '¿Cómo estás? — su verbo es estar, no ser', ar: '«كيف حالك؟» فعلها estar لا ser' },
       ],
     },
     lessons: [
@@ -71,7 +72,7 @@ const BASE_UNITS = [
     objective: 'تسمّي أفراد عائلتك وتتحدث عنهم.',
     grammar: {
       title: 'الملكية: mi / mis',
-      rules: ['mi padre = أبي', 'mis padres = والداي', 'تُطابق الجمع فقط'],
+      rules: ['mi padre = أبي', 'mis padres = والداي', 'mi + مفرد، mis + جمع — لا تتغير مع جنس الاسم'],
       examples: [
         { es: 'Mi madre es profesora.', ar: 'أمي معلمة.' },
         { es: 'Mis hermanos son pequeños.', ar: 'إخوتي صغار.' },
@@ -374,3 +375,4 @@ export const CURRICULUM_ITEMS = CURRICULUM.reduce(
 );
 
 export const unitById = (id) => CURRICULUM.find((u) => u.id === id) || null;
+
