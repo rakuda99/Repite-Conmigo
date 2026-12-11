@@ -207,10 +207,13 @@ function makeExercise(card, type, pool, rng, idx) {
 
   /* Arabic word bank: the learner rebuilds the translation from chips */
   if (type === TYPES.AR_ORDER) {
-    const arWords = String(card.ar || '').split(/\s+/).filter(Boolean);
+    /* the glossary sometimes carries a clarification in brackets —
+       «مساء الخير (بعد الظهر)» — which is not part of the sentence the learner
+       has to rebuild, so the bank uses the clean sentence */
+    const arWords = cleanArabicWords(card.ar);
     const distractors = [];
     for (const other of shuffleWith(pool.filter((c) => c.key !== card.key), rng)) {
-      for (const w of String(other.ar || '').split(/\s+/)) {
+      for (const w of cleanArabicWords(other.ar)) {
         if (!w || arWords.includes(w)) continue;
         if (distractors.some((d) => d === w)) continue;
         distractors.push(w);
@@ -227,7 +230,7 @@ function makeExercise(card, type, pool, rng, idx) {
       options: shuffleWith([...arWords, ...distractors], rng),
       cloze: null,
       prompt: card.es,
-      answer: card.ar,
+      answer: arWords.join(' '),
       words: arWords,
     };
   }
@@ -497,6 +500,19 @@ export function buildCheckpoint(units, unitIndex, srs, size = 12) {
 }
 
 /* ---------------- grading ---------------- */
+/* «مساء الخير (بعد الظهر)» → ['مساء','الخير'] : brackets and punctuation are
+   editor notes, not part of the sentence the learner rebuilds */
+function cleanArabicWords(text) {
+  return String(text || '')
+    .replace(/\([^)]*\)/g, ' ')
+    .replace(/\[[^\]]*\]/g, ' ')
+    .replace(/[«»"']/g, ' ')
+    .replace(/\s*[/|]\s*/g, ' ')
+    .replace(/\s*[–—-]\s*/g, ' ')
+    .split(/\s+/)
+    .map((w) => w.replace(/^[،؛؟.,:;!?()\-–—]+|[،؛؟.,:;!?()\-–—]+$/g, ''))
+    .filter(Boolean);
+}
 const normalizeText = (s) =>
   String(s || '')
     .toLowerCase()
@@ -538,6 +554,8 @@ export function qualityFor(exercise, correct, almostCorrect = false) {
 }
 
 export const srsKeyOf = (exercise) => srsKey(exercise?.es || '');
+
+
 
 
 
