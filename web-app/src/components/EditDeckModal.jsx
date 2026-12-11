@@ -110,16 +110,18 @@ export const EditDeckModal = ({ deck, onClose, onSave, onDelete }) => {
         
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
-            <label style={{ color: '#4cc0ea', fontWeight: 'bold' }}>اسم المجموعة (عربي)</label>
+            <label htmlFor="deck-title-ar" style={{ color: '#4cc0ea', fontWeight: 'bold' }}>اسم المجموعة (عربي)</label>
             <input 
+              id="deck-title-ar"
               value={titleAr}
               onChange={e => setTitleAr(e.target.value)}
               style={{ width: '100%', padding: '12px', borderRadius: '8px', border: 'none', marginTop: '8px', fontSize: '1.1rem' }}
             />
           </div>
           <div>
-            <label style={{ color: '#4cc0ea', fontWeight: 'bold' }}>اسم المجموعة (إنجليزي / لاتيني)</label>
+            <label htmlFor="deck-title-en" style={{ color: '#4cc0ea', fontWeight: 'bold' }}>اسم المجموعة (إنجليزي / لاتيني)</label>
             <input 
+              id="deck-title-en"
               value={titleEn}
               onChange={e => setTitleEn(e.target.value)}
               style={{ width: '100%', padding: '12px', borderRadius: '8px', border: 'none', marginTop: '8px', fontSize: '1.1rem', textAlign: 'left' }}
@@ -156,13 +158,14 @@ export const EditDeckModal = ({ deck, onClose, onSave, onDelete }) => {
             ))}
             {showBulkBox && (
               <div style={{ backgroundColor: '#0f172a', padding: '16px', borderRadius: '14px', border: '1px solid #10b981', marginTop: '12px', marginBottom: '12px' }}>
-                <label style={{ display: 'block', color: '#10b981', fontWeight: 'bold', marginBottom: '6px' }}>
+                <label htmlFor="deck-bulk-text" style={{ display: 'block', color: '#10b981', fontWeight: 'bold', marginBottom: '6px' }}>
                   ألصق قائمة الكلمات والجمل هنا (Copy & Paste):
                 </label>
                 <p style={{ color: '#94a3b8', fontSize: '0.8rem', margin: '0 0 8px 0' }}>
                   مثال: <code dir="ltr">Hola, مرحباً</code> أو <code dir="ltr">Adiós - وداعاً</code> أو من Excel مفصولة بـ Tab
                 </p>
                 <textarea 
+                  id="deck-bulk-text"
                   value={bulkText}
                   onChange={e => setBulkText(e.target.value)}
                   placeholder={"Hola, مرحباً\nAdiós, وداعاً\nGracias, شكراً"}
@@ -233,3 +236,7 @@ export const EditDeckModal = ({ deck, onClose, onSave, onDelete }) => {
     </div>
   );
 };
+
+
+
+

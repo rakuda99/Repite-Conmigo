@@ -1148,6 +1148,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                           src={opt}
                           alt={current.es}
                           loading="lazy"
+                          width={240}
+                          height={160}
                           style={{ width: '100%', height: 76, objectFit: 'cover', borderRadius: 10, display: 'block' }}
                         />
                       ) : (
@@ -1202,6 +1204,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
         {verdict && (
           <div
             className="rc-card rc-slide-up"
+            role="status"
+            aria-live="polite"
             style={{
               marginTop: 12,
               padding: 14,
@@ -1310,6 +1314,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 

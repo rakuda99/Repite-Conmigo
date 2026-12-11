@@ -47,7 +47,10 @@ const Shell = () => {
 
   return (
     <>
-      <main style={{ minHeight: '100dvh' }}>
+      <a href="#main-content" className="rc-skip" data-skip-link="true">
+        تخطَّ إلى المحتوى
+      </a>
+      <main id="main-content" tabIndex={-1} style={{ minHeight: '100dvh' }}>
         <Suspense fallback={<PageFallback />}>
           <Outlet />
         </Suspense>
@@ -112,5 +115,6 @@ function App() {
 }
 
 export default App;
+
 
 
