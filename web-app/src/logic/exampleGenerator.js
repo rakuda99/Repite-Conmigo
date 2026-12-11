@@ -7,6 +7,7 @@
 import { groqChat } from './aiModels';
 import { getGroqApiKey } from './pronunciationEvaluator';
 import { canSpendAI, spendAI } from './aiBudget';
+import NIGHTLY from '../data/nightlyExamples.json';
 
 const KEY = 'repite_example_cache_v1';
 const LIMIT = 1500;
@@ -38,6 +39,14 @@ function persist() {
   } catch {}
 }
 
+/* examples produced ahead of time by tools/nightly-local.mjs (offline bank) */
+function nightlyBank(word) {
+  const k = norm(word);
+  if (!k) return null;
+  const items = NIGHTLY[k];
+  return Array.isArray(items) && items.length ? items : null;
+}
+
 export function getCachedExample(word) {
   const k = norm(word);
   return k ? load()[k] || null : null;
@@ -51,6 +60,8 @@ export function getCachedExample(word) {
 export async function examplesFor(word, arabicHint = '') {
   const k = norm(word);
   if (!k) return [];
+  const prebuilt = nightlyBank(word);
+  if (prebuilt) return prebuilt;
   const cached = load()[k];
   if (Array.isArray(cached) && cached.length) return cached;
   if (cached && cached.es) return [cached];
@@ -98,4 +109,6 @@ export async function exampleFor(word, arabicHint = '') {
   const list = await examplesFor(word, arabicHint);
   return list[0] || null;
 }
+
+
 
