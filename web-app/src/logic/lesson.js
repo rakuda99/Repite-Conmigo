@@ -7,6 +7,7 @@
 import { srsKey, QUALITY } from './srs';
 import { calculateSimilarity } from './levenshtein';
 import { emojiFor } from '../data/wordEmoji';
+import { photoFor } from '../data/wordPhotos';
 
 /* ---------------- seeded RNG ---------------- */
 export function hashSeed(str) {
@@ -83,6 +84,17 @@ function chooseType(card, stats, rng, pool = []) {
   /* IMAGE needs three distinct pictures from the pool, otherwise it would render
      fewer than three choices */
   const imageSafe = () => {
+    /* a real photo makes the question unambiguous on its own */
+    const answerPhoto = photoFor(card.es);
+    if (answerPhoto) {
+      const others = new Set(
+        pool
+          .filter((c) => c && c.key !== card.key)
+          .map((c) => photoFor(c.es))
+          .filter((p) => p && p !== answerPhoto)
+      );
+      if (others.size >= 2) return true;
+    }
     const answerEmoji = emojiFor(card.es, card.deckId || '');
     if (!answerEmoji) return false;
     const seen = new Set([answerEmoji]);
@@ -221,6 +233,31 @@ function makeExercise(card, type, pool, rng, idx) {
   }
   /* image multiple choice («أي واحدة من هذه؟»): pick the picture for the word */
   if (type === TYPES.IMAGE) {
+    /* a real photograph wins when the word has one and two other words do too */
+    const answerPhoto = photoFor(card.es);
+    if (answerPhoto) {
+      const others = shuffleWith(pool.filter((c) => c.key !== card.key), rng)
+        .map((c) => photoFor(c.es))
+        .filter((p) => p && p !== answerPhoto);
+      const unique = [...new Set(others)];
+      if (unique.length >= 2) {
+        options.length = 0;
+        options.push(...shuffleWith([answerPhoto, unique[0], unique[1]], rng));
+        return {
+          id: `${card.key}:${idx}`,
+          key: card.key,
+          es: card.es,
+          ar: card.ar,
+          type,
+          options,
+          cloze: null,
+          prompt: card.es,
+          answer: answerPhoto,
+          words: card.es.split(/\s+/),
+        };
+      }
+    }
+
     const correctEmoji = emojiFor(card.es, card.deckId || '');
     const seenEmoji = new Set([correctEmoji]);
     const emojiOptions = [correctEmoji];
@@ -501,6 +538,7 @@ export function qualityFor(exercise, correct, almostCorrect = false) {
 }
 
 export const srsKeyOf = (exercise) => srsKey(exercise?.es || '');
+
 
 
 

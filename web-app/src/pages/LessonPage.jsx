@@ -1143,9 +1143,18 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                     onClick={() => submit(opt)}
                   >
                     {current.type === TYPES.IMAGE ? (
-                      <span role="img" aria-label={opt} style={{ fontSize: 34, lineHeight: 1.2 }}>
-                        {opt}
-                      </span>
+                      String(opt).includes('/img/words/') ? (
+                        <img
+                          src={opt}
+                          alt={current.es}
+                          loading="lazy"
+                          style={{ width: '100%', height: 76, objectFit: 'cover', borderRadius: 10, display: 'block' }}
+                        />
+                      ) : (
+                        <span role="img" aria-label={opt} style={{ fontSize: 34, lineHeight: 1.2 }}>
+                          {opt}
+                        </span>
+                      )
                     ) : (
                       <span className={current.type === TYPES.MC_AR_ES ? 'rc-es' : undefined}>{opt}</span>
                     )}
