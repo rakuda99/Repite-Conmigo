@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { HashRouter, Routes, Route, NavLink, Outlet, Navigate, useLocation } from 'react-router-dom';
 import { Home, BookOpen, MessageSquare, Layers, Menu as MenuIcon } from 'lucide-react';
 import './index.css';
@@ -7,6 +7,10 @@ import { ToastProvider } from './ui/Toast';
 import { ConfirmProvider } from './ui/Confirm';
 import { initTheme, applyAccent, getAccent, applyBgTint, getBgTint } from './logic/theme';
 import { repairMissingTranslationsInDecks } from './logic/storage';
+import { auth } from './logic/firebase';
+import { onAuthStateChanged } from 'firebase/auth';
+import { useProgressSync } from './logic/useProgressSync';
+import AuthGate from './components/AuthGate';
 
 import { PathPage } from './pages/PathPage';
 import { HomePage } from './pages/HomePage';
@@ -74,11 +78,29 @@ const Shell = () => {
   );
 };
 
+const SKIP_KEY = 'repite_skip_auth_v1';
+const getSkipFlag = () => {
+  try {
+    return localStorage.getItem(SKIP_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+const setSkipFlag = () => {
+  try {
+    localStorage.setItem(SKIP_KEY, '1');
+  } catch {}
+};
+
 function App() {
+  const [authReady, setAuthReady] = useState(false);
+  const [signedOut, setSignedOut] = useState(false);
+  const [skipped, setSkipped] = useState(false);
+
   useEffect(() => {
     const cleanupTheme = initTheme();
-  applyAccent(getAccent());
-  applyBgTint(getBgTint());
+    applyAccent(getAccent());
+    applyBgTint(getBgTint());
     try {
       repairMissingTranslationsInDecks();
     } catch (e) {
@@ -86,6 +108,54 @@ function App() {
     }
     return cleanupTheme;
   }, []);
+
+  /* the gate appears only on a first visit: a stored session (or an explicit
+     "continue without account") lets the app open straight into the path */
+  useEffect(() => {
+    let first = true;
+    /* keep listening: a successful sign-in must flip the gate away, and a
+       sign-out from Settings must bring it back */
+    const off = onAuthStateChanged(auth, (u) => {
+      setSignedOut(!u);
+      if (first) {
+        first = false;
+        setAuthReady(true);
+      }
+    });
+    const fallback = setTimeout(() => {
+      setAuthReady((ready) => ready || true);
+    }, 4000);
+    return () => {
+      off();
+      clearTimeout(fallback);
+    };
+  }, []);
+
+  useProgressSync();
+
+  if (!authReady) {
+    return (
+      <div className="rc-screen" style={{ display: 'grid', placeItems: 'center' }}>
+        <div style={{ textAlign: 'center' }}>
+          <div className="spinner" />
+          <div className="rc-sub" style={{ marginTop: 12 }}>جارٍ التحقق من جلستك…</div>
+        </div>
+      </div>
+    );
+  }
+
+  if (signedOut && !skipped && !getSkipFlag()) {
+    return (
+      <ToastProvider>
+        <AuthGate
+          onSkip={() => {
+            setSkipFlag();
+            setSkipped(true);
+          }}
+        />
+      </ToastProvider>
+    );
+  }
 
   return (
     <ToastProvider>
@@ -115,6 +185,8 @@ function App() {
 }
 
 export default App;
+
+
 
 
 

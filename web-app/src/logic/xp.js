@@ -9,6 +9,11 @@ export const XP_EVENT = 'repite_xp_updated';
 const isBrowser = typeof window !== 'undefined' && typeof localStorage !== 'undefined';
 let cache = null;
 
+/** Used by cloud sync after it replaces the stored payload. */
+export function invalidateXpCache() {
+  cache = null;
+}
+
 const day = () => new Date().toISOString().slice(0, 10);
 
 const base = () => ({ v: 1, total: 0, days: {}, bestCombo: 0 });
@@ -133,3 +138,4 @@ export function starsFor(accuracy) {
 }
 
 export const XP_KEY = KEY;
+

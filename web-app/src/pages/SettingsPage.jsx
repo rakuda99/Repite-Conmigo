@@ -32,6 +32,7 @@ import { Sheet } from '../ui/Sheet';
 import { useToast } from '../ui/Toast';
 import { useConfirm } from '../ui/Confirm';
 import { useSync } from '../logic/useSync';
+import { useProgressSync } from '../logic/useProgressSync';
 import { unhideAllTemporarilyHidden } from '../logic/storage';
 import { WordDuplicatesModal } from '../components/WordDuplicatesModal';
 import { getStoredSpeechRate, playTTS, getSpanishVoices, previewVoice } from '../logic/speech';
@@ -87,6 +88,12 @@ export const SettingsPage = () => {
   const toast = useToast();
   const confirm = useConfirm();
   const { user, syncStatus, lastSync, login, loginAnonymously, logout, resetPassword, forceSync } = useSync();
+  const {
+    state: progressState,
+    lastSyncAt: progressLastSync,
+    pullNow: pullProgressNow,
+    pushNow: pushProgressNow,
+  } = useProgressSync();
 
   const [themePref, setThemePrefState] = useState(() => getThemePref());
   const [accent, setAccentState] = useState(() => getAccent());
@@ -769,6 +776,46 @@ export const SettingsPage = () => {
                   <LogOut size={15} /> خروج
                 </button>
               </div>
+
+              {/* progress sync — separate from the decks/verbs sync above */}
+              <div
+                data-progress-sync={progressState}
+                style={{
+                  marginTop: 12,
+                  padding: 12,
+                  borderRadius: 'var(--r-sm)',
+                  background: 'var(--surface-2)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 10,
+                }}
+              >
+                <div style={{ minWidth: 0, flex: 1 }}>
+                  <div style={{ fontWeight: 800, fontSize: '0.86rem' }}>تقدّم الدروس والمراجعة</div>
+                  <div className="rc-sub" style={{ fontSize: '0.74rem' }}>
+                    {progressState === 'pushing'
+                      ? 'جارٍ رفع تقدّمك…'
+                      : progressState === 'pulling'
+                        ? 'جارٍ استرجاع تقدّمك…'
+                        : progressState === 'offline'
+                          ? 'بلا اتصال — سيُزامن عند عودة الشبكة'
+                          : progressLastSync
+                            ? `آخر مزامنة ${progressLastSync.toLocaleTimeString('ar-SA')}`
+                            : 'متزامن مع السحابة'}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="rc-btn rc-btn--ghost rc-btn--sm"
+                  onClick={async () => {
+                    await pullProgressNow();
+                    await pushProgressNow();
+                    toast.show('تمت مزامنة التقدم ☁️', 'success');
+                  }}
+                >
+                  تحديث
+                </button>
+              </div>
             </div>
           )}
         </Group>
@@ -946,6 +993,7 @@ export const SettingsPage = () => {
     </div>
   );
 };
+
 
 
 

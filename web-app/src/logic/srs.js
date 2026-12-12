@@ -62,6 +62,11 @@ const emptyState = () => ({
 });
 
 let cache = null;
+
+/** Used by cloud sync after it replaces the stored payload. */
+export function invalidateSrsCache() {
+  cache = null;
+}
 let writeTimer = null;
 let writesDisabled = false;
 
@@ -436,3 +441,4 @@ export function importSrs(payload) {
 
 export const SRS_EVENT = EVENT;
 export const SRS_STORAGE_KEY = KEY;
+

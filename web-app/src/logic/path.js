@@ -9,6 +9,11 @@ import { CURRICULUM } from '../data/curriculum';
 const KEY = 'repite_path_v1';
 export const PATH_EVENT = 'repite_path_updated';
 
+/** Drop the in-memory copy after another layer (cloud sync) rewrote storage. */
+export function invalidatePathCache() {
+  cache = null;
+}
+
 const isBrowser = typeof window !== 'undefined' && typeof localStorage !== 'undefined';
 let cache = null;
 
@@ -368,3 +373,4 @@ export function nextStep(units, state = readPath()) {
 }
 
 export const PATH_KEY = KEY;
+
