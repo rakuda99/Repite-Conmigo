@@ -4,7 +4,7 @@ android {
     namespace = "com.repite.web"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.repite.web"
+        applicationId "com.repite.conmigo"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 3528
@@ -56,3 +56,4 @@ try {
 } catch(Exception e) {
     logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
 }
+
