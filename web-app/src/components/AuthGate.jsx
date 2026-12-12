@@ -14,7 +14,11 @@ import {
   sendPasswordResetEmail,
   sendSignInLinkToEmail,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   GoogleAuthProvider,
+  isSignInWithEmailLink,
+  signInWithEmailLink,
 } from 'firebase/auth';
 import { auth } from '../logic/firebase';
 import Mascot from '../ui/Mascot';
@@ -47,6 +51,18 @@ const errorAr = (code) => {
       return 'النطاق الحالي غير مصرّح به في Firebase (أضِفه في Authentication → Settings).';
     case 'auth/network-request-failed':
       return 'لا يوجد اتصال — يمكنك المتابعة بدون حساب والتحويل لاحقًا.';
+    case 'auth/popup-blocked':
+      return 'المتصفح منع نافذة Google — سنعيد المحاولة بطريقة أخرى.';
+    case 'auth/operation-not-supported-in-this-environment':
+      return 'تسجيل Google لا يعمل داخل التطبيق — استخدم البريد أو افتح النسخة في المتصفح.';
+    case 'auth/cancelled-popup-request':
+      return 'أُلغيت محاولة الدخول السابقة.';
+    case 'auth/web-storage-unsupported':
+      return 'المتصفح يمنع التخزين — فعّل الكوكيز أو استخدم المتصفح العادي.';
+    case 'auth/internal-error':
+      return 'خطأ داخلي من خدمة الدخول — أعد المحاولة، وإن تكرر افتح التطبيق في المتصفح.';
+    case 'auth/invalid-api-key':
+      return 'إعدادات المشروع لا تطابق هذا البناء (apiKey) — أبلغ المطوّر.';
     default:
       return 'تعذّر إتمام العملية. حاول مرة أخرى.';
   }
@@ -59,15 +75,59 @@ export default function AuthGate({ onSkip }) {
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [errorCode, setErrorCode] = useState('');
+
+  /* finish a magic link, and pick up the result of a Google redirect (the path
+     used where popups are unavailable, e.g. the Android shell) */
+  React.useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        if (isSignInWithEmailLink(auth, window.location.href)) {
+          let savedEmail = '';
+          try {
+            savedEmail = window.localStorage.getItem('repite_email_for_signin') || '';
+          } catch {}
+          const targetEmail = savedEmail || window.prompt('أكّد بريدك الإلكتروني لإكمال الدخول:') || '';
+          if (!targetEmail) return;
+          setBusy('magic');
+          await signInWithEmailLink(auth, targetEmail, window.location.href);
+          window.history.replaceState({}, document.title, `${window.location.pathname}#/`);
+          if (!cancelled) setNotice('تم الدخول من رابط البريد ✓');
+        } else {
+          /* silent: most boots have no pending redirect, and some WebViews throw
+             here even when nothing is pending — never show that to the learner */
+          try {
+            const result = await getRedirectResult(auth);
+            if (result?.user && !cancelled) setNotice('تم الدخول عبر Google ✓');
+          } catch {
+            /* ignore */
+          }
+        }
+      } catch (e) {
+        if (!cancelled) {
+          setError(errorAr(e?.code || ''));
+          setErrorCode(e?.code || '');
+        }
+      } finally {
+        if (!cancelled) setBusy('');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const run = async (label, fn) => {
     setError('');
+    setErrorCode('');
     setNotice('');
     setBusy(label);
     try {
       await fn();
     } catch (e) {
       setError(errorAr(e?.code || ''));
+      setErrorCode(e?.code || e?.message || '');
     } finally {
       setBusy('');
     }
@@ -84,10 +144,41 @@ export default function AuthGate({ onSkip }) {
     });
   };
 
+  const isNativeShell = () => {
+    try {
+      return Boolean(window.Capacitor?.isNativePlatform?.());
+    } catch {
+      return false;
+    }
+  };
+
   const google = () =>
     run('google', async () => {
+      if (isNativeShell()) {
+        /* the Android shell cannot host Google's OAuth page; a Custom Tab needs
+           the native auth plugin (see docs/AUTH_CLOUD_SYNC.md) */
+        setError('دخول Google غير متاح داخل التطبيق حاليًا — استخدم البريد وكلمة المرور، أو سجّل الدخول من نسخة المتصفح.');
+        setErrorCode('native-google-pending');
+        return;
+      }
       const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
+      provider.setCustomParameters({ prompt: 'select_account' });
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        const code = e?.code || '';
+        const popupProblem =
+          code === 'auth/popup-blocked' ||
+          code === 'auth/operation-not-supported-in-this-environment' ||
+          code === 'auth/cancelled-popup-request' ||
+          code === 'auth/argument-error' ||
+          code === 'auth/internal-error' ||
+          /popup|iframe|disallowed_useragent|window\.open/i.test(e?.message || '');
+        if (!popupProblem) throw e;
+        /* WebViews (the Android/Capacitor shell) cannot host the popup, so fall
+           back to a full-page redirect; the result is read on the next boot */
+        await signInWithRedirect(auth, provider);
+      }
     });
 
   const magic = () =>
@@ -184,8 +275,17 @@ export default function AuthGate({ onSkip }) {
           </button>
 
           {error && (
-            <div role="alert" className="rc-sub" style={{ marginTop: 10, color: 'var(--red-ink)', fontSize: '0.78rem' }}>
-              {error}
+            <div role="alert" data-auth-error={errorCode} style={{ marginTop: 10, color: 'var(--red-ink)' }}>
+              <div className="rc-sub" style={{ fontSize: '0.78rem', fontWeight: 700 }}>{error}</div>
+              {errorCode && (
+                <div
+                  className="rc-sub"
+                  dir="ltr"
+                  style={{ fontSize: '0.66rem', opacity: 0.75, fontFamily: 'var(--font-es)' }}
+                >
+                  {errorCode}
+                </div>
+              )}
             </div>
           )}
           {notice && (
@@ -238,4 +338,11 @@ export default function AuthGate({ onSkip }) {
     </div>
   );
 }
+
+
+
+
+
+
+
 
