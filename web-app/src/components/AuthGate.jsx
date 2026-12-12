@@ -20,7 +20,7 @@ import {
   isSignInWithEmailLink,
   signInWithEmailLink,
 } from 'firebase/auth';
-import { auth } from '../logic/firebase';
+import { auth, FIREBASE_CONFIG } from '../logic/firebase';
 import Mascot from '../ui/Mascot';
 
 const ACTION_CODE_SETTINGS = {
@@ -83,6 +83,29 @@ export default function AuthGate({ onSkip }) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [errorCode, setErrorCode] = useState('');
+  const [showDiag, setShowDiag] = useState(false);
+  const [diagnosis, setDiagnosis] = useState('—');
+
+  const BUILD_TAG = 'login-v2';
+
+  /* one request to the Auth service: the usual reason a phone cannot sign in is
+     that it cannot reach Google at all */
+  const runDiagnosis = async () => {
+    setDiagnosis('جارٍ الاختبار…');
+    try {
+      const res = await fetch(
+        `https://identitytoolkit.googleapis.com/v1/accounts:createAuthUri?key=${FIREBASE_CONFIG.apiKey}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ providerId: 'google.com', continueUri: 'http://localhost' }),
+        }
+      );
+      setDiagnosis(res.ok ? 'reachable' : `HTTP ${res.status}`);
+    } catch (e) {
+      setDiagnosis(`unreachable: ${String(e?.message || e).slice(0, 40)}`);
+    }
+  };
 
   /* finish a magic link, and pick up the result of a Google redirect (the path
      used where popups are unavailable, e.g. the Android shell) */
@@ -135,6 +158,10 @@ export default function AuthGate({ onSkip }) {
     } catch (e) {
       setError(errorAr(e?.code || ''));
       setErrorCode(e?.code || e?.message || '');
+      /* failures are rare enough that the reachability probe is worth it: the
+         panel then shows whether the phone can talk to Google at all */
+      setShowDiag(true);
+      runDiagnosis();
     } finally {
       setBusy('');
     }
@@ -403,10 +430,67 @@ export default function AuthGate({ onSkip }) {
         <div className="rc-sub" style={{ fontSize: '0.7rem', textAlign: 'center', marginTop: 6 }}>
           بدون حساب يبقى التقدم على هذا الجهاز فقط — يمكنك ربط الحساب لاحقًا من الإعدادات.
         </div>
+
+        {/* self-diagnosis: the learner can read or copy this when sign-in fails */}
+        <button
+          type="button"
+          className="rc-btn rc-btn--plain rc-btn--sm rc-btn--block"
+          style={{ marginTop: 16, color: 'var(--ink-3)', fontSize: '0.72rem' }}
+          onClick={() => setShowDiag((v) => !v)}
+        >
+          {showDiag ? 'إخفاء التشخيص' : 'لماذا لا يدخل؟ اعرض التشخيص'}
+        </button>
+        {showDiag && (
+          <div
+            className="rc-card"
+            data-auth-diag="true"
+            style={{ marginTop: 8, padding: 12, textAlign: 'left', direction: 'ltr' }}
+          >
+            <div className="rc-sub" style={{ fontSize: '0.7rem', lineHeight: 1.7, fontFamily: 'var(--font-es)' }}>
+              build: {BUILD_TAG}
+              <br />
+              project: {auth?.config?.projectId || '—'} · domain: {auth?.config?.authDomain || '—'}
+              <br />
+              online: {String(typeof navigator !== 'undefined' ? navigator.onLine : '?')} · native: {String(isNativeShell())}
+              <br />
+              last: {errorCode || '—'} · firebase: {diagnosis}
+            </div>
+            <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+              <button type="button" className="rc-btn rc-btn--ghost rc-btn--sm" style={{ flex: 1 }} onClick={runDiagnosis}>
+                اختبر الاتصال
+              </button>
+              <button
+                type="button"
+                className="rc-btn rc-btn--ghost rc-btn--sm"
+                style={{ flex: 1 }}
+                onClick={async () => {
+                  const text = [
+                    `build=${BUILD_TAG}`,
+                    `domain=${auth?.config?.authDomain || '—'}`,
+                    `online=${typeof navigator !== 'undefined' ? navigator.onLine : '?'}`,
+                    `native=${isNativeShell()}`,
+                    `last=${errorCode || '—'}`,
+                    `firebase=${diagnosis}`,
+                  ].join(' | ');
+                  try {
+                    await navigator.clipboard.writeText(text);
+                    setNotice('نُسخ التشخيص — أرسله للمطوّر.');
+                  } catch {
+                    setNotice(text);
+                  }
+                }}
+              >
+                نسخ التشخيص
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
 }
+
+
 
 
 

@@ -13,6 +13,8 @@ const firebaseConfig = {
   measurementId: "G-QPX3W5VTZ7"
 };
 
+export const FIREBASE_CONFIG = firebaseConfig;
+
 const app = initializeApp(firebaseConfig);
 
 // ─────────────────────────────────────────────────────────
@@ -47,3 +49,4 @@ try {
 export const auth = initializeAuth(app, {
   persistence: [indexedDBLocalPersistence, browserLocalPersistence]
 });
+
