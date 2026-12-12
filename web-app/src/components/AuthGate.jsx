@@ -87,7 +87,7 @@ export default function AuthGate({ onSkip }) {
   const [needsReset, setNeedsReset] = useState(false);
   const [diagnosis, setDiagnosis] = useState('—');
 
-  const BUILD_TAG = 'login-v2';
+  const BUILD_TAG = 'login-v4';
 
   /* one request to the Auth service: the usual reason a phone cannot sign in is
      that it cannot reach Google at all */
@@ -380,16 +380,38 @@ export default function AuthGate({ onSkip }) {
                 </div>
               )}
               {needsReset && (
-                <button
-                  type="button"
-                  data-reset-password="true"
-                  className="rc-btn rc-btn--soft rc-btn--sm rc-btn--block"
-                  style={{ marginTop: 8 }}
-                  onClick={reset}
-                  disabled={!email.includes('@')}
-                >
-                  هذا البريد موجود بكلمة مرور أخرى — أرسل لي رابط تعيينها
-                </button>
+                <>
+                  <button
+                    type="button"
+                    data-reset-password="true"
+                    className="rc-btn rc-btn--soft rc-btn--sm rc-btn--block"
+                    style={{ marginTop: 8 }}
+                    onClick={reset}
+                    disabled={!email.includes('@')}
+                  >
+                    أرسل رابط تعيين كلمة المرور إلى بريدي
+                  </button>
+                  <button
+                    type="button"
+                    data-use-alias="true"
+                    className="rc-btn rc-btn--ghost rc-btn--sm rc-btn--block"
+                    style={{ marginTop: 6 }}
+                    onClick={() => {
+                      /* a Gmail alias still lands in the same inbox, but Firebase
+                         sees a brand-new address → account created instantly */
+                      const [local, domain] = email.trim().split('@');
+                      if (!local || !domain) return;
+                      const alias = `${local.split('+')[0]}+repite@${domain}`;
+                      setEmail(alias);
+                      setError('');
+                      setErrorCode('');
+                      setNeedsReset(false);
+                      setNotice(`استخدمنا ${alias} — اضغط «تسجيل الدخول / إنشاء حساب» وسيُنشأ فورًا. رسائل هذا البريد تصلك في نفس صندوقك.`);
+                    }}
+                  >
+                    لم يصل الرابط؟ أنشئ بحيلة +repite على نفس البريد
+                  </button>
+                </>
               )}
             </div>
           )}
@@ -506,6 +528,8 @@ export default function AuthGate({ onSkip }) {
     </div>
   );
 }
+
+
 
 
 
