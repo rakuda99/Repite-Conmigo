@@ -7,7 +7,7 @@
    ========================================================================= */
 
 import React, { useState } from 'react';
-import { Mail, Lock, LogIn, Send, Globe, WifiOff } from 'lucide-react';
+import { Mail, Lock, LogIn, Send, WifiOff } from 'lucide-react';
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -28,6 +28,14 @@ const ACTION_CODE_SETTINGS = {
   handleCodeInApp: true,
 };
 
+const GoogleMark = ({ size = 18 }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+    <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.7 2.6 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.3 17.7 9.5 24 9.5z" />
+    <path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-2.8-.4-4.1H24v8.4h12.7c-.3 2.1-1.7 5.2-4.9 7.3l7.6 5.9c4.5-4.2 7.1-10.3 7.1-17.5z" />
+    <path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.6 24c0-1.6.3-3.2.8-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z" />
+    <path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.9l-7.6-5.9c-2.1 1.4-4.9 2.4-8.3 2.4-6.3 0-11.7-3.8-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z" />
+  </svg>
+);
 const errorAr = (code) => {
   switch (code) {
     case 'auth/invalid-email':
@@ -255,7 +263,7 @@ export default function AuthGate({ onSkip }) {
 
   return (
     <div className="rc-screen" style={{ display: 'flex', flexDirection: 'column' }}>
-      <div className="rc-wrap" style={{ paddingTop: 28, maxWidth: 440 }}>
+      <div className="rc-wrap" data-auth-build="v5-google" style={{ paddingTop: 28, maxWidth: 440 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
           <Mascot mood="idle" size={64} />
           <div>
@@ -347,17 +355,23 @@ export default function AuthGate({ onSkip }) {
           <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
         </div>
 
-        {(
-          <button
-            type="button"
-            className="rc-btn rc-btn--ghost rc-btn--block"
-            style={{ marginBottom: 8 }}
-            onClick={google}
-            disabled={Boolean(busy)}
-          >
-            <Globe size={16} /> المتابعة بحساب Google
-          </button>
-        )}
+        <button
+          type="button"
+          data-google-signin="true"
+          className="rc-btn rc-btn--block"
+          style={{
+            marginBottom: 8,
+            background: 'var(--surface)',
+            color: 'var(--ink)',
+            border: '1px solid var(--line-2)',
+            fontWeight: 800,
+            gap: 10,
+          }}
+          onClick={google}
+          disabled={Boolean(busy)}
+        >
+          <GoogleMark size={18} /> الدخول بحساب Google (Gmail)
+        </button>
         <button
           type="button"
           className="rc-btn rc-btn--ghost rc-btn--block"
@@ -386,6 +400,9 @@ export default function AuthGate({ onSkip }) {
     </div>
   );
 }
+
+
+
 
 
 
