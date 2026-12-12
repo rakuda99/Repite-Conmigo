@@ -7,7 +7,7 @@
    ========================================================================= */
 
 import React, { useState } from 'react';
-import { Mail, Lock, LogIn, UserPlus, Send, Globe, WifiOff } from 'lucide-react';
+import { Mail, Lock, LogIn, Send, Globe, WifiOff } from 'lucide-react';
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -69,7 +69,6 @@ const errorAr = (code) => {
 };
 
 export default function AuthGate({ onSkip }) {
-  const [mode, setMode] = useState('signin'); // signin | signup
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState('');
@@ -138,21 +137,33 @@ export default function AuthGate({ onSkip }) {
   const submit = (e) => {
     e.preventDefault();
     const mail = email.trim();
-    if (!mail.includes('@')) {
-      setError('أدخل بريدًا إلكترونيًا صحيحًا.');
+    /* our own Arabic validation — the browser's native bubble is English and
+       blocks the form before this handler can explain anything */
+    if (!mail) {
+      setError('اكتب بريدك الإلكتروني أولًا.');
+      setErrorCode('client/empty-email');
+      document.getElementById('auth-email')?.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) {
+      setError('صيغة البريد غير صحيحة — مثال: name@gmail.com');
       setErrorCode('client/invalid-email');
+      document.getElementById('auth-email')?.focus();
+      return;
+    }
+    if (!password) {
+      setError('اكتب كلمة المرور (6 أحرف على الأقل).');
+      setErrorCode('client/empty-password');
+      document.getElementById('auth-password')?.focus();
       return;
     }
     if (password.length < 6) {
-      setError('كلمة المرور يجب أن تكون 6 أحرف أو أكثر.');
+      setError('كلمة المرور قصيرة — 6 أحرف على الأقل.');
       setErrorCode('client/weak-password');
+      document.getElementById('auth-password')?.focus();
       return;
     }
     run('submit', async () => {
-      if (mode === 'signup') {
-        await createUserWithEmailAndPassword(auth, mail, password);
-        return;
-      }
       try {
         await signInWithEmailAndPassword(auth, mail, password);
       } catch (e) {
@@ -180,14 +191,32 @@ export default function AuthGate({ onSkip }) {
     }
   };
 
+  /* Native Google: the Android SDK opens Google in a Custom Tab (no WebView
+     restriction) and returns an idToken we exchange for a Firebase session. */
+  const nativeGoogle = async () => {
+    const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication');
+    const result = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true });
+    const idToken = result?.credential?.idToken;
+    if (!idToken) throw new Error('auth/no-id-token');
+    const { signInWithCredential } = await import('firebase/auth');
+    await signInWithCredential(auth, GoogleAuthProvider.credential(idToken));
+  };
+
   const google = () =>
     run('google', async () => {
       if (isNativeShell()) {
-        /* the Android shell cannot host Google's OAuth page; a Custom Tab needs
-           the native auth plugin (see docs/AUTH_CLOUD_SYNC.md) */
-        setError('دخول Google غير متاح داخل التطبيق حاليًا — استخدم البريد وكلمة المرور، أو سجّل الدخول من نسخة المتصفح.');
-        setErrorCode('native-google-pending');
-        return;
+        try {
+          await nativeGoogle();
+          return;
+        } catch (e) {
+          const msg = String(e?.message || e || '');
+          if (/no-id-token|not implemented|unimplemented|plugin/i.test(msg)) {
+            setError('دخول Google يحتاج إضافة ملف google-services.json إلى المشروع ثم إعادة البناء.');
+            setErrorCode(`native-google: ${msg.slice(0, 60)}`);
+            return;
+          }
+          throw e;
+        }
       }
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
@@ -237,24 +266,14 @@ export default function AuthGate({ onSkip }) {
           </div>
         </div>
 
-        <form className="rc-card" onSubmit={submit} style={{ padding: 16 }}>
-          <div style={{ display: 'flex', gap: 8, marginBottom: 14 }}>
-            <button
-              type="button"
-              className={`rc-btn rc-btn--sm ${mode === 'signin' ? 'rc-btn--primary' : 'rc-btn--ghost'}`}
-              style={{ flex: 1 }}
-              onClick={() => setMode('signin')}
-            >
-              <LogIn size={15} /> دخول
-            </button>
-            <button
-              type="button"
-              className={`rc-btn rc-btn--sm ${mode === 'signup' ? 'rc-btn--primary' : 'rc-btn--ghost'}`}
-              style={{ flex: 1 }}
-              onClick={() => setMode('signup')}
-            >
-              <UserPlus size={15} /> حساب جديد
-            </button>
+        <form className="rc-card" onSubmit={submit} noValidate style={{ padding: 16 }}>
+          {/* one path: sign in, or create the account on the first attempt */}
+          <div
+            className="rc-sub"
+            style={{ fontSize: '0.76rem', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}
+          >
+            <LogIn size={14} />
+            لديك حساب؟ اكتب بريدك وكلمة المرور. ليس لديك حساب؟ سيُنشأ تلقائيًا بنفس الخطوة.
           </div>
 
           <label htmlFor="auth-email" className="rc-sub" style={{ fontSize: '0.75rem', fontWeight: 700 }}>
@@ -273,7 +292,7 @@ export default function AuthGate({ onSkip }) {
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              required
+              enterKeyHint="next"
               style={{ flex: 1 }}
             />
           </div>
@@ -287,19 +306,18 @@ export default function AuthGate({ onSkip }) {
               id="auth-password"
               className="rc-input rc-es"
               type="password"
-              autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+              autoComplete="current-password"
               dir="ltr"
               placeholder="••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              required
-              minLength={6}
+              enterKeyHint="go"
               style={{ flex: 1 }}
             />
           </div>
 
           <button type="submit" className="rc-btn rc-btn--primary rc-btn--block" disabled={Boolean(busy)}>
-            {busy === 'submit' ? 'جارٍ…' : mode === 'signup' ? 'إنشاء الحساب' : 'تسجيل الدخول'}
+            {busy === 'submit' ? 'جارٍ…' : 'تسجيل الدخول / إنشاء حساب'}
           </button>
 
           {error && (
@@ -329,7 +347,7 @@ export default function AuthGate({ onSkip }) {
           <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
         </div>
 
-        {!isNativeShell() && (
+        {(
           <button
             type="button"
             className="rc-btn rc-btn--ghost rc-btn--block"
@@ -368,6 +386,12 @@ export default function AuthGate({ onSkip }) {
     </div>
   );
 }
+
+
+
+
+
+
 
 
 
