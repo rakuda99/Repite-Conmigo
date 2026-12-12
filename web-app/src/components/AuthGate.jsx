@@ -84,6 +84,7 @@ export default function AuthGate({ onSkip }) {
   const [notice, setNotice] = useState('');
   const [errorCode, setErrorCode] = useState('');
   const [showDiag, setShowDiag] = useState(false);
+  const [needsReset, setNeedsReset] = useState(false);
   const [diagnosis, setDiagnosis] = useState('—');
 
   const BUILD_TAG = 'login-v2';
@@ -156,8 +157,11 @@ export default function AuthGate({ onSkip }) {
     try {
       await fn();
     } catch (e) {
-      setError(errorAr(e?.code || ''));
-      setErrorCode(e?.code || e?.message || '');
+      const code = e?.code || '';
+      setError(errorAr(code));
+      setErrorCode(code || e?.message || '');
+      /* the address exists but this password is not its own: offer to set one */
+      setNeedsReset(code === 'auth/invalid-credential' || code === 'auth/wrong-password');
       /* failures are rare enough that the reachability probe is worth it: the
          panel then shows whether the phone can talk to Google at all */
       setShowDiag(true);
@@ -249,12 +253,12 @@ export default function AuthGate({ onSkip }) {
             setError(
               'Google رفض بصمة التطبيق. أضف بصمة SHA-1 في Firebase Console لتطبيق com.repite.conmigo ثم أعد تنزيل google-services.json.'
             );
-            setErrorCode('native-google:sha1-mismatch');
+            setErrorCode(`native-google-sha1: ${msg.slice(0, 160)}`);
             return;
           }
           if (/no-id-token|not implemented|unimplemented|plugin/i.test(msg)) {
             setError('دخول Google يحتاج إضافة ملف google-services.json إلى المشروع ثم إعادة البناء.');
-            setErrorCode(`native-google: ${msg.slice(0, 60)}`);
+            setErrorCode(`native-google: ${msg.slice(0, 200)}`);
             return;
           }
           throw e;
@@ -292,7 +296,8 @@ export default function AuthGate({ onSkip }) {
   const reset = () =>
     run('reset', async () => {
       await sendPasswordResetEmail(auth, email.trim());
-      setNotice('أرسلنا رابط إعادة تعيين كلمة المرور إلى بريدك.');
+      setNeedsReset(false);
+      setNotice('أرسلنا رابطًا إلى بريدك — افتحه وعيّن كلمة مرور، ثم سجّل الدخول بها هنا.');
     });
 
   return (
@@ -373,6 +378,18 @@ export default function AuthGate({ onSkip }) {
                 >
                   {errorCode}
                 </div>
+              )}
+              {needsReset && (
+                <button
+                  type="button"
+                  data-reset-password="true"
+                  className="rc-btn rc-btn--soft rc-btn--sm rc-btn--block"
+                  style={{ marginTop: 8 }}
+                  onClick={reset}
+                  disabled={!email.includes('@')}
+                >
+                  هذا البريد موجود بكلمة مرور أخرى — أرسل لي رابط تعيينها
+                </button>
               )}
             </div>
           )}
@@ -489,6 +506,9 @@ export default function AuthGate({ onSkip }) {
     </div>
   );
 }
+
+
+
 
 
 
