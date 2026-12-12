@@ -218,6 +218,13 @@ export default function AuthGate({ onSkip }) {
           return;
         } catch (e) {
           const msg = String(e?.message || e || '');
+          if (/DEVELOPER_ERROR|10:|12500|ApiException: 10/i.test(msg)) {
+            setError(
+              'Google رفض بصمة التطبيق. أضف بصمة SHA-1 في Firebase Console لتطبيق com.repite.conmigo ثم أعد تنزيل google-services.json.'
+            );
+            setErrorCode('native-google:sha1-mismatch');
+            return;
+          }
           if (/no-id-token|not implemented|unimplemented|plugin/i.test(msg)) {
             setError('دخول Google يحتاج إضافة ملف google-services.json إلى المشروع ثم إعادة البناء.');
             setErrorCode(`native-google: ${msg.slice(0, 60)}`);
@@ -400,6 +407,7 @@ export default function AuthGate({ onSkip }) {
     </div>
   );
 }
+
 
 
 
