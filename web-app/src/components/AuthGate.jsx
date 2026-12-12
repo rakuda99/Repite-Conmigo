@@ -133,13 +133,41 @@ export default function AuthGate({ onSkip }) {
     }
   };
 
+  /* One button: try to sign in, and if the account does not exist yet, create it
+     with the same password. The learner never has to know which case they are. */
   const submit = (e) => {
     e.preventDefault();
+    const mail = email.trim();
+    if (!mail.includes('@')) {
+      setError('أدخل بريدًا إلكترونيًا صحيحًا.');
+      setErrorCode('client/invalid-email');
+      return;
+    }
+    if (password.length < 6) {
+      setError('كلمة المرور يجب أن تكون 6 أحرف أو أكثر.');
+      setErrorCode('client/weak-password');
+      return;
+    }
     run('submit', async () => {
       if (mode === 'signup') {
-        await createUserWithEmailAndPassword(auth, email.trim(), password);
-      } else {
-        await signInWithEmailAndPassword(auth, email.trim(), password);
+        await createUserWithEmailAndPassword(auth, mail, password);
+        return;
+      }
+      try {
+        await signInWithEmailAndPassword(auth, mail, password);
+      } catch (e) {
+        const code = e?.code || '';
+        /* first visit with this address → create the account on the spot */
+        if (code === 'auth/user-not-found' || code === 'auth/invalid-credential' || code === 'auth/invalid-login-credentials') {
+          try {
+            await createUserWithEmailAndPassword(auth, mail, password);
+            return;
+          } catch (createErr) {
+            if (createErr?.code === 'auth/email-already-in-use') throw e; // wrong password
+            throw createErr;
+          }
+        }
+        throw e;
       }
     });
   };
@@ -301,15 +329,17 @@ export default function AuthGate({ onSkip }) {
           <div style={{ flex: 1, height: 1, background: 'var(--line)' }} />
         </div>
 
-        <button
-          type="button"
-          className="rc-btn rc-btn--ghost rc-btn--block"
-          style={{ marginBottom: 8 }}
-          onClick={google}
-          disabled={Boolean(busy)}
-        >
-          <Globe size={16} /> المتابعة بحساب Google
-        </button>
+        {!isNativeShell() && (
+          <button
+            type="button"
+            className="rc-btn rc-btn--ghost rc-btn--block"
+            style={{ marginBottom: 8 }}
+            onClick={google}
+            disabled={Boolean(busy)}
+          >
+            <Globe size={16} /> المتابعة بحساب Google
+          </button>
+        )}
         <button
           type="button"
           className="rc-btn rc-btn--ghost rc-btn--block"
@@ -338,6 +368,7 @@ export default function AuthGate({ onSkip }) {
     </div>
   );
 }
+
 
 
 
