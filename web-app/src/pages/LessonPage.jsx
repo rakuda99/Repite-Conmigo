@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { X, Volume2, Check, RotateCcw, RotateCw, ChevronLeft, ChevronRight, Flame, Star, Sparkles, BookOpen, Plus } from 'lucide-react';
+import { X, Volume2, Check, RotateCcw, RotateCw, ChevronLeft, ChevronRight, Flame, Star, Sparkles, BookOpen, Plus, Play } from 'lucide-react';
 
 import { TopBar } from '../ui/TopBar';
 import { useToast } from '../ui/Toast';
@@ -12,6 +12,8 @@ import { storyForLesson } from '../logic/miniStory';
 import { emojiFor } from '../data/wordEmoji';
 import Mascot from '../ui/Mascot';
 import MatchBoard from '../ui/MatchBoard';
+import ReviewVideo from '../ui/ReviewVideo';
+import { reviewFor } from '../data/reviews';
 import { saveWordToDeck, saveSentenceToDeck } from '../logic/storage';
 
 /* test-only: ?auto=1 restores the old auto-advance for the automated suites */
@@ -77,8 +79,11 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   /* declared before any derived value that reads them (avoids a TDZ crash) */
   const [missed, setMissed] = useState([]);
   const [review, setReview] = useState(null);
+  const [showReviewVideo, setShowReviewVideo] = useState(false);
 
   const exercises = review?.exercises?.length ? review.exercises : built.exercises;
+  const reviewClip = reviewFor(unit?.id, lessonIndex);
+
   const sessionLabel = review
     ? 'مراجعة الأخطاء'
     : isCheckpoint
@@ -706,6 +711,13 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     const stars = starsFor(accuracy);
     return (
       <div className="rc-screen">
+        {showReviewVideo && reviewClip && (
+          <ReviewVideo
+            review={reviewClip}
+            onClose={() => setShowReviewVideo(false)}
+            onNext={passedLesson && onNext ? onNext : undefined}
+          />
+        )}
         <TopBar title={isCheckpoint ? 'مراجعة تراكمية' : isTest ? 'اختبار الوحدة' : 'نتيجة الدرس'} onBack={onExit} />
         <div className="rc-wrap" style={{ paddingTop: 10, textAlign: 'center' }}>
           <div className="rc-card rc-slide-up" style={{ padding: 16 }}>
@@ -802,6 +814,20 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
               <div className="rc-sub" style={{ marginBottom: 8, fontSize: '0.72rem', color: 'var(--red-ink)' }}>
                 {storyError}
               </div>
+            )}
+
+            {/* visual review: a 30–45 s local clip that re-hears this lesson's
+                words in a real dialogue and teases the next lesson */}
+            {reviewClip && !review && (
+              <button
+                type="button"
+                data-review-video-btn="true"
+                className="rc-btn rc-btn--ghost rc-btn--block"
+                style={{ marginBottom: 8 }}
+                onClick={() => setShowReviewVideo(true)}
+              >
+                <Play size={15} /> مراجعة مرئية · {reviewClip.video_config.duration_sec}ث
+              </button>
             )}
 
             {/* a short drill over exactly the words just missed, using different
@@ -1369,6 +1395,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
+
 
 
 

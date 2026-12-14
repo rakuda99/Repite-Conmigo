@@ -1,0 +1,123 @@
+{
+  "lesson_id": "lesson_01",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/lesson_01_review.mp4",
+    "duration_sec": 39.0
+  },
+  "title_es": "Un café y unas buenas tardes",
+  "title_ar": "قهوة ومساء خير",
+  "next_lesson_bridge_ar": "الدرس القادم: التعريف بالنفس — كيف تقول اسمك وتسأل غيرك (me llamo · ¿cómo estás? · mucho gusto).",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0.0,
+      "end_sec": 3.5,
+      "speaker": "Lucía",
+      "es": "¡Buenas tardes! Pasa, por favor.",
+      "ar": "مساء الخير! تفضّل، من فضلك.",
+      "target_words": ["buenas tardes", "por favor"],
+      "visual_prompt_en": "Vertical 9:16, cinematic warm Spanish café at golden hour. SAME CHARACTERS in every shot — Ahmed: 24-year-old Saudi man, short black hair, trimmed black beard, warm olive skin, navy bomber jacket over a white t-shirt, blue jeans. Lucía: 28-year-old Spanish woman, shoulder-length dark wavy hair, cream linen apron over a mustard sweater. Medium shot from inside the café: Ahmed pushes the glass door open, a small bell rings; Lucía looks up from behind the counter and waves him in with a bright, friendly smile. Cozy interior, wooden tables, hanging warm bulbs, soft window light, shallow depth of field, natural film grain, 24fps. No on-screen text, no burned-in captions."
+    },
+    {
+      "id": 2,
+      "start_sec": 3.5,
+      "end_sec": 7.0,
+      "speaker": "Ahmed",
+      "es": "Buenas tardes. Un café, por favor.",
+      "ar": "مساء الخير. قهوة، من فضلك.",
+      "target_words": ["buenas tardes", "por favor"],
+      "visual_prompt_en": "Vertical 9:16, same café, same characters (Ahmed: 24-year-old Saudi man, short black hair, trimmed beard, navy bomber jacket over white t-shirt; Lucía: 28-year-old Spanish woman, dark wavy shoulder-length hair, cream apron, mustard sweater). Over-the-shoulder shot behind Lucía's counter: Ahmed rests one hand on the counter, smiles, and makes a small polite gesture while ordering. Lucía nods and listens. Warm golden light, wooden counter, espresso machine steaming in the background, shallow depth of field, 24fps, filmic color. No on-screen text."
+    },
+    {
+      "id": 3,
+      "start_sec": 7.0,
+      "end_sec": 10.5,
+      "speaker": "Lucía",
+      "es": "¡Claro! Aquí tienes.",
+      "ar": "طبعًا! تفضّل.",
+      "target_words": ["por favor"],
+      "visual_prompt_en": "Vertical 9:16, same café and same characters. Close-medium shot across the counter: Lucía places a white cup of coffee on a saucer in front of Ahmed with both hands and a warm smile; steam curls upward. Ahmed's hand reaches toward the cup. Background bokeh of the café, warm tungsten bulbs, gentle camera push-in, 24fps, filmic. No on-screen text."
+    },
+    {
+      "id": 4,
+      "start_sec": 10.5,
+      "end_sec": 13.5,
+      "speaker": "Ahmed",
+      "es": "Gracias.",
+      "ar": "شكرًا.",
+      "target_words": ["gracias"],
+      "visual_prompt_en": "Vertical 9:16, same café and characters. Close-up on Ahmed: he lifts the cup slightly, glances at Lucía and gives a grateful nod and a small smile, then blows gently on the coffee. Soft warm light on his face, café background blurred, shallow depth of field, 24fps, filmic. No on-screen text."
+    },
+    {
+      "id": 5,
+      "start_sec": 13.5,
+      "end_sec": 17.0,
+      "speaker": "Pico",
+      "es": "¡Hola! ¿Buenos días?",
+      "ar": "مرحبًا! صباح الخير؟",
+      "target_words": ["hola", "buenos días"],
+      "visual_prompt_en": "Vertical 9:16, same café. Pico — SAME mascot in every shot: small teal-green penguin with orange beak and feet, big friendly eyes, round belly — hops onto the wooden counter beside Ahmed's coffee cup and tilts his head like a curious question. Medium close-up, camera at counter height, warm bulbs behind him, playful mood, shallow depth of field, 24fps, filmic. No on-screen text."
+    },
+    {
+      "id": 6,
+      "start_sec": 17.0,
+      "end_sec": 21.5,
+      "speaker": "Ahmed",
+      "es": "¡Hola! Buenos días… no, buenas tardes.",
+      "ar": "مرحبًا! صباح الخير… لا، مساء الخير.",
+      "target_words": ["hola", "buenos días", "buenas tardes"],
+      "visual_prompt_en": "Vertical 9:16, same café and characters (Ahmed: 24-year-old Saudi man, short black hair, trimmed beard, navy bomber jacket over white t-shirt; Pico: teal-green penguin mascot with orange beak). Medium shot: Ahmed greets Pico with a wave, then freezes mid-gesture, glances at the evening light through the window, and waves his hand as if correcting himself, slightly embarrassed but cheerful; Pico blinks at him. Warm evening light, camera slightly handheld, gentle comedic timing, 24fps, filmic. No on-screen text."
+    },
+    {
+      "id": 7,
+      "start_sec": 21.5,
+      "end_sec": 24.5,
+      "speaker": "Lucía",
+      "es": "Buenos días es por la mañana.",
+      "ar": "«صباح الخير» تُقال في الصباح.",
+      "target_words": ["buenos días"],
+      "visual_prompt_en": "Vertical 9:16, same café and characters. Two-shot: Lucía leans forward on the counter, smiling, and gently explains with a small clap of her hands; Ahmed listens earnestly, coffee cup in hand. Pico sits between them, watching. Warm café background, soft focus, steady camera, 24fps, filmic. No on-screen text."
+    },
+    {
+      "id": 8,
+      "start_sec": 24.5,
+      "end_sec": 27.5,
+      "speaker": "Ahmed",
+      "es": "¡Ay! Gracias.",
+      "ar": "يا للهول! شكرًا.",
+      "target_words": ["gracias"],
+      "visual_prompt_en": "Vertical 9:16, same café and characters. Close-up on Ahmed laughing: he touches the back of his neck with one hand, eyes crinkling, then raises his coffee cup in a small thankful toast toward Lucía and Pico. Warm light, shallow depth of field, natural motion, 24fps, filmic. No on-screen text."
+    },
+    {
+      "id": 9,
+      "start_sec": 27.5,
+      "end_sec": 31.0,
+      "speaker": "Ahmed",
+      "es": "Buenas noches, Lucía.",
+      "ar": "ليلة سعيدة، لوسيا.",
+      "target_words": ["buenas noches"],
+      "visual_prompt_en": "Vertical 9:16, time has shifted to night: the same café seen from outside, warm glow through the windows, street lamps. Ahmed (24-year-old Saudi man, short black hair, trimmed beard, navy bomber jacket over white t-shirt, white sneakers) steps out and turns at the doorway to wave at Lucía through the glass. Gentle night breeze in his hair, soft bokeh of city lights, camera slowly pulling back, 24fps, filmic. No on-screen text."
+    },
+    {
+      "id": 10,
+      "start_sec": 31.0,
+      "end_sec": 34.0,
+      "speaker": "Lucía",
+      "es": "¡Adiós! ¡Hasta luego!",
+      "ar": "وداعًا! إلى اللقاء!",
+      "target_words": ["adiós", "hasta luego"],
+      "visual_prompt_en": "Vertical 9:16, same café doorway at night. Lucía (28-year-old Spanish woman, dark wavy shoulder-length hair, mustard sweater, cream apron now in her hands) stands in the warm doorway framed by the glass door, raising her hand and waving cheerfully as Ahmed walks away down the street; Pico peeks out beside her feet. Warm interior light against cool blue night exterior, shallow depth of field, 24fps, filmic. No on-screen text."
+    },
+    {
+      "id": 11,
+      "start_sec": 34.0,
+      "end_sec": 39.0,
+      "speaker": "Pico",
+      "es": "Mañana te pregunto: ¿cómo te llamas?",
+      "ar": "غدًا أسألك: ما اسمك؟",
+      "target_words": [],
+      "visual_prompt_en": "Vertical 9:16, final beat. Pico — the same small teal-green penguin mascot with orange beak, big friendly eyes — stands in the foreground on a wooden café table, turns toward the camera, tilts his head and raises one flipper as if asking a question; behind him, out-of-focus warm café lights and the shape of Ahmed walking away at the window. Gentle push-in toward Pico, cheerful warm mood, 24fps, filmic. No on-screen text."
+    }
+  ]
+}
