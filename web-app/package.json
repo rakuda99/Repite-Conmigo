@@ -13,6 +13,7 @@
     "electron": "electron .",
     "build:exe": "vite build && electron-builder --win portable",
     "nightly": "node tools/nightly-local.mjs",
+    "review:video": "node tools/review-video/render.cjs",
     "nightly:translate": "node tools/nightly-local.mjs --translate --limit 60"
   },
   "build": {
@@ -62,3 +63,5 @@
     "vite-plugin-pwa": "^1.3.0"
   }
 }
+
+

@@ -43,7 +43,9 @@ export default function ReviewVideo({ review, onClose, onNext }) {
   const [clockKey, setClockKey] = useState(0);
   const [t, setT] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [muted, setMuted] = useState(false);
+  /* the clip is silent anyway, and muted autoplay is the only kind a WebView
+     allows without a fresh gesture */
+  const [muted, setMuted] = useState(true);
   const [videoOk, setVideoOk] = useState(true);
   const [ended, setEnded] = useState(false);
 
@@ -65,6 +67,18 @@ export default function ReviewVideo({ review, onClose, onNext }) {
     rafRef.current = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafRef.current);
   }, [tick]);
+
+  /* start the clip on mount; if the platform refuses, stay paused so the play
+     button is the way in */
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    const p = v.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => setPlaying(false));
+    }
+  }, []);
 
   /* fallback clock when no mp4 is present yet */
   useEffect(() => {
@@ -472,6 +486,7 @@ const iconBtn = {
   cursor: 'pointer',
   flexShrink: 0,
 };
+
 
 
 
