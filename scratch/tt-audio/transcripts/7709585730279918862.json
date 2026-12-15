@@ -1,0 +1,351 @@
+{
+ "id": "7709585730279918862",
+ "duration": 46.357000192,
+ "text": " ¿Oto, eres tú? Sí. ¿Qué pasó? Mi mamá. Esta mañana... Hace frío. Ponte el gorro. La bufanda. Los guantes. El abrigo. Otro abrigo. Mamá, tengo calor. Otro abrigo. No cabe. Adiós, Otto. Adiós, Otto. Otto, el gorro. Gracias, mamá.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0,
+   "end": 3,
+   "text": " ¿Oto, eres tú?",
+   "tokens": [
+    50365,
+    3841,
+    46,
+    1353,
+    11,
+    30065,
+    15056,
+    30,
+    50515
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 3.6599998,
+   "end": 4.3199997,
+   "text": " Sí.",
+   "tokens": [
+    50548,
+    12375,
+    13,
+    50581
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 2,
+   "seek": 0,
+   "start": 4.9,
+   "end": 6.06,
+   "text": " ¿Qué pasó?",
+   "tokens": [
+    50610,
+    3841,
+    15137,
+    41382,
+    30,
+    50668
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 3,
+   "seek": 0,
+   "start": 6.96,
+   "end": 8.12,
+   "text": " Mi mamá.",
+   "tokens": [
+    50713,
+    10204,
+    13524,
+    842,
+    13,
+    50771
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 4,
+   "seek": 0,
+   "start": 8.84,
+   "end": 12.12,
+   "text": " Esta mañana...",
+   "tokens": [
+    50807,
+    20547,
+    33573,
+    485,
+    50971
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 5,
+   "seek": 0,
+   "start": 12.12,
+   "end": 14.78,
+   "text": " Hace frío. Ponte el gorro.",
+   "tokens": [
+    50971,
+    389,
+    617,
+    431,
+    20492,
+    13,
+    430,
+    10219,
+    806,
+    24012,
+    340,
+    13,
+    51104
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 6,
+   "seek": 0,
+   "start": 15.46,
+   "end": 16.32,
+   "text": " La bufanda.",
+   "tokens": [
+    51138,
+    2369,
+    758,
+    69,
+    5575,
+    13,
+    51181
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 7,
+   "seek": 0,
+   "start": 17.1,
+   "end": 18.22,
+   "text": " Los guantes.",
+   "tokens": [
+    51220,
+    7632,
+    695,
+    9327,
+    13,
+    51276
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 8,
+   "seek": 0,
+   "start": 18.98,
+   "end": 19.88,
+   "text": " El abrigo.",
+   "tokens": [
+    51314,
+    2699,
+    410,
+    7065,
+    78,
+    13,
+    51359
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 9,
+   "seek": 0,
+   "start": 20.6,
+   "end": 21.6,
+   "text": " Otro abrigo.",
+   "tokens": [
+    51395,
+    12936,
+    340,
+    410,
+    7065,
+    78,
+    13,
+    51445
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 10,
+   "seek": 0,
+   "start": 22.42,
+   "end": 24.359999,
+   "text": " Mamá, tengo calor.",
+   "tokens": [
+    51486,
+    19899,
+    842,
+    11,
+    13989,
+    31575,
+    13,
+    51583
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 11,
+   "seek": 0,
+   "start": 25.56,
+   "end": 26.9,
+   "text": " Otro abrigo.",
+   "tokens": [
+    51643,
+    12936,
+    340,
+    410,
+    7065,
+    78,
+    13,
+    51710
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4499068,
+   "compression_ratio": 1.2027972,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 12,
+   "seek": 3000,
+   "start": 30,
+   "end": 34.12,
+   "text": " No cabe.",
+   "tokens": [
+    50365,
+    883,
+    18893,
+    13,
+    50571
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.43727112,
+   "compression_ratio": 1.1896552,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 13,
+   "seek": 3000,
+   "start": 36.12,
+   "end": 37.04,
+   "text": " Adiós, Otto.",
+   "tokens": [
+    50671,
+    1999,
+    7138,
+    82,
+    11,
+    41716,
+    13,
+    50717
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.43727112,
+   "compression_ratio": 1.1896552,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 14,
+   "seek": 3000,
+   "start": 37.079998,
+   "end": 38.12,
+   "text": " Adiós, Otto.",
+   "tokens": [
+    50719,
+    1999,
+    7138,
+    82,
+    11,
+    41716,
+    13,
+    50771
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.43727112,
+   "compression_ratio": 1.1896552,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 15,
+   "seek": 3000,
+   "start": 39.94,
+   "end": 41.82,
+   "text": " Otto, el gorro.",
+   "tokens": [
+    50862,
+    41716,
+    11,
+    806,
+    24012,
+    340,
+    13,
+    50956
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.43727112,
+   "compression_ratio": 1.1896552,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 16,
+   "seek": 3000,
+   "start": 43.04,
+   "end": 44.579998,
+   "text": " Gracias, mamá.",
+   "tokens": [
+    51017,
+    26909,
+    11,
+    13524,
+    842,
+    13,
+    51094
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.43727112,
+   "compression_ratio": 1.1896552,
+   "no_speech_prob": 0
+  }
+ ]
+}

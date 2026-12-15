@@ -1,0 +1,21 @@
+const fs = require('fs');
+const base = 'D:/MY DATA/MY APP/Repite Conmigo/web-app/src/data/';
+let all = '';
+for (const f of ['curriculum.js','curriculum-extra.js','curriculum-extra2.js']) all += fs.readFileSync(base + f, 'utf8');
+const units = [...all.matchAll(/id:\s*'([^']+)',\s*\n\s*title:\s*'([^']+)',\s*\n\s*level:\s*'([^']+)'/g)].map(m => ({ id: m[1], title: m[2], level: m[3] }));
+const syllabusPath = 'D:/MY DATA/MY APP/Repite Conmigo/web-app/src/logic/path.js';
+const order = [...fs.readFileSync(syllabusPath, 'utf8').match(/SYLLABUS_ORDER = \[([\s\S]*?)\]/.exec('SYLLABUS_ORDER = ' + fs.readFileSync(syllabusPath,'utf8').match(/SYLLABUS_ORDER = \[([\s\S]*?)\]/)[1] + ']'))?.[1] ?? ''];
+const orderIds = fs.readFileSync(syllabusPath, 'utf8').match(/SYLLABUS_ORDER = \[([\s\S]*?)\]/)[1].match(/'([^']+)'/g).map(s => s.slice(1, -1));
+const codeIds = units.map(u => u.id);
+console.log('units in data:', codeIds.length, '| order length:', orderIds.length);
+console.log('in data but not in order:', codeIds.filter(id => !orderIds.includes(id)));
+console.log('in order but not in data:', orderIds.filter(id => !codeIds.includes(id)));
+const positions = orderIds.map((id, i) => ({ i: i + 1, id, codeIndex: codeIds.indexOf(id) + 1 }));
+const moved = positions.filter(p => p.codeIndex !== p.i);
+console.log('units whose data order differs from syllabus order:', moved.length);
+moved.slice(0, 8).forEach(p => console.log(`  syllabus #${p.i} ${p.id} sits at data #${p.codeIndex}`));
+// levels per syllabus position (path.js levelForPosition)
+const lvl = orderIds.map((id, i) => (i < 6 ? 'A1.1' : i < 13 ? 'A1.2' : i < 19 ? 'A2.1' : 'A2.2'));
+const dataLevel = {}; units.forEach(u => { const p = orderIds.indexOf(u.id); const sl = lvl[p]; if (u.level !== sl) dataLevel[u.id] = { data: u.level, syllabus: sl, position: p + 1 }; });
+console.log('level mismatches between data and positional syllabus:', Object.keys(dataLevel).length);
+Object.entries(dataLevel).slice(0, 10).forEach(([id, v]) => console.log(`  ${id}: data ${v.data} vs syllabus ${v.syllabus} (position ${v.position})`));

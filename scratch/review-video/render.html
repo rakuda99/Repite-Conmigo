@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 720px; height: 1280px; overflow: hidden; }
+  body {
+    font-family: "Segoe UI", "Tahoma", "Arial", sans-serif;
+    background: #0a1a16;
+    color: #fff;
+    position: relative;
+  }
+  #bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, #123c30 0%, #0c2a23 45%, #071612 100%);
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; }
+  #b1 { width: 420px; height: 420px; background: #1f6f58; top: -80px; right: -60px; }
+  #b2 { width: 360px; height: 360px; background: #7a5a2a; bottom: 120px; left: -90px; }
+  #b3 { width: 260px; height: 260px; background: #2f7d66; bottom: -60px; right: 40px; }
+
+  #top { position: absolute; inset-inline: 40px; top: 48px; display: flex; align-items: center; gap: 14px; }
+  #top .brand { font-size: 22px; font-weight: 800; color: rgba(255,255,255,.85); }
+  #top .sub { font-size: 18px; color: rgba(255,255,255,.55); margin-inline-start: auto; }
+  #bar { position: absolute; inset-inline: 40px; top: 98px; height: 8px; border-radius: 6px; background: rgba(255,255,255,.12); overflow: hidden; }
+  #bar > i { display: block; height: 100%; width: 0%; background: #39b08c; border-radius: 6px; }
+
+  #stage {
+    position: absolute; inset-inline: 40px; top: 140px; bottom: 250px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  #card {
+    border-radius: 36px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 44px 38px 40px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  }
+  #who { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  #avatar {
+    width: 78px; height: 78px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 40px;
+    background: rgba(255,255,255,.1);
+    border: 2px solid rgba(255,255,255,.18);
+  }
+  #name { font-size: 26px; font-weight: 800; color: #fff; }
+  #role { font-size: 17px; color: rgba(255,255,255,.55); direction: ltr; text-align: left; }
+
+  #emojiRow { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 30px; }
+  #bigEmoji { font-size: 110px; line-height: 1; }
+  #sceneEmoji { font-size: 62px; line-height: 1; opacity: .9; }
+
+  #es {
+    direction: ltr; text-align: left;
+    font-size: 38px; line-height: 1.3; font-weight: 800;
+    color: #fff; letter-spacing: -.3px;
+  }
+  #es .tw { color: #ffd766; }
+  #ar {
+    margin-top: 16px; text-align: right;
+    font-size: 28px; line-height: 1.6; color: rgba(255,255,255,.82); font-weight: 600;
+  }
+
+  #chips { position: absolute; inset-inline: 40px; top: 1080px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  #chips span {
+    font-size: 19px; font-weight: 700; color: #bff3e2;
+    background: rgba(57,176,140,.18); border: 1px solid rgba(57,176,140,.35);
+    border-radius: 999px; padding: 8px 18px; direction: ltr;
+  }
+  #bridge {
+    position: absolute; inset-inline: 40px; bottom: 70px;
+    text-align: center; font-size: 22px; line-height: 1.7; color: rgba(255,255,255,.6);
+  }
+  #bridge b { color: #ffd766; }
+</style>
+</head>
+<body>
+  <div id="bg"></div>
+  <div class="blob" id="b1"></div>
+  <div class="blob" id="b2"></div>
+  <div class="blob" id="b3"></div>
+
+  <div id="top">
+    <div class="brand">Repite Conmigo</div>
+    <div class="sub">مراجعة مرئية · الدرس 1</div>
+  </div>
+  <div id="bar"><i id="barFill"></i></div>
+
+  <div id="stage">
+    <div id="card">
+      <div id="who">
+        <div id="avatar">👩🏽</div>
+        <div>
+          <div id="name">Lucía</div>
+          <div id="role">en el café</div>
+        </div>
+      </div>
+      <div id="emojiRow">
+        <div id="bigEmoji">👩🏽</div>
+        <div id="sceneEmoji">☕</div>
+      </div>
+      <div id="es"></div>
+      <div id="ar"></div>
+    </div>
+  </div>
+
+  <div id="chips"></div>
+  <div id="bridge"></div>
+
+<script>
+const BARE = new URLSearchParams(location.search).has('bare');
+let DATA = window.__REVIEW__ || { video_config: { duration_sec: 39 }, subtitles: [] };
+const AVATARS = { 'Lucía': '👩🏽', 'Ahmed': '👨🏽', 'Pico': '🐧' };
+const ROLES = { 'Lucía': 'en el café', 'Ahmed': 'Saudi man', 'Pico': 'tu guía' };
+const SCENE_EMOJI = { 1: '☕', 2: '☕', 3: '☕', 4: '😊', 5: '🐧', 6: '😅', 7: '💬', 8: '😄', 9: '🌙', 10: '👋', 11: '❓' };
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const escRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function withTargets(text, words) {
+  const list = (words || []).filter(Boolean).slice().sort((a, b) => b.length - a.length);
+  if (!list.length) return esc(text);
+  const re = new RegExp('(' + list.map(escRe).join('|') + ')', 'gi');
+  return String(text).split(re).map((p) =>
+    list.some((w) => w.toLowerCase() === String(p).toLowerCase())
+      ? '<span class="tw">' + esc(p) + '</span>'
+      : esc(p)
+  ).join('');
+}
+
+const $ = (id) => document.getElementById(id);
+
+window.renderFrame = function (t) {
+  if (window.__REVIEW__) DATA = window.__REVIEW__;
+  const subs = DATA.subtitles;
+  const dur = DATA.video_config.duration_sec;
+  let cur = subs.find((s) => t >= s.start_sec && t < s.end_sec) || subs[subs.length - 1];
+
+  $('barFill').style.width = Math.max(0, Math.min(100, (t / dur) * 100)).toFixed(2) + '%';
+
+  const local = t - cur.start_sec;          // seconds into this line
+  const enter = Math.max(0, Math.min(1, local / 0.32));
+  const ease = 1 - Math.pow(1 - enter, 3);
+
+  $('avatar').textContent = AVATARS[cur.speaker] || '🙂';
+  $('bigEmoji').textContent = AVATARS[cur.speaker] || '🙂';
+  $('sceneEmoji').textContent = SCENE_EMOJI[cur.id] || '☕';
+  $('name').textContent = cur.speaker;
+  $('role').textContent = ROLES[cur.speaker] || '';
+  $('es').innerHTML = BARE ? '' : withTargets(cur.es, cur.target_words);
+  $('ar').textContent = BARE ? '' : cur.ar;
+  $('es').style.opacity = ease.toFixed(2);
+  $('ar').style.opacity = (ease * 0.95).toFixed(2);
+  $('ar').style.transform = `translateY(${((1 - ease) * 14).toFixed(1)}px)`;
+
+  const card = $('card');
+  card.style.transform = `translateY(${((1 - ease) * 18).toFixed(1)}px)`;
+
+  const chips = (cur.target_words || []);
+  $('chips').innerHTML = BARE ? '' : chips.map((w) => `<span>${esc(w)}</span>`).join('');
+
+  $('bridge').innerHTML = cur.id >= 10
+    ? '<b>الدرس القادم:</b> التعريف بالنفس · <span dir="ltr">me llamo · ¿cómo estás?</span>'
+    : '';
+
+  // gentle ambient motion for the blobs
+  const s = Math.sin(t * 0.35);
+  $('b1').style.transform = `translate(${(s * 18).toFixed(1)}px, ${(Math.cos(t * 0.3) * 14).toFixed(1)}px)`;
+  $('b2').style.transform = `translate(${(-s * 16).toFixed(1)}px, ${(s * 10).toFixed(1)}px)`;
+  $('b3').style.transform = `translate(${(Math.cos(t * 0.4) * 12).toFixed(1)}px, ${(s * 12).toFixed(1)}px)`;
+};
+
+window.renderFrame(0);
+</script>
+</body>
+</html>
+
+
+

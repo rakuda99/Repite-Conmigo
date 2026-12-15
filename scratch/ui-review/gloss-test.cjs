@@ -1,0 +1,31 @@
+const puppeteer = require('D:/MY DATA/MY APP/Repite Conmigo/web-app/node_modules/puppeteer');
+const wait = ms => new Promise(r=>setTimeout(r,ms));
+(async () => {
+  const b = await puppeteer.launch({headless:'new',args:['--no-sandbox']});
+  const p = await b.newPage();
+  const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  await p.setViewport({width:390,height:844,isMobile:true,hasTouch:true,deviceScaleFactor:2});
+  await p.evaluateOnNewDocument(() => { if (sessionStorage.getItem('s')) return; sessionStorage.setItem('s','1'); localStorage.clear(); localStorage.setItem('repite_prefs_v1', JSON.stringify({v:1,translationVisible:true,speed:1,pauseMs:0,readMode:'manual'})); });
+  await p.goto('http://localhost:5199/?auto=1#/stories', {waitUntil:'networkidle2'});
+  await p.waitForSelector('.rc-deck', {timeout:25000});
+  await p.evaluate(() => document.querySelector('.rc-deck').click());
+  await p.waitForSelector('[data-story-slide]', {timeout:25000});
+  await p.evaluate(() => { const n=[...document.querySelectorAll('.rc-btn--ghost')].find(x=>x.textContent.includes('التالي')); if(n) n.click(); });
+  await wait(700);
+  const count = async () => p.evaluate(() => {
+    const slide=document.querySelector('[data-story-slide]');
+    const tokens=[...slide.querySelectorAll('button')];
+    const words=tokens.map(t=>t.querySelector('span')?.textContent.trim());
+    const glosses=tokens.map(t=>t.querySelectorAll('span')[1]?.textContent.trim() || '');
+    return { words, glosses, missing: glosses.filter((g,i)=>!g || g==='⋯').length, total: tokens.length };
+  });
+  const before = await count();
+  await wait(6000);
+  const after = await count();
+  console.log('before missing:', before.missing, '/', before.total);
+  console.log('after  missing:', after.missing, '/', after.total);
+  console.log('sample:', after.words.map((w,i)=>w+'='+(after.glosses[i]||'∅')).join(' | '));
+  console.log('errors:', errs.slice(0,2).join(' | ')||'none');
+  await p.screenshot({path:'story-glosses.png'});
+  await b.close();
+})();

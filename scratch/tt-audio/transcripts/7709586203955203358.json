@@ -1,0 +1,228 @@
+{
+ "id": "7709586203955203358",
+ "duration": 36.266000384,
+ "text": " Gus, despierta. Cinco minutos más. Cinco minutos más. ¿Qué hora es? ¡Llego tarde! El desayuno. ¿Qué haces? La escuela. Hoy es sábado. ¿Sábado? Cinco minutos más.",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0,
+   "end": 3.04,
+   "text": " Gus, despierta.",
+   "tokens": [
+    50365,
+    40619,
+    11,
+    4887,
+    811,
+    1328,
+    13,
+    50517
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 3.48,
+   "end": 5.74,
+   "text": " Cinco minutos más.",
+   "tokens": [
+    50539,
+    18310,
+    1291,
+    19421,
+    3573,
+    13,
+    50652
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 2,
+   "seek": 0,
+   "start": 7.08,
+   "end": 10.2,
+   "text": " Cinco minutos más.",
+   "tokens": [
+    50719,
+    18310,
+    1291,
+    19421,
+    3573,
+    13,
+    50875
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 3,
+   "seek": 0,
+   "start": 12.36,
+   "end": 14.96,
+   "text": " ¿Qué hora es?",
+   "tokens": [
+    50983,
+    3841,
+    15137,
+    15098,
+    785,
+    30,
+    51113
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 4,
+   "seek": 0,
+   "start": 15.96,
+   "end": 17.84,
+   "text": " ¡Llego tarde!",
+   "tokens": [
+    51163,
+    6514,
+    43,
+    306,
+    1571,
+    27367,
+    0,
+    51257
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 5,
+   "seek": 0,
+   "start": 18.88,
+   "end": 20.74,
+   "text": " El desayuno.",
+   "tokens": [
+    51309,
+    2699,
+    730,
+    320,
+    12638,
+    13,
+    51402
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 6,
+   "seek": 0,
+   "start": 21.539999,
+   "end": 23.68,
+   "text": " ¿Qué haces?",
+   "tokens": [
+    51442,
+    3841,
+    15137,
+    324,
+    887,
+    30,
+    51549
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 7,
+   "seek": 0,
+   "start": 24.24,
+   "end": 26.08,
+   "text": " La escuela.",
+   "tokens": [
+    51577,
+    2369,
+    47817,
+    13,
+    51669
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 8,
+   "seek": 0,
+   "start": 26.08,
+   "end": 28.38,
+   "text": " Hoy es sábado.",
+   "tokens": [
+    51669,
+    28664,
+    785,
+    262,
+    27879,
+    1573,
+    13,
+    51784
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 9,
+   "seek": 0,
+   "start": 28.939999,
+   "end": 29.92,
+   "text": " ¿Sábado?",
+   "tokens": [
+    51812,
+    3841,
+    50,
+    27879,
+    1573,
+    30,
+    51861
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.4216987,
+   "compression_ratio": 1.2857143,
+   "no_speech_prob": 0
+  },
+  {
+   "id": 10,
+   "seek": 3000,
+   "start": 30,
+   "end": 33.5,
+   "text": " Cinco minutos más.",
+   "tokens": [
+    50365,
+    18310,
+    1291,
+    19421,
+    3573,
+    13,
+    50540
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.23962387,
+   "compression_ratio": 0.71428573,
+   "no_speech_prob": 0
+  }
+ ]
+}

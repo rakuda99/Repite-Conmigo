@@ -1,0 +1,299 @@
+{
+ "id": "7707689521525165325",
+ "duration": 38.848,
+ "text": " ¡Taxi! ¡Taxi! Buenas tardes. ¿A dónde va? Al museo, por favor. ¿Cuánto cuesta? Cien pesos. ¿Y cuánto tiempo? Diez minutos. ¡Perfecto! ¿Cuánto tiempo? Diez minutos. ¿Cuánto tiempo? 10 minutos. Mejor camino. Aquí tiene. ¿En serio?",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0,
+   "end": 2.08,
+   "text": " ¡Taxi! ¡Taxi!",
+   "tokens": [
+    50365,
+    6514,
+    51,
+    2797,
+    72,
+    0,
+    6514,
+    51,
+    2797,
+    72,
+    0,
+    50469
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 2.62,
+   "end": 5.08,
+   "text": " Buenas tardes. ¿A dónde va?",
+   "tokens": [
+    50496,
+    4078,
+    11581,
+    21057,
+    279,
+    13,
+    3841,
+    32,
+    34264,
+    2773,
+    30,
+    50619
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 2,
+   "seek": 0,
+   "start": 5.74,
+   "end": 7.3999996,
+   "text": " Al museo, por favor.",
+   "tokens": [
+    50652,
+    967,
+    39138,
+    78,
+    11,
+    1515,
+    2294,
+    13,
+    50735
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 3,
+   "seek": 0,
+   "start": 8.059999,
+   "end": 9.179999,
+   "text": " ¿Cuánto cuesta?",
+   "tokens": [
+    50768,
+    3841,
+    35222,
+    27525,
+    78,
+    2702,
+    7841,
+    30,
+    50824
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 4,
+   "seek": 0,
+   "start": 9.92,
+   "end": 11.08,
+   "text": " Cien pesos.",
+   "tokens": [
+    50861,
+    383,
+    1053,
+    33204,
+    13,
+    50919
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 5,
+   "seek": 0,
+   "start": 11.759999,
+   "end": 13.28,
+   "text": " ¿Y cuánto tiempo?",
+   "tokens": [
+    50953,
+    3841,
+    56,
+    44256,
+    78,
+    11772,
+    30,
+    51029
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 6,
+   "seek": 0,
+   "start": 14.98,
+   "end": 16.64,
+   "text": " Diez minutos.",
+   "tokens": [
+    51114,
+    3229,
+    89,
+    19421,
+    13,
+    51197
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 7,
+   "seek": 0,
+   "start": 17.52,
+   "end": 18.56,
+   "text": " ¡Perfecto!",
+   "tokens": [
+    51241,
+    6514,
+    48153,
+    78,
+    0,
+    51293
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 8,
+   "seek": 0,
+   "start": 21.5,
+   "end": 23,
+   "text": " ¿Cuánto tiempo?",
+   "tokens": [
+    51440,
+    3841,
+    35222,
+    27525,
+    78,
+    11772,
+    30,
+    51515
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 9,
+   "seek": 0,
+   "start": 24.66,
+   "end": 26.4,
+   "text": " Diez minutos.",
+   "tokens": [
+    51598,
+    3229,
+    89,
+    19421,
+    13,
+    51685
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 10,
+   "seek": 0,
+   "start": 28.359999,
+   "end": 29.679998,
+   "text": " ¿Cuánto tiempo?",
+   "tokens": [
+    51783,
+    3841,
+    35222,
+    27525,
+    78,
+    11772,
+    30,
+    51849
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.33791128,
+   "compression_ratio": 1.4402986,
+   "no_speech_prob": 0.023864746
+  },
+  {
+   "id": 11,
+   "seek": 3000,
+   "start": 30,
+   "end": 32.2,
+   "text": " 10 minutos.",
+   "tokens": [
+    50365,
+    1266,
+    19421,
+    13,
+    50475
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3811559,
+   "compression_ratio": 0.87931037,
+   "no_speech_prob": 0.021469116
+  },
+  {
+   "id": 12,
+   "seek": 3000,
+   "start": 33.24,
+   "end": 35.86,
+   "text": " Mejor camino. Aquí tiene.",
+   "tokens": [
+    50527,
+    1923,
+    2337,
+    34124,
+    13,
+    24386,
+    7066,
+    13,
+    50658
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3811559,
+   "compression_ratio": 0.87931037,
+   "no_speech_prob": 0.021469116
+  },
+  {
+   "id": 13,
+   "seek": 3000,
+   "start": 37.079998,
+   "end": 38.12,
+   "text": " ¿En serio?",
+   "tokens": [
+    50719,
+    3841,
+    16257,
+    49531,
+    30,
+    50771
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3811559,
+   "compression_ratio": 0.87931037,
+   "no_speech_prob": 0.021469116
+  }
+ ]
+}

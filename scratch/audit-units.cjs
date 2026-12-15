@@ -1,0 +1,13 @@
+const fs = require('fs');
+const base = 'D:/MY DATA/MY APP/Repite Conmigo/web-app/src/data/';
+let all = '';
+for (const f of ['curriculum.js','curriculum-extra.js','curriculum-extra2.js']) all += fs.readFileSync(base + f, 'utf8');
+const units = [...all.matchAll(/id:\s*'([^']+)',\s*\n\s*title:\s*'([^']+)',\s*\n\s*level:\s*'([^']+)'/g)].map(m => ({ id: m[1], title: m[2], level: m[3] }));
+console.log('units:', units.length);
+const byLevel = {};
+units.forEach(u => { byLevel[u.level] = (byLevel[u.level] || 0) + 1; });
+console.log('levels:', JSON.stringify(byLevel));
+console.log(units.map(u => `${u.level} ${u.id} (${u.title})`).join('\n'));
+const grammarTitles = [...all.matchAll(/grammar:\s*\{\s*\n\s*title:\s*'([^']+)'/g)].map(m => m[1]);
+console.log('\ngrammar blocks:', grammarTitles.length);
+grammarTitles.forEach((t, i) => console.log(`${i + 1}. ${t}`));

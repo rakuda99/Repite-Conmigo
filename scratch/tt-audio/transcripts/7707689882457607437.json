@@ -1,0 +1,309 @@
+{
+ "id": "7707689882457607437",
+ "duration": 45.781000192,
+ "text": " ¡Hola! Busco un vestido. ¿Este vestido rosa? Sí, me gusta. ¿Qué talla? Chica, muy chica. ¿Muy chica? Aquí tiene. ¿Me lo puedo probar? Sí. El probador está allí. ¿Qué tal? ¿Es para el perro? ¡Sí! ¡Es perfecto! Son 100 pesos ¿100? ¡Es muy chico! Bueno, 50",
+ "segments": [
+  {
+   "id": 0,
+   "seek": 0,
+   "start": 0,
+   "end": 2.56,
+   "text": " ¡Hola! Busco un vestido.",
+   "tokens": [
+    50365,
+    6514,
+    48529,
+    0,
+    8006,
+    1291,
+    517,
+    15814,
+    2925,
+    13,
+    50493
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3406012,
+   "compression_ratio": 1.2957747,
+   "no_speech_prob": 0.0052948
+  },
+  {
+   "id": 1,
+   "seek": 0,
+   "start": 3.1599998,
+   "end": 4.7799997,
+   "text": " ¿Este vestido rosa?",
+   "tokens": [
+    50523,
+    3841,
+    36,
+    2941,
+    15814,
+    2925,
+    367,
+    6447,
+    30,
+    50604
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3406012,
+   "compression_ratio": 1.2957747,
+   "no_speech_prob": 0.0052948
+  },
+  {
+   "id": 2,
+   "seek": 0,
+   "start": 5.3399997,
+   "end": 7.16,
+   "text": " Sí, me gusta.",
+   "tokens": [
+    50632,
+    12375,
+    11,
+    385,
+    20576,
+    13,
+    50723
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3406012,
+   "compression_ratio": 1.2957747,
+   "no_speech_prob": 0.0052948
+  },
+  {
+   "id": 3,
+   "seek": 0,
+   "start": 7.98,
+   "end": 8.8,
+   "text": " ¿Qué talla?",
+   "tokens": [
+    50764,
+    3841,
+    15137,
+    6764,
+    64,
+    30,
+    50805
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3406012,
+   "compression_ratio": 1.2957747,
+   "no_speech_prob": 0.0052948
+  },
+  {
+   "id": 4,
+   "seek": 0,
+   "start": 10,
+   "end": 12.3,
+   "text": " Chica, muy chica.",
+   "tokens": [
+    50865,
+    761,
+    2262,
+    11,
+    5323,
+    417,
+    2262,
+    13,
+    50980
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3406012,
+   "compression_ratio": 1.2957747,
+   "no_speech_prob": 0.0052948
+  },
+  {
+   "id": 5,
+   "seek": 0,
+   "start": 13.0199995,
+   "end": 15.94,
+   "text": " ¿Muy chica? Aquí tiene.",
+   "tokens": [
+    51016,
+    3841,
+    44,
+    7493,
+    417,
+    2262,
+    30,
+    24386,
+    7066,
+    13,
+    51162
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3406012,
+   "compression_ratio": 1.2957747,
+   "no_speech_prob": 0.0052948
+  },
+  {
+   "id": 6,
+   "seek": 0,
+   "start": 16.94,
+   "end": 18.82,
+   "text": " ¿Me lo puedo probar?",
+   "tokens": [
+    51212,
+    3841,
+    12671,
+    450,
+    21612,
+    1239,
+    289,
+    30,
+    51306
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3406012,
+   "compression_ratio": 1.2957747,
+   "no_speech_prob": 0.0052948
+  },
+  {
+   "id": 7,
+   "seek": 0,
+   "start": 18.82,
+   "end": 23.46,
+   "text": " Sí. El probador está allí.",
+   "tokens": [
+    51306,
+    12375,
+    13,
+    2699,
+    1239,
+    5409,
+    3192,
+    34294,
+    13,
+    51538
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3406012,
+   "compression_ratio": 1.2957747,
+   "no_speech_prob": 0.0052948
+  },
+  {
+   "id": 8,
+   "seek": 0,
+   "start": 26.08,
+   "end": 27.88,
+   "text": " ¿Qué tal?",
+   "tokens": [
+    51669,
+    3841,
+    15137,
+    4023,
+    30,
+    51759
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.3406012,
+   "compression_ratio": 1.2957747,
+   "no_speech_prob": 0.0052948
+  },
+  {
+   "id": 9,
+   "seek": 2788,
+   "start": 27.88,
+   "end": 32.5,
+   "text": " ¿Es para el perro?",
+   "tokens": [
+    50365,
+    3841,
+    20442,
+    1690,
+    806,
+    680,
+    340,
+    30,
+    50596
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.25284085,
+   "compression_ratio": 1.0229886,
+   "no_speech_prob": 0.00041151047
+  },
+  {
+   "id": 10,
+   "seek": 2788,
+   "start": 33.14,
+   "end": 35.64,
+   "text": " ¡Sí! ¡Es perfecto!",
+   "tokens": [
+    50628,
+    6514,
+    30463,
+    0,
+    6514,
+    20442,
+    2176,
+    78,
+    0,
+    50753
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.25284085,
+   "compression_ratio": 1.0229886,
+   "no_speech_prob": 0.00041151047
+  },
+  {
+   "id": 11,
+   "seek": 2788,
+   "start": 36.12,
+   "end": 37.78,
+   "text": " Son 100 pesos",
+   "tokens": [
+    50777,
+    5185,
+    2319,
+    33204,
+    50860
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.25284085,
+   "compression_ratio": 1.0229886,
+   "no_speech_prob": 0.00041151047
+  },
+  {
+   "id": 12,
+   "seek": 2788,
+   "start": 37.78,
+   "end": 40.86,
+   "text": " ¿100? ¡Es muy chico!",
+   "tokens": [
+    50860,
+    3841,
+    6879,
+    30,
+    6514,
+    20442,
+    5323,
+    417,
+    2789,
+    0,
+    51014
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.25284085,
+   "compression_ratio": 1.0229886,
+   "no_speech_prob": 0.00041151047
+  },
+  {
+   "id": 13,
+   "seek": 2788,
+   "start": 41.739998,
+   "end": 44.42,
+   "text": " Bueno, 50",
+   "tokens": [
+    51058,
+    16046,
+    11,
+    2625,
+    51192
+   ],
+   "temperature": 0,
+   "avg_logprob": -0.25284085,
+   "compression_ratio": 1.0229886,
+   "no_speech_prob": 0.00041151047
+  }
+ ]
+}

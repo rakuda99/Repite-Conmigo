@@ -1,0 +1,17 @@
+const fs = require('fs');
+const base = 'D:/MY DATA/MY APP/Repite Conmigo/web-app/src/data/';
+let all = '';
+for (const f of ['curriculum.js','curriculum-extra.js','curriculum-extra2.js']) all += fs.readFileSync(base + f, 'utf8');
+const items = [...all.matchAll(/I\(\s*'([^']*)'\s*,\s*'([^']*)'\s*\)/g)].map(m => ({ es: m[1].trim(), ar: m[2].trim() }));
+console.log('items:', items.length);
+const noQMark = items.filter(i => /^(qué|cómo|dónde|cuándo|quién|cuánto|cuál|por qué)/i.test(i.es) && !i.es.includes('¿'));
+console.log('questions missing ¿ :', noQMark.length, JSON.stringify(noQMark.slice(0, 6)));
+const noAccent = items.filter(i => /\b(que|como|donde|cuando|quien|cuanto|Cual)\b/.test(i.es) && /[¿?]/.test(i.es));
+console.log('question words without accent:', noAccent.length, JSON.stringify(noAccent.slice(0, 6)));
+const dup = {}; items.forEach(i => { const k = i.es.toLowerCase(); dup[k] = (dup[k] || 0) + 1; });
+const dups = Object.entries(dup).filter(([, n]) => n > 1);
+console.log('duplicate es entries:', dups.length, JSON.stringify(dups.slice(0, 8)));
+const emptyAr = items.filter(i => !i.ar);
+console.log('empty translations:', emptyAr.length, JSON.stringify(emptyAr.slice(0, 5)));
+const long = items.filter(i => i.es.split(/\s+/).length > 9);
+console.log('items longer than 9 words:', long.length, JSON.stringify(long.slice(0, 4)));

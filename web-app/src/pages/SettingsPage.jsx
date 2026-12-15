@@ -33,6 +33,8 @@ import { useToast } from '../ui/Toast';
 import { useConfirm } from '../ui/Confirm';
 import { useSync } from '../logic/useSync';
 import { useProgressSync } from '../logic/useProgressSync';
+import ReviewVideo from '../ui/ReviewVideo';
+import { reviewFor } from '../data/reviews';
 import { unhideAllTemporarilyHidden } from '../logic/storage';
 import { WordDuplicatesModal } from '../components/WordDuplicatesModal';
 import { getStoredSpeechRate, playTTS, getSpanishVoices, previewVoice } from '../logic/speech';
@@ -99,6 +101,7 @@ export const SettingsPage = () => {
   const [accent, setAccentState] = useState(() => getAccent());
   const [bgTint, setBgTintState] = useState(() => getBgTint());
   const [fontScale, setFontScaleState] = useState(() => getFontScale());
+  const [showReviewPreview, setShowReviewPreview] = useState(false);
   const [speechRate, setSpeechRate] = useState(() => getStoredSpeechRate());
   const [goal, setGoalState] = useState(() => getGoal());
   const [autoplay, setAutoplay] = useState(() => {
@@ -332,6 +335,9 @@ export const SettingsPage = () => {
 
   return (
     <div className="rc-screen" style={{ paddingBottom: 40 }}>
+      {showReviewPreview && (
+        <ReviewVideo review={reviewFor('greetings', 0)} onClose={() => setShowReviewPreview(false)} />
+      )}
       <TopBar title="الإعدادات" sub="المظهر والصوت والبيانات" onBack={() => navigate(-1)} />
 
       <div className="rc-wrap" style={{ paddingTop: 6 }}>
@@ -496,6 +502,23 @@ export const SettingsPage = () => {
         </Group>
         {/* ---------------- study ---------------- */}
         <Group title="الدراسة">
+          {/* direct preview of the lesson-1 visual review, no lesson needed */}
+          <button
+            type="button"
+            className="rc-row"
+            data-review-preview-btn="true"
+            onClick={() => setShowReviewPreview(true)}
+          >
+            <div className="rc-row__icon" style={{ background: 'var(--brand-soft)', color: 'var(--brand-ink)' }}>
+              <Play size={18} />
+            </div>
+            <div className="rc-row__main">
+              <div className="rc-row__title">مراجعة مرئية — الدرس 1</div>
+              <div className="rc-row__sub">شاهد فيديو «ليمونادة» مع الترجمة</div>
+            </div>
+            <ChevronLeft size={18} className="rc-row__chev" />
+          </button>
+
           <div className="rc-row" style={{ cursor: 'default' }}>
             <div className="rc-row__icon" style={{ background: 'var(--brand-soft)', color: 'var(--brand-ink)' }}>
               <Target size={18} />
@@ -993,6 +1016,7 @@ export const SettingsPage = () => {
     </div>
   );
 };
+
 
 
 
