@@ -1,0 +1,139 @@
+{
+  "lesson_id": "clip_7708382580755713294",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_713294.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Descanso con la abuela",
+  "title_ar": "الاستراحة مع الجدة",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 2.2,
+      "speaker": "",
+      "es": "¡Abuela, estoy cansado! ¡Cárgame!",
+      "ar": "أمّتي، أنا متعب! أخرجني!",
+      "target_words": [
+        "Abuela",
+        "estoy cansado"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 3.2,
+      "end_sec": 8,
+      "speaker": "",
+      "es": "¡Uf! No puedo, mi amor. Estás muy pesado.",
+      "ar": "أوه! لا أستطيع، حبي. أنت ثقيل جدًا.",
+      "target_words": [
+        "no puedo"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 8.6,
+      "end_sec": 10.8,
+      "speaker": "",
+      "es": "Pero me duelen las piernas.",
+      "ar": "لكن ساقاي تؤلمني.",
+      "target_words": [
+        "piernas"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 11.6,
+      "end_sec": 16.1,
+      "speaker": "",
+      "es": "Vamos a descansar. Mira, una banca.",
+      "ar": "لنستريح. انظر، مقعد.",
+      "target_words": [
+        "descansar",
+        "banca"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 17.7,
+      "end_sec": 19.3,
+      "speaker": "",
+      "es": "¿Falta mucho?",
+      "ar": "هل تبقى كثير؟",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 19.6,
+      "end_sec": 24.3,
+      "speaker": "",
+      "es": "Cinco minutos más. Y luego, un jugo.",
+      "ar": "خمسة دقائق أخرى. ثم، عصير.",
+      "target_words": [
+        "minutos",
+        "jugo"
+      ]
+    },
+    {
+      "id": 7,
+      "start_sec": 24.7,
+      "end_sec": 25.9,
+      "speaker": "",
+      "es": "¿Y un taxi?",
+      "ar": "أمّ تاكسي؟",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 25.9,
+      "end_sec": 29.6,
+      "speaker": "",
+      "es": "No, aquí no hay carros.",
+      "ar": "لا، هنا لا توجد سيارات.",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 30.1,
+      "end_sec": 32.3,
+      "speaker": "",
+      "es": "Entonces me quedo aquí.",
+      "ar": "إذن أبقى هنا.",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 33.2,
+      "end_sec": 35.9,
+      "speaker": "",
+      "es": "Está bien, voy por el jugo.",
+      "ar": "حسنًا، سأذهب للعصير.",
+      "target_words": [
+        "jugo"
+      ]
+    },
+    {
+      "id": 11,
+      "start_sec": 36.4,
+      "end_sec": 38,
+      "speaker": "",
+      "es": "¡Espera! ¡Ya voy!",
+      "ar": "انتظر! أنا في الطريق!",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 38.4,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "¿Y tus piernas?",
+      "ar": "وأما ساقيك؟",
+      "target_words": [
+        "piernas"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "lesson_id": "clip_7710315227803405582",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_405582.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Conversación sencilla",
+  "title_ar": "محادثة بسيطة",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 4,
+      "speaker": "",
+      "es": "¡No! ¡Esto es nuestro bebé!",
+      "ar": "لا! هذا هو طفلنا!",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 8,
+      "end_sec": 10,
+      "speaker": "",
+      "es": "¡Hola! ¡Gigante!",
+      "ar": "مرحباً! عملاق!",
+      "target_words": [
+        "Hola"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 10,
+      "end_sec": 12,
+      "speaker": "",
+      "es": "¡Hola! ¡Tengo hambre!",
+      "ar": "مرحباً! أنا جائع!",
+      "target_words": [
+        "Hola",
+        "Tengo hambre"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 12,
+      "end_sec": 14,
+      "speaker": "",
+      "es": "¡Puedo comerla la saña!",
+      "ar": "أستطيع أكلها",
+      "target_words": [
+        "Puedo comer"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 15,
+      "end_sec": 17,
+      "speaker": "",
+      "es": "¡No! ¡Es nuestro Dios!",
+      "ar": "لا! هو إلهنا!",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 19,
+      "end_sec": 21,
+      "speaker": "",
+      "es": "¡Puedo comer el queso!",
+      "ar": "أستطيع أكل الجبن!",
+      "target_words": [
+        "Puedo comer"
+      ]
+    },
+    {
+      "id": 7,
+      "start_sec": 21,
+      "end_sec": 24,
+      "speaker": "",
+      "es": "¡No! ¡Es nuestra casa!",
+      "ar": "لا! هو منزلنا!",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 24,
+      "end_sec": 26,
+      "speaker": "",
+      "es": "¿Puedo comer el jamón?",
+      "ar": "هل يمكنني أكل اللحم المقدد؟",
+      "target_words": [
+        "Puedo comer"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 26,
+      "end_sec": 29,
+      "speaker": "",
+      "es": "¡No! ¡Es nuestra cama!",
+      "ar": "لا! هو سريرنا!",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 29,
+      "end_sec": 31,
+      "speaker": "",
+      "es": "¿Puedo beber la leche?",
+      "ar": "هل يمكنني شرب الحليب؟",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 31,
+      "end_sec": 34,
+      "speaker": "",
+      "es": "¡No! ¡Es nuestra piscina!",
+      "ar": "لا! هو مسبحنا!",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 35,
+      "end_sec": 38,
+      "speaker": "",
+      "es": "¿Puedo comer el huevo?",
+      "ar": "هل يمكنني أكل البيضة؟",
+      "target_words": [
+        "Puedo comer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "lesson_id": "clip_7712467516739620109",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_620109.mp4",
+    "duration_sec": 38,
+    "burned_subtitles": true
+  },
+  "title_es": "En el restaurante",
+  "title_ar": "في المطعم",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 1.7,
+      "speaker": "",
+      "es": "Disculpe!",
+      "ar": "عذرًا!",
+      "target_words": [
+        "Disculpe"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 1.7,
+      "end_sec": 4.9,
+      "speaker": "",
+      "es": "Puedo cancelar el último plato.",
+      "ar": "أستطيع إلغاء آخر طبق.",
+      "target_words": [
+        "Puedo cancelar"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 4.9,
+      "end_sec": 6.9,
+      "speaker": "",
+      "es": "Estoy llena.",
+      "ar": "أنا ممتلئة.",
+      "target_words": [
+        "Estoy llena"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 6.9,
+      "end_sec": 8.9,
+      "speaker": "",
+      "es": "Voy a ver.",
+      "ar": "سأرى.",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 8.9,
+      "end_sec": 10.4,
+      "speaker": "",
+      "es": "Lo siento.",
+      "ar": "أنا آسف.",
+      "target_words": [
+        "Lo siento"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 10.4,
+      "end_sec": 12.7,
+      "speaker": "",
+      "es": "Ya casi está listo.",
+      "ar": "قريبًا جاهز.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 12.7,
+      "end_sec": 14.8,
+      "speaker": "",
+      "es": "Está bien.",
+      "ar": "حسنًا.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 14.8,
+      "end_sec": 17.6,
+      "speaker": "",
+      "es": "¿Me lo puede poner para llevar?",
+      "ar": "هل تضعه للذهاب؟",
+      "target_words": [
+        "¿Me lo puede poner para llevar?"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 17.6,
+      "end_sec": 18.9,
+      "speaker": "",
+      "es": "Claro.",
+      "ar": "بالتأكيد.",
+      "target_words": [
+        "Claro"
+      ]
+    },
+    {
+      "id": 10,
+      "start_sec": 18.9,
+      "end_sec": 22.3,
+      "speaker": "",
+      "es": "¿Necesita tenedor y cuchillo?",
+      "ar": "هل تحتاج شوكة وسكين؟",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 22.3,
+      "end_sec": 23.8,
+      "speaker": "",
+      "es": "Sí.",
+      "ar": "نعم.",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 23.8,
+      "end_sec": 26.1,
+      "speaker": "",
+      "es": "Tenedor y cuchillo.",
+      "ar": "شوكة وسكين.",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 26.1,
+      "end_sec": 28,
+      "speaker": "",
+      "es": "No hay problema.",
+      "ar": "لا مشكلة.",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 28,
+      "end_sec": 29.9,
+      "speaker": "",
+      "es": "Dos minutos.",
+      "ar": "دقيقتان.",
+      "target_words": []
+    },
+    {
+      "id": 15,
+      "start_sec": 29.9,
+      "end_sec": 31,
+      "speaker": "",
+      "es": "Gracias.",
+      "ar": "شكرًا.",
+      "target_words": [
+        "Gracias"
+      ]
+    },
+    {
+      "id": 16,
+      "start_sec": 31,
+      "end_sec": 34.2,
+      "speaker": "",
+      "es": "Aquí espero.",
+      "ar": "أنا هنا.",
+      "target_words": []
+    },
+    {
+      "id": 17,
+      "start_sec": 34.2,
+      "end_sec": 36.5,
+      "speaker": "",
+      "es": "Aquí tiene su bolsa.",
+      "ar": "ها هي حقيبتك.",
+      "target_words": [
+        "Aquí tiene"
+      ]
+    },
+    {
+      "id": 18,
+      "start_sec": 36.5,
+      "end_sec": 38,
+      "speaker": "",
+      "es": "Muchas gracias.",
+      "ar": "شكرًا جزيلًا.",
+      "target_words": [
+        "Gracias"
+      ]
+    }
+  ]
+}

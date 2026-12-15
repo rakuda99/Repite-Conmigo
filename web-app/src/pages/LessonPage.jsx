@@ -13,7 +13,7 @@ import { emojiFor } from '../data/wordEmoji';
 import Mascot from '../ui/Mascot';
 import MatchBoard from '../ui/MatchBoard';
 import ReviewVideo from '../ui/ReviewVideo';
-import { reviewFor } from '../data/reviews';
+import { reviewByClip, reviewFor } from '../data/reviews';
 import { saveWordToDeck, saveSentenceToDeck } from '../logic/storage';
 
 /* test-only: ?auto=1 restores the old auto-advance for the automated suites */
@@ -82,7 +82,8 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const [showReviewVideo, setShowReviewVideo] = useState(false);
 
   const exercises = review?.exercises?.length ? review.exercises : built.exercises;
-  const reviewClip = reviewFor(unit?.id, lessonIndex);
+  const lessonVideo = unit?.lessons?.[lessonIndex]?.video;
+  const reviewClip = (lessonVideo ? reviewByClip(lessonVideo) : null) || reviewFor(unit?.id, lessonIndex);
 
   const sessionLabel = review
     ? 'مراجعة الأخطاء'
@@ -1395,6 +1396,7 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     </div>
   );
 };
+
 
 
 

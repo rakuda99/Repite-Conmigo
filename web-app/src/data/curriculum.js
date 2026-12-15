@@ -4,6 +4,7 @@
    ========================================================================= */
 
 import { EXTRA_UNITS } from './curriculum-extra';
+import { VIDEO_LESSONS } from './videoLessons';
 import { EXTRA_UNITS_2 } from './curriculum-extra2';
 
 const I = (es, ar) => ({ es, ar });
@@ -367,7 +368,11 @@ const BASE_UNITS = [
   },
 ];
 
-export const CURRICULUM = [...BASE_UNITS, ...EXTRA_UNITS, ...EXTRA_UNITS_2];
+export const CURRICULUM = [...BASE_UNITS, ...EXTRA_UNITS, ...EXTRA_UNITS_2].map((u) => ({
+  ...u,
+  /* one auto-generated video lesson per downloaded clip in this unit */
+  lessons: [...u.lessons, ...(VIDEO_LESSONS[u.id] || [])],
+}));
 
 export const CURRICULUM_ITEMS = CURRICULUM.reduce(
   (n, u) => n + u.lessons.reduce((m, l) => m + l.items.length, 0),
@@ -375,4 +380,5 @@ export const CURRICULUM_ITEMS = CURRICULUM.reduce(
 );
 
 export const unitById = (id) => CURRICULUM.find((u) => u.id === id) || null;
+
 

@@ -1,0 +1,88 @@
+{
+  "lesson_id": "clip_7706580068012805389",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_805389.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Escucha diaria",
+  "title_ar": "الاستماع اليومي للغة",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 3.9,
+      "speaker": "",
+      "es": "Escucha español todos los días, sólo 15 minutos. Es el paso más importante. ¿Quieres hablar mejor?",
+      "ar": "استمع إلى الإسبانية كل يوم، فقط 15 دقيقة. هذا هو الخطوة الأكثر أهمية. هل تريد التحدث بشكل أفضل؟",
+      "target_words": [
+        "Escucha",
+        "español",
+        "todos los días",
+        "minutos",
+        "habla"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 4.4,
+      "end_sec": 12.8,
+      "speaker": "",
+      "es": "Primero, escucha mucho. No sólo los lunes. No sólo antes del examen. Todos los días, un poquito.",
+      "ar": "أولاً، استمع كثيراً. ليس فقط أيام الاثنين. ليس فقط قبل الامتحان. كل يوم، قليلاً.",
+      "target_words": [
+        "Escucha",
+        "todos los días"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 13.8,
+      "end_sec": 21.8,
+      "speaker": "",
+      "es": "¿Por qué funciona? Mira a tus vecinos. Hablan muy, muy rápido. Para ti, es un solo sonido largo,",
+      "ar": "لماذا يعمل؟ انظر إلى جيرانك. يتحدثون بسرعة كبيرة جداً. بالنسبة لك، هو صوت طويل واحد،",
+      "target_words": [
+        "habla",
+        "rápido"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 21.8,
+      "end_sec": 30.4,
+      "speaker": "",
+      "es": "y tú no entiendes nada. Tu libro habla lento y claro. La gente real no, pero si escuchas cada",
+      "ar": "وأنت لا تفهم شيئاً. كتابك يتحدث ببطء ووضوح. الناس الحقيقيون لا يفعلون ذلك، لكن إذا استمعت كل",
+      "target_words": [
+        "Escucha",
+        "habla"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 30.4,
+      "end_sec": 38.5,
+      "speaker": "",
+      "es": "día, tus oídos aprenden el ritmo. Escuchas cada palabra, y un día entiendes, sin traducir,",
+      "ar": "يوم، أذنيك تتعلم الإيقاع. تستمع إلى كل كلمة، وفي يوم ما تفهم، دون ترجمة،",
+      "target_words": [
+        "Escucha",
+        "palabra"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 38.8,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "sin pensar. Entonces, ¿qué escuchas? Canciones que te gustan, un podcast fácil, una serie con",
+      "ar": "دون تفكير. إذن، ماذا تستمع؟ أغاني تحبها، بودكاست سهل، سلسلة مع",
+      "target_words": [
+        "Escucha"
+      ]
+    }
+  ]
+}

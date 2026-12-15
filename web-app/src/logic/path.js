@@ -102,6 +102,7 @@ export function buildPlanUnits() {
       isReview: false,
       size: lesson.items.length,
       title: lesson.title,
+      video: lesson.video,
       items: lesson.items,
     }));
 
@@ -373,4 +374,5 @@ export function nextStep(units, state = readPath()) {
 }
 
 export const PATH_KEY = KEY;
+
 

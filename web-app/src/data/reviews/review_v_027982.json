@@ -1,0 +1,126 @@
+{
+  "lesson_id": "clip_7708819850311027982",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_027982.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Viaje en la ciudad",
+  "title_ar": "رحلة في المدينة",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 2.4,
+      "speaker": "",
+      "es": "¡Ay, no! ¡Está roto!",
+      "ar": "آه لا! مكسور!",
+      "target_words": [
+        "¡Está roto!"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 2.8,
+      "end_sec": 4.1,
+      "speaker": "",
+      "es": "¿Necesita ayuda?",
+      "ar": "تحتاج مساعدة؟",
+      "target_words": [
+        "¿Necesita ayuda?"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 5,
+      "end_sec": 8.8,
+      "speaker": "",
+      "es": "Autobús, metro, barco, bicicleta. ¡Vamos!",
+      "ar": "حافلة، مترو، قارب، دراجة. هيا!",
+      "target_words": [
+        "Autobús",
+        "¡Vamos!"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 9.6,
+      "end_sec": 12,
+      "speaker": "",
+      "es": "Pero, señorita...",
+      "ar": "لكن، سيدتي...",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 13.1,
+      "end_sec": 15.4,
+      "speaker": "",
+      "es": "¡Qué horrible! ¡Y qué calor!",
+      "ar": "يا للفظائع! والحرارة!",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 16.4,
+      "end_sec": 18.2,
+      "speaker": "",
+      "es": "¿Dónde está la estación?",
+      "ar": "أين المحطة؟",
+      "target_words": [
+        "¿Dónde está la estación?"
+      ]
+    },
+    {
+      "id": 7,
+      "start_sec": 19.9,
+      "end_sec": 21.5,
+      "speaker": "",
+      "es": "¡Qué bonito!",
+      "ar": "جميل!",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 30,
+      "end_sec": 31.8,
+      "speaker": "",
+      "es": "¡Por fin! ¡El hotel!",
+      "ar": "أخيراً! الفندق!",
+      "target_words": [
+        "El hotel"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 33.2,
+      "end_sec": 34.6,
+      "speaker": "",
+      "es": "¡Hola otra vez!",
+      "ar": "مرحباً مرة أخرى!",
+      "target_words": [
+        "Hola otra vez!"
+      ]
+    },
+    {
+      "id": 10,
+      "start_sec": 35.3,
+      "end_sec": 37.1,
+      "speaker": "",
+      "es": "¿Es el mismo lugar?",
+      "ar": "نفس المكان؟",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 37.9,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "Sí, le dije. Está aquí.",
+      "ar": "نعم، قلت لك. هنا.",
+      "target_words": []
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "lesson_id": "clip_7707310851685944590",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_944590.mp4",
+    "duration_sec": 32.6,
+    "burned_subtitles": true
+  },
+  "title_es": "Conversación en restaurante",
+  "title_ar": "محادثة في مطعم",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 3,
+      "speaker": "",
+      "es": "Hola, una mesa para dos, por favor.",
+      "ar": "أهلاً، طاولة لاثنين من فضلك",
+      "target_words": [
+        "Hola",
+        "por favor",
+        "mesa"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 3.5,
+      "end_sec": 7.6,
+      "speaker": "",
+      "es": "Lo siento, hay mucha gente. Tienen que esperar 15 minutos.",
+      "ar": "عذرًا، هناك الكثير من الناس. عليكم الانتظار 15 دقيقة",
+      "target_words": [
+        "Lo siento",
+        "esperar"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 9.1,
+      "end_sec": 10.3,
+      "speaker": "",
+      "es": "¿Está bien?",
+      "ar": "حسناً؟",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 11.2,
+      "end_sec": 13,
+      "speaker": "",
+      "es": "Pueden esperar aquí afuera.",
+      "ar": "يمكنكم الانتظار هنا في الخارج",
+      "target_words": [
+        "esperar"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 14.1,
+      "end_sec": 15.4,
+      "speaker": "",
+      "es": "Aquí tienen el menú.",
+      "ar": "إليكم القائمة",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 16.9,
+      "end_sec": 18.1,
+      "speaker": "",
+      "es": "¿Quieren algo de tomar?",
+      "ar": "هل تريدون شيئًا للشرب؟",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 18.9,
+      "end_sec": 21.3,
+      "speaker": "",
+      "es": "Sí, dos aguas, por favor.",
+      "ar": "نعم، ماءان من فضلك",
+      "target_words": [
+        "por favor",
+        "agua"
+      ]
+    },
+    {
+      "id": 8,
+      "start_sec": 22.3,
+      "end_sec": 23.7,
+      "speaker": "",
+      "es": "Aquí tienen su agua.",
+      "ar": "إليكم ماءكم",
+      "target_words": [
+        "agua"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 24.8,
+      "end_sec": 26.7,
+      "speaker": "",
+      "es": "Su mesa ya casi está lista.",
+      "ar": "طاولتكم تقريبًا جاهزة",
+      "target_words": [
+        "mesa"
+      ]
+    },
+    {
+      "id": 10,
+      "start_sec": 27.7,
+      "end_sec": 28.5,
+      "speaker": "",
+      "es": "Gracias.",
+      "ar": "شكرًا.",
+      "target_words": [
+        "gracias"
+      ]
+    },
+    {
+      "id": 11,
+      "start_sec": 28.5,
+      "end_sec": 32.6,
+      "speaker": "",
+      "es": "Su mesa está lista. Por aquí, por favor.",
+      "ar": "طاولتكم جاهزة. من فضلكم، تعالوا هنا",
+      "target_words": [
+        "por favor",
+        "mesa"
+      ]
+    }
+  ]
+}

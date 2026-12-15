@@ -1,0 +1,176 @@
+{
+  "lesson_id": "clip_7712115956960562445",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_562445.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Pedido de bistec",
+  "title_ar": "طلب شريحة لحم",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 2.8,
+      "speaker": "",
+      "es": "Quiero un bistec, por favor.",
+      "ar": "أريد شريحة لحم، من فضلك",
+      "target_words": [
+        "Quiero un bistec",
+        "por favor"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 2.8,
+      "end_sec": 5.2,
+      "speaker": "",
+      "es": "¿Cómo quiere el bistec?",
+      "ar": "كيف تريد اللحم؟",
+      "target_words": [
+        "¿Cómo quiere el bistec?"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 5.2,
+      "end_sec": 8,
+      "speaker": "",
+      "es": "Bien cosido, por favor.",
+      "ar": "مطهو جيداً، من فضلك",
+      "target_words": [
+        "por favor",
+        "bien cosido"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 8,
+      "end_sec": 10.4,
+      "speaker": "",
+      "es": "Está muy duro.",
+      "ar": "صلب جداً",
+      "target_words": [
+        "Está muy duro"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 10.4,
+      "end_sec": 14.2,
+      "speaker": "",
+      "es": "Me puede traer otro.",
+      "ar": "هل يمكنك إحضار آخر؟",
+      "target_words": [
+        "Me puede traer otro"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 14.2,
+      "end_sec": 17,
+      "speaker": "",
+      "es": "Un poco menos cosido.",
+      "ar": "أقل قليلاً مطهو",
+      "target_words": [
+        "Un poco menos cosido"
+      ]
+    },
+    {
+      "id": 7,
+      "start_sec": 17,
+      "end_sec": 19.2,
+      "speaker": "",
+      "es": "Claro, señor.",
+      "ar": "طبعاً، سيدي",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 19.2,
+      "end_sec": 22,
+      "speaker": "",
+      "es": "Todavía está duro.",
+      "ar": "ما زال صلباً",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 22,
+      "end_sec": 25.4,
+      "speaker": "",
+      "es": "Un poco menos cosido.",
+      "ar": "أقل قليلاً مطهو",
+      "target_words": [
+        "Un poco menos cosido"
+      ]
+    },
+    {
+      "id": 10,
+      "start_sec": 25.4,
+      "end_sec": 27.4,
+      "speaker": "",
+      "es": "¿Menos cosido?",
+      "ar": "أقل مطهو؟",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 27.4,
+      "end_sec": 29.2,
+      "speaker": "",
+      "es": "¿Estás seguro?",
+      "ar": "هل أنت متأكد؟",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 29.2,
+      "end_sec": 30.8,
+      "speaker": "",
+      "es": "Sí.",
+      "ar": "نعم.",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 30.8,
+      "end_sec": 33,
+      "speaker": "",
+      "es": "Un poco menos.",
+      "ar": "أقل قليلاً",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 33,
+      "end_sec": 36.6,
+      "speaker": "",
+      "es": "Está muy rojo por dentro.",
+      "ar": "أحمر جداً من الداخل",
+      "target_words": []
+    },
+    {
+      "id": 15,
+      "start_sec": 36.6,
+      "end_sec": 38.2,
+      "speaker": "",
+      "es": "Perfecto.",
+      "ar": "ممتاز",
+      "target_words": []
+    },
+    {
+      "id": 16,
+      "start_sec": 38.2,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "Buen provecho.",
+      "ar": "صحة وعافية.",
+      "target_words": [
+        "Buen provecho"
+      ]
+    }
+  ]
+}

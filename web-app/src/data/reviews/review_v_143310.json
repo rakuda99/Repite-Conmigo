@@ -1,0 +1,192 @@
+{
+  "lesson_id": "clip_7713158033165143310",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_143310.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Conversación sencilla",
+  "title_ar": "محادثة بسيطة",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 1.1,
+      "speaker": "",
+      "es": "puede manejar más despacio",
+      "ar": "هل تستطيع القيادة ببطء أكثر؟",
+      "target_words": [
+        "puede manejar más despacio"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 1.1,
+      "end_sec": 2.7,
+      "speaker": "",
+      "es": "claro",
+      "ar": "بالتأكيد",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 2.7,
+      "end_sec": 4.7,
+      "speaker": "",
+      "es": "¿cuánto tiempo?",
+      "ar": "كم الوقت؟",
+      "target_words": [
+        "¿cuánto tiempo?"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 4.7,
+      "end_sec": 6.7,
+      "speaker": "",
+      "es": "30 minutos",
+      "ar": "٣٠ دقيقة",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 6.7,
+      "end_sec": 9.1,
+      "speaker": "",
+      "es": "tengo calor",
+      "ar": "أحس بالحر",
+      "target_words": [
+        "tengo calor"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 9.1,
+      "end_sec": 12.1,
+      "speaker": "",
+      "es": "puede abrir la ventana",
+      "ar": "هل يمكنك فتح النافذة؟",
+      "target_words": [
+        "puede abrir la ventana"
+      ]
+    },
+    {
+      "id": 7,
+      "start_sec": 12.1,
+      "end_sec": 14.1,
+      "speaker": "",
+      "es": "claro",
+      "ar": "بالتأكيد",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 14.1,
+      "end_sec": 18.1,
+      "speaker": "",
+      "es": "la música está muy alta",
+      "ar": "الموسيقى عالية جدًا",
+      "target_words": [
+        "la música está muy alta"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 18.1,
+      "end_sec": 19.9,
+      "speaker": "",
+      "es": "claro",
+      "ar": "بالتأكيد",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 19.9,
+      "end_sec": 22.5,
+      "speaker": "",
+      "es": "vamos por la carretera",
+      "ar": "نذهب على الطريق",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 22.5,
+      "end_sec": 23.7,
+      "speaker": "",
+      "es": "sí",
+      "ar": "نعم",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 23.7,
+      "end_sec": 26.1,
+      "speaker": "",
+      "es": "cuesta 3 dólares más",
+      "ar": "تكلف ٣ دولارات أكثر",
+      "target_words": [
+        "cuesta 3 dólares más"
+      ]
+    },
+    {
+      "id": 13,
+      "start_sec": 26.1,
+      "end_sec": 29.4,
+      "speaker": "",
+      "es": "no quiero pagar más",
+      "ar": "لا أريد دفع أكثر",
+      "target_words": [
+        "no quiero pagar más"
+      ]
+    },
+    {
+      "id": 14,
+      "start_sec": 29.4,
+      "end_sec": 31.2,
+      "speaker": "",
+      "es": "claro",
+      "ar": "بالتأكيد",
+      "target_words": []
+    },
+    {
+      "id": 15,
+      "start_sec": 31.2,
+      "end_sec": 32.8,
+      "speaker": "",
+      "es": "llegamos",
+      "ar": "وصلنا",
+      "target_words": []
+    },
+    {
+      "id": 16,
+      "start_sec": 32.8,
+      "end_sec": 35.4,
+      "speaker": "",
+      "es": "18 dólares",
+      "ar": "١٨ دولار",
+      "target_words": []
+    },
+    {
+      "id": 17,
+      "start_sec": 35.4,
+      "end_sec": 38,
+      "speaker": "",
+      "es": "quédese con el cambio",
+      "ar": "ابق مع الباقي",
+      "target_words": []
+    },
+    {
+      "id": 18,
+      "start_sec": 38,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "gracias",
+      "ar": "شكرًا",
+      "target_words": [
+        "gracias"
+      ]
+    }
+  ]
+}

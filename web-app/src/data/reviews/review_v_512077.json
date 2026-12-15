@@ -1,0 +1,111 @@
+{
+  "lesson_id": "clip_7707310543899512077",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_512077.mp4",
+    "duration_sec": 29.3,
+    "burned_subtitles": true
+  },
+  "title_es": "Pidiendo ayuda",
+  "title_ar": "التحية والطلب",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 4.1,
+      "speaker": "",
+      "es": "Disculpe, tengo frío. Hace mucho frío aquí.",
+      "ar": "عذرًا، أشعر بالبرد. الجو بارد جدًا هنا.",
+      "target_words": [
+        "Disculpe",
+        "tengo frío",
+        "Hace mucho frío"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 4.8,
+      "end_sec": 8.7,
+      "speaker": "",
+      "es": "Claro. Un momento. ¿Está mejor?",
+      "ar": "بالتأكيد. لحظة. هل أنت بخير؟",
+      "target_words": [
+        "¿Está mejor?"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 9.4,
+      "end_sec": 12.3,
+      "speaker": "",
+      "es": "Un poco, pero todavía tengo frío.",
+      "ar": "قليلاً، لكن ما زلت أبرد.",
+      "target_words": [
+        "tengo frío"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 12.7,
+      "end_sec": 14.4,
+      "speaker": "",
+      "es": "¿Quiere una manta y un té?",
+      "ar": "هل تريد بطانية وشاي؟",
+      "target_words": [
+        "¿Quiere una manta y un té?"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 15,
+      "end_sec": 16.2,
+      "speaker": "",
+      "es": "Sí, por favor.",
+      "ar": "نعم، من فضلك.",
+      "target_words": [
+        "Sí, por favor"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 16.9,
+      "end_sec": 18.4,
+      "speaker": "",
+      "es": "Aquí tienes su manta.",
+      "ar": "إليك بطانيتك.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 19.8,
+      "end_sec": 24.4,
+      "speaker": "",
+      "es": "Y aquí está su té. Cuidado, está muy caliente.",
+      "ar": "وهنا شايك. احذر، إنه ساخن جدًا.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 25.3,
+      "end_sec": 26.3,
+      "speaker": "",
+      "es": "Muchas gracias.",
+      "ar": "شكرًا جزيلًا.",
+      "target_words": [
+        "Muchas gracias"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 26.8,
+      "end_sec": 29.3,
+      "speaker": "",
+      "es": "De nada. Buenas noches.",
+      "ar": "على الرحب والسعة. تصبح على خير.",
+      "target_words": [
+        "De nada"
+      ]
+    }
+  ]
+}

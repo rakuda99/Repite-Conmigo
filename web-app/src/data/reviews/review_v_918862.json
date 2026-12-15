@@ -1,0 +1,168 @@
+{
+  "lesson_id": "clip_7709585730279918862",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_918862.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Ropa de invierno",
+  "title_ar": "ملابس الشتاء الباردة",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 3,
+      "speaker": "",
+      "es": "¿Oto, eres tú?",
+      "ar": "أوتو، أنت؟",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 3.7,
+      "end_sec": 4.3,
+      "speaker": "",
+      "es": "Sí.",
+      "ar": "نعم.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 4.9,
+      "end_sec": 6.1,
+      "speaker": "",
+      "es": "¿Qué pasó?",
+      "ar": "ماذا حدث؟",
+      "target_words": [
+        "¿Qué pasó?"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 7,
+      "end_sec": 8.1,
+      "speaker": "",
+      "es": "Mi mamá.",
+      "ar": "أمي.",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 8.8,
+      "end_sec": 12.1,
+      "speaker": "",
+      "es": "Esta mañana...",
+      "ar": "هذا الصباح...",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 12.1,
+      "end_sec": 14.8,
+      "speaker": "",
+      "es": "Hace frío. Ponte el gorro.",
+      "ar": "الجو بارد. ارتدي القبعة.",
+      "target_words": [
+        "Hace frío",
+        "Ponte el gorro"
+      ]
+    },
+    {
+      "id": 7,
+      "start_sec": 15.5,
+      "end_sec": 16.3,
+      "speaker": "",
+      "es": "La bufanda.",
+      "ar": "الوشاح.",
+      "target_words": [
+        "La bufanda"
+      ]
+    },
+    {
+      "id": 8,
+      "start_sec": 17.1,
+      "end_sec": 18.2,
+      "speaker": "",
+      "es": "Los guantes.",
+      "ar": "القفازات.",
+      "target_words": [
+        "Los guantes"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 19,
+      "end_sec": 19.9,
+      "speaker": "",
+      "es": "El abrigo.",
+      "ar": "السترة",
+      "target_words": [
+        "El abrigo"
+      ]
+    },
+    {
+      "id": 10,
+      "start_sec": 20.6,
+      "end_sec": 21.6,
+      "speaker": "",
+      "es": "Otro abrigo.",
+      "ar": "سترة أخرى",
+      "target_words": [
+        "Otro abrigo"
+      ]
+    },
+    {
+      "id": 11,
+      "start_sec": 22.4,
+      "end_sec": 24.4,
+      "speaker": "",
+      "es": "Mamá, tengo calor.",
+      "ar": "أمي، أشعر بالحر.",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 25.6,
+      "end_sec": 26.9,
+      "speaker": "",
+      "es": "Otro abrigo.",
+      "ar": "سترة أخرى",
+      "target_words": [
+        "Otro abrigo"
+      ]
+    },
+    {
+      "id": 13,
+      "start_sec": 30,
+      "end_sec": 34.1,
+      "speaker": "",
+      "es": "No cabe.",
+      "ar": "لا يتسع",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 36.1,
+      "end_sec": 37,
+      "speaker": "",
+      "es": "Adiós, Otto.",
+      "ar": "وداعاً، أوتو.",
+      "target_words": [
+        "Adiós"
+      ]
+    },
+    {
+      "id": 15,
+      "start_sec": 37.1,
+      "end_sec": 38.1,
+      "speaker": "",
+      "es": "Adiós, Otto.",
+      "ar": "وداعاً، أوتو.",
+      "target_words": [
+        "Adiós"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "lesson_id": "clip_7706541632832703758",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_703758.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Escucha y Entiende",
+  "title_ar": "استماع وفهم",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 5.2,
+      "speaker": "",
+      "es": "él ya terminó. No es tu culpa. Todos empiezan así. Hoy te enseño a escuchar diferente. No necesitas",
+      "ar": "هو قد انتهى.",
+      "target_words": [
+        "Escuchar"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 5.2,
+      "end_sec": 12.6,
+      "speaker": "",
+      "es": "todas las palabras. Busca las palabras grandes. Las palabras grandes llevan el mensaje. Las",
+      "ar": "جميع الكلمات. ابحث عن الكلمات الكبيرة. تحمل الكلمات الكبيرة الرسالة. الكلمات",
+      "target_words": [
+        "palabra",
+        "mensaje"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 12.6,
+      "end_sec": 19.1,
+      "speaker": "",
+      "es": "palabras pequeñas pasan muy rápido. Se juntan con otras palabras. Y a veces no se escuchan.",
+      "ar": "الكلمات الصغيرة تمر بسرعة. تتحد مع كلمات أخرى. وأحياناً لا تُسمع",
+      "target_words": [
+        "palabra"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 19.1,
+      "end_sec": 29.6,
+      "speaker": "",
+      "es": "Vamos a probar. Tomás dice, Mañana voy a la playa con mi familia. ¿Qué escuchaste? ¿Mañana? ¿Playa?",
+      "ar": "لنجرّب. يقول توماس: غداً سأذهب إلى الشاطئ مع عائلتي. ماذا سمعت؟ غداً؟ شاطئ؟",
+      "target_words": [
+        "mañana",
+        "playa",
+        "familia"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 30.1,
+      "end_sec": 38.4,
+      "speaker": "",
+      "es": "Familia. Solo tres palabras. Y ya sabes todo. Así escuchan los nativos. Ellos tampoco escuchan",
+      "ar": "العائلة. ثلاث كلمات فقط. وتعرف كل شيء. هكذا يستمع النّاطقون. هم لا يستمعون أيضاً",
+      "target_words": [
+        "palabra",
+        "familia"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 38.4,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "cada palabra. Escuchan el mensaje. ¿Cómo practicas esto? Dos cosas. Uno. Mira una escena corta,",
+      "ar": "كل كلمة. يستمعون للرسالة. كيف تمارس ذلك؟ شيئين. أولاً. شاهد مشهدًا قصيرًا",
+      "target_words": [
+        "palabra",
+        "mensaje"
+      ]
+    }
+  ]
+}

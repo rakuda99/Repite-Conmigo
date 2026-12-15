@@ -1,0 +1,159 @@
+{
+  "lesson_id": "clip_7708382288882584845",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_584845.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "El problema del zapato",
+  "title_ar": "خطأ في الحذاء",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 2,
+      "speaker": "",
+      "es": "¡Ah, qué bien!",
+      "ar": "آه، ما أجمل!",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 2.9,
+      "end_sec": 4.3,
+      "speaker": "",
+      "es": "¡Uf! ¿Qué es eso?",
+      "ar": "أوه! ما هذا؟",
+      "target_words": [
+        "qué es eso"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 5.1,
+      "end_sec": 6.3,
+      "speaker": "",
+      "es": "Disculpe, señor.",
+      "ar": "عذرًا، سيدي.",
+      "target_words": [
+        "disculpe",
+        "señor"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 7,
+      "end_sec": 7.7,
+      "speaker": "",
+      "es": "¿Sí?",
+      "ar": "نعم؟",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 8.5,
+      "end_sec": 10.9,
+      "speaker": "",
+      "es": "Póngase los zapatos, por favor.",
+      "ar": "ارتدِ الأحذية، من فضلك.",
+      "target_words": [
+        "póngase los zapatos",
+        "por favor"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 11.5,
+      "end_sec": 14.2,
+      "speaker": "",
+      "es": "Pero me duelen los pies.",
+      "ar": "لكن أوجعني قدمي.",
+      "target_words": [
+        "me duelen los pies"
+      ]
+    },
+    {
+      "id": 7,
+      "start_sec": 15.4,
+      "end_sec": 16.6,
+      "speaker": "",
+      "es": "Huele muy mal.",
+      "ar": "رائحته سيئة جدًا.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 17.5,
+      "end_sec": 18.9,
+      "speaker": "",
+      "es": "¿Mis pies? ¡No!",
+      "ar": "قدمي؟ لا!",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 19.7,
+      "end_sec": 22.1,
+      "speaker": "",
+      "es": "Por favor, póngase los zapatos.",
+      "ar": "من فضلك، ارتدِ الأحذية.",
+      "target_words": [
+        "póngase los zapatos",
+        "por favor"
+      ]
+    },
+    {
+      "id": 10,
+      "start_sec": 23,
+      "end_sec": 25.2,
+      "speaker": "",
+      "es": "Bueno, está bien.",
+      "ar": "حسنًا، لا بأس.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 26.3,
+      "end_sec": 28.3,
+      "speaker": "",
+      "es": "Todavía huele mal.",
+      "ar": "ما زالت رائحته سيئة.",
+      "target_words": [
+        "huele mal"
+      ]
+    },
+    {
+      "id": 12,
+      "start_sec": 28.3,
+      "end_sec": 35,
+      "speaker": "",
+      "es": "Señora, ¿y eso?",
+      "ar": "سيدة، وماذا عن ذلك؟",
+      "target_words": [
+        "señor"
+      ]
+    },
+    {
+      "id": 13,
+      "start_sec": 35.7,
+      "end_sec": 37.7,
+      "speaker": "",
+      "es": "¿Mi sándwich de queso?",
+      "ar": "سندويش الجبن؟",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 38.5,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "Guarde su sándwich, por favor",
+      "ar": "احفظ سندويشك، من فضلك.",
+      "target_words": [
+        "por favor"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "lesson_id": "clip_7711422188460510478",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_510478.mp4",
+    "duration_sec": 15.3,
+    "burned_subtitles": true
+  },
+  "title_es": "Diálogo sencillo sobre la nieve",
+  "title_ar": "محادثة بسيطة عن الثلج",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 4.5,
+      "speaker": "",
+      "es": "Por favor, nieve, por favor, nieve, no más escuela.",
+      "ar": "من فضلك، ثلج، من فضلك، ثلج، لا مزيد من المدرسة.",
+      "target_words": [
+        "Por favor",
+        "Nieve",
+        "No más escuela"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 4.5,
+      "end_sec": 7.5,
+      "speaker": "",
+      "es": "Nacho, no está nevando.",
+      "ar": "ناتشو، لا يتساقط الثلج.",
+      "target_words": [
+        "No está nevando"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 7.5,
+      "end_sec": 9.3,
+      "speaker": "",
+      "es": "No con exactitud.",
+      "ar": "ليس بدقة.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 9.3,
+      "end_sec": 10.8,
+      "speaker": "",
+      "es": "El bus.",
+      "ar": "الحافلة.",
+      "target_words": [
+        "El bus"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 14,
+      "end_sec": 15.3,
+      "speaker": "",
+      "es": "De nada.",
+      "ar": "على الرحب والسعة.",
+      "target_words": [
+        "De nada"
+      ]
+    }
+  ]
+}

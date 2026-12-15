@@ -1,0 +1,137 @@
+{
+  "lesson_id": "clip_7710295472027487501",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_v_487501.mp4",
+    "duration_sec": 33,
+    "burned_subtitles": true
+  },
+  "title_es": "Lávate las manos",
+  "title_ar": "تطهير اليدين للطفل",
+  "next_lesson_bridge_ar": "أعد المشاهدة واستمع مرة أخرى، ثم اذهب إلى الدرس التالي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 3,
+      "speaker": "",
+      "es": "Gus, lávate las manos.",
+      "ar": "غوس، اغسل يديك.",
+      "target_words": [
+        "lávate las manos"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 3,
+      "end_sec": 5,
+      "speaker": "",
+      "es": "Sí, mamá.",
+      "ar": "نعم، أمي.",
+      "target_words": [
+        "mamá"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 6,
+      "end_sec": 7,
+      "speaker": "",
+      "es": "¡Listo!",
+      "ar": "جاهز!",
+      "target_words": [
+        "listo"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 8,
+      "end_sec": 9,
+      "speaker": "",
+      "es": "La cara.",
+      "ar": "الوجه.",
+      "target_words": [
+        "la cara"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 10,
+      "end_sec": 11,
+      "speaker": "",
+      "es": "¡Listo!",
+      "ar": "جاهز!",
+      "target_words": [
+        "listo"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 12,
+      "end_sec": 13,
+      "speaker": "",
+      "es": "Todo.",
+      "ar": "الكل.",
+      "target_words": [
+        "todo"
+      ]
+    },
+    {
+      "id": 7,
+      "start_sec": 16,
+      "end_sec": 19,
+      "speaker": "",
+      "es": "¡Listo! Todo limpio.",
+      "ar": "جاهز! كل شيء نظيف.",
+      "target_words": [
+        "listo",
+        "todo",
+        "limpio"
+      ]
+    },
+    {
+      "id": 8,
+      "start_sec": 20,
+      "end_sec": 22,
+      "speaker": "",
+      "es": "¡Hola, familia!",
+      "ar": "مرحباً، العائلة!",
+      "target_words": [
+        "hola"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 22,
+      "end_sec": 24,
+      "speaker": "",
+      "es": "Lávate las manos.",
+      "ar": "اغسل يديك.",
+      "target_words": [
+        "lávate las manos"
+      ]
+    },
+    {
+      "id": 10,
+      "start_sec": 25,
+      "end_sec": 27,
+      "speaker": "",
+      "es": "¡Listo!",
+      "ar": "جاهز!",
+      "target_words": [
+        "listo"
+      ]
+    },
+    {
+      "id": 11,
+      "start_sec": 30,
+      "end_sec": 33,
+      "speaker": "",
+      "es": "Todo.",
+      "ar": "الكل.",
+      "target_words": [
+        "todo"
+      ]
+    }
+  ]
+}
