@@ -1,0 +1,153 @@
+{
+  "lesson_id": "unit_plans",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_plans.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "voy a · quiero",
+  "title_ar": "المستقبل والخطط",
+  "next_lesson_bridge_ar": "الدرس القادم: الملابس والتسوق.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 3.6,
+      "speaker": "",
+      "es": "Quiero un sandwich y un café, por favor.",
+      "ar": "أريد ساندويتشًا وقهوة، من فضلك.",
+      "target_words": [
+        "quiero"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 3.6,
+      "end_sec": 6.4,
+      "speaker": "",
+      "es": "Depollo a tún o jamón.",
+      "ar": "أريد لحم أو لحم الخنزير.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 6.4,
+      "end_sec": 8.8,
+      "speaker": "",
+      "es": "Depollo por favor.",
+      "ar": "أريد ذلك، من فضلك.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 8.8,
+      "end_sec": 11.3,
+      "speaker": "",
+      "es": "Leche o azúcar.",
+      "ar": "حليب أو سكر.",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 11.3,
+      "end_sec": 15.3,
+      "speaker": "",
+      "es": "Un poco de leche, sin azúcar.",
+      "ar": "قليل من الحليب، بدون سكر.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 15.3,
+      "end_sec": 18.1,
+      "speaker": "",
+      "es": "Para aquí o para llevar.",
+      "ar": "هنا أو للذهاب.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 18.1,
+      "end_sec": 20.2,
+      "speaker": "",
+      "es": "Para llevar.",
+      "ar": "للذهاب.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 20.2,
+      "end_sec": 22.8,
+      "speaker": "",
+      "es": "Voy a comer en el tren.",
+      "ar": "سأأكل في القطار.",
+      "target_words": [
+        "voy a"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 22.8,
+      "end_sec": 25.7,
+      "speaker": "",
+      "es": "Lo corto en dos, para el tren.",
+      "ar": "أقطعه إلى نصفين للقطار.",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 25.7,
+      "end_sec": 27.4,
+      "speaker": "",
+      "es": "Qué amable.",
+      "ar": "كم أنت لطيف.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 27.4,
+      "end_sec": 29.2,
+      "speaker": "",
+      "es": "Gracias.",
+      "ar": "شكرًا.",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 29.2,
+      "end_sec": 33.7,
+      "speaker": "",
+      "es": "Son 90 pesos.",
+      "ar": "ثمنهم 90 بيسو.",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 33.7,
+      "end_sec": 36.2,
+      "speaker": "",
+      "es": "Aquí está su sandwich.",
+      "ar": "إليك ساندويتشك.",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 36.2,
+      "end_sec": 37.5,
+      "speaker": "",
+      "es": "Gracias.",
+      "ar": "شكرًا.",
+      "target_words": []
+    },
+    {
+      "id": 15,
+      "start_sec": 37.5,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "Que tengo un buen día.",
+      "ar": "أتمنى لك يومًا سعيدًا.",
+      "target_words": []
+    }
+  ]
+}

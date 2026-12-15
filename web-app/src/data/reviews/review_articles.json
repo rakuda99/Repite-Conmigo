@@ -1,0 +1,173 @@
+{
+  "lesson_id": "unit_articles",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_articles.mp4",
+    "duration_sec": 33,
+    "burned_subtitles": true
+  },
+  "title_es": "una",
+  "title_ar": "أدوات التعريف والجنس",
+  "next_lesson_bridge_ar": "الدرس القادم: الأرقام.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 4,
+      "speaker": "",
+      "es": "Mico, ¿estás dormido?",
+      "ar": "مِيكو، هل نائم؟",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 4,
+      "end_sec": 5,
+      "speaker": "",
+      "es": "Sí.",
+      "ar": "نعم.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 5,
+      "end_sec": 6,
+      "speaker": "",
+      "es": "Sí?",
+      "ar": "نعم؟",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 6,
+      "end_sec": 7,
+      "speaker": "",
+      "es": "Sí.",
+      "ar": "نعم.",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 7,
+      "end_sec": 9,
+      "speaker": "",
+      "es": "Estoy dormido.",
+      "ar": "أنا نائم.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 9,
+      "end_sec": 11,
+      "speaker": "",
+      "es": "¿Y es a luz?",
+      "ar": "وهل ضوء؟",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 11,
+      "end_sec": 13,
+      "speaker": "",
+      "es": "Es... la luna.",
+      "ar": "إنها... القمر.",
+      "target_words": [
+        "una"
+      ]
+    },
+    {
+      "id": 8,
+      "start_sec": 13,
+      "end_sec": 15,
+      "speaker": "",
+      "es": "La luna?",
+      "ar": "القمر؟",
+      "target_words": [
+        "una"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 15,
+      "end_sec": 17,
+      "speaker": "",
+      "es": "¿Y esto?",
+      "ar": "وهذا؟",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 17,
+      "end_sec": 18,
+      "speaker": "",
+      "es": "Mi tableta.",
+      "ar": "جهازي اللوحي.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 18,
+      "end_sec": 19,
+      "speaker": "",
+      "es": "Dame.",
+      "ar": "أعطني.",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 19,
+      "end_sec": 20,
+      "speaker": "",
+      "es": "A dormir.",
+      "ar": "لننوم.",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 20,
+      "end_sec": 22,
+      "speaker": "",
+      "es": "Ay no.",
+      "ar": "أوه لا.",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 27,
+      "end_sec": 29,
+      "speaker": "",
+      "es": "¿Auela? ¿Estás dormida?",
+      "ar": "الصف؟ هل نائمة؟",
+      "target_words": []
+    },
+    {
+      "id": 15,
+      "start_sec": 29,
+      "end_sec": 30,
+      "speaker": "",
+      "es": "Sí.",
+      "ar": "نعم.",
+      "target_words": []
+    },
+    {
+      "id": 16,
+      "start_sec": 30,
+      "end_sec": 32,
+      "speaker": "",
+      "es": "¿Y esa luz?",
+      "ar": "وهذا الضوء؟",
+      "target_words": []
+    },
+    {
+      "id": 17,
+      "start_sec": 32,
+      "end_sec": 33,
+      "speaker": "",
+      "es": "Es la luna.",
+      "ar": "إنه القمر.",
+      "target_words": [
+        "una"
+      ]
+    }
+  ]
+}

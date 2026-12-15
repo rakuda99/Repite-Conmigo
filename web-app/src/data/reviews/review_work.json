@@ -1,0 +1,43 @@
+{
+  "lesson_id": "unit_work",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_work.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "la oficina",
+  "title_ar": "العمل والمهن",
+  "next_lesson_bridge_ar": "الدرس القادم: السفر والمواصلات.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 12.9,
+      "speaker": "",
+      "es": "Hola y bienvenidos otra vez a mi podcast lento en español. Hoy quiero hablar de trabajar",
+      "ar": "مرحباً وسهلاً بكم مرة أخرى في بودكاستي البطيء بالإسبانية. اليوم أريد التحدث عن العمل من المنزل.",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 12.9,
+      "end_sec": 25.5,
+      "speaker": "",
+      "es": "desde casa. Trabajar desde casa significa que no vas a la oficina, te quedas en casa,",
+      "ar": "من المنزل. العمل من المنزل يعني أنك لا تذهب إلى المكتب، تبقى في البيت، تجلس على كرسيك، وتستخدم حاسوبك. كثير من الناس يحبون العمل من المنزل.",
+      "target_words": [
+        "la oficina"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 25.5,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "te sientas en tu propia silla, usas tu propia computadora. A mucha gente le gusta trabajar desde casa. ¿Por qué? ¿Tú qué crees? Yo creo que es porque pueden usar pijama todo el día.",
+      "ar": "لماذا؟ ما رأيك؟ أعتقد أنه لأنهم يمكنهم ارتداء البجامة طوال اليوم.",
+      "target_words": []
+    }
+  ]
+}

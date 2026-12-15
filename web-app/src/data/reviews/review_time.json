@@ -1,0 +1,179 @@
+{
+  "lesson_id": "unit_time",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_time.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "el viernes · hoy · manana",
+  "title_ar": "الوقت والزمن",
+  "next_lesson_bridge_ar": "الدرس القادم: الطقس والفصول.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 0.4,
+      "speaker": "",
+      "es": "¡Hola, abuela!",
+      "ar": "أهلاً يا جدتي!",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 1.1,
+      "end_sec": 3.6,
+      "speaker": "",
+      "es": "Nico, el viernes hay examen.",
+      "ar": "نيكو، الجمعة اختبار.",
+      "target_words": [
+        "el viernes"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 4.3,
+      "end_sec": 6.4,
+      "speaker": "",
+      "es": "Hoy es lunes. ¿Estudias?",
+      "ar": "اليوم الاثنين. تدرس؟",
+      "target_words": [
+        "hoy"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 7,
+      "end_sec": 8.1,
+      "speaker": "",
+      "es": "Mañana.",
+      "ar": "غداً.",
+      "target_words": [
+        "mañana"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 8.6,
+      "end_sec": 10.5,
+      "speaker": "",
+      "es": "Hoy es martes, Nico.",
+      "ar": "اليوم الثلاثاء، نيكو.",
+      "target_words": [
+        "hoy"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 11.5,
+      "end_sec": 12.3,
+      "speaker": "",
+      "es": "Mañana.",
+      "ar": "غداً.",
+      "target_words": [
+        "mañana"
+      ]
+    },
+    {
+      "id": 7,
+      "start_sec": 12.9,
+      "end_sec": 14,
+      "speaker": "",
+      "es": "Hoy no.",
+      "ar": "اليوم لا.",
+      "target_words": [
+        "hoy"
+      ]
+    },
+    {
+      "id": 8,
+      "start_sec": 14.9,
+      "end_sec": 16.2,
+      "speaker": "",
+      "es": "Es miércoles.",
+      "ar": "إنه الأربعاء.",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 17.1,
+      "end_sec": 18.4,
+      "speaker": "",
+      "es": "Mañana, abuela.",
+      "ar": "غداً يا جدتي.",
+      "target_words": [
+        "mañana"
+      ]
+    },
+    {
+      "id": 10,
+      "start_sec": 19.4,
+      "end_sec": 21.3,
+      "speaker": "",
+      "es": "Jueves. ¿Y el examen?",
+      "ar": "الخميس. وما الاختبار؟",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 22,
+      "end_sec": 24.2,
+      "speaker": "",
+      "es": "Mañana. Prometido.",
+      "ar": "غداً. موعود.",
+      "target_words": [
+        "mañana"
+      ]
+    },
+    {
+      "id": 12,
+      "start_sec": 25.2,
+      "end_sec": 28.1,
+      "speaker": "",
+      "es": "¿Viernes? ¡El examen!",
+      "ar": "الجمعة؟ الاختبار!",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 28.1,
+      "end_sec": 30,
+      "speaker": "",
+      "es": "¿Y el examen?",
+      "ar": "ما الاختبار؟",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 30.6,
+      "end_sec": 32.2,
+      "speaker": "",
+      "es": "¡Muy mal!",
+      "ar": "سيئ جداً!",
+      "target_words": []
+    },
+    {
+      "id": 15,
+      "start_sec": 34.2,
+      "end_sec": 38,
+      "speaker": "",
+      "es": "Otro examen el viernes. ¿Estudias?",
+      "ar": "اختبار آخر الجمعة. هل تدرس؟",
+      "target_words": [
+        "el viernes"
+      ]
+    },
+    {
+      "id": 16,
+      "start_sec": 38.4,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "¡Sí! ¡Hoy! ¡No más mañana!",
+      "ar": "نعم! اليوم! لا غداً!",
+      "target_words": [
+        "hoy",
+        "mañana"
+      ]
+    }
+  ]
+}

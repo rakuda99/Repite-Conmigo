@@ -1,0 +1,122 @@
+{
+  "lesson_id": "unit_animals",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_animals.mp4",
+    "duration_sec": 35.4,
+    "burned_subtitles": true
+  },
+  "title_es": "Repaso",
+  "title_ar": "الحيوانات",
+  "next_lesson_bridge_ar": "الدرس القادم: العمل والمهن.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 4.6,
+      "speaker": "",
+      "es": "Buenos días niños, la tarea por favor.",
+      "ar": "صباح الخير يا أطفال، الواجب من فضلك.",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 4.6,
+      "end_sec": 7.3,
+      "speaker": "",
+      "es": "Aquí está maestra.",
+      "ar": "المعلمة هنا.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 7.3,
+      "end_sec": 9.3,
+      "speaker": "",
+      "es": "Muy bien, Lupe.",
+      "ar": "جيد جدًا، لوبي.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 9.3,
+      "end_sec": 10.6,
+      "speaker": "",
+      "es": "Nacho?",
+      "ar": "ناخو؟",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 10.6,
+      "end_sec": 13.2,
+      "speaker": "",
+      "es": "Mi perro comió mi tarea.",
+      "ar": "كلّبِي أكل واجبي.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 13.2,
+      "end_sec": 16.8,
+      "speaker": "",
+      "es": "Nacho, no tienes perro.",
+      "ar": "ناخو، ليس لديك كلب.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 16.8,
+      "end_sec": 19.2,
+      "speaker": "",
+      "es": "Mi gato comió mi tarea.",
+      "ar": "قطي أكل واجبي.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 19.2,
+      "end_sec": 22,
+      "speaker": "",
+      "es": "No tienes gato.",
+      "ar": "ليس لديك قطة.",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 22,
+      "end_sec": 24.6,
+      "speaker": "",
+      "es": "Tito comió mi tarea.",
+      "ar": "تيتو أكل واجبي.",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 28.4,
+      "end_sec": 30.4,
+      "speaker": "",
+      "es": "Estaba rica.",
+      "ar": "كانت لذيذة.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 30.4,
+      "end_sec": 33.4,
+      "speaker": "",
+      "es": "Tito y tu tarea.",
+      "ar": "تيتو وواجبك.",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 33.4,
+      "end_sec": 35.4,
+      "speaker": "",
+      "es": "También.",
+      "ar": "أيضًا.",
+      "target_words": []
+    }
+  ]
+}

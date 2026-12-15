@@ -1,0 +1,115 @@
+{
+  "lesson_id": "unit_weather",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_weather.mp4",
+    "duration_sec": 36.2,
+    "burned_subtitles": true
+  },
+  "title_es": "hace frio",
+  "title_ar": "الطقس والفصول",
+  "next_lesson_bridge_ar": "الدرس القادم: السؤال والاستفهام.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 3.8,
+      "speaker": "",
+      "es": "¡Brr! ¡Hace frío y hace viento!",
+      "ar": "برو! الجو بارد والريح شديدة!",
+      "target_words": [
+        "hace frío"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 4.7,
+      "end_sec": 7,
+      "speaker": "",
+      "es": "Es diciembre, es invierno.",
+      "ar": "إنه ديسمبر، فصل الشتاء.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 7.8,
+      "end_sec": 9.4,
+      "speaker": "",
+      "es": "Este gorro es para ti.",
+      "ar": "هذا القبعة لك.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 10.2,
+      "end_sec": 12.1,
+      "speaker": "",
+      "es": "¡Gracias! ¡Eres la mejor!",
+      "ar": "شكرًا! أنت الأفضل!",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 13.5,
+      "end_sec": 16.2,
+      "speaker": "",
+      "es": "Y este abrigo es para mí.",
+      "ar": "وهذا المعطف لي.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 16.9,
+      "end_sec": 18.1,
+      "speaker": "",
+      "es": "¿Y mi abrigo?",
+      "ar": "ومعطفي؟",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 18.7,
+      "end_sec": 20.2,
+      "speaker": "",
+      "es": "Tú eres joven.",
+      "ar": "أنت شاب.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 23,
+      "end_sec": 26.2,
+      "speaker": "",
+      "es": "¡Qué calor! ¡Hace sol!",
+      "ar": "يا حر! الشمس مشرقة!",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 26.2,
+      "end_sec": 30,
+      "speaker": "",
+      "es": "¿Invierno? ¡Es verano!",
+      "ar": "شتاء؟ إنه صيف!",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 30.8,
+      "end_sec": 33.3,
+      "speaker": "",
+      "es": "Nico, ¿quieres mi abrigo?",
+      "ar": "نيكو، هل تريد معطفي؟",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 33.9,
+      "end_sec": 36.2,
+      "speaker": "",
+      "es": "No, gracias. Yo soy joven.",
+      "ar": "لا، شكرًا. أنا شاب.",
+      "target_words": []
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "lesson_id": "unit_places",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_places.mp4",
+    "duration_sec": 30.6,
+    "burned_subtitles": true
+  },
+  "title_es": "Repaso",
+  "title_ar": "الأماكن والمدينة",
+  "next_lesson_bridge_ar": "الدرس القادم: الضمائر وحروف الجر.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 2.3,
+      "speaker": "",
+      "es": "¡Abuela! ¡Vaño!",
+      "ar": "جدتي! هيا بنا!",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 2.3,
+      "end_sec": 5.1,
+      "speaker": "",
+      "es": "¡Sinco minutos, mi amor!",
+      "ar": "خمسة دقائق يا حبيبي!",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 6.6,
+      "end_sec": 8,
+      "speaker": "",
+      "es": "¿Ya llegamos?",
+      "ar": "هل وصلنا؟",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 8,
+      "end_sec": 10.2,
+      "speaker": "",
+      "es": "¡No! ¿Ya llegamos?",
+      "ar": "لا! هل وصلنا؟",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 10.2,
+      "end_sec": 11.2,
+      "speaker": "",
+      "es": "¡No!",
+      "ar": "لا!",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 12.8,
+      "end_sec": 14.2,
+      "speaker": "",
+      "es": "¿Ya llegamos?",
+      "ar": "هل وصلنا؟",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 14.2,
+      "end_sec": 15.2,
+      "speaker": "",
+      "es": "¡No!",
+      "ar": "لا!",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 15.2,
+      "end_sec": 17,
+      "speaker": "",
+      "es": "¡Ya no puedo!",
+      "ar": "لا أستطيع!",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 17,
+      "end_sec": 18.8,
+      "speaker": "",
+      "es": "¡Ya casi!",
+      "ar": "قريبًا!",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 19.6,
+      "end_sec": 21,
+      "speaker": "",
+      "es": "¡Llegamos!",
+      "ar": "وصلنا!",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 21,
+      "end_sec": 22.8,
+      "speaker": "",
+      "es": "¡El vaño!",
+      "ar": "الحمام!",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 24,
+      "end_sec": 26,
+      "speaker": "",
+      "es": "Yo primero...",
+      "ar": "أنا أولاً...",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 26,
+      "end_sec": 27.6,
+      "speaker": "",
+      "es": "¡Abuela!",
+      "ar": "جدتي!",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 27.6,
+      "end_sec": 30.6,
+      "speaker": "",
+      "es": "¡Sinco minutos, mi amor!",
+      "ar": "خمسة دقائق يا حبيبي!",
+      "target_words": []
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "lesson_id": "unit_family",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_family.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "la abuela",
+  "title_ar": "العائلة",
+  "next_lesson_bridge_ar": "الدرس القادم: الصفات والألوان.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 3,
+      "speaker": "",
+      "es": "Mi papá es muy fuerte.",
+      "ar": "أبي قوي جدًا.",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 3,
+      "end_sec": 4.5,
+      "speaker": "",
+      "es": "Levanta un coche.",
+      "ar": "يرفع سيارة.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 4.5,
+      "end_sec": 7,
+      "speaker": "",
+      "es": "Mi mamá levanta dos coches.",
+      "ar": "أمي ترفع سيارتين.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 7,
+      "end_sec": 9.3,
+      "speaker": "",
+      "es": "Mi papá levanta una casa.",
+      "ar": "أبي يرفع منزلًا.",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 9.3,
+      "end_sec": 14,
+      "speaker": "",
+      "es": "Mi mamá levanta tu casa con tu papá adentro.",
+      "ar": "أمي ترفع منزلك مع أبك بداخله.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 15,
+      "end_sec": 17.5,
+      "speaker": "",
+      "es": "Y tu abuela tido.",
+      "ar": "وأمجدتك متعبة.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 17.5,
+      "end_sec": 20,
+      "speaker": "",
+      "es": "Tiene 80 años.",
+      "ar": "عمره 80 سنة.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 21,
+      "end_sec": 23,
+      "speaker": "",
+      "es": "80?",
+      "ar": "80؟",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 30.5,
+      "end_sec": 32,
+      "speaker": "",
+      "es": "Hola tito.",
+      "ar": "مرحبا يا تيتو.",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 32,
+      "end_sec": 34,
+      "speaker": "",
+      "es": "El bus no funciona.",
+      "ar": "الحافلة لا تعمل.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 34,
+      "end_sec": 36,
+      "speaker": "",
+      "es": "Hola abuela.",
+      "ar": "مرحبا يا جدة.",
+      "target_words": [
+        "la abuela"
+      ]
+    }
+  ]
+}

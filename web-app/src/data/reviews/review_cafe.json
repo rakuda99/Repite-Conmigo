@@ -1,0 +1,113 @@
+{
+  "lesson_id": "unit_cafe",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_cafe.mp4",
+    "duration_sec": 32,
+    "burned_subtitles": true
+  },
+  "title_es": "Repaso",
+  "title_ar": "حوار: في المقهى",
+  "next_lesson_bridge_ar": "الدرس القادم: المنزل والغرف.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 3,
+      "speaker": "",
+      "es": "Hola, tengo prisa.",
+      "ar": "أهلاً، أنا مستعجل.",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 4,
+      "end_sec": 6,
+      "speaker": "",
+      "es": "¿Qué le sirvo hoy?",
+      "ar": "ماذا أقدمه لك اليوم؟",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 6,
+      "end_sec": 9,
+      "speaker": "",
+      "es": "Un café con leche, por favor.",
+      "ar": "قهوة بالحليب، من فضلك.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 9,
+      "end_sec": 11,
+      "speaker": "",
+      "es": "Frío o caliente?",
+      "ar": "بارد أم ساخن؟",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 12,
+      "end_sec": 14,
+      "speaker": "",
+      "es": "Frío.",
+      "ar": "بارد.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 15,
+      "end_sec": 17,
+      "speaker": "",
+      "es": "Para aquí o para llevar.",
+      "ar": "هنا أو للذهاب.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 17,
+      "end_sec": 19,
+      "speaker": "",
+      "es": "Para llevar.",
+      "ar": "للذهاب.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 20,
+      "end_sec": 22,
+      "speaker": "",
+      "es": "Un momento.",
+      "ar": "لحظة.",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 24,
+      "end_sec": 26,
+      "speaker": "",
+      "es": "Aquí tiene.",
+      "ar": "إليك.",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 27,
+      "end_sec": 29,
+      "speaker": "",
+      "es": "Perfecto. Gracias.",
+      "ar": "ممتاز، شكرًا.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 30,
+      "end_sec": 32,
+      "speaker": "",
+      "es": "[Música]",
+      "ar": "موسيقى",
+      "target_words": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "lesson_id": "unit_adjectives",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_adjectives.mp4",
+    "duration_sec": 36,
+    "burned_subtitles": true
+  },
+  "title_es": "grande · pequeno",
+  "title_ar": "الصفات والألوان",
+  "next_lesson_bridge_ar": "الدرس القادم: الطعام والشراب.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 8.3,
+      "speaker": "",
+      "es": "Yo primero, oye, hay una fila, y que eres muy pequeño, un",
+      "ar": "أنا أولاً، يا إيه، صف، وأنت صغير جداً، واحد",
+      "target_words": [
+        "pequeño"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 8.3,
+      "end_sec": 15,
+      "speaker": "",
+      "es": "helado grande, grande, sí, muy grande.",
+      "ar": "آيس كريم كبير، كبير، نعم، كبير جداً",
+      "target_words": [
+        "grande"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 15,
+      "end_sec": 26.4,
+      "speaker": "",
+      "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno",
+      "ar": "مم، لك، هذا كبير لك، نعم، وأنت حبيبي، واحد",
+      "target_words": [
+        "grande"
+      ]
+    },
+    {
+      "id": 4,
+      "start_sec": 26.4,
+      "end_sec": 31,
+      "speaker": "",
+      "es": "pequeño, por favor, uno pequeño.",
+      "ar": "صغير، من فضلك، واحد صغير",
+      "target_words": [
+        "pequeño"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 31,
+      "end_sec": 36,
+      "speaker": "",
+      "es": "Oye, hay una fila.",
+      "ar": "يا إيه، هناك صف",
+      "target_words": []
+    }
+  ]
+}

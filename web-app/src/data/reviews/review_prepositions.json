@@ -1,0 +1,56 @@
+{
+  "lesson_id": "unit_prepositions",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_prepositions.mp4",
+    "duration_sec": 32,
+    "burned_subtitles": true
+  },
+  "title_es": "con · por",
+  "title_ar": "الضمائر وحروف الجر",
+  "next_lesson_bridge_ar": "الدرس القادم: الاتجاهات والطريق.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 9.3,
+      "speaker": "",
+      "es": "¡Ah! ¡Hola! Un taco, por favor. Con salsa? Pica? No, no p",
+      "ar": "آه! مرحبا! تاكو واحد، من فضلك. مع صلصة؟ حار؟ لا، لا...",
+      "target_words": [
+        "con",
+        "por"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 9.3,
+      "end_sec": 18.8,
+      "speaker": "",
+      "es": "ica. Bueno, con salsa. Pica, pica mucho. Agua, Agua, por",
+      "ar": "حار. حسنًا، مع صلصة. حار، حار كثير. ماء، ماء، من فضلك. لا حار. لا حار. لا حار. خذ. الحساب.",
+      "target_words": [
+        "con",
+        "por"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 18.8,
+      "end_sec": 29,
+      "speaker": "",
+      "es": "favor. No pica. No pica. No pica. Toma. La cuenta.",
+      "ar": "من فضلك. لا حار. لا حار. لا حار. خذ. الحساب.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 30,
+      "end_sec": 32,
+      "speaker": "",
+      "es": "(Cantando)",
+      "ar": "(يغني)",
+      "target_words": []
+    }
+  ]
+}

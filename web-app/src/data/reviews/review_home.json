@@ -1,0 +1,140 @@
+{
+  "lesson_id": "unit_home",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_home.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Repaso",
+  "title_ar": "المنزل والغرف",
+  "next_lesson_bridge_ar": "الدرس القادم: الأماكن والمدينة.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 4.1,
+      "speaker": "",
+      "es": "Hola, tengo una reserva.",
+      "ar": "مرحبا، لدي حجز.",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 4.1,
+      "end_sec": 6.2,
+      "speaker": "",
+      "es": "¿Su nombre, por favor?",
+      "ar": "ما اسمك، من فضلك؟",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 6.2,
+      "end_sec": 8.3,
+      "speaker": "",
+      "es": "Victoria Reyes.",
+      "ar": "فيكتوريا ريس.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 8.3,
+      "end_sec": 11,
+      "speaker": "",
+      "es": "Sí, la encontré.",
+      "ar": "نعم، وجدتها.",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 11,
+      "end_sec": 16.2,
+      "speaker": "",
+      "es": "Quiero un cuarto tranquilo con una buena vista.",
+      "ar": "أريد غرفة هادئة مع إطلالة جيدة.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 16.2,
+      "end_sec": 19.4,
+      "speaker": "",
+      "es": "Tengo un cuarto en el último piso.",
+      "ar": "لدي غرفة في الطابق الأخير.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 19.4,
+      "end_sec": 23.6,
+      "speaker": "",
+      "es": "Es muy tranquilo, con vista a la ciudad.",
+      "ar": "إنه هادئ جدًا، مع إطلالة على المدينة.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 23.6,
+      "end_sec": 26.1,
+      "speaker": "",
+      "es": "¿Su pasaporte, por favor?",
+      "ar": "جواز سفرك، من فضلك؟",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 26.1,
+      "end_sec": 28.1,
+      "speaker": "",
+      "es": "Aquí tiene.",
+      "ar": "إليك.",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 28.1,
+      "end_sec": 29.6,
+      "speaker": "",
+      "es": "Su llave.",
+      "ar": "مفتاحك.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 29.6,
+      "end_sec": 32.2,
+      "speaker": "",
+      "es": "Cuarto, ochocientos, doce.",
+      "ar": "غرفة، ٨٠٠، ١٢",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 32.2,
+      "end_sec": 35.6,
+      "speaker": "",
+      "es": "El desayuno es de siete a diez.",
+      "ar": "الإفطار من السابعة إلى العاشرة.",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 35.6,
+      "end_sec": 38.4,
+      "speaker": "",
+      "es": "La salida es a las doce.",
+      "ar": "المغادرة الساعة الثانية عشرة.",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 38.4,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "Disfrute su cuarto.",
+      "ar": "استمتع بغرفتك.",
+      "target_words": []
+    }
+  ]
+}

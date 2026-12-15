@@ -1,0 +1,133 @@
+{
+  "lesson_id": "unit_clothes",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_clothes.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "el probador",
+  "title_ar": "الملابس والتسوق",
+  "next_lesson_bridge_ar": "الدرس القادم: الصحة والجسم.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 2.6,
+      "speaker": "",
+      "es": "¡Hola! Busco un vestido.",
+      "ar": "مرحباً! أبحث عن فستان.",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 3.2,
+      "end_sec": 4.8,
+      "speaker": "",
+      "es": "¿Este vestido rosa?",
+      "ar": "هل هذا الفستان وردي؟",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 5.3,
+      "end_sec": 7.2,
+      "speaker": "",
+      "es": "Sí, me gusta.",
+      "ar": "نعم، يعجبني.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 8,
+      "end_sec": 8.8,
+      "speaker": "",
+      "es": "¿Qué talla?",
+      "ar": "ما المقاس؟",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 10,
+      "end_sec": 12.3,
+      "speaker": "",
+      "es": "Chica, muy chica.",
+      "ar": "فتاة، صغيرة جداً.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 13,
+      "end_sec": 15.9,
+      "speaker": "",
+      "es": "¿Muy chica? Aquí tiene.",
+      "ar": "صغيرة جداً؟ ها هي.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 16.9,
+      "end_sec": 18.8,
+      "speaker": "",
+      "es": "¿Me lo puedo probar?",
+      "ar": "هل يمكنني تجربته؟",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 18.8,
+      "end_sec": 23.5,
+      "speaker": "",
+      "es": "Sí. El probador está allí.",
+      "ar": "نعم. غرفة التجربة هناك.",
+      "target_words": [
+        "el probador"
+      ]
+    },
+    {
+      "id": 9,
+      "start_sec": 26.1,
+      "end_sec": 27.9,
+      "speaker": "",
+      "es": "¿Qué tal?",
+      "ar": "كيف؟",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 27.9,
+      "end_sec": 32.5,
+      "speaker": "",
+      "es": "¿Es para el perro?",
+      "ar": "هل هو للكلب؟",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 33.1,
+      "end_sec": 35.6,
+      "speaker": "",
+      "es": "¡Sí! ¡Es perfecto!",
+      "ar": "نعم! إنه مثالياً!",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 36.1,
+      "end_sec": 37.8,
+      "speaker": "",
+      "es": "Son 100 pesos",
+      "ar": "إنها 100 بيسو.",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 37.8,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "¿100? ¡Es muy chico!",
+      "ar": "100؟ إنه صغير جداً.",
+      "target_words": []
+    }
+  ]
+}

@@ -513,7 +513,7 @@ export const SettingsPage = () => {
               <Play size={18} />
             </div>
             <div className="rc-row__main">
-              <div className="rc-row__title">مراجعة مرئية — الدرس 1</div>
+              <div className="rc-row__title">مراجعة مرئية — الدرس 1 (من 24 وحدة)</div>
               <div className="rc-row__sub">شاهد فيديو «ليمونادة» مع الترجمة</div>
             </div>
             <ChevronLeft size={18} className="rc-row__chev" />

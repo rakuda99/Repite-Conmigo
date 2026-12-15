@@ -1,0 +1,145 @@
+{
+  "lesson_id": "unit_health",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_health.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "el estomago · me duele · mejor",
+  "title_ar": "الصحة والجسم",
+  "next_lesson_bridge_ar": "الدرس القادم: الحيوانات.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 3.2,
+      "speaker": "",
+      "es": "Disculpe, me duele el estómago y tengo diarrea.",
+      "ar": "عذرًا، أوجعني المعدة ولدي إسهال.",
+      "target_words": [
+        "el estómago",
+        "me duele"
+      ]
+    },
+    {
+      "id": 2,
+      "start_sec": 3.9,
+      "end_sec": 6,
+      "speaker": "",
+      "es": "Ay, lo siento. ¿Cuándo empezó?",
+      "ar": "آه، آسف. متى بدأ؟",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 6.6,
+      "end_sec": 10.2,
+      "speaker": "",
+      "es": "Hace tres horas. Voy mucho al baño.",
+      "ar": "بدأ منذ ثلاث ساعات. أذهب كثيرًا إلى المرحاض.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 11.3,
+      "end_sec": 12.1,
+      "speaker": "",
+      "es": "¿Tiene fiebre?",
+      "ar": "هل لديك حمى؟",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 12.7,
+      "end_sec": 13.3,
+      "speaker": "",
+      "es": "No.",
+      "ar": "لا.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 14,
+      "end_sec": 16.6,
+      "speaker": "",
+      "es": "Esta medicina es para la diarrea.",
+      "ar": "هذه الدواء لعلاج الإسهال.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 17.2,
+      "end_sec": 18.7,
+      "speaker": "",
+      "es": "¿Cuántas veces al día?",
+      "ar": "كم مرة في اليوم؟",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 19.4,
+      "end_sec": 24.6,
+      "speaker": "",
+      "es": "Dos veces al día. Una pastilla. Tómela con agua.",
+      "ar": "مرتين في اليوم. حبة واحدة. خذها مع الماء.",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 24.6,
+      "end_sec": 26.8,
+      "speaker": "",
+      "es": "¿Tiene efectos secundarios?",
+      "ar": "هل توجد آثار جانبية؟",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 26.8,
+      "end_sec": 30.9,
+      "speaker": "",
+      "es": "Puede tener la boca seca. Tome mucha agua.",
+      "ar": "قد تكون جفاف الفم. اشرب الكثير من الماء.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 31.8,
+      "end_sec": 33.6,
+      "speaker": "",
+      "es": "Muy bien. ¿Cuánto es?",
+      "ar": "حسنًا. كم هو؟",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 34.1,
+      "end_sec": 35.4,
+      "speaker": "",
+      "es": "Son 50 pesos.",
+      "ar": "إنها ٥٠ بيسو.",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 36.1,
+      "end_sec": 38.1,
+      "speaker": "",
+      "es": "Aquí tiene. Gracias.",
+      "ar": "إليك. شكرًا.",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 38.8,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "¡Que se mejore!",
+      "ar": "أتمنى لك الشفاء!",
+      "target_words": [
+        "mejor"
+      ]
+    }
+  ]
+}

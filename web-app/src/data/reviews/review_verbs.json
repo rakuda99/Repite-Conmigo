@@ -1,0 +1,140 @@
+{
+  "lesson_id": "unit_verbs",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_verbs.mp4",
+    "duration_sec": 21,
+    "burned_subtitles": true
+  },
+  "title_es": "Repaso",
+  "title_ar": "أفعال أساسية",
+  "next_lesson_bridge_ar": "الدرس القادم: العائلة.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 2,
+      "speaker": "",
+      "es": "¿Qué quieres cenar?",
+      "ar": "ما الذي تريد للعشاء؟",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 2,
+      "end_sec": 3,
+      "speaker": "",
+      "es": "No sé.",
+      "ar": "لا أعرف.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 3,
+      "end_sec": 4,
+      "speaker": "",
+      "es": "¿Pizza?",
+      "ar": "بيتزا؟",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 4,
+      "end_sec": 5,
+      "speaker": "",
+      "es": "No.",
+      "ar": "لا.",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 6,
+      "end_sec": 7,
+      "speaker": "",
+      "es": "¿Pasta?",
+      "ar": "باستا؟",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 7,
+      "end_sec": 8,
+      "speaker": "",
+      "es": "No.",
+      "ar": "لا.",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 8,
+      "end_sec": 9,
+      "speaker": "",
+      "es": "¿Sopa?",
+      "ar": "شوربة؟",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 9,
+      "end_sec": 10,
+      "speaker": "",
+      "es": "No.",
+      "ar": "لا.",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 10,
+      "end_sec": 11,
+      "speaker": "",
+      "es": "¿Follo?",
+      "ar": "فولو؟",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 11,
+      "end_sec": 12,
+      "speaker": "",
+      "es": "No.",
+      "ar": "لا.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 13,
+      "end_sec": 15,
+      "speaker": "",
+      "es": "Bueno, brocoli.",
+      "ar": "حسناً، بروكلي.",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 15,
+      "end_sec": 17,
+      "speaker": "",
+      "es": "Pizza, quiero pizza.",
+      "ar": "بيتزا، أريد بيتزا.",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 18,
+      "end_sec": 19,
+      "speaker": "",
+      "es": "Muy tarde.",
+      "ar": "متأخر جداً.",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 20,
+      "end_sec": 21,
+      "speaker": "",
+      "es": "Gracias.",
+      "ar": "شكرًا.",
+      "target_words": []
+    }
+  ]
+}

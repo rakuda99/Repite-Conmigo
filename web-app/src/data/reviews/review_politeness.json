@@ -1,0 +1,155 @@
+{
+  "lesson_id": "unit_politeness",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_politeness.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "disculpe · claro",
+  "title_ar": "المجاملات والتعامل",
+  "next_lesson_bridge_ar": "الدرس القادم: أدوات التعريف والجنس.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 2,
+      "speaker": "",
+      "es": "¡Hoy guapo!",
+      "ar": "اليوم يا وسيم!",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 2,
+      "end_sec": 4,
+      "speaker": "",
+      "es": "¡Ah! Me llama a mi.",
+      "ar": "آه! هو يناديني.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 4,
+      "end_sec": 7,
+      "speaker": "",
+      "es": "Sí, a usted.",
+      "ar": "نعم، لك.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 7,
+      "end_sec": 12,
+      "speaker": "",
+      "es": "Aquí no decimos guapo.",
+      "ar": "هنا لا نقول وسيم.",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 12,
+      "end_sec": 16,
+      "speaker": "",
+      "es": "Puede ser un poco grosero.",
+      "ar": "قد يكون قليلًا وقحًا.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 16,
+      "end_sec": 17,
+      "speaker": "",
+      "es": "¿De verdad?",
+      "ar": "حقًا؟",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 17,
+      "end_sec": 19,
+      "speaker": "",
+      "es": "En mi país sí.",
+      "ar": "في بلدي نعم.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 19,
+      "end_sec": 22,
+      "speaker": "",
+      "es": "Y ¿cómo lo llamo?",
+      "ar": "وكيف أطلق عليه؟",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 22,
+      "end_sec": 24,
+      "speaker": "",
+      "es": "Aquí decimos...",
+      "ar": "هنا نقول...",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 24,
+      "end_sec": 27,
+      "speaker": "",
+      "es": "Disculpe o joven.",
+      "ar": "عذرًا يا شاب.",
+      "target_words": [
+        "disculpe"
+      ]
+    },
+    {
+      "id": 11,
+      "start_sec": 27,
+      "end_sec": 29,
+      "speaker": "",
+      "es": "Disculpe, joven.",
+      "ar": "عذرًا، يا شاب.",
+      "target_words": [
+        "disculpe"
+      ]
+    },
+    {
+      "id": 12,
+      "start_sec": 29,
+      "end_sec": 32,
+      "speaker": "",
+      "es": "Me puede traer agua por favor.",
+      "ar": "هل يمكنك إحضار الماء لي من فضلك؟",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 32,
+      "end_sec": 35,
+      "speaker": "",
+      "es": "Claro. Aquí tiene.",
+      "ar": "بالتأكيد. إليك.",
+      "target_words": [
+        "claro"
+      ]
+    },
+    {
+      "id": 14,
+      "start_sec": 35,
+      "end_sec": 37,
+      "speaker": "",
+      "es": "Gracias, joven.",
+      "ar": "شكرًا، يا شاب.",
+      "target_words": []
+    },
+    {
+      "id": 15,
+      "start_sec": 37,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "Buen provecho.",
+      "ar": "صحة وعافية.",
+      "target_words": []
+    }
+  ]
+}

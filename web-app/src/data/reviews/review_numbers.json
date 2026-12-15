@@ -1,0 +1,159 @@
+{
+  "lesson_id": "unit_numbers",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_numbers.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "uno · dos · cuatro",
+  "title_ar": "الأرقام",
+  "next_lesson_bridge_ar": "الدرس القادم: أفعال أساسية.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 0.1,
+      "speaker": "",
+      "es": "Tengo una palabra, solo una",
+      "ar": "لدي كلمة واحدة فقط",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 0.1,
+      "end_sec": 2.3,
+      "speaker": "",
+      "es": "Entonces pienso en Nico",
+      "ar": "ثم أفكر في نيكو",
+      "target_words": [
+        "once"
+      ]
+    },
+    {
+      "id": 3,
+      "start_sec": 2.3,
+      "end_sec": 5.3,
+      "speaker": "",
+      "es": "Muchas palabras y solo una luz",
+      "ar": "الكثير من الكلمات وفقط ضوء واحد",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 5.3,
+      "end_sec": 9.4,
+      "speaker": "",
+      "es": "Subo al lado de la campana y respiro muy muy fuerte",
+      "ar": "أصعد بجانب الجرس وأتنفس بقوة",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 9.4,
+      "end_sec": 12.5,
+      "speaker": "",
+      "es": "¡Escuchen todos! ¡No es un fuego!",
+      "ar": "اسمعوا جميعًا! ليس حريقًا!",
+      "target_words": [
+        "dos"
+      ]
+    },
+    {
+      "id": 6,
+      "start_sec": 13,
+      "end_sec": 15.4,
+      "speaker": "",
+      "es": "¡El río está en la calle y el agua sube rápido!",
+      "ar": "النهر في الشارع والمياه ترتفع بسرعة!",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 16,
+      "end_sec": 19,
+      "speaker": "",
+      "es": "¡Tomen a sus niños y a sus animales y corran a la colina!",
+      "ar": "خذوا أطفالكم وحيواناتكم واركضوا إلى التل!",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 19.3,
+      "end_sec": 22.2,
+      "speaker": "",
+      "es": "Se apaga una luz, solo una",
+      "ar": "يطفئ ضوءًا واحدًا فقط",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 22.2,
+      "end_sec": 24.9,
+      "speaker": "",
+      "es": "Todo el pueblo corre a la colina",
+      "ar": "كل القرية تجري إلى التل",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 24.9,
+      "end_sec": 28,
+      "speaker": "",
+      "es": "Mamá lleva a Nico, el vecino lleva a su gato",
+      "ar": "الأم تحمل نيكو، والجيران يحملون قطهم",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 28,
+      "end_sec": 31,
+      "speaker": "",
+      "es": "Abajo, el agua cubre la calle",
+      "ar": "أسفل، المياه تغطي الشارع",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 31,
+      "end_sec": 32.9,
+      "speaker": "",
+      "es": "Miro mi pulsera",
+      "ar": "أرى معصمي",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 32.9,
+      "end_sec": 35.6,
+      "speaker": "",
+      "es": "Treinta palabras y una luz",
+      "ar": "ثلاثون كلمة وضوء واحد",
+      "target_words": [
+        "treinta"
+      ]
+    },
+    {
+      "id": 14,
+      "start_sec": 35.6,
+      "end_sec": 38,
+      "speaker": "",
+      "es": "El límite no son diez palabras",
+      "ar": "الحد ليس عشرة كلمات",
+      "target_words": [
+        "diez"
+      ]
+    },
+    {
+      "id": 15,
+      "start_sec": 38,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "Son diez respiraciones",
+      "ar": "عشرة تنفسات",
+      "target_words": [
+        "diez"
+      ]
+    }
+  ]
+}

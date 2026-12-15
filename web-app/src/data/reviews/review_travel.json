@@ -1,0 +1,149 @@
+{
+  "lesson_id": "unit_travel",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_travel.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "Repaso",
+  "title_ar": "السفر والمواصلات",
+  "next_lesson_bridge_ar": "الدرس القادم: الهوايات والرياضة.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0,
+      "end_sec": 2.1,
+      "speaker": "",
+      "es": "¡Hola! ¡Voy a Cancún!",
+      "ar": "مرحبا! أذهب إلى كانكون!",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 2.4,
+      "end_sec": 5.3,
+      "speaker": "",
+      "es": "Hola. Su pasaporte, por favor.",
+      "ar": "مرحبا. جواز سفرك، من فضلك.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 6.1,
+      "end_sec": 7.4,
+      "speaker": "",
+      "es": "Aquí está.",
+      "ar": "هذا هنا.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 8.4,
+      "end_sec": 9.8,
+      "speaker": "",
+      "es": "¿Usted es el señor Miller?",
+      "ar": "هل أنت السيد ميلر؟",
+      "target_words": []
+    },
+    {
+      "id": 5,
+      "start_sec": 10.3,
+      "end_sec": 11.9,
+      "speaker": "",
+      "es": "Sí, soy yo.",
+      "ar": "نعم، أنا.",
+      "target_words": []
+    },
+    {
+      "id": 6,
+      "start_sec": 13.6,
+      "end_sec": 15.3,
+      "speaker": "",
+      "es": "¿Tiene equipaje?",
+      "ar": "هل لديك أمتعة؟",
+      "target_words": []
+    },
+    {
+      "id": 7,
+      "start_sec": 16,
+      "end_sec": 17.8,
+      "speaker": "",
+      "es": "Sí, una maleta.",
+      "ar": "نعم، حقيبة واحدة.",
+      "target_words": []
+    },
+    {
+      "id": 8,
+      "start_sec": 19.2,
+      "end_sec": 20.5,
+      "speaker": "",
+      "es": "¿Ventana o pasillo?",
+      "ar": "نافذة أم ممر؟",
+      "target_words": []
+    },
+    {
+      "id": 9,
+      "start_sec": 21.2,
+      "end_sec": 22.7,
+      "speaker": "",
+      "es": "Ventana, por favor.",
+      "ar": "نافذة، من فضلك.",
+      "target_words": []
+    },
+    {
+      "id": 10,
+      "start_sec": 23.1,
+      "end_sec": 26.4,
+      "speaker": "",
+      "es": "Lo siento, no hay ventana.",
+      "ar": "آسف، لا توجد نافذة.",
+      "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 26.8,
+      "end_sec": 28.6,
+      "speaker": "",
+      "es": "¿Y pasillo?",
+      "ar": "وممر؟",
+      "target_words": []
+    },
+    {
+      "id": 12,
+      "start_sec": 28.6,
+      "end_sec": 32,
+      "speaker": "",
+      "es": "No hay pasillo. Llegó tarde.",
+      "ar": "لا يوجد ممر. وصل متأخرًا.",
+      "target_words": []
+    },
+    {
+      "id": 13,
+      "start_sec": 32.7,
+      "end_sec": 33.5,
+      "speaker": "",
+      "es": "¿Y qué hay?",
+      "ar": "وماذا يوجد؟",
+      "target_words": []
+    },
+    {
+      "id": 14,
+      "start_sec": 34.5,
+      "end_sec": 36.6,
+      "speaker": "",
+      "es": "Solo en medio.",
+      "ar": "فقط في الوسط.",
+      "target_words": []
+    },
+    {
+      "id": 15,
+      "start_sec": 38.1,
+      "end_sec": 38.9,
+      "speaker": "",
+      "es": "¡Ay, no!",
+      "ar": "أوه، لا!",
+      "target_words": []
+    }
+  ]
+}

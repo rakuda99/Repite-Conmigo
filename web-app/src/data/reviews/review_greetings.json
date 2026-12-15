@@ -1,22 +1,22 @@
 {
-  "lesson_id": "lesson_01",
+  "lesson_id": "unit_greetings",
   "video_config": {
     "source_type": "local",
-    "local_path": "assets/videos/lesson_01_review.mp4",
+    "local_path": "assets/videos/review_greetings.mp4",
     "duration_sec": 39,
     "burned_subtitles": true
   },
-  "title_es": "Una limonada, por favor",
-  "title_ar": "ليمونادة، من فضلك",
-  "next_lesson_bridge_ar": "الدرس القادم: التعريف بالنفس — كيف تقول اسمك وتسأل غيرك (me llamo · ¿cómo estás? · mucho gusto).",
+  "title_es": "hola · buenos dias · por favor",
+  "title_ar": "التحيات والتعريف",
+  "next_lesson_bridge_ar": "الدرس القادم: المجاملات والتعامل.",
   "subtitles": [
     {
       "id": 1,
-      "start_sec": 1.4,
-      "end_sec": 5.8,
+      "start_sec": 0,
+      "end_sec": 2.8,
       "speaker": "",
       "es": "Hola. Una limonada, por favor.",
-      "ar": "مرحبًا. ليمونادة، من فضلك.",
+      "ar": "مرحبًا. ليمونادة واحدة، من فضلك.",
       "target_words": [
         "hola",
         "por favor"
@@ -24,19 +24,19 @@
     },
     {
       "id": 2,
-      "start_sec": 6.4,
-      "end_sec": 8.5,
+      "start_sec": 3.4,
+      "end_sec": 5.5,
       "speaker": "",
       "es": "¡Sí! ¡Gracias, señor!",
-      "ar": "نعم! شكرًا يا سيدي!",
+      "ar": "نعم! شكرًا، سيدي!",
       "target_words": [
         "gracias"
       ]
     },
     {
       "id": 3,
-      "start_sec": 10.8,
-      "end_sec": 15.1,
+      "start_sec": 7.8,
+      "end_sec": 12.1,
       "speaker": "",
       "es": "¡Buenos días! Dos limonadas, por favor.",
       "ar": "صباح الخير! ليمونادتان، من فضلك.",
@@ -47,37 +47,37 @@
     },
     {
       "id": 4,
-      "start_sec": 15.5,
-      "end_sec": 16.5,
+      "start_sec": 12.5,
+      "end_sec": 13.5,
       "speaker": "",
       "es": "¡Claro, señor!",
-      "ar": "طبعًا يا سيدي!",
+      "ar": "طبعًا، سيدي!",
       "target_words": []
     },
     {
       "id": 5,
-      "start_sec": 18.6,
-      "end_sec": 21.7,
+      "start_sec": 15.6,
+      "end_sec": 18.7,
       "speaker": "",
       "es": "¡Toda la limonada, por favor!",
-      "ar": "الليمونادة كلّها، من فضلك!",
+      "ar": "الليمونادة كاملة، من فضلك!",
       "target_words": [
         "por favor"
       ]
     },
     {
       "id": 6,
-      "start_sec": 25,
-      "end_sec": 26.8,
+      "start_sec": 22,
+      "end_sec": 23.8,
       "speaker": "",
       "es": "¡Claro, abuela!",
-      "ar": "طبعًا يا جدّتي!",
+      "ar": "طبعًا، جدتي!",
       "target_words": []
     },
     {
       "id": 7,
-      "start_sec": 27.9,
-      "end_sec": 32,
+      "start_sec": 24.9,
+      "end_sec": 29,
       "speaker": "",
       "es": "¡Uno, dos, tres, diez!",
       "ar": "واحد، اثنان، ثلاثة، عشرة!",
@@ -85,30 +85,41 @@
     },
     {
       "id": 8,
-      "start_sec": 33.6,
-      "end_sec": 36,
+      "start_sec": 30.6,
+      "end_sec": 33,
       "speaker": "",
       "es": "¡Papá! ¡Para ti!",
-      "ar": "بابا! هذا لك!",
+      "ar": "أبي! لك!",
       "target_words": []
     },
     {
       "id": 9,
-      "start_sec": 36.9,
-      "end_sec": 38,
+      "start_sec": 33.9,
+      "end_sec": 35,
       "speaker": "",
       "es": "¿Para mí?",
-      "ar": "لي؟",
+      "ar": "هل لي؟",
       "target_words": []
     },
     {
       "id": 10,
-      "start_sec": 38.3,
-      "end_sec": 39,
+      "start_sec": 35.3,
+      "end_sec": 37.4,
       "speaker": "",
       "es": "¡Sí, ya sé, papá!",
-      "ar": "¡Sí, ya sé, papá!",
+      "ar": "نعم، أعلم، أبي!",
       "target_words": []
+    },
+    {
+      "id": 11,
+      "start_sec": 38.1,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "Gracias, hija.",
+      "ar": "شكرًا، ابنتي.",
+      "target_words": [
+        "gracias"
+      ]
     }
   ]
 }

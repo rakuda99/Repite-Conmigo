@@ -1,0 +1,61 @@
+{
+  "lesson_id": "unit_questions",
+  "video_config": {
+    "source_type": "local",
+    "local_path": "assets/videos/review_questions.mp4",
+    "duration_sec": 39,
+    "burned_subtitles": true
+  },
+  "title_es": "que",
+  "title_ar": "السؤال والاستفهام",
+  "next_lesson_bridge_ar": "الدرس القادم: الروتين اليومي.",
+  "subtitles": [
+    {
+      "id": 1,
+      "start_sec": 0.4,
+      "end_sec": 8.5,
+      "speaker": "",
+      "es": "¿Traduces en tu cabeza? Mira a Leo. Su amiga le pregunta. ¿Quieres un café? Leo traduce",
+      "ar": "هل تترجم في ذهنك؟ انظر إلى ليو. تسأله صديقته: هل تريد قهوة؟ يترجم ليو كل كلمة، ثم يفكر في الرد، ثم يترجمها إلى الإسبانية. وصديقته غير موجودة الآن.",
+      "target_words": []
+    },
+    {
+      "id": 2,
+      "start_sec": 8.5,
+      "end_sec": 16.9,
+      "speaker": "",
+      "es": "cada palabra. Después piensa la respuesta. Después la traduce al español. Y su amiga",
+      "ar": "لم تعد موجودة.",
+      "target_words": []
+    },
+    {
+      "id": 3,
+      "start_sec": 16.9,
+      "end_sec": 25.2,
+      "speaker": "",
+      "es": "ya no está. Traducir es muy lento, pero hay algo fácil. Mira tu cocina y di las cosas",
+      "ar": "الترجمة بطيئة جدًا، لكن هناك شيء سهل.",
+      "target_words": []
+    },
+    {
+      "id": 4,
+      "start_sec": 25.2,
+      "end_sec": 36.2,
+      "speaker": "",
+      "es": "que ves. La taza, el café, la puerta, las llaves, la mesa, la ventana. Sin traducir. Sólo la cosa y",
+      "ar": "انظر إلى مطبخك وقل الأشياء التي ترى: الكوب، القهوة، الباب، المفاتيح، الطاولة، النافذة. بدون ترجمة. فقط الشيء والكلمة.",
+      "target_words": [
+        "qué"
+      ]
+    },
+    {
+      "id": 5,
+      "start_sec": 36.2,
+      "end_sec": 39,
+      "speaker": "",
+      "es": "la palabra. Muy fácil, ¿verdad? Ahora una frase corta. El café está caliente. Las llaves están",
+      "ar": "سهل جدًا، أليس كذلك؟ الآن جملة قصيرة: القهوة ساخنة. المفاتيح على الطاولة. الباب مغلق.",
+      "target_words": []
+    }
+  ]
+}
