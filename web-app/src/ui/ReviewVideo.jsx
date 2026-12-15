@@ -34,6 +34,7 @@ function highlight(text, words) {
 export default function ReviewVideo({ review, onClose, onNext }) {
   const cfg = review?.video_config || {};
   const duration = Number(cfg.duration_sec) || 30;
+  const burned = Boolean(cfg.burned_subtitles);
   const videoUrl = assetUrl(cfg.local_path);
   const poster = review?.poster ? assetUrl(review.poster) : assetUrl(cfg.local_path || '').replace(/\.mp4$/i, '_poster.png');
 
@@ -291,43 +292,69 @@ export default function ReviewVideo({ review, onClose, onNext }) {
                 pointerEvents: 'none',
               }}
             >
-              <div
-                data-review-caption="true"
-                data-review-active-id={active.id}
-                dir="ltr"
-                style={{
-                  display: 'inline-block',
-                  padding: '8px 12px',
-                  borderRadius: 12,
-                  background: 'rgba(5, 10, 9, 0.72)',
-                  color: '#fff',
-                  fontWeight: 800,
-                  fontSize: '1rem',
-                  lineHeight: 1.5,
-                }}
-              >
-                {highlight(active.es, active.target_words).map((part, i) =>
-                  (active.target_words || []).some((w) => w.toLowerCase() === String(part).toLowerCase()) ? (
-                    <span key={i} data-target-word="true" style={{ color: '#ffd766' }}>
-                      {part}
-                    </span>
-                  ) : (
-                    <React.Fragment key={i}>{part}</React.Fragment>
-                  )
-                )}
-              </div>
-              <div
-                className="rc-sub"
-                style={{
-                  marginTop: 6,
-                  color: 'rgba(255,255,255,0.9)',
-                  fontSize: '0.86rem',
-                  textShadow: '0 1px 6px rgba(0,0,0,0.6)',
-                }}
-              >
-                {active.ar}
-              </div>
-              <div style={{ marginTop: 2, fontSize: '0.68rem', color: 'rgba(255,255,255,0.65)' }}>{active.speaker}</div>
+              {burned ? (
+                /* a real clip with its own burned-in Spanish/English captions only
+                   needs the Arabic line from us */
+                <div
+                  data-review-caption="true"
+                  data-review-active-id={active.id}
+                  dir="rtl"
+                  style={{
+                    display: 'inline-block',
+                    padding: '8px 14px',
+                    borderRadius: 12,
+                    background: 'rgba(5, 10, 9, 0.78)',
+                    color: '#fff',
+                    fontWeight: 800,
+                    fontSize: '1rem',
+                    lineHeight: 1.6,
+                  }}
+                >
+                  {active.ar}
+                </div>
+              ) : (
+                <>
+                  <div
+                    data-review-caption="true"
+                    data-review-active-id={active.id}
+                    dir="ltr"
+                    style={{
+                      display: 'inline-block',
+                      padding: '8px 12px',
+                      borderRadius: 12,
+                      background: 'rgba(5, 10, 9, 0.72)',
+                      color: '#fff',
+                      fontWeight: 800,
+                      fontSize: '1rem',
+                      lineHeight: 1.5,
+                    }}
+                  >
+                    {highlight(active.es, active.target_words).map((part, i) =>
+                      (active.target_words || []).some((w) => w.toLowerCase() === String(part).toLowerCase()) ? (
+                        <span key={i} data-target-word="true" style={{ color: '#ffd766' }}>
+                          {part}
+                        </span>
+                      ) : (
+                        <React.Fragment key={i}>{part}</React.Fragment>
+                      )
+                    )}
+                  </div>
+                  <div
+                    className="rc-sub"
+                    style={{
+                      marginTop: 6,
+                      color: 'rgba(255,255,255,0.9)',
+                      fontSize: '0.86rem',
+                      textShadow: '0 1px 6px rgba(0,0,0,0.6)',
+                    }}
+                  >
+                    {active.ar}
+                  </div>
+                  <div style={{ marginTop: 2, fontSize: '0.68rem', color: 'rgba(255,255,255,0.65)' }}>
+                    {active.speaker}
+                  </div>
+                </>
+              )}
             </div>
           )}
 
@@ -486,6 +513,7 @@ const iconBtn = {
   cursor: 'pointer',
   flexShrink: 0,
 };
+
 
 
 
