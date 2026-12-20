@@ -1,0 +1,82 @@
+{
+  "id": "7712787551374806285",
+  "duration": 46.333333,
+  "text": " Hola, tengo una reserva.\n ¿Su nombre, por favor?\n Victoria Reyes.\n Sí, la encontré.\n Quiero un cuarto tranquilo con una buena vista.\n Tengo un cuarto en el último piso.\n Es muy tranquilo, con vista a la ciudad.\n ¿Su pasaporte, por favor?\n Aquí tiene.\n Su llave.\n Cuarto, ochocientos, doce.\n El desayuno es de siete a diez.\n La salida es a las doce.\n Disfrute su cuarto.\n Perfecto.\n",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.08,
+      "text": " Hola, tengo una reserva."
+    },
+    {
+      "start": 4.08,
+      "end": 6.18,
+      "text": " ¿Su nombre, por favor?"
+    },
+    {
+      "start": 6.18,
+      "end": 8.26,
+      "text": " Victoria Reyes."
+    },
+    {
+      "start": 8.26,
+      "end": 11.040000000000001,
+      "text": " Sí, la encontré."
+    },
+    {
+      "start": 11.040000000000001,
+      "end": 16.2,
+      "text": " Quiero un cuarto tranquilo con una buena vista."
+    },
+    {
+      "start": 16.2,
+      "end": 19.400000000000002,
+      "text": " Tengo un cuarto en el último piso."
+    },
+    {
+      "start": 19.400000000000002,
+      "end": 23.56,
+      "text": " Es muy tranquilo, con vista a la ciudad."
+    },
+    {
+      "start": 23.56,
+      "end": 26.12,
+      "text": " ¿Su pasaporte, por favor?"
+    },
+    {
+      "start": 26.12,
+      "end": 28.080000000000002,
+      "text": " Aquí tiene."
+    },
+    {
+      "start": 28.080000000000002,
+      "end": 29.6,
+      "text": " Su llave."
+    },
+    {
+      "start": 29.6,
+      "end": 32.2,
+      "text": " Cuarto, ochocientos, doce."
+    },
+    {
+      "start": 32.2,
+      "end": 35.6,
+      "text": " El desayuno es de siete a diez."
+    },
+    {
+      "start": 35.6,
+      "end": 38.36,
+      "text": " La salida es a las doce."
+    },
+    {
+      "start": 38.36,
+      "end": 43.12,
+      "text": " Disfrute su cuarto."
+    },
+    {
+      "start": 43.12,
+      "end": 44.84,
+      "text": " Perfecto."
+    }
+  ]
+}

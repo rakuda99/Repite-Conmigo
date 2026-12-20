@@ -126,7 +126,7 @@ export default function MapSession({ map, onClose }) {
           </button>
           <div style={{ flex: 1 }}>
             <div className="rc-sub" style={{ fontSize: '0.72rem' }}>
-              {map.level} · {map.track === 'grammar' ? 'قاعدة' : 'مفردات'}
+              {map.level} · {map.track === 'grammar' ? 'قاعدة' : map.track === 'survival' ? 'أساسيات البقاء' : 'مفردات'}
             </div>
             <div style={{ fontWeight: 800 }}>{map.title?.ar}</div>
             <div className="rc-sub" dir="ltr" style={{ textAlign: 'left', fontSize: '0.78rem' }}>
@@ -326,4 +326,5 @@ export default function MapSession({ map, onClose }) {
     </div>
   );
 }
+
 

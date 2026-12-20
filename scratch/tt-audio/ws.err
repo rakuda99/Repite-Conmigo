@@ -1,0 +1,130 @@
+load_backend: loaded RPC backend from C:\Users\sulai\.unsloth\whisper.cpp\build\bin\Release\ggml-rpc.dll
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = Intel(R) HD Graphics 530 (Intel Corporation) | uma: 1 | rebar: 1 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 32768 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from C:\Users\sulai\.unsloth\whisper.cpp\build\bin\Release\ggml-vulkan.dll
+load_backend: loaded CPU backend from C:\Users\sulai\.unsloth\whisper.cpp\build\bin\Release\ggml-cpu-haswell.dll
+whisper_init_from_file_with_params_no_state: loading model from 'C:\Users\sulai\.unsloth\whisper.cpp\models\ggml-base.bin'
+whisper_init_with_params_no_state: use gpu    = 1
+whisper_init_with_params_no_state: flash attn = 1
+whisper_init_with_params_no_state: gpu_device = 0
+whisper_init_with_params_no_state: dtw        = 0
+whisper_init_with_params_no_state: devices    = 2
+whisper_init_with_params_no_state: backends   = 3
+whisper_model_load: loading model
+whisper_model_load: n_vocab       = 51865
+whisper_model_load: n_audio_ctx   = 1500
+whisper_model_load: n_audio_state = 512
+whisper_model_load: n_audio_head  = 8
+whisper_model_load: n_audio_layer = 6
+whisper_model_load: n_text_ctx    = 448
+whisper_model_load: n_text_state  = 512
+whisper_model_load: n_text_head   = 8
+whisper_model_load: n_text_layer  = 6
+whisper_model_load: n_mels        = 80
+whisper_model_load: ftype         = 1
+whisper_model_load: qntvr         = 0
+whisper_model_load: type          = 2 (base)
+whisper_model_load: adding 1608 extra tokens
+whisper_model_load: n_langs       = 99
+whisper_model_load:      Vulkan0 total size =   147.37 MB
+whisper_model_load: model size    =  147.37 MB
+whisper_backend_init_gpu: device 0: Vulkan0 (type: 2)
+whisper_backend_init_gpu: found GPU device 0: Vulkan0 (type: 2, cnt: 0)
+whisper_backend_init_gpu: using Vulkan0 backend
+whisper_init_state: kv self size  =    6.29 MB
+whisper_init_state: kv cross size =   18.87 MB
+whisper_init_state: kv pad  size  =    3.15 MB
+whisper_init_state: compute buffer (conv)   =   17.24 MB
+whisper_init_state: compute buffer (encode) =   23.09 MB
+whisper_init_state: compute buffer (cross)  =   20.02 MB
+whisper_init_state: compute buffer (decode) =   97.29 MB
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7706949323409476877.wav' (1529856 samples, 95.6 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7706949323409476877.wav' (1529856 samples, 95.6 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7710315227803405582.wav' (1280683 samples, 80.0 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7710616203189816590.wav' (590165 samples, 36.9 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7710616330394701086.wav' (577712 samples, 36.1 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7710616361348680973.wav' (526677 samples, 32.9 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7710616650705390862.wav' (552277 samples, 34.5 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7710954479260044557.wav' (400374 samples, 25.0 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7711422031270579469.wav' (719531 samples, 45.0 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7711422188460510478.wav' (274091 samples, 17.1 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7711422258962500878.wav' (637611 samples, 39.9 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7712096000747293966.wav' (714752 samples, 44.7 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7712115956960562445.wav' (715088 samples, 44.7 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7712466989918244109.wav' (672768 samples, 42.0 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7712467516739620109.wav' (645120 samples, 40.3 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7712787551374806285.wav' (719872 samples, 45.0 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7712788641759743245.wav' (520864 samples, 32.6 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+
+
+system_info: n_threads = 2 / 4 | WHISPER : VITISAI = 0 | COREML = 0 | OPENVINO = 0 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+
+operator (): processing '7713158033165143310.wav' (691200 samples, 43.2 sec), 2 threads, 1 processors, lang = es, task = transcribe, timestamps = 1 ...
+

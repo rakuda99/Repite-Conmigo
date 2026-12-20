@@ -1,0 +1,72 @@
+{
+  "id": "7711422031270579469",
+  "duration": 46.3,
+  "text": " Mi papá es muy fuerte.\n Levanta un coche.\n Mi mamá levanta dos coches.\n Mi papá levanta una casa.\n Mi mamá levanta tu casa con tu papá adentro.\n Y tu abuela tido.\n Tiene 80 años.\n 80?\n Hola tito.\n El bus no funciona.\n Hola abuela.\n Mi papá levanta una silla.\n Mi mamá también.\n",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.0,
+      "text": " Mi papá es muy fuerte."
+    },
+    {
+      "start": 3.0,
+      "end": 4.5,
+      "text": " Levanta un coche."
+    },
+    {
+      "start": 4.5,
+      "end": 7.0,
+      "text": " Mi mamá levanta dos coches."
+    },
+    {
+      "start": 7.0,
+      "end": 9.3,
+      "text": " Mi papá levanta una casa."
+    },
+    {
+      "start": 9.3,
+      "end": 14.0,
+      "text": " Mi mamá levanta tu casa con tu papá adentro."
+    },
+    {
+      "start": 15.0,
+      "end": 17.5,
+      "text": " Y tu abuela tido."
+    },
+    {
+      "start": 17.5,
+      "end": 20.0,
+      "text": " Tiene 80 años."
+    },
+    {
+      "start": 21.0,
+      "end": 23.0,
+      "text": " 80?"
+    },
+    {
+      "start": 30.5,
+      "end": 32.0,
+      "text": " Hola tito."
+    },
+    {
+      "start": 32.0,
+      "end": 34.0,
+      "text": " El bus no funciona."
+    },
+    {
+      "start": 34.0,
+      "end": 36.0,
+      "text": " Hola abuela."
+    },
+    {
+      "start": 39.0,
+      "end": 42.0,
+      "text": " Mi papá levanta una silla."
+    },
+    {
+      "start": 42.0,
+      "end": 44.0,
+      "text": " Mi mamá también."
+    }
+  ]
+}

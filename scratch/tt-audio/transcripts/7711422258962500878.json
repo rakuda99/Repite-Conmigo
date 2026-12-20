@@ -1,0 +1,67 @@
+{
+  "id": "7711422258962500878",
+  "duration": 41.2,
+  "text": " Buenos días niños, la tarea por favor.\n Aquí está maestra.\n Muy bien, Lupe.\n Nacho?\n Mi perro comió mi tarea.\n Nacho, no tienes perro.\n Mi gato comió mi tarea.\n No tienes gato.\n Tito comió mi tarea.\n Estaba rica.\n Tito y tu tarea.\n También.\n",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.58,
+      "text": " Buenos días niños, la tarea por favor."
+    },
+    {
+      "start": 4.58,
+      "end": 7.28,
+      "text": " Aquí está maestra."
+    },
+    {
+      "start": 7.28,
+      "end": 9.32,
+      "text": " Muy bien, Lupe."
+    },
+    {
+      "start": 9.32,
+      "end": 10.56,
+      "text": " Nacho?"
+    },
+    {
+      "start": 10.56,
+      "end": 13.16,
+      "text": " Mi perro comió mi tarea."
+    },
+    {
+      "start": 13.16,
+      "end": 16.76,
+      "text": " Nacho, no tienes perro."
+    },
+    {
+      "start": 16.76,
+      "end": 19.16,
+      "text": " Mi gato comió mi tarea."
+    },
+    {
+      "start": 19.16,
+      "end": 22.0,
+      "text": " No tienes gato."
+    },
+    {
+      "start": 22.0,
+      "end": 24.560000000000002,
+      "text": " Tito comió mi tarea."
+    },
+    {
+      "start": 28.400000000000002,
+      "end": 30.400000000000002,
+      "text": " Estaba rica."
+    },
+    {
+      "start": 30.400000000000002,
+      "end": 33.4,
+      "text": " Tito y tu tarea."
+    },
+    {
+      "start": 33.4,
+      "end": 35.4,
+      "text": " También."
+    }
+  ]
+}

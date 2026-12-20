@@ -1,0 +1,62 @@
+{
+  "id": "7712788641759743245",
+  "duration": 33.9,
+  "text": " Hola, tengo prisa.\n ¿Qué le sirvo hoy?\n Un café con leche, por favor.\n Frío o caliente?\n Frío.\n Para aquí o para llevar.\n Para llevar.\n Un momento.\n Aquí tiene.\n Perfecto. Gracias.\n [Música]\n",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.0,
+      "text": " Hola, tengo prisa."
+    },
+    {
+      "start": 4.0,
+      "end": 6.0,
+      "text": " ¿Qué le sirvo hoy?"
+    },
+    {
+      "start": 6.0,
+      "end": 9.0,
+      "text": " Un café con leche, por favor."
+    },
+    {
+      "start": 9.0,
+      "end": 11.0,
+      "text": " Frío o caliente?"
+    },
+    {
+      "start": 12.0,
+      "end": 14.0,
+      "text": " Frío."
+    },
+    {
+      "start": 15.0,
+      "end": 17.0,
+      "text": " Para aquí o para llevar."
+    },
+    {
+      "start": 17.0,
+      "end": 19.0,
+      "text": " Para llevar."
+    },
+    {
+      "start": 20.0,
+      "end": 22.0,
+      "text": " Un momento."
+    },
+    {
+      "start": 24.0,
+      "end": 26.0,
+      "text": " Aquí tiene."
+    },
+    {
+      "start": 27.0,
+      "end": 29.0,
+      "text": " Perfecto. Gracias."
+    },
+    {
+      "start": 30.0,
+      "end": 32.0,
+      "text": " [Música]"
+    }
+  ]
+}

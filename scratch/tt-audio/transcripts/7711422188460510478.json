@@ -1,0 +1,32 @@
+{
+  "id": "7711422188460510478",
+  "duration": 18.5,
+  "text": " Por favor, nieve, por favor, nieve, no más escuela.\n Nacho, no está nevando.\n No con exactitud.\n El bus.\n De nada.\n",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.54,
+      "text": " Por favor, nieve, por favor, nieve, no más escuela."
+    },
+    {
+      "start": 4.54,
+      "end": 7.48,
+      "text": " Nacho, no está nevando."
+    },
+    {
+      "start": 7.48,
+      "end": 9.28,
+      "text": " No con exactitud."
+    },
+    {
+      "start": 9.28,
+      "end": 10.78,
+      "text": " El bus."
+    },
+    {
+      "start": 13.98,
+      "end": 15.280000000000001,
+      "text": " De nada."
+    }
+  ]
+}

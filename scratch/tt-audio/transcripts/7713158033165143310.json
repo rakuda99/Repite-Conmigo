@@ -1,0 +1,102 @@
+{
+  "id": "7713158033165143310",
+  "duration": 44.5,
+  "text": " puede manejar más despacio\n claro\n ¿cuánto tiempo?\n 30 minutos\n tengo calor\n puede abrir la ventana\n claro\n la música está muy alta\n claro\n vamos por la carretera\n sí\n cuesta 3 dólares más\n no quiero pagar más\n claro\n llegamos\n 18 dólares\n quédese con el cambio\n gracias\n que tenga un buen día\n",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.08,
+      "text": " puede manejar más despacio"
+    },
+    {
+      "start": 3.08,
+      "end": 4.68,
+      "text": " claro"
+    },
+    {
+      "start": 4.68,
+      "end": 6.68,
+      "text": " ¿cuánto tiempo?"
+    },
+    {
+      "start": 6.68,
+      "end": 8.68,
+      "text": " 30 minutos"
+    },
+    {
+      "start": 8.68,
+      "end": 11.08,
+      "text": " tengo calor"
+    },
+    {
+      "start": 11.08,
+      "end": 14.08,
+      "text": " puede abrir la ventana"
+    },
+    {
+      "start": 14.08,
+      "end": 16.080000000000002,
+      "text": " claro"
+    },
+    {
+      "start": 16.080000000000002,
+      "end": 20.080000000000002,
+      "text": " la música está muy alta"
+    },
+    {
+      "start": 20.080000000000002,
+      "end": 21.92,
+      "text": " claro"
+    },
+    {
+      "start": 21.92,
+      "end": 24.52,
+      "text": " vamos por la carretera"
+    },
+    {
+      "start": 24.52,
+      "end": 25.72,
+      "text": " sí"
+    },
+    {
+      "start": 25.72,
+      "end": 28.12,
+      "text": " cuesta 3 dólares más"
+    },
+    {
+      "start": 28.12,
+      "end": 31.44,
+      "text": " no quiero pagar más"
+    },
+    {
+      "start": 31.44,
+      "end": 33.24,
+      "text": " claro"
+    },
+    {
+      "start": 33.24,
+      "end": 34.76,
+      "text": " llegamos"
+    },
+    {
+      "start": 34.76,
+      "end": 37.36,
+      "text": " 18 dólares"
+    },
+    {
+      "start": 37.36,
+      "end": 40.0,
+      "text": " quédese con el cambio"
+    },
+    {
+      "start": 40.0,
+      "end": 41.4,
+      "text": " gracias"
+    },
+    {
+      "start": 41.4,
+      "end": 43.2,
+      "text": " que tenga un buen día"
+    }
+  ]
+}

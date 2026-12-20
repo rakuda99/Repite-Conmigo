@@ -1,0 +1,92 @@
+{
+  "id": "7712115956960562445",
+  "duration": 46.0,
+  "text": " Quiero un bistec, por favor.\n ¿Cómo quiere el bistec?\n Bien cosido, por favor.\n Está muy duro.\n Me puede traer otro.\n Un poco menos cosido.\n Claro, señor.\n Todavía está duro.\n Un poco menos cosido.\n ¿Menos cosido?\n ¿Estás seguro?\n Sí.\n Un poco menos.\n Está muy rojo por dentro.\n Perfecto.\n Buen provecho.\n Por fin.\n",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.8000000000000003,
+      "text": " Quiero un bistec, por favor."
+    },
+    {
+      "start": 2.8000000000000003,
+      "end": 5.2,
+      "text": " ¿Cómo quiere el bistec?"
+    },
+    {
+      "start": 5.2,
+      "end": 8.0,
+      "text": " Bien cosido, por favor."
+    },
+    {
+      "start": 8.0,
+      "end": 10.4,
+      "text": " Está muy duro."
+    },
+    {
+      "start": 10.4,
+      "end": 14.200000000000001,
+      "text": " Me puede traer otro."
+    },
+    {
+      "start": 14.200000000000001,
+      "end": 17.0,
+      "text": " Un poco menos cosido."
+    },
+    {
+      "start": 17.0,
+      "end": 19.2,
+      "text": " Claro, señor."
+    },
+    {
+      "start": 19.2,
+      "end": 22.0,
+      "text": " Todavía está duro."
+    },
+    {
+      "start": 22.0,
+      "end": 25.400000000000002,
+      "text": " Un poco menos cosido."
+    },
+    {
+      "start": 25.400000000000002,
+      "end": 27.400000000000002,
+      "text": " ¿Menos cosido?"
+    },
+    {
+      "start": 27.400000000000002,
+      "end": 29.2,
+      "text": " ¿Estás seguro?"
+    },
+    {
+      "start": 29.2,
+      "end": 30.8,
+      "text": " Sí."
+    },
+    {
+      "start": 30.8,
+      "end": 33.0,
+      "text": " Un poco menos."
+    },
+    {
+      "start": 33.0,
+      "end": 36.6,
+      "text": " Está muy rojo por dentro."
+    },
+    {
+      "start": 36.6,
+      "end": 38.2,
+      "text": " Perfecto."
+    },
+    {
+      "start": 38.2,
+      "end": 41.2,
+      "text": " Buen provecho."
+    },
+    {
+      "start": 41.2,
+      "end": 44.2,
+      "text": " Por fin."
+    }
+  ]
+}

@@ -107,7 +107,7 @@ export default function MapsPage() {
                   <div className="rc-row__title">{m.title?.ar}</div>
                   <div className="rc-row__sub" dir="ltr" style={{ textAlign: 'left' }}>{m.title?.es}</div>
                   <div style={{ display: 'flex', gap: 6, marginTop: 4, alignItems: 'center' }}>
-                    <span className="rc-chip" style={{ fontSize: '0.68rem', padding: '2px 8px' }}>{m.track === 'grammar' ? 'قاعدة' : 'مفردات'}</span>
+                    <span className="rc-chip" style={{ fontSize: '0.68rem', padding: '2px 8px' }}>{m.track === 'grammar' ? 'قاعدة' : m.track === 'survival' ? 'أساسيات البقاء' : 'مفردات'}</span>
                     {st.isCompleted && !st.needsReview && (
                       <span style={{ fontSize: '0.72rem', color: 'var(--brand-ink)', display: 'inline-flex', gap: 4, alignItems: 'center' }}>
                         <CheckCircle2 size={13} /> {st.lastScore}%
@@ -134,4 +134,5 @@ export default function MapsPage() {
     </div>
   );
 }
+
 

@@ -8,7 +8,7 @@
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
     "order": { "type": "integer", "minimum": 1 },
-    "track": { "type": "string", "enum": ["grammar", "vocab"] },
+    "track": { "type": "string", "enum": ["grammar", "vocab", "survival"] },
     "level": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1"] },
     "dialect": { "type": "string", "minLength": 2 },
     "title": {
@@ -94,3 +94,4 @@
     }
   }
 }
+

@@ -1,0 +1,27 @@
+{
+  "id": "7710616650705390862",
+  "duration": 35.933333,
+  "text": " ¡Ah! ¡Hola! Un taco, por favor. Con salsa? Pica? No, no p\nica. Bueno, con salsa. Pica, pica mucho. Agua, Agua, por\n favor. No pica. No pica. No pica. Toma. La cuenta.\n (Cantando)\n",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 9.32,
+      "text": " ¡Ah! ¡Hola! Un taco, por favor. Con salsa? Pica? No, no p"
+    },
+    {
+      "start": 9.32,
+      "end": 18.82,
+      "text": "ica. Bueno, con salsa. Pica, pica mucho. Agua, Agua, por"
+    },
+    {
+      "start": 18.82,
+      "end": 29.0,
+      "text": " favor. No pica. No pica. No pica. Toma. La cuenta."
+    },
+    {
+      "start": 30.0,
+      "end": 32.0,
+      "text": " (Cantando)"
+    }
+  ]
+}

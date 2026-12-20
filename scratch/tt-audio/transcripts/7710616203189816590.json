@@ -1,0 +1,32 @@
+{
+  "id": "7710616203189816590",
+  "duration": 38.2,
+  "text": " Yo primero, oye, hay una fila, y que eres muy pequeño, un\n helado grande, grande, sí, muy grande.\n Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno\n pequeño, por favor, uno pequeño.\n Oye, hay una fila.\n",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.31,
+      "text": " Yo primero, oye, hay una fila, y que eres muy pequeño, un"
+    },
+    {
+      "start": 8.31,
+      "end": 15.0,
+      "text": " helado grande, grande, sí, muy grande."
+    },
+    {
+      "start": 15.0,
+      "end": 26.400000000000002,
+      "text": " Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno"
+    },
+    {
+      "start": 26.400000000000002,
+      "end": 31.0,
+      "text": " pequeño, por favor, uno pequeño."
+    },
+    {
+      "start": 31.0,
+      "end": 36.0,
+      "text": " Oye, hay una fila."
+    }
+  ]
+}

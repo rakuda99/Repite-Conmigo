@@ -22,7 +22,7 @@ def validate_map(m):
             errs.append("missing " + k)
     if not m.get("id"):
         errs.append("empty id")
-    if m.get("track") not in ("grammar", "vocab"):
+    if m.get("track") not in ("grammar", "vocab", "survival"):
         errs.append("track must be grammar|vocab")
     if m.get("level") not in LEVELS:
         errs.append("level must be A1|A2|B1|B2|C1")
@@ -86,3 +86,4 @@ if __name__ == "__main__":
             print(" x", e)
         sys.exit(1)
     print("every map satisfies the contract")
+

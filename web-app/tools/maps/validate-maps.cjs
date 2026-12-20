@@ -19,7 +19,7 @@ for (const m of maps) {
   if (ids.has(m.id)) err('duplicate id');
   ids.add(m.id);
   if (!/^[a-z0-9_]+$/.test(String(m.id || ''))) err('bad id');
-  if (!['grammar', 'vocab'].includes(m.track)) err('bad track');
+  if (!['grammar', 'vocab', 'survival'].includes(m.track)) err('bad track');
   if (!['A1', 'A2', 'B1', 'B2', 'C1'].includes(m.level)) err('bad level');
   if (!(m.title && m.title.es && m.title.ar)) err('title needs es+ar');
   if (!(m.rule && m.rule.summary_ar && m.rule.details_ar)) err('rule needs summary_ar+details_ar');
@@ -60,3 +60,4 @@ if (errors.length) {
   process.exit(1);
 }
 console.log('✓ every map satisfies the contract');
+
