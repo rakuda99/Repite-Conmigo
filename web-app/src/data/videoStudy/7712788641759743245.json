@@ -1,0 +1,285 @@
+{
+ "id": "7712788641759743245",
+ "title_es": "Pedido en café",
+ "title_ar": "الطلب في المقهى",
+ "local_path": "assets/videos/tiktok/7712788641759743245.mp4",
+ "duration_sec": 34,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish speaking, reading... [7712788641759743245].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Hola, tengo prisa.",
+   "ar": "أهلاً، أنا مستعجل.",
+   "target_words": [
+    "hola",
+    "prisa"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "¿Qué le sirvo hoy?",
+   "ar": "ماذا أقدمه لك اليوم؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 9,
+   "es": "Un café con leche, por favor.",
+   "ar": "قهوة بالحليب، من فضلك.",
+   "target_words": [
+    "café",
+    "leche"
+   ]
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 11,
+   "es": "Frío o caliente?",
+   "ar": "بارد أم ساخن؟",
+   "target_words": [
+    "frío",
+    "caliente"
+   ]
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 14,
+   "es": "Frío.",
+   "ar": "بارد.",
+   "target_words": [
+    "frío"
+   ]
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17,
+   "es": "Para aquí o para llevar.",
+   "ar": "هنا أو للذهاب.",
+   "target_words": [
+    "para llevar"
+   ]
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 19,
+   "es": "Para llevar.",
+   "ar": "للذهاب.",
+   "target_words": [
+    "para llevar"
+   ]
+  },
+  {
+   "start_sec": 20,
+   "end_sec": 22,
+   "es": "Un momento.",
+   "ar": "لحظة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 26,
+   "es": "Aquí tiene.",
+   "ar": "إليك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 27,
+   "end_sec": 29,
+   "es": "Perfecto. Gracias.",
+   "ar": "ممتاز، شكرًا.",
+   "target_words": [
+    "gracias"
+   ]
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32,
+   "es": "[Música]",
+   "ar": "موسيقى",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "hola",
+   "gender": "",
+   "plural": "",
+   "ar": "مرحبا",
+   "phonetic_ar": "هولا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "prisa",
+   "gender": "f",
+   "plural": "prisas",
+   "ar": "عجلة",
+   "phonetic_ar": "بريسا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "café",
+   "gender": "m",
+   "plural": "cafés",
+   "ar": "قهوة",
+   "phonetic_ar": "كافي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "leche",
+   "gender": "f",
+   "plural": "leches",
+   "ar": "حليب",
+   "phonetic_ar": "ليتشي",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "frío",
+   "gender": "",
+   "plural": "",
+   "ar": "بارد",
+   "phonetic_ar": "فريو",
+   "pos": "صفة"
+  },
+  {
+   "word": "caliente",
+   "gender": "",
+   "plural": "",
+   "ar": "ساخن",
+   "phonetic_ar": "كالينتي",
+   "pos": "صفة"
+  },
+  {
+   "word": "para llevar",
+   "gender": "",
+   "plural": "",
+   "ar": "للتوصيل",
+   "phonetic_ar": "بارايبار",
+   "pos": "عبارة"
+  },
+  {
+   "word": "gracias",
+   "gender": "",
+   "plural": "",
+   "ar": "شكراً",
+   "phonetic_ar": "غراسياس",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Hola, tengo prisa.",
+   "ar": "أهلاً، أنا مستعجل."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "¿Qué le sirvo hoy?",
+   "ar": "ماذا أقدمه لك اليوم؟"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 9,
+   "es": "Un café con leche, por favor.",
+   "ar": "قهوة بالحليب، من فضلك."
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 11,
+   "es": "Frío o caliente?",
+   "ar": "بارد أم ساخن؟"
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 14,
+   "es": "Frío.",
+   "ar": "بارد."
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17,
+   "es": "Para aquí o para llevar.",
+   "ar": "هنا أو للذهاب."
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 19,
+   "es": "Para llevar.",
+   "ar": "للذهاب."
+  },
+  {
+   "start_sec": 20,
+   "end_sec": 22,
+   "es": "Un momento.",
+   "ar": "لحظة."
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 26,
+   "es": "Aquí tiene.",
+   "ar": "إليك."
+  },
+  {
+   "start_sec": 27,
+   "end_sec": 29,
+   "es": "Perfecto. Gracias.",
+   "ar": "ممتاز، شكرًا."
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32,
+   "es": "[Música]",
+   "ar": "موسيقى"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Un ______ con leche, por favor.",
+   "answer": "café",
+   "hint_ar": "مشروب"
+  },
+  "{\"type\":\"translate\",\"prompt_ar\":\"ترجم إلى الإسبانية: شكراً\",\"answer\":\"Gracias\",\"hint_ar\":\"كلمة شكر\"}"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا طلب الزبون؟",
+   "options": [
+    "Un café con leche",
+    "Un té",
+    "Un jugo"
+   ],
+   "answer": "Un café con leche",
+   "explanation_ar": "الزبون طلب قهوة بالحليب."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "كيف يفضل الزبون المشروب؟",
+   "options": [
+    "Frío",
+    "Caliente",
+    "Tibio"
+   ],
+   "answer": "Frío",
+   "explanation_ar": "اختار المشروب البارد."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Aquí tienes.",
+   "correct": "Aquí tiene.",
+   "explanation_ar": "الصيغة الصحيحة هي \"Aquí tiene\" عند تقديم الطلب للزبون."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pide un café con leche frío para llevar.",
+   "min_score": 80,
+   "explanation_ar": "قيّم النطق والسرعة في الطلب."
+  }
+ ]
+}

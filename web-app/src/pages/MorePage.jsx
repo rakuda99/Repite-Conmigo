@@ -12,6 +12,7 @@ import {
   Database,
   Sparkles,
   Map as MapIcon,
+  Film,
 } from 'lucide-react';
 import { TopBar } from '../ui/TopBar';
 import { useSync } from '../logic/useSync';
@@ -84,6 +85,13 @@ export const MorePage = () => {
             title="الخرائط البصرية"
             sub="قاعدة · أمثلة · مصيدة · مراجعة · اختبار"
             onClick={() => navigate('/maps')}
+          />
+          <Row
+            icon={<Film size={20} />}
+            tone="blue"
+            title="دروس الفيديو"
+            sub="استمع · مفردات · جمل · تدريب · اختبار"
+            onClick={() => navigate('/videos')}
           />
           <Row
             icon={<Sparkles size={20} />}

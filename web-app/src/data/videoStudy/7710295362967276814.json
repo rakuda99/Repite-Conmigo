@@ -1,0 +1,341 @@
+{
+ "id": "7710295362967276814",
+ "title_es": "Lección de limonada",
+ "title_ar": "درس الليمونادة",
+ "local_path": "assets/videos/tiktok/7710295362967276814.mp4",
+ "duration_sec": 60,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7710295362967276814].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.1,
+   "es": "¡Limonada! ¡Limonada fría!",
+   "ar": "ليموناضة! ليموناضة باردة!",
+   "target_words": [
+    "limonada",
+    "fría"
+   ]
+  },
+  {
+   "start_sec": 6.4,
+   "end_sec": 10.8,
+   "es": "Hola. Una limonada, por favor.",
+   "ar": "مرحبًا. ليمونادة واحدة، من فضلك.",
+   "target_words": [
+    "limonada",
+    "hola",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 11.4,
+   "end_sec": 13.5,
+   "es": "¡Sí! ¡Gracias, señor!",
+   "ar": "نعم! شكرًا، سيدي!",
+   "target_words": [
+    "gracias",
+    "señor"
+   ]
+  },
+  {
+   "start_sec": 15.8,
+   "end_sec": 20.1,
+   "es": "¡Buenos días! Dos limonadas, por favor.",
+   "ar": "صباح الخير! ليمونادتان، من فضلك.",
+   "target_words": [
+    "limonada",
+    "buenos días",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 20.5,
+   "end_sec": 21.5,
+   "es": "¡Claro, señor!",
+   "ar": "طبعًا، سيدي!",
+   "target_words": [
+    "señor",
+    "claro"
+   ]
+  },
+  {
+   "start_sec": 23.6,
+   "end_sec": 26.7,
+   "es": "¡Toda la limonada, por favor!",
+   "ar": "الليمونادة كاملة، من فضلك!",
+   "target_words": [
+    "limonada",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 31.8,
+   "es": "¡Claro, abuela!",
+   "ar": "طبعًا، جدتي!",
+   "target_words": [
+    "claro"
+   ]
+  },
+  {
+   "start_sec": 32.9,
+   "end_sec": 37,
+   "es": "¡Uno, dos, tres, diez!",
+   "ar": "واحد، اثنان، ثلاثة، عشرة!",
+   "target_words": []
+  },
+  {
+   "start_sec": 38.6,
+   "end_sec": 41,
+   "es": "¡Papá! ¡Para ti!",
+   "ar": "أبي! لك!",
+   "target_words": []
+  },
+  {
+   "start_sec": 41.9,
+   "end_sec": 43,
+   "es": "¿Para mí?",
+   "ar": "هل لي؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 43.3,
+   "end_sec": 45.4,
+   "es": "¡Sí, ya sé, papá!",
+   "ar": "نعم، أعلم، أبي!",
+   "target_words": []
+  },
+  {
+   "start_sec": 46.1,
+   "end_sec": 47.5,
+   "es": "Gracias, hija.",
+   "ar": "شكرًا، ابنتي.",
+   "target_words": [
+    "gracias"
+   ]
+  },
+  {
+   "start_sec": 50.7,
+   "end_sec": 54.5,
+   "es": "Una limonada, por favor.",
+   "ar": "ليموناضة واحدة، من فضلك.",
+   "target_words": [
+    "limonada",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 55.8,
+   "end_sec": 57.5,
+   "es": "¡Hola, mamá!",
+   "ar": "مرحبا، أمي!",
+   "target_words": [
+    "hola"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "limonada",
+   "gender": "f",
+   "plural": "limonadas",
+   "ar": "ليمونادة",
+   "phonetic_ar": "لي-مو-نا-دا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "fría",
+   "gender": "",
+   "plural": "",
+   "ar": "باردة",
+   "phonetic_ar": "فري-ا",
+   "pos": "صفة"
+  },
+  {
+   "word": "hola",
+   "gender": "",
+   "plural": "",
+   "ar": "مرحبا",
+   "phonetic_ar": "هولا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "gracias",
+   "gender": "",
+   "plural": "",
+   "ar": "شكراً",
+   "phonetic_ar": "غرا-ثياس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "señor",
+   "gender": "m",
+   "plural": "señores",
+   "ar": "سينيور",
+   "phonetic_ar": "سين-يور",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "buenos días",
+   "gender": "",
+   "plural": "",
+   "ar": "صباح الخير",
+   "phonetic_ar": "بوي-نوس دياس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "من فضلك",
+   "phonetic_ar": "بور فافور",
+   "pos": "عبارة"
+  },
+  {
+   "word": "claro",
+   "gender": "",
+   "plural": "",
+   "ar": "طبعاً",
+   "phonetic_ar": "كلا-رو",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.1,
+   "es": "¡Limonada! ¡Limonada fría!",
+   "ar": "ليموناضة! ليموناضة باردة!"
+  },
+  {
+   "start_sec": 6.4,
+   "end_sec": 10.8,
+   "es": "Hola. Una limonada, por favor.",
+   "ar": "مرحبًا. ليمونادة واحدة، من فضلك."
+  },
+  {
+   "start_sec": 11.4,
+   "end_sec": 13.5,
+   "es": "¡Sí! ¡Gracias, señor!",
+   "ar": "نعم! شكرًا، سيدي!"
+  },
+  {
+   "start_sec": 15.8,
+   "end_sec": 20.1,
+   "es": "¡Buenos días! Dos limonadas, por favor.",
+   "ar": "صباح الخير! ليمونادتان، من فضلك."
+  },
+  {
+   "start_sec": 20.5,
+   "end_sec": 21.5,
+   "es": "¡Claro, señor!",
+   "ar": "طبعًا، سيدي!"
+  },
+  {
+   "start_sec": 23.6,
+   "end_sec": 26.7,
+   "es": "¡Toda la limonada, por favor!",
+   "ar": "الليمونادة كاملة، من فضلك!"
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 31.8,
+   "es": "¡Claro, abuela!",
+   "ar": "طبعًا، جدتي!"
+  },
+  {
+   "start_sec": 32.9,
+   "end_sec": 37,
+   "es": "¡Uno, dos, tres, diez!",
+   "ar": "واحد، اثنان، ثلاثة، عشرة!"
+  },
+  {
+   "start_sec": 38.6,
+   "end_sec": 41,
+   "es": "¡Papá! ¡Para ti!",
+   "ar": "أبي! لك!"
+  },
+  {
+   "start_sec": 41.9,
+   "end_sec": 43,
+   "es": "¿Para mí?",
+   "ar": "هل لي؟"
+  },
+  {
+   "start_sec": 43.3,
+   "end_sec": 45.4,
+   "es": "¡Sí, ya sé, papá!",
+   "ar": "نعم، أعلم، أبي!"
+  },
+  {
+   "start_sec": 46.1,
+   "end_sec": 47.5,
+   "es": "Gracias, hija.",
+   "ar": "شكرًا، ابنتي."
+  },
+  {
+   "start_sec": 50.7,
+   "end_sec": 54.5,
+   "es": "Una limonada, por favor.",
+   "ar": "ليموناضة واحدة، من فضلك."
+  },
+  {
+   "start_sec": 55.8,
+   "end_sec": 57.5,
+   "es": "¡Hola, mamá!",
+   "ar": "مرحبا، أمي!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Dos ______, por favor.",
+   "answer": "limonadas",
+   "hint_ar": "عدد المشروبات المطلوبة"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: شكراً",
+   "answer": "Gracias",
+   "hint_ar": "كلمة شكر"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "كيف تقول 'hello' بالإسبانية؟",
+   "options": [
+    "Hola",
+    "Adiós",
+    "Gracias"
+   ],
+   "answer": "Hola",
+   "explanation_ar": "كلمة التحية الشائعة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'fría'؟",
+   "options": [
+    "cold",
+    "hot",
+    "sweet"
+   ],
+   "answer": "cold",
+   "explanation_ar": "تعني باردة."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "¡Claro, abuela!",
+   "correct": "¡Claro, señor!",
+   "explanation_ar": "الكلمة المناسبة هي 'señor' لأن المتحدث يخاطب الزبون."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pide una limonada usando 'por favor' y 'gracias'.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق واستخدام العبارات."
+  }
+ ]
+}

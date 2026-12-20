@@ -1,0 +1,198 @@
+{
+ "id": "7711422188460510478",
+ "title_es": "Lección Uno Básico",
+ "title_ar": "الدرس الأول",
+ "local_path": "assets/videos/tiktok/7711422188460510478.mp4",
+ "duration_sec": 19,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7711422188460510478].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.5,
+   "es": "Por favor, nieve, por favor, nieve, no más escuela.",
+   "ar": "من فضلك، ثلج، من فضلك، ثلج، لا مزيد من المدرسة.",
+   "target_words": [
+    "por favor",
+    "nieve",
+    "escuela"
+   ]
+  },
+  {
+   "start_sec": 4.5,
+   "end_sec": 7.5,
+   "es": "Nacho, no está nevando.",
+   "ar": "ناتشو، لا يتساقط الثلج.",
+   "target_words": [
+    "Nacho",
+    "nevando"
+   ]
+  },
+  {
+   "start_sec": 7.5,
+   "end_sec": 9.3,
+   "es": "No con exactitud.",
+   "ar": "ليس بدقة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 9.3,
+   "end_sec": 10.8,
+   "es": "El bus.",
+   "ar": "الحافلة.",
+   "target_words": [
+    "el bus"
+   ]
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 15.3,
+   "es": "De nada.",
+   "ar": "على الرحب والسعة.",
+   "target_words": [
+    "de nada"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "من فضلك",
+   "phonetic_ar": "بور فافور",
+   "pos": "عبارة"
+  },
+  {
+   "word": "nieve",
+   "gender": "f",
+   "plural": "nieves",
+   "ar": "ثلج",
+   "phonetic_ar": "نيفيه",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "escuela",
+   "gender": "f",
+   "plural": "escuelas",
+   "ar": "مدرسة",
+   "phonetic_ar": "إسكويلا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "Nacho",
+   "gender": "",
+   "plural": "",
+   "ar": "ناشو",
+   "phonetic_ar": "ناتشو",
+   "pos": "اسم علم"
+  },
+  {
+   "word": "nevando",
+   "gender": "",
+   "plural": "",
+   "ar": "يتساقط الثلج",
+   "phonetic_ar": "نيفاندو",
+   "pos": "فعل"
+  },
+  {
+   "word": "el bus",
+   "gender": "m",
+   "plural": "buses",
+   "ar": "الحافلة",
+   "phonetic_ar": "إلبوس",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "de nada",
+   "gender": "",
+   "plural": "",
+   "ar": "على الرحب والسعة",
+   "phonetic_ar": "دي نادا",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.5,
+   "es": "Por favor, nieve, por favor, nieve, no más escuela.",
+   "ar": "من فضلك، ثلج، من فضلك، ثلج، لا مزيد من المدرسة."
+  },
+  {
+   "start_sec": 4.5,
+   "end_sec": 7.5,
+   "es": "Nacho, no está nevando.",
+   "ar": "ناتشو، لا يتساقط الثلج."
+  },
+  {
+   "start_sec": 7.5,
+   "end_sec": 9.3,
+   "es": "No con exactitud.",
+   "ar": "ليس بدقة."
+  },
+  {
+   "start_sec": 9.3,
+   "end_sec": 10.8,
+   "es": "El bus.",
+   "ar": "الحافلة."
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 15.3,
+   "es": "De nada.",
+   "ar": "على الرحب والسعة."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Por favor, ______, no más escuela.",
+   "answer": "nieve",
+   "hint_ar": "كلمة تعني الثلج"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: مدرسة",
+   "answer": "escuela",
+   "hint_ar": "كلمة تبدأ بـ e"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني 'por favor'؟",
+   "options": [
+    "من فضلك",
+    "شكراً",
+    "مع السلامة"
+   ],
+   "answer": "من فضلك",
+   "explanation_ar": "تُستعمل لطلب شيء بأدب."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما المقابل العربي لـ 'de nada'؟",
+   "options": [
+    "عفواً",
+    "على الرحب والسعة",
+    "مع السلامة"
+   ],
+   "answer": "على الرحب والسعة",
+   "explanation_ar": "تُقال كرد على الشكر."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Nacho, está nevando.",
+   "correct": "Nacho, no está nevando.",
+   "explanation_ar": "يجب إضافة 'no' للنفي."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di la frase completa: Por favor, nieve, por favor, nieve, no más escuela.",
+   "min_score": 80,
+   "explanation_ar": "تقييم النطق والطلاقة."
+  }
+ ]
+}

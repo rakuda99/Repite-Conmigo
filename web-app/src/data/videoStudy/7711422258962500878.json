@@ -1,0 +1,302 @@
+{
+ "id": "7711422258962500878",
+ "title_es": "Diálogo de la mañana",
+ "title_ar": "حوار الصف الصباحي",
+ "local_path": "assets/videos/tiktok/7711422258962500878.mp4",
+ "duration_sec": 41,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7711422258962500878].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.6,
+   "es": "Buenos días niños, la tarea por favor.",
+   "ar": "صباح الخير يا أطفال، الواجب من فضلك.",
+   "target_words": [
+    "niños",
+    "tarea"
+   ]
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 7.3,
+   "es": "Aquí está maestra.",
+   "ar": "المعلمة هنا.",
+   "target_words": [
+    "maestra"
+   ]
+  },
+  {
+   "start_sec": 7.3,
+   "end_sec": 9.3,
+   "es": "Muy bien, Lupe.",
+   "ar": "جيد جدًا، لوبي.",
+   "target_words": []
+  },
+  {
+   "start_sec": 9.3,
+   "end_sec": 10.6,
+   "es": "Nacho?",
+   "ar": "ناخو؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 10.6,
+   "end_sec": 13.2,
+   "es": "Mi perro comió mi tarea.",
+   "ar": "كلّبِي أكل واجبي.",
+   "target_words": [
+    "tarea",
+    "perro",
+    "comió"
+   ]
+  },
+  {
+   "start_sec": 13.2,
+   "end_sec": 16.8,
+   "es": "Nacho, no tienes perro.",
+   "ar": "ناخو، ليس لديك كلب.",
+   "target_words": [
+    "perro"
+   ]
+  },
+  {
+   "start_sec": 16.8,
+   "end_sec": 19.2,
+   "es": "Mi gato comió mi tarea.",
+   "ar": "قطي أكل واجبي.",
+   "target_words": [
+    "tarea",
+    "gato",
+    "comió"
+   ]
+  },
+  {
+   "start_sec": 19.2,
+   "end_sec": 22,
+   "es": "No tienes gato.",
+   "ar": "ليس لديك قطة.",
+   "target_words": [
+    "gato"
+   ]
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 24.6,
+   "es": "Tito comió mi tarea.",
+   "ar": "تيتو أكل واجبي.",
+   "target_words": [
+    "tarea",
+    "comió"
+   ]
+  },
+  {
+   "start_sec": 28.4,
+   "end_sec": 30.4,
+   "es": "Estaba rica.",
+   "ar": "كانت لذيذة.",
+   "target_words": [
+    "rica"
+   ]
+  },
+  {
+   "start_sec": 30.4,
+   "end_sec": 33.4,
+   "es": "Tito y tu tarea.",
+   "ar": "تيتو وواجبك.",
+   "target_words": [
+    "tarea"
+   ]
+  },
+  {
+   "start_sec": 33.4,
+   "end_sec": 35.4,
+   "es": "También.",
+   "ar": "أيضًا.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "niños",
+   "gender": "m",
+   "plural": "niños",
+   "ar": "أطفال",
+   "phonetic_ar": "نينيوس",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "tarea",
+   "gender": "f",
+   "plural": "tareas",
+   "ar": "واجب",
+   "phonetic_ar": "تاريا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "maestra",
+   "gender": "f",
+   "plural": "maestras",
+   "ar": "معلمة",
+   "phonetic_ar": "مايسترا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "perro",
+   "gender": "m",
+   "plural": "perros",
+   "ar": "كلب",
+   "phonetic_ar": "بيرو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "gato",
+   "gender": "m",
+   "plural": "gatos",
+   "ar": "قط",
+   "phonetic_ar": "غاتو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "comió",
+   "gender": "",
+   "plural": "",
+   "ar": "أكل",
+   "phonetic_ar": "كوميو",
+   "pos": "فعل"
+  },
+  {
+   "word": "rica",
+   "gender": "",
+   "plural": "",
+   "ar": "لذيذة",
+   "phonetic_ar": "ريكا",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.6,
+   "es": "Buenos días niños, la tarea por favor.",
+   "ar": "صباح الخير يا أطفال، الواجب من فضلك."
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 7.3,
+   "es": "Aquí está maestra.",
+   "ar": "المعلمة هنا."
+  },
+  {
+   "start_sec": 7.3,
+   "end_sec": 9.3,
+   "es": "Muy bien, Lupe.",
+   "ar": "جيد جدًا، لوبي."
+  },
+  {
+   "start_sec": 9.3,
+   "end_sec": 10.6,
+   "es": "Nacho?",
+   "ar": "ناخو؟"
+  },
+  {
+   "start_sec": 10.6,
+   "end_sec": 13.2,
+   "es": "Mi perro comió mi tarea.",
+   "ar": "كلّبِي أكل واجبي."
+  },
+  {
+   "start_sec": 13.2,
+   "end_sec": 16.8,
+   "es": "Nacho, no tienes perro.",
+   "ar": "ناخو، ليس لديك كلب."
+  },
+  {
+   "start_sec": 16.8,
+   "end_sec": 19.2,
+   "es": "Mi gato comió mi tarea.",
+   "ar": "قطي أكل واجبي."
+  },
+  {
+   "start_sec": 19.2,
+   "end_sec": 22,
+   "es": "No tienes gato.",
+   "ar": "ليس لديك قطة."
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 24.6,
+   "es": "Tito comió mi tarea.",
+   "ar": "تيتو أكل واجبي."
+  },
+  {
+   "start_sec": 28.4,
+   "end_sec": 30.4,
+   "es": "Estaba rica.",
+   "ar": "كانت لذيذة."
+  },
+  {
+   "start_sec": 30.4,
+   "end_sec": 33.4,
+   "es": "Tito y tu tarea.",
+   "ar": "تيتو وواجبك."
+  },
+  {
+   "start_sec": 33.4,
+   "end_sec": 35.4,
+   "es": "También.",
+   "ar": "أيضًا."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Mi perro comió mi ______.",
+   "sentence": "Mi perro comió mi ______.",
+   "answer": "tarea",
+   "hint_ar": "Es una obligación escolar"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا لا أملك قطة",
+   "answer": "No tengo gato",
+   "hint_ar": "Usa la negación con 'no'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا أكل الكلب؟",
+   "options": [
+    "mi tarea",
+    "un hueso",
+    "un juguete"
+   ],
+   "answer": "mi tarea",
+   "explanation_ar": "En el diálogo el perro comió la tarea."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "من قال 'Estaba rica'؟",
+   "options": [
+    "Tito",
+    "Nacho",
+    "Maestra"
+   ],
+   "answer": "Tito",
+   "explanation_ar": "Tito comentó que la tarea estaba rica."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Nacho, no tienes perra.",
+   "correct": "Nacho, no tienes perro.",
+   "explanation_ar": "La palabra 'perra' es femenino; el animal es masculino en el contexto."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe qué hizo tu mascota con la tarea.",
+   "min_score": 80,
+   "explanation_ar": "Evalúa pronunciación y uso de vocabulario."
+  }
+ ]
+}

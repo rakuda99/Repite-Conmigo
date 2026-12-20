@@ -1,0 +1,294 @@
+{
+ "id": "7707310851685944590",
+ "title_es": "Situación en el restaurante",
+ "title_ar": "محادثة مطعم",
+ "local_path": "assets/videos/tiktok/7707310851685944590.mp4",
+ "duration_sec": 34,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7707310851685944590].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Hola, una mesa para dos, por favor.",
+   "ar": "أهلاً، طاولة لاثنين من فضلك",
+   "target_words": [
+    "hola",
+    "mesa",
+    "dos"
+   ]
+  },
+  {
+   "start_sec": 3.5,
+   "end_sec": 7.6,
+   "es": "Lo siento, hay mucha gente. Tienen que esperar 15 minutos.",
+   "ar": "عذرًا، هناك الكثير من الناس. عليكم الانتظار 15 دقيقة",
+   "target_words": [
+    "gente",
+    "esperar",
+    "minutos"
+   ]
+  },
+  {
+   "start_sec": 9.1,
+   "end_sec": 10.3,
+   "es": "¿Está bien?",
+   "ar": "حسناً؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 11.2,
+   "end_sec": 13,
+   "es": "Pueden esperar aquí afuera.",
+   "ar": "يمكنكم الانتظار هنا في الخارج",
+   "target_words": [
+    "esperar"
+   ]
+  },
+  {
+   "start_sec": 14.1,
+   "end_sec": 15.4,
+   "es": "Aquí tienen el menú.",
+   "ar": "إليكم القائمة",
+   "target_words": []
+  },
+  {
+   "start_sec": 16.9,
+   "end_sec": 18.1,
+   "es": "¿Quieren algo de tomar?",
+   "ar": "هل تريدون شيئًا للشرب؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 18.9,
+   "end_sec": 21.3,
+   "es": "Sí, dos aguas, por favor.",
+   "ar": "نعم، ماءان من فضلك",
+   "target_words": [
+    "dos",
+    "agua"
+   ]
+  },
+  {
+   "start_sec": 22.3,
+   "end_sec": 23.7,
+   "es": "Aquí tienen su agua.",
+   "ar": "إليكم ماءكم",
+   "target_words": [
+    "agua"
+   ]
+  },
+  {
+   "start_sec": 24.8,
+   "end_sec": 26.7,
+   "es": "Su mesa ya casi está lista.",
+   "ar": "طاولتكم تقريبًا جاهزة",
+   "target_words": [
+    "mesa",
+    "lista"
+   ]
+  },
+  {
+   "start_sec": 27.7,
+   "end_sec": 28.5,
+   "es": "Gracias.",
+   "ar": "شكرًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 28.5,
+   "end_sec": 32.6,
+   "es": "Su mesa está lista. Por aquí, por favor.",
+   "ar": "طاولتكم جاهزة. من فضلكم، تعالوا هنا",
+   "target_words": [
+    "mesa",
+    "lista"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "hola",
+   "gender": "",
+   "plural": "",
+   "ar": "مرحبا",
+   "phonetic_ar": "أوْلا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "mesa",
+   "gender": "m",
+   "plural": "mesas",
+   "ar": "طاولة",
+   "phonetic_ar": "مِسَا",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "dos",
+   "gender": "",
+   "plural": "",
+   "ar": "اثنان",
+   "phonetic_ar": "دوس",
+   "pos": "عدد"
+  },
+  {
+   "word": "gente",
+   "gender": "f",
+   "plural": "gente",
+   "ar": "ناس",
+   "phonetic_ar": "جِنْت",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "esperar",
+   "gender": "",
+   "plural": "",
+   "ar": "انتظار",
+   "phonetic_ar": "إسْبِرار",
+   "pos": "فعل"
+  },
+  {
+   "word": "minutos",
+   "gender": "m",
+   "plural": "minutos",
+   "ar": "دقائق",
+   "phonetic_ar": "مينوتوس",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "agua",
+   "gender": "f",
+   "plural": "aguas",
+   "ar": "ماء",
+   "phonetic_ar": "أوغا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "lista",
+   "gender": "",
+   "plural": "",
+   "ar": "جاهز",
+   "phonetic_ar": "ليستا",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Hola, una mesa para dos, por favor.",
+   "ar": "أهلاً، طاولة لاثنين من فضلك"
+  },
+  {
+   "start_sec": 3.5,
+   "end_sec": 7.6,
+   "es": "Lo siento, hay mucha gente. Tienen que esperar 15 minutos.",
+   "ar": "عذرًا، هناك الكثير من الناس. عليكم الانتظار 15 دقيقة"
+  },
+  {
+   "start_sec": 9.1,
+   "end_sec": 10.3,
+   "es": "¿Está bien?",
+   "ar": "حسناً؟"
+  },
+  {
+   "start_sec": 11.2,
+   "end_sec": 13,
+   "es": "Pueden esperar aquí afuera.",
+   "ar": "يمكنكم الانتظار هنا في الخارج"
+  },
+  {
+   "start_sec": 14.1,
+   "end_sec": 15.4,
+   "es": "Aquí tienen el menú.",
+   "ar": "إليكم القائمة"
+  },
+  {
+   "start_sec": 16.9,
+   "end_sec": 18.1,
+   "es": "¿Quieren algo de tomar?",
+   "ar": "هل تريدون شيئًا للشرب؟"
+  },
+  {
+   "start_sec": 18.9,
+   "end_sec": 21.3,
+   "es": "Sí, dos aguas, por favor.",
+   "ar": "نعم، ماءان من فضلك"
+  },
+  {
+   "start_sec": 22.3,
+   "end_sec": 23.7,
+   "es": "Aquí tienen su agua.",
+   "ar": "إليكم ماءكم"
+  },
+  {
+   "start_sec": 24.8,
+   "end_sec": 26.7,
+   "es": "Su mesa ya casi está lista.",
+   "ar": "طاولتكم تقريبًا جاهزة"
+  },
+  {
+   "start_sec": 27.7,
+   "end_sec": 28.5,
+   "es": "Gracias.",
+   "ar": "شكرًا."
+  },
+  {
+   "start_sec": 28.5,
+   "end_sec": 32.6,
+   "es": "Su mesa está lista. Por aquí, por favor.",
+   "ar": "طاولتكم جاهزة. من فضلكم، تعالوا هنا"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El menú está ______.",
+   "answer": "listo",
+   "hint_ar": "الصفة التي تعني جاهز"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ...",
+   "answer": "una mesa para dos",
+   "hint_ar": "عبارة تُستخدم لتحديد عدد الأشخاص"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "¿Cuántos minutos deben esperar?",
+   "options": [
+    "10",
+    "15",
+    "20"
+   ],
+   "answer": "15",
+   "explanation_ar": "El texto dice 'esperar 15 minutos'."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "¿Qué bebida pidieron?",
+   "options": [
+    "café",
+    "agua",
+    "té"
+   ],
+   "answer": "agua",
+   "explanation_ar": "El texto dice 'dos aguas'."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Aquí tienes el menú.",
+   "correct": "Aquí tienen el menú.",
+   "explanation_ar": "El hablante usa el plural 'tienen' porque se dirige a varias personas."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe la situación en la que te encuentras en el restaurante.",
+   "min_score": 80,
+   "explanation_ar": "Se evalúa la fluidez y uso de vocabulario aprendido."
+  }
+ ]
+}

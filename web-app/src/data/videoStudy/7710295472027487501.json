@@ -1,0 +1,288 @@
+{
+ "id": "7710295472027487501",
+ "title_es": "Lección de lavado",
+ "title_ar": "درس غسل اليدين",
+ "local_path": "assets/videos/tiktok/7710295472027487501.mp4",
+ "duration_sec": 36,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7710295472027487501].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Gus, lávate las manos.",
+   "ar": "غوس، اغسل يديك.",
+   "target_words": [
+    "mano"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 5,
+   "es": "Sí, mamá.",
+   "ar": "نعم، أمي.",
+   "target_words": [
+    "mamá"
+   ]
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "¡Listo!",
+   "ar": "جاهز!",
+   "target_words": [
+    "listo"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "La cara.",
+   "ar": "الوجه.",
+   "target_words": [
+    "cara"
+   ]
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 11,
+   "es": "¡Listo!",
+   "ar": "جاهز!",
+   "target_words": [
+    "listo"
+   ]
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 13,
+   "es": "Todo.",
+   "ar": "الكل.",
+   "target_words": [
+    "todo"
+   ]
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 19,
+   "es": "¡Listo! Todo limpio.",
+   "ar": "جاهز! كل شيء نظيف.",
+   "target_words": [
+    "todo",
+    "listo"
+   ]
+  },
+  {
+   "start_sec": 20,
+   "end_sec": 22,
+   "es": "¡Hola, familia!",
+   "ar": "مرحباً، العائلة!",
+   "target_words": [
+    "hola"
+   ]
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 24,
+   "es": "Lávate las manos.",
+   "ar": "اغسل يديك.",
+   "target_words": [
+    "mano"
+   ]
+  },
+  {
+   "start_sec": 25,
+   "end_sec": 27,
+   "es": "¡Listo!",
+   "ar": "جاهز!",
+   "target_words": [
+    "listo"
+   ]
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 33,
+   "es": "Todo.",
+   "ar": "الكل.",
+   "target_words": [
+    "todo"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "lavarse",
+   "gender": "",
+   "plural": "",
+   "ar": "يغسل نفسه",
+   "phonetic_ar": "لابارسي",
+   "pos": "فعل"
+  },
+  {
+   "word": "mano",
+   "gender": "f",
+   "plural": "manos",
+   "ar": "يد",
+   "phonetic_ar": "مانو",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "mamá",
+   "gender": "f",
+   "plural": "mamás",
+   "ar": "أم",
+   "phonetic_ar": "ماما",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "cara",
+   "gender": "f",
+   "plural": "caras",
+   "ar": "وجه",
+   "phonetic_ar": "كارا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "todo",
+   "gender": "",
+   "plural": "",
+   "ar": "كل شيء",
+   "phonetic_ar": "تودو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "listo",
+   "gender": "",
+   "plural": "",
+   "ar": "جاهز",
+   "phonetic_ar": "ليستو",
+   "pos": "صفة"
+  },
+  {
+   "word": "hola",
+   "gender": "",
+   "plural": "",
+   "ar": "مرحبا",
+   "phonetic_ar": "ولا",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Gus, lávate las manos.",
+   "ar": "غوس، اغسل يديك."
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 5,
+   "es": "Sí, mamá.",
+   "ar": "نعم، أمي."
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "¡Listo!",
+   "ar": "جاهز!"
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "La cara.",
+   "ar": "الوجه."
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 11,
+   "es": "¡Listo!",
+   "ar": "جاهز!"
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 13,
+   "es": "Todo.",
+   "ar": "الكل."
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 19,
+   "es": "¡Listo! Todo limpio.",
+   "ar": "جاهز! كل شيء نظيف."
+  },
+  {
+   "start_sec": 20,
+   "end_sec": 22,
+   "es": "¡Hola, familia!",
+   "ar": "مرحباً، العائلة!"
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 24,
+   "es": "Lávate las manos.",
+   "ar": "اغسل يديك."
+  },
+  {
+   "start_sec": 25,
+   "end_sec": 27,
+   "es": "¡Listo!",
+   "ar": "جاهز!"
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 33,
+   "es": "Todo.",
+   "ar": "الكل."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Él está ______.",
+   "answer": "listo",
+   "hint_ar": "كلمة تصف حالة الشخص"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: اغسل يديك",
+   "answer": "Lávate las manos",
+   "hint_ar": "استخدم الفعل الأمر"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا تقول الأم؟",
+   "options": [
+    "¡Hola, familia!",
+    "Lávate las manos.",
+    "Todo limpio."
+   ],
+   "answer": "Lávate las manos.",
+   "explanation_ar": "الأم تطلب غسل اليدين."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يرد غس؟",
+   "options": [
+    "Sí, mamá.",
+    "No, papá.",
+    "Tal vez."
+   ],
+   "answer": "Sí, mamá.",
+   "explanation_ar": "غس يوافق على طلب أمه."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "¡Listo! Todo limpió.",
+   "correct": "¡Listo! Todo limpio.",
+   "explanation_ar": "الفعل يجب أن يكون صفة لا فعل."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Saluda a tu familia diciendo '¡Hola, familia!'",
+   "min_score": 80,
+   "explanation_ar": "تقييم النطق والإنطلاقة."
+  }
+ ]
+}

@@ -1,0 +1,364 @@
+{
+ "id": "7712096000747293966",
+ "title_es": "Orden en el tren",
+ "title_ar": "طلب طعام في القطار",
+ "local_path": "assets/videos/tiktok/7712096000747293966.mp4",
+ "duration_sec": 46,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish speaking, reading... [7712096000747293966].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.6,
+   "es": "Quiero un sandwich y un café, por favor.",
+   "ar": "أريد ساندويتشًا وقهوة، من فضلك.",
+   "target_words": [
+    "sandwich",
+    "café"
+   ]
+  },
+  {
+   "start_sec": 3.6,
+   "end_sec": 6.4,
+   "es": "Depollo a tún o jamón.",
+   "ar": "أريد لحم أو لحم الخنزير.",
+   "target_words": [
+    "jamón"
+   ]
+  },
+  {
+   "start_sec": 6.4,
+   "end_sec": 8.8,
+   "es": "Depollo por favor.",
+   "ar": "أريد ذلك، من فضلك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.8,
+   "end_sec": 11.3,
+   "es": "Leche o azúcar.",
+   "ar": "حليب أو سكر.",
+   "target_words": [
+    "leche",
+    "azúcar"
+   ]
+  },
+  {
+   "start_sec": 11.3,
+   "end_sec": 15.3,
+   "es": "Un poco de leche, sin azúcar.",
+   "ar": "قليل من الحليب، بدون سكر.",
+   "target_words": [
+    "leche",
+    "azúcar"
+   ]
+  },
+  {
+   "start_sec": 15.3,
+   "end_sec": 18.1,
+   "es": "Para aquí o para llevar.",
+   "ar": "هنا أو للذهاب.",
+   "target_words": []
+  },
+  {
+   "start_sec": 18.1,
+   "end_sec": 20.2,
+   "es": "Para llevar.",
+   "ar": "للذهاب.",
+   "target_words": []
+  },
+  {
+   "start_sec": 20.2,
+   "end_sec": 22.8,
+   "es": "Voy a comer en el tren.",
+   "ar": "سأأكل في القطار.",
+   "target_words": [
+    "tren"
+   ]
+  },
+  {
+   "start_sec": 22.8,
+   "end_sec": 25.7,
+   "es": "Lo corto en dos, para el tren.",
+   "ar": "أقطعه إلى نصفين للقطار.",
+   "target_words": [
+    "tren"
+   ]
+  },
+  {
+   "start_sec": 25.7,
+   "end_sec": 27.4,
+   "es": "Qué amable.",
+   "ar": "كم أنت لطيف.",
+   "target_words": []
+  },
+  {
+   "start_sec": 27.4,
+   "end_sec": 29.2,
+   "es": "Gracias.",
+   "ar": "شكرًا.",
+   "target_words": [
+    "gracias"
+   ]
+  },
+  {
+   "start_sec": 29.2,
+   "end_sec": 33.7,
+   "es": "Son 90 pesos.",
+   "ar": "ثمنهم 90 بيسو.",
+   "target_words": []
+  },
+  {
+   "start_sec": 33.7,
+   "end_sec": 36.2,
+   "es": "Aquí está su sandwich.",
+   "ar": "إليك ساندويتشك.",
+   "target_words": [
+    "sandwich"
+   ]
+  },
+  {
+   "start_sec": 36.2,
+   "end_sec": 37.5,
+   "es": "Gracias.",
+   "ar": "شكرًا.",
+   "target_words": [
+    "gracias"
+   ]
+  },
+  {
+   "start_sec": 37.5,
+   "end_sec": 39.7,
+   "es": "Que tengo un buen día.",
+   "ar": "أتمنى لك يومًا سعيدًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 39.7,
+   "end_sec": 41.1,
+   "es": "Chao.",
+   "ar": "مع السلامة",
+   "target_words": []
+  },
+  {
+   "start_sec": 41.1,
+   "end_sec": 44.1,
+   "es": "Buen viaje.",
+   "ar": "رحلة سعيدة",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "sandwich",
+   "gender": "m",
+   "plural": "sandwiches",
+   "ar": "سندويش",
+   "phonetic_ar": "سَنْدُويش",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "café",
+   "gender": "m",
+   "plural": "cafés",
+   "ar": "قهوة",
+   "phonetic_ar": "قَهْوة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "jamón",
+   "gender": "m",
+   "plural": "jamones",
+   "ar": "لحم خنزير",
+   "phonetic_ar": "لَحم خِنْزير",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "leche",
+   "gender": "f",
+   "plural": "leches",
+   "ar": "حليب",
+   "phonetic_ar": "حَلِيب",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "azúcar",
+   "gender": "m",
+   "plural": "azúcares",
+   "ar": "سكر",
+   "phonetic_ar": "سُكّر",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "tren",
+   "gender": "m",
+   "plural": "trenes",
+   "ar": "قطار",
+   "phonetic_ar": "قِطار",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "gracias",
+   "gender": "",
+   "plural": "",
+   "ar": "شكراً",
+   "phonetic_ar": "شُكْراً",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.6,
+   "es": "Quiero un sandwich y un café, por favor.",
+   "ar": "أريد ساندويتشًا وقهوة، من فضلك."
+  },
+  {
+   "start_sec": 3.6,
+   "end_sec": 6.4,
+   "es": "Depollo a tún o jamón.",
+   "ar": "أريد لحم أو لحم الخنزير."
+  },
+  {
+   "start_sec": 6.4,
+   "end_sec": 8.8,
+   "es": "Depollo por favor.",
+   "ar": "أريد ذلك، من فضلك."
+  },
+  {
+   "start_sec": 8.8,
+   "end_sec": 11.3,
+   "es": "Leche o azúcar.",
+   "ar": "حليب أو سكر."
+  },
+  {
+   "start_sec": 11.3,
+   "end_sec": 15.3,
+   "es": "Un poco de leche, sin azúcar.",
+   "ar": "قليل من الحليب، بدون سكر."
+  },
+  {
+   "start_sec": 15.3,
+   "end_sec": 18.1,
+   "es": "Para aquí o para llevar.",
+   "ar": "هنا أو للذهاب."
+  },
+  {
+   "start_sec": 18.1,
+   "end_sec": 20.2,
+   "es": "Para llevar.",
+   "ar": "للذهاب."
+  },
+  {
+   "start_sec": 20.2,
+   "end_sec": 22.8,
+   "es": "Voy a comer en el tren.",
+   "ar": "سأأكل في القطار."
+  },
+  {
+   "start_sec": 22.8,
+   "end_sec": 25.7,
+   "es": "Lo corto en dos, para el tren.",
+   "ar": "أقطعه إلى نصفين للقطار."
+  },
+  {
+   "start_sec": 25.7,
+   "end_sec": 27.4,
+   "es": "Qué amable.",
+   "ar": "كم أنت لطيف."
+  },
+  {
+   "start_sec": 27.4,
+   "end_sec": 29.2,
+   "es": "Gracias.",
+   "ar": "شكرًا."
+  },
+  {
+   "start_sec": 29.2,
+   "end_sec": 33.7,
+   "es": "Son 90 pesos.",
+   "ar": "ثمنهم 90 بيسو."
+  },
+  {
+   "start_sec": 33.7,
+   "end_sec": 36.2,
+   "es": "Aquí está su sandwich.",
+   "ar": "إليك ساندويتشك."
+  },
+  {
+   "start_sec": 36.2,
+   "end_sec": 37.5,
+   "es": "Gracias.",
+   "ar": "شكرًا."
+  },
+  {
+   "start_sec": 37.5,
+   "end_sec": 39.7,
+   "es": "Que tengo un buen día.",
+   "ar": "أتمنى لك يومًا سعيدًا."
+  },
+  {
+   "start_sec": 39.7,
+   "end_sec": 41.1,
+   "es": "Chao.",
+   "ar": "مع السلامة"
+  },
+  {
+   "start_sec": 41.1,
+   "end_sec": 44.1,
+   "es": "Buen viaje.",
+   "ar": "رحلة سعيدة"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: أريد ______ و قهوة، من فضلك.",
+   "sentence": "Quiero un ______ y un café, por favor.",
+   "answer": "sandwich",
+   "hint_ar": "كلمة طلب طعام."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: شكراً",
+   "answer": "Gracias",
+   "hint_ar": "كلمة شكر."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا طلب الزبون أولاً؟",
+   "options": [
+    "سندويش",
+    "قهوة",
+    "قطار"
+   ],
+   "answer": "سندويش",
+   "explanation_ar": "قال: «Quiero un sandwich…»"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي جملة تعني «لأخذ»؟",
+   "options": [
+    "Para aquí",
+    "Para llevar",
+    "Buen viaje"
+   ],
+   "answer": "Para llevar",
+   "explanation_ar": "«Para llevar» تعني للذهاب مع الطعام."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Aquí está su sándwich.",
+   "correct": "Aquí está su sandwich.",
+   "explanation_ar": "الكلمة تُكتب بدون علامة التشكيل."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Diga: «Gracias y buen viaje»",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق والإنطلاقة."
+  }
+ ]
+}

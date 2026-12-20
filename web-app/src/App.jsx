@@ -24,6 +24,7 @@ const VerbsPage = lazy(() => import('./pages/VerbsPage').then((m) => ({ default:
 const ProgressPage = lazy(() => import('./pages/ProgressPage').then((m) => ({ default: m.ProgressPage })));
 const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 const MapsPage = lazy(() => import('./pages/MapsPage'));
+const VideoStudyPage = lazy(() => import('./pages/VideoStudyPage'));
 const ListenPage = lazy(() => import('./pages/ListenPage').then((m) => ({ default: m.ListenPage })));
 
 const PageFallback = () => (
@@ -174,6 +175,7 @@ function App() {
               <Route path="progress" element={<ProgressPage />} />
               <Route path="settings" element={<SettingsPage />} />
               <Route path="maps" element={<MapsPage />} />
+              <Route path="videos" element={<VideoStudyPage />} />
               <Route path="listen" element={<ListenPage />} />
               {/* legacy deep links */}
               <Route path="stats" element={<Navigate to="/progress" replace />} />

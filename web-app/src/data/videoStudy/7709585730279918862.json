@@ -1,0 +1,364 @@
+{
+ "id": "7709585730279918862",
+ "title_es": "Conversación de la mañana",
+ "title_ar": "محادثة الصباح الباردة",
+ "local_path": "assets/videos/tiktok/7709585730279918862.mp4",
+ "duration_sec": 46,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7709585730279918862].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "¿Oto, eres tú?",
+   "ar": "أوتو، أنت؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 3.7,
+   "end_sec": 4.3,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 4.9,
+   "end_sec": 6.1,
+   "es": "¿Qué pasó?",
+   "ar": "ماذا حدث؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8.1,
+   "es": "Mi mamá.",
+   "ar": "أمي.",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.8,
+   "end_sec": 12.1,
+   "es": "Esta mañana...",
+   "ar": "هذا الصباح...",
+   "target_words": []
+  },
+  {
+   "start_sec": 12.1,
+   "end_sec": 14.8,
+   "es": "Hace frío. Ponte el gorro.",
+   "ar": "الجو بارد. ارتدي القبعة.",
+   "target_words": [
+    "frío",
+    "gorro"
+   ]
+  },
+  {
+   "start_sec": 15.5,
+   "end_sec": 16.3,
+   "es": "La bufanda.",
+   "ar": "الوشاح.",
+   "target_words": [
+    "bufanda"
+   ]
+  },
+  {
+   "start_sec": 17.1,
+   "end_sec": 18.2,
+   "es": "Los guantes.",
+   "ar": "القفازات.",
+   "target_words": [
+    "guantes"
+   ]
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 19.9,
+   "es": "El abrigo.",
+   "ar": "السترة",
+   "target_words": [
+    "abrigo"
+   ]
+  },
+  {
+   "start_sec": 20.6,
+   "end_sec": 21.6,
+   "es": "Otro abrigo.",
+   "ar": "سترة أخرى",
+   "target_words": [
+    "abrigo"
+   ]
+  },
+  {
+   "start_sec": 22.4,
+   "end_sec": 24.4,
+   "es": "Mamá, tengo calor.",
+   "ar": "أمي، أشعر بالحر.",
+   "target_words": [
+    "calor"
+   ]
+  },
+  {
+   "start_sec": 25.6,
+   "end_sec": 26.9,
+   "es": "Otro abrigo.",
+   "ar": "سترة أخرى",
+   "target_words": [
+    "abrigo"
+   ]
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 34.1,
+   "es": "No cabe.",
+   "ar": "لا يتسع",
+   "target_words": []
+  },
+  {
+   "start_sec": 36.1,
+   "end_sec": 37,
+   "es": "Adiós, Otto.",
+   "ar": "وداعاً، أوتو.",
+   "target_words": [
+    "adiós"
+   ]
+  },
+  {
+   "start_sec": 37.1,
+   "end_sec": 38.1,
+   "es": "Adiós, Otto.",
+   "ar": "وداعاً، أوتو.",
+   "target_words": [
+    "adiós"
+   ]
+  },
+  {
+   "start_sec": 39.9,
+   "end_sec": 41.8,
+   "es": "Otto, el gorro.",
+   "ar": "أوتو، القبعة.",
+   "target_words": [
+    "gorro"
+   ]
+  },
+  {
+   "start_sec": 43,
+   "end_sec": 44.6,
+   "es": "Gracias, mamá.",
+   "ar": "شكرا، أمي.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "frío",
+   "gender": "",
+   "plural": "",
+   "ar": "برد / بارد",
+   "phonetic_ar": "فريو",
+   "pos": "صفة"
+  },
+  {
+   "word": "gorro",
+   "gender": "m",
+   "plural": "gorras",
+   "ar": "قبعة",
+   "phonetic_ar": "غورو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "bufanda",
+   "gender": "f",
+   "plural": "bufandas",
+   "ar": "وشاح",
+   "phonetic_ar": "بوفاندا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "guantes",
+   "gender": "m",
+   "plural": "guantes",
+   "ar": "غوانتس",
+   "phonetic_ar": "غانتيس",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "abrigo",
+   "gender": "m",
+   "plural": "abrigos",
+   "ar": "أبريغو",
+   "phonetic_ar": "ابريغو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "calor",
+   "gender": "m",
+   "plural": "",
+   "ar": "حرارة",
+   "phonetic_ar": "كالور",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "adiós",
+   "gender": "",
+   "plural": "",
+   "ar": "أديوس",
+   "phonetic_ar": "اديوس",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "¿Oto, eres tú?",
+   "ar": "أوتو، أنت؟"
+  },
+  {
+   "start_sec": 3.7,
+   "end_sec": 4.3,
+   "es": "Sí.",
+   "ar": "نعم."
+  },
+  {
+   "start_sec": 4.9,
+   "end_sec": 6.1,
+   "es": "¿Qué pasó?",
+   "ar": "ماذا حدث؟"
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8.1,
+   "es": "Mi mamá.",
+   "ar": "أمي."
+  },
+  {
+   "start_sec": 8.8,
+   "end_sec": 12.1,
+   "es": "Esta mañana...",
+   "ar": "هذا الصباح..."
+  },
+  {
+   "start_sec": 12.1,
+   "end_sec": 14.8,
+   "es": "Hace frío. Ponte el gorro.",
+   "ar": "الجو بارد. ارتدي القبعة."
+  },
+  {
+   "start_sec": 15.5,
+   "end_sec": 16.3,
+   "es": "La bufanda.",
+   "ar": "الوشاح."
+  },
+  {
+   "start_sec": 17.1,
+   "end_sec": 18.2,
+   "es": "Los guantes.",
+   "ar": "القفازات."
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 19.9,
+   "es": "El abrigo.",
+   "ar": "السترة"
+  },
+  {
+   "start_sec": 20.6,
+   "end_sec": 21.6,
+   "es": "Otro abrigo.",
+   "ar": "سترة أخرى"
+  },
+  {
+   "start_sec": 22.4,
+   "end_sec": 24.4,
+   "es": "Mamá, tengo calor.",
+   "ar": "أمي، أشعر بالحر."
+  },
+  {
+   "start_sec": 25.6,
+   "end_sec": 26.9,
+   "es": "Otro abrigo.",
+   "ar": "سترة أخرى"
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 34.1,
+   "es": "No cabe.",
+   "ar": "لا يتسع"
+  },
+  {
+   "start_sec": 36.1,
+   "end_sec": 37,
+   "es": "Adiós, Otto.",
+   "ar": "وداعاً، أوتو."
+  },
+  {
+   "start_sec": 37.1,
+   "end_sec": 38.1,
+   "es": "Adiós, Otto.",
+   "ar": "وداعاً، أوتو."
+  },
+  {
+   "start_sec": 39.9,
+   "end_sec": 41.8,
+   "es": "Otto, el gorro.",
+   "ar": "أوتو، القبعة."
+  },
+  {
+   "start_sec": 43,
+   "end_sec": 44.6,
+   "es": "Gracias, mamá.",
+   "ar": "شكرا، أمي."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Hace ______.",
+   "sentence": "Hace ______.",
+   "answer": "frío",
+   "hint_ar": "طقس بارد"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا أشعر بالحر",
+   "answer": "Tengo calor",
+   "hint_ar": "استخدم كلمة 'calor'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الشيء الذي يُلبس على الرأس عندما يكون الجو باردًا؟",
+   "options": [
+    "gorro",
+    "bufanda",
+    "guantes"
+   ],
+   "answer": "gorro",
+   "explanation_ar": "يُلبس الغورو لتدفئة الرأس."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'adiós'?",
+   "options": [
+    "hola",
+    "gracias",
+    "adiós"
+   ],
+   "answer": "adiós",
+   "explanation_ar": "كلمة 'adiós' تعني الوداع."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Ponte la gorro.",
+   "correct": "Ponte el gorro.",
+   "explanation_ar": "المقالة يجب أن تكون 'el' لأن 'gorro' مذكر."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe lo que lleva la mamá en la mañana.",
+   "min_score": 80,
+   "explanation_ar": "يُقيم النطق والمفردات المستخدمة."
+  }
+ ]
+}

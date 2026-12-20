@@ -1,0 +1,276 @@
+{
+ "id": "7708819850311027982",
+ "title_es": "Viaje y transporte",
+ "title_ar": "محادثة في السفر",
+ "local_path": "assets/videos/tiktok/7708819850311027982.mp4",
+ "duration_sec": 46,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7708819850311027982].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.4,
+   "es": "¡Ay, no! ¡Está roto!",
+   "ar": "آه لا! مكسور!",
+   "target_words": [
+    "roto"
+   ]
+  },
+  {
+   "start_sec": 2.8,
+   "end_sec": 4.1,
+   "es": "¿Necesita ayuda?",
+   "ar": "تحتاج مساعدة؟",
+   "target_words": [
+    "ayuda"
+   ]
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 8.8,
+   "es": "Autobús, metro, barco, bicicleta. ¡Vamos!",
+   "ar": "حافلة، مترو، قارب، دراجة. هيا!",
+   "target_words": [
+    "autobús",
+    "metro",
+    "barco",
+    "bicicleta"
+   ]
+  },
+  {
+   "start_sec": 9.6,
+   "end_sec": 12,
+   "es": "Pero, señorita...",
+   "ar": "لكن، سيدتي...",
+   "target_words": []
+  },
+  {
+   "start_sec": 13.1,
+   "end_sec": 15.4,
+   "es": "¡Qué horrible! ¡Y qué calor!",
+   "ar": "يا للفظائع! والحرارة!",
+   "target_words": []
+  },
+  {
+   "start_sec": 16.4,
+   "end_sec": 18.2,
+   "es": "¿Dónde está la estación?",
+   "ar": "أين المحطة؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 19.9,
+   "end_sec": 21.5,
+   "es": "¡Qué bonito!",
+   "ar": "جميل!",
+   "target_words": []
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 31.8,
+   "es": "¡Por fin! ¡El hotel!",
+   "ar": "أخيراً! الفندق!",
+   "target_words": [
+    "hotel"
+   ]
+  },
+  {
+   "start_sec": 33.2,
+   "end_sec": 34.6,
+   "es": "¡Hola otra vez!",
+   "ar": "مرحباً مرة أخرى!",
+   "target_words": []
+  },
+  {
+   "start_sec": 35.3,
+   "end_sec": 37.1,
+   "es": "¿Es el mismo lugar?",
+   "ar": "نفس المكان؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 37.9,
+   "end_sec": 41,
+   "es": "Sí, le dije. Está aquí.",
+   "ar": "نعم، قلت لك. هنا.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "roto",
+   "gender": "",
+   "plural": "",
+   "ar": "مكسور",
+   "phonetic_ar": "روتو",
+   "pos": "صفة"
+  },
+  {
+   "word": "ayuda",
+   "gender": "f",
+   "plural": "ayudas",
+   "ar": "مساعدة",
+   "phonetic_ar": "ايودا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "autobús",
+   "gender": "m",
+   "plural": "autobuses",
+   "ar": "حافلة",
+   "phonetic_ar": "اوتوبوس",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "metro",
+   "gender": "m",
+   "plural": "metros",
+   "ar": "مترو",
+   "phonetic_ar": "ميترو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "barco",
+   "gender": "m",
+   "plural": "barcos",
+   "ar": "قارب",
+   "phonetic_ar": "باركو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "bicicleta",
+   "gender": "f",
+   "plural": "bicicletas",
+   "ar": "دراجة هوائية",
+   "phonetic_ar": "بيسيكليتا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "hotel",
+   "gender": "m",
+   "plural": "hoteles",
+   "ar": "فندق",
+   "phonetic_ar": "وتيل",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.4,
+   "es": "¡Ay, no! ¡Está roto!",
+   "ar": "آه لا! مكسور!"
+  },
+  {
+   "start_sec": 2.8,
+   "end_sec": 4.1,
+   "es": "¿Necesita ayuda?",
+   "ar": "تحتاج مساعدة؟"
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 8.8,
+   "es": "Autobús, metro, barco, bicicleta. ¡Vamos!",
+   "ar": "حافلة، مترو، قارب، دراجة. هيا!"
+  },
+  {
+   "start_sec": 9.6,
+   "end_sec": 12,
+   "es": "Pero, señorita...",
+   "ar": "لكن، سيدتي..."
+  },
+  {
+   "start_sec": 13.1,
+   "end_sec": 15.4,
+   "es": "¡Qué horrible! ¡Y qué calor!",
+   "ar": "يا للفظائع! والحرارة!"
+  },
+  {
+   "start_sec": 16.4,
+   "end_sec": 18.2,
+   "es": "¿Dónde está la estación?",
+   "ar": "أين المحطة؟"
+  },
+  {
+   "start_sec": 19.9,
+   "end_sec": 21.5,
+   "es": "¡Qué bonito!",
+   "ar": "جميل!"
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 31.8,
+   "es": "¡Por fin! ¡El hotel!",
+   "ar": "أخيراً! الفندق!"
+  },
+  {
+   "start_sec": 33.2,
+   "end_sec": 34.6,
+   "es": "¡Hola otra vez!",
+   "ar": "مرحباً مرة أخرى!"
+  },
+  {
+   "start_sec": 35.3,
+   "end_sec": 37.1,
+   "es": "¿Es el mismo lugar?",
+   "ar": "نفس المكان؟"
+  },
+  {
+   "start_sec": 37.9,
+   "end_sec": 41,
+   "es": "Sí, le dije. Está aquí.",
+   "ar": "نعم، قلت لك. هنا."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: El autobús está ______.",
+   "sentence": "El autobús está ______.",
+   "answer": "roto",
+   "hint_ar": "كلمة صفة تصف حالة شيء مكسور."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أين تقع المحطة؟",
+   "answer": "¿Dónde está la estación?",
+   "hint_ar": "استخدم كلمة 'estación'."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'horrible' في النص؟",
+   "options": [
+    "feo",
+    "terrible",
+    "bonito"
+   ],
+   "answer": "terrible",
+   "explanation_ar": "في السياق تعبر عن شيء سيء جداً."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من الكلمات تشير إلى وسيلة نقل تُستَخدم بالدواسة؟",
+   "options": [
+    "autobús",
+    "bicicleta",
+    "metro"
+   ],
+   "answer": "bicicleta",
+   "explanation_ar": "الدراجة الهوائية تُستَخدم بالدواسة."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "¡Ay, no! ¡Esta roto!",
+   "correct": "¡Ay, no! ¡Está roto!",
+   "explanation_ar": "الفعل 'estar' يحتاج إلى علامة التشكيل 'á' وتكتب 'está'."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe cómo llegas al hotel usando al menos dos medios de transporte.",
+   "min_score": 80,
+   "explanation_ar": "قيّم النطق واستخدام المفردات من النص."
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "id": "7710616361348680973",
+ "title_es": "Lección corta de familia",
+ "title_ar": "درس قصير عن العائلة",
+ "local_path": "assets/videos/tiktok/7710616361348680973.mp4",
+ "duration_sec": 34,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7710616361348680973].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.3,
+   "es": "¡Abuela! ¡Vaño!",
+   "ar": "جدتي! هيا بنا!",
+   "target_words": [
+    "Abuela"
+   ]
+  },
+  {
+   "start_sec": 2.3,
+   "end_sec": 5.1,
+   "es": "¡Sinco minutos, mi amor!",
+   "ar": "خمسة دقائق يا حبيبي!",
+   "target_words": [
+    "minuto",
+    "amor"
+   ]
+  },
+  {
+   "start_sec": 6.6,
+   "end_sec": 8,
+   "es": "¿Ya llegamos?",
+   "ar": "هل وصلنا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 10.2,
+   "es": "¡No! ¿Ya llegamos?",
+   "ar": "لا! هل وصلنا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 10.2,
+   "end_sec": 11.2,
+   "es": "¡No!",
+   "ar": "لا!",
+   "target_words": []
+  },
+  {
+   "start_sec": 12.8,
+   "end_sec": 14.2,
+   "es": "¿Ya llegamos?",
+   "ar": "هل وصلنا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 14.2,
+   "end_sec": 15.2,
+   "es": "¡No!",
+   "ar": "لا!",
+   "target_words": []
+  },
+  {
+   "start_sec": 15.2,
+   "end_sec": 17,
+   "es": "¡Ya no puedo!",
+   "ar": "لا أستطيع!",
+   "target_words": []
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 18.8,
+   "es": "¡Ya casi!",
+   "ar": "قريبًا!",
+   "target_words": [
+    "casi"
+   ]
+  },
+  {
+   "start_sec": 19.6,
+   "end_sec": 21,
+   "es": "¡Llegamos!",
+   "ar": "وصلنا!",
+   "target_words": []
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 22.8,
+   "es": "¡El vaño!",
+   "ar": "الحمام!",
+   "target_words": []
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 26,
+   "es": "Yo primero...",
+   "ar": "أنا أولاً...",
+   "target_words": [
+    "primero"
+   ]
+  },
+  {
+   "start_sec": 26,
+   "end_sec": 27.6,
+   "es": "¡Abuela!",
+   "ar": "جدتي!",
+   "target_words": [
+    "Abuela"
+   ]
+  },
+  {
+   "start_sec": 27.6,
+   "end_sec": 30.6,
+   "es": "¡Sinco minutos, mi amor!",
+   "ar": "خمسة دقائق يا حبيبي!",
+   "target_words": [
+    "minuto",
+    "amor"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Abuela",
+   "gender": "f",
+   "plural": "Abuelas",
+   "ar": "جدة",
+   "phonetic_ar": "أبويلا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "baño",
+   "gender": "m",
+   "plural": "baños",
+   "ar": "حمام",
+   "phonetic_ar": "بانو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "minuto",
+   "gender": "m",
+   "plural": "minutos",
+   "ar": "دقيقة",
+   "phonetic_ar": "مينوتو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "amor",
+   "gender": "m",
+   "plural": "amores",
+   "ar": "حب",
+   "phonetic_ar": "أمور",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "llegar",
+   "gender": "",
+   "plural": "",
+   "ar": "وصل",
+   "phonetic_ar": "ليغار",
+   "pos": "فعل"
+  },
+  {
+   "word": "casi",
+   "gender": "",
+   "plural": "",
+   "ar": "تقريباً",
+   "phonetic_ar": "كاسي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "primero",
+   "gender": "",
+   "plural": "",
+   "ar": "أول",
+   "phonetic_ar": "بريمييرو",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.3,
+   "es": "¡Abuela! ¡Vaño!",
+   "ar": "جدتي! هيا بنا!"
+  },
+  {
+   "start_sec": 2.3,
+   "end_sec": 5.1,
+   "es": "¡Sinco minutos, mi amor!",
+   "ar": "خمسة دقائق يا حبيبي!"
+  },
+  {
+   "start_sec": 6.6,
+   "end_sec": 8,
+   "es": "¿Ya llegamos?",
+   "ar": "هل وصلنا؟"
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 10.2,
+   "es": "¡No! ¿Ya llegamos?",
+   "ar": "لا! هل وصلنا؟"
+  },
+  {
+   "start_sec": 10.2,
+   "end_sec": 11.2,
+   "es": "¡No!",
+   "ar": "لا!"
+  },
+  {
+   "start_sec": 12.8,
+   "end_sec": 14.2,
+   "es": "¿Ya llegamos?",
+   "ar": "هل وصلنا؟"
+  },
+  {
+   "start_sec": 14.2,
+   "end_sec": 15.2,
+   "es": "¡No!",
+   "ar": "لا!"
+  },
+  {
+   "start_sec": 15.2,
+   "end_sec": 17,
+   "es": "¡Ya no puedo!",
+   "ar": "لا أستطيع!"
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 18.8,
+   "es": "¡Ya casi!",
+   "ar": "قريبًا!"
+  },
+  {
+   "start_sec": 19.6,
+   "end_sec": 21,
+   "es": "¡Llegamos!",
+   "ar": "وصلنا!"
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 22.8,
+   "es": "¡El vaño!",
+   "ar": "الحمام!"
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 26,
+   "es": "Yo primero...",
+   "ar": "أنا أولاً..."
+  },
+  {
+   "start_sec": 26,
+   "end_sec": 27.6,
+   "es": "¡Abuela!",
+   "ar": "جدتي!"
+  },
+  {
+   "start_sec": 27.6,
+   "end_sec": 30.6,
+   "es": "¡Sinco minutos, mi amor!",
+   "ar": "خمسة دقائق يا حبيبي!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ¡El ___!",
+   "sentence": "¡El ___!",
+   "answer": "baño",
+   "hint_ar": "كلمة تشير إلى الحمام"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: خمس دقائق يا حبيبي",
+   "answer": "¡Cinco minutos, mi amor!",
+   "hint_ar": "استخدم العدد الصحيح"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو معنى كلمة 'Abuela'؟",
+   "options": [
+    "أب",
+    "جدة",
+    "أم"
+   ],
+   "answer": "جدة",
+   "explanation_ar": "كلمة 'Abuela' تعني الجدة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة تعني 'bathroom'؟",
+   "options": [
+    "baño",
+    "casa",
+    "coche"
+   ],
+   "answer": "baño",
+   "explanation_ar": "كلمة 'baño' تعني الحمام."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Sinco minutos, mi amor",
+   "correct": "¡Cinco minutos, mi amor!",
+   "explanation_ar": "الكلمة الصحيحة هي 'Cinco' وليس 'Sinco'."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: '¡Ya llegamos!'",
+   "min_score": 80,
+   "explanation_ar": "يجب النطق بوضوح مع التشديد على الحروف."
+  }
+ ]
+}

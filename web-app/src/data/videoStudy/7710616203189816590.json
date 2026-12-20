@@ -1,0 +1,174 @@
+{
+ "id": "7710616203189816590",
+ "title_es": "Helado y la fila",
+ "title_ar": "الآيس كريم والصف",
+ "local_path": "assets/videos/tiktok/7710616203189816590.mp4",
+ "duration_sec": 38,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7710616203189816590].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 15,
+   "es": "Yo primero, oye, hay una fila, y que eres muy pequeño, un helado grande, grande, sí, muy grande.",
+   "ar": "أنا أولاً اسمع هناك صف وأنت صغير جداً آيس كريم كبير كبير نعم كبير جداً",
+   "target_words": [
+    "fila",
+    "helado",
+    "grande",
+    "pequeño"
+   ]
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 31,
+   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno pequeño, por favor, uno pequeño.",
+   "ar": "مم بالنسبة لك هذا كبير بالنسبة لك نعم وأنت حبي واحد صغير من فضلك واحد صغير",
+   "target_words": [
+    "grande",
+    "pequeño",
+    "amor",
+    "uno",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 31,
+   "end_sec": 36,
+   "es": "Oye, hay una fila.",
+   "ar": "يا إيه، هناك صف",
+   "target_words": [
+    "fila"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "fila",
+   "gender": "f",
+   "plural": "filas",
+   "ar": "صف",
+   "phonetic_ar": "صَف",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "helado",
+   "gender": "m",
+   "plural": "helados",
+   "ar": "آيس كريم",
+   "phonetic_ar": "آيس كريـم",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "grande",
+   "gender": "",
+   "plural": "",
+   "ar": "كبير",
+   "phonetic_ar": "غراندي",
+   "pos": "صفة"
+  },
+  {
+   "word": "pequeño",
+   "gender": "",
+   "plural": "",
+   "ar": "صغير",
+   "phonetic_ar": "صغِير",
+   "pos": "صفة"
+  },
+  {
+   "word": "amor",
+   "gender": "m",
+   "plural": "amores",
+   "ar": "حب",
+   "phonetic_ar": "حبّ",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "uno",
+   "gender": "",
+   "plural": "",
+   "ar": "واحد",
+   "phonetic_ar": "ونو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "من فضلك",
+   "phonetic_ar": "من فَضلِك",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 15,
+   "es": "Yo primero, oye, hay una fila, y que eres muy pequeño, un helado grande, grande, sí, muy grande.",
+   "ar": "أنا أولاً اسمع هناك صف وأنت صغير جداً آيس كريم كبير كبير نعم كبير جداً"
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 31,
+   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno pequeño, por favor, uno pequeño.",
+   "ar": "مم بالنسبة لك هذا كبير بالنسبة لك نعم وأنت حبي واحد صغير من فضلك واحد صغير"
+  },
+  {
+   "start_sec": 31,
+   "end_sec": 36,
+   "es": "Oye, hay una fila.",
+   "ar": "يا إيه، هناك صف"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El helado es ______.",
+   "answer": "grande",
+   "hint_ar": "استخدم صفة من النص."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: من فضلك، واحد صغير",
+   "answer": "uno pequeño",
+   "hint_ar": "استخدم كلمة 'uno' و'pequeño'."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الجنس اللغوي لكلمة 'fila'؟",
+   "options": [
+    "masculino",
+    "femenino",
+    "neutro"
+   ],
+   "answer": "femenino",
+   "explanation_ar": "كلمة 'fila' مؤنثة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة تعني 'big' في النص؟",
+   "options": [
+    "pequeño",
+    "grande",
+    "uno"
+   ],
+   "answer": "grande",
+   "explanation_ar": "كلمة 'grande' تعني كبير."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El helado es grandé.",
+   "correct": "El helado es grande.",
+   "explanation_ar": "الصيغة الصحيحة هي 'grande' بدون علامة."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe el helado usando dos adjetivos.",
+   "min_score": 80,
+   "explanation_ar": "استخدم الصفتين من النص مثل 'grande' و'pequeño'."
+  }
+ ]
+}

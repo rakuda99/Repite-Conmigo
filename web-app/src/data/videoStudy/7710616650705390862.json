@@ -1,0 +1,171 @@
+{
+ "id": "7710616650705390862",
+ "title_es": "Pedido en restaurante",
+ "title_ar": "طلب طعام في مطعم",
+ "local_path": "assets/videos/tiktok/7710616650705390862.mp4",
+ "duration_sec": 36,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7710616650705390862].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 18.8,
+   "es": "¡Ah! ¡Hola! Un taco, por favor. Con salsa? Pica? No, no p ica. Bueno, con salsa. Pica, pica mucho. Agua, Agua, por",
+   "ar": "آه!",
+   "target_words": [
+    "hola",
+    "taco",
+    "salsa",
+    "pica",
+    "agua",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 18.8,
+   "end_sec": 29,
+   "es": "favor. No pica. No pica. No pica. Toma. La cuenta.",
+   "ar": "من فضلك. لا حار. لا حار. لا حار. خذ. الحساب.",
+   "target_words": [
+    "pica",
+    "cuenta"
+   ]
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32,
+   "es": "(Cantando)",
+   "ar": "(يغني)",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "hola",
+   "gender": "",
+   "plural": "",
+   "ar": "مرحبا",
+   "phonetic_ar": "هولا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "taco",
+   "gender": "m",
+   "plural": "tacos",
+   "ar": "تاكو (طبق مكسيكي)",
+   "phonetic_ar": "تاكو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "salsa",
+   "gender": "f",
+   "plural": "salsas",
+   "ar": "صلصة",
+   "phonetic_ar": "سالسا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "pica",
+   "gender": "",
+   "plural": "",
+   "ar": "حار",
+   "phonetic_ar": "بيكا",
+   "pos": "فعل"
+  },
+  {
+   "word": "agua",
+   "gender": "f",
+   "plural": "aguas",
+   "ar": "ماء",
+   "phonetic_ar": "أغوا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "cuenta",
+   "gender": "f",
+   "plural": "cuentas",
+   "ar": "الفاتورة",
+   "phonetic_ar": "كونتا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "من فضلك",
+   "phonetic_ar": "بور فافور",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 18.8,
+   "es": "¡Ah! ¡Hola! Un taco, por favor. Con salsa? Pica? No, no p ica. Bueno, con salsa. Pica, pica mucho. Agua, Agua, por",
+   "ar": "آه!"
+  },
+  {
+   "start_sec": 18.8,
+   "end_sec": 29,
+   "es": "favor. No pica. No pica. No pica. Toma. La cuenta.",
+   "ar": "من فضلك. لا حار. لا حار. لا حار. خذ. الحساب."
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32,
+   "es": "(Cantando)",
+   "ar": "(يغني)"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "La salsa ______ mucho.",
+   "answer": "pica",
+   "hint_ar": "الفعل الذي يدل على الحار"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: من فضلك ماء",
+   "answer": "Agua, por favor",
+   "hint_ar": "استخدم كلمة 'agua' وعبارة 'por favor'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني كلمة 'pica' في الحوار؟",
+   "options": [
+    "حار",
+    "بارد",
+    "حلو"
+   ],
+   "answer": "حار",
+   "explanation_ar": "في السياق يقال إن الصلصة 'pica', أي أنها حارة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما وظيفة العبارة 'por favor' في الجملة؟",
+   "options": [
+    "طلب شيء بأدب",
+    "شكر",
+    "تحية"
+   ],
+   "answer": "طلب شيء بأدب",
+   "explanation_ar": "تُستعمل لتقديم طلب بأدب."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El taco es picante.",
+   "correct": "El taco pica mucho.",
+   "explanation_ar": "في النص يُستعمل الفعل 'pica' وليس الصفة 'picante'."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pide un taco y agua en español usando 'por favor'.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق واستخدام العبارات المطلوبة."
+  }
+ ]
+}

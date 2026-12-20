@@ -1,0 +1,371 @@
+{
+ "id": "7712467516739620109",
+ "title_es": "Diálogo en restaurante",
+ "title_ar": "محادثة في المطعم",
+ "local_path": "assets/videos/tiktok/7712467516739620109.mp4",
+ "duration_sec": 42,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish speaking, reading... [7712467516739620109].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.7,
+   "es": "Disculpe!",
+   "ar": "عذرًا!",
+   "target_words": [
+    "Disculpe"
+   ]
+  },
+  {
+   "start_sec": 1.7,
+   "end_sec": 4.9,
+   "es": "Puedo cancelar el último plato.",
+   "ar": "أستطيع إلغاء آخر طبق.",
+   "target_words": [
+    "cancelar",
+    "plato"
+   ]
+  },
+  {
+   "start_sec": 4.9,
+   "end_sec": 6.9,
+   "es": "Estoy llena.",
+   "ar": "أنا ممتلئة.",
+   "target_words": [
+    "llena"
+   ]
+  },
+  {
+   "start_sec": 6.9,
+   "end_sec": 8.9,
+   "es": "Voy a ver.",
+   "ar": "سأرى.",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.9,
+   "end_sec": 10.4,
+   "es": "Lo siento.",
+   "ar": "أنا آسف.",
+   "target_words": []
+  },
+  {
+   "start_sec": 10.4,
+   "end_sec": 12.7,
+   "es": "Ya casi está listo.",
+   "ar": "قريبًا جاهز.",
+   "target_words": [
+    "listo"
+   ]
+  },
+  {
+   "start_sec": 12.7,
+   "end_sec": 14.8,
+   "es": "Está bien.",
+   "ar": "حسنًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 14.8,
+   "end_sec": 17.6,
+   "es": "¿Me lo puede poner para llevar?",
+   "ar": "هل تضعه للذهاب؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 17.6,
+   "end_sec": 18.9,
+   "es": "Claro.",
+   "ar": "بالتأكيد.",
+   "target_words": []
+  },
+  {
+   "start_sec": 18.9,
+   "end_sec": 22.3,
+   "es": "¿Necesita tenedor y cuchillo?",
+   "ar": "هل تحتاج شوكة وسكين؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 22.3,
+   "end_sec": 23.8,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 23.8,
+   "end_sec": 26.1,
+   "es": "Tenedor y cuchillo.",
+   "ar": "شوكة وسكين.",
+   "target_words": []
+  },
+  {
+   "start_sec": 26.1,
+   "end_sec": 28,
+   "es": "No hay problema.",
+   "ar": "لا مشكلة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 28,
+   "end_sec": 29.9,
+   "es": "Dos minutos.",
+   "ar": "دقيقتان.",
+   "target_words": []
+  },
+  {
+   "start_sec": 29.9,
+   "end_sec": 31,
+   "es": "Gracias.",
+   "ar": "شكرًا.",
+   "target_words": [
+    "gracias"
+   ]
+  },
+  {
+   "start_sec": 31,
+   "end_sec": 34.2,
+   "es": "Aquí espero.",
+   "ar": "أنا هنا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 34.2,
+   "end_sec": 36.5,
+   "es": "Aquí tiene su bolsa.",
+   "ar": "ها هي حقيبتك.",
+   "target_words": [
+    "bolsa"
+   ]
+  },
+  {
+   "start_sec": 36.5,
+   "end_sec": 38,
+   "es": "Muchas gracias.",
+   "ar": "شكرًا جزيلًا.",
+   "target_words": [
+    "gracias"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Disculpe",
+   "gender": "",
+   "plural": "",
+   "ar": "عفواً",
+   "phonetic_ar": "ديسكولبي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "cancelar",
+   "gender": "",
+   "plural": "",
+   "ar": "إلغاء",
+   "phonetic_ar": "كانسيلار",
+   "pos": "فعل"
+  },
+  {
+   "word": "plato",
+   "gender": "m",
+   "plural": "platos",
+   "ar": "طبق",
+   "phonetic_ar": "بلاتو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "llena",
+   "gender": "",
+   "plural": "",
+   "ar": "ممتلئة",
+   "phonetic_ar": "ياينا",
+   "pos": "صفة"
+  },
+  {
+   "word": "listo",
+   "gender": "",
+   "plural": "",
+   "ar": "جاهز",
+   "phonetic_ar": "ليستو",
+   "pos": "صفة"
+  },
+  {
+   "word": "bolsa",
+   "gender": "f",
+   "plural": "bolsas",
+   "ar": "كيس",
+   "phonetic_ar": "بولسا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "gracias",
+   "gender": "",
+   "plural": "",
+   "ar": "شكراً",
+   "phonetic_ar": "غراسياز",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.7,
+   "es": "Disculpe!",
+   "ar": "عذرًا!"
+  },
+  {
+   "start_sec": 1.7,
+   "end_sec": 4.9,
+   "es": "Puedo cancelar el último plato.",
+   "ar": "أستطيع إلغاء آخر طبق."
+  },
+  {
+   "start_sec": 4.9,
+   "end_sec": 6.9,
+   "es": "Estoy llena.",
+   "ar": "أنا ممتلئة."
+  },
+  {
+   "start_sec": 6.9,
+   "end_sec": 8.9,
+   "es": "Voy a ver.",
+   "ar": "سأرى."
+  },
+  {
+   "start_sec": 8.9,
+   "end_sec": 10.4,
+   "es": "Lo siento.",
+   "ar": "أنا آسف."
+  },
+  {
+   "start_sec": 10.4,
+   "end_sec": 12.7,
+   "es": "Ya casi está listo.",
+   "ar": "قريبًا جاهز."
+  },
+  {
+   "start_sec": 12.7,
+   "end_sec": 14.8,
+   "es": "Está bien.",
+   "ar": "حسنًا."
+  },
+  {
+   "start_sec": 14.8,
+   "end_sec": 17.6,
+   "es": "¿Me lo puede poner para llevar?",
+   "ar": "هل تضعه للذهاب؟"
+  },
+  {
+   "start_sec": 17.6,
+   "end_sec": 18.9,
+   "es": "Claro.",
+   "ar": "بالتأكيد."
+  },
+  {
+   "start_sec": 18.9,
+   "end_sec": 22.3,
+   "es": "¿Necesita tenedor y cuchillo?",
+   "ar": "هل تحتاج شوكة وسكين؟"
+  },
+  {
+   "start_sec": 22.3,
+   "end_sec": 23.8,
+   "es": "Sí.",
+   "ar": "نعم."
+  },
+  {
+   "start_sec": 23.8,
+   "end_sec": 26.1,
+   "es": "Tenedor y cuchillo.",
+   "ar": "شوكة وسكين."
+  },
+  {
+   "start_sec": 26.1,
+   "end_sec": 28,
+   "es": "No hay problema.",
+   "ar": "لا مشكلة."
+  },
+  {
+   "start_sec": 28,
+   "end_sec": 29.9,
+   "es": "Dos minutos.",
+   "ar": "دقيقتان."
+  },
+  {
+   "start_sec": 29.9,
+   "end_sec": 31,
+   "es": "Gracias.",
+   "ar": "شكرًا."
+  },
+  {
+   "start_sec": 31,
+   "end_sec": 34.2,
+   "es": "Aquí espero.",
+   "ar": "أنا هنا."
+  },
+  {
+   "start_sec": 34.2,
+   "end_sec": 36.5,
+   "es": "Aquí tiene su bolsa.",
+   "ar": "ها هي حقيبتك."
+  },
+  {
+   "start_sec": 36.5,
+   "end_sec": 38,
+   "es": "Muchas gracias.",
+   "ar": "شكرًا جزيلًا."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Estoy ______.",
+   "answer": "llena",
+   "hint_ar": "حالة المتحدثة"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ...",
+   "answer": "Gracias",
+   "hint_ar": "كلمة شكر"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا تعني كلمة \"Disculpe\"؟",
+   "options": [
+    "من فضلك",
+    "عفواً",
+    "شكراً"
+   ],
+   "answer": "عفواً",
+   "explanation_ar": "تُستعمل للاعتذار أو طلب الانتباه"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من الكلمات التالية اسم مذكر؟",
+   "options": [
+    "bolsa",
+    "plato",
+    "llena"
+   ],
+   "answer": "plato",
+   "explanation_ar": "كلمة 'plato' هي اسم مذكر"
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Yo soy lleno.",
+   "correct": "Yo estoy llena.",
+   "explanation_ar": "يجب استعمال الفعل \"estar\" مع الحالة وليس \"ser\""
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pida la cuenta para llevar.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق والطلاقة"
+  }
+ ]
+}

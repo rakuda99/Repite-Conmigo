@@ -1,0 +1,370 @@
+{
+ "id": "7712115956960562445",
+ "title_es": "Orden de comida",
+ "title_ar": "طلب الطعام في مطعم",
+ "local_path": "assets/videos/tiktok/7712115956960562445.mp4",
+ "duration_sec": 46,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish speaking, reading... [7712115956960562445].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.8,
+   "es": "Quiero un bistec, por favor.",
+   "ar": "أريد شريحة لحم، من فضلك",
+   "target_words": [
+    "bistec",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 2.8,
+   "end_sec": 5.2,
+   "es": "¿Cómo quiere el bistec?",
+   "ar": "كيف تريد اللحم؟",
+   "target_words": [
+    "bistec"
+   ]
+  },
+  {
+   "start_sec": 5.2,
+   "end_sec": 8,
+   "es": "Bien cosido, por favor.",
+   "ar": "مطهو جيداً، من فضلك",
+   "target_words": [
+    "cosido",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 10.4,
+   "es": "Está muy duro.",
+   "ar": "صلب جداً",
+   "target_words": [
+    "duro"
+   ]
+  },
+  {
+   "start_sec": 10.4,
+   "end_sec": 14.2,
+   "es": "Me puede traer otro.",
+   "ar": "هل يمكنك إحضار آخر؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 14.2,
+   "end_sec": 17,
+   "es": "Un poco menos cosido.",
+   "ar": "أقل قليلاً مطهو",
+   "target_words": [
+    "cosido",
+    "menos"
+   ]
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 19.2,
+   "es": "Claro, señor.",
+   "ar": "طبعاً، سيدي",
+   "target_words": []
+  },
+  {
+   "start_sec": 19.2,
+   "end_sec": 22,
+   "es": "Todavía está duro.",
+   "ar": "ما زال صلباً",
+   "target_words": [
+    "duro"
+   ]
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 25.4,
+   "es": "Un poco menos cosido.",
+   "ar": "أقل قليلاً مطهو",
+   "target_words": [
+    "cosido",
+    "menos"
+   ]
+  },
+  {
+   "start_sec": 25.4,
+   "end_sec": 27.4,
+   "es": "¿Menos cosido?",
+   "ar": "أقل مطهو؟",
+   "target_words": [
+    "cosido",
+    "menos"
+   ]
+  },
+  {
+   "start_sec": 27.4,
+   "end_sec": 29.2,
+   "es": "¿Estás seguro?",
+   "ar": "هل أنت متأكد؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 29.2,
+   "end_sec": 30.8,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 30.8,
+   "end_sec": 33,
+   "es": "Un poco menos.",
+   "ar": "أقل قليلاً",
+   "target_words": [
+    "menos"
+   ]
+  },
+  {
+   "start_sec": 33,
+   "end_sec": 36.6,
+   "es": "Está muy rojo por dentro.",
+   "ar": "أحمر جداً من الداخل",
+   "target_words": [
+    "rojo"
+   ]
+  },
+  {
+   "start_sec": 36.6,
+   "end_sec": 38.2,
+   "es": "Perfecto.",
+   "ar": "ممتاز",
+   "target_words": [
+    "perfecto"
+   ]
+  },
+  {
+   "start_sec": 38.2,
+   "end_sec": 41.2,
+   "es": "Buen provecho.",
+   "ar": "صحة وعافية.",
+   "target_words": []
+  },
+  {
+   "start_sec": 41.2,
+   "end_sec": 44.2,
+   "es": "Por fin.",
+   "ar": "اخيرا.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "bistec",
+   "gender": "m",
+   "plural": "bistecs",
+   "ar": "ستيك",
+   "phonetic_ar": "بيستيك",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "cosido",
+   "gender": "",
+   "plural": "",
+   "ar": "مطهو",
+   "phonetic_ar": "كوسيدو",
+   "pos": "صفة"
+  },
+  {
+   "word": "duro",
+   "gender": "",
+   "plural": "",
+   "ar": "قاسي",
+   "phonetic_ar": "دورو",
+   "pos": "صفة"
+  },
+  {
+   "word": "rojo",
+   "gender": "",
+   "plural": "",
+   "ar": "أحمر",
+   "phonetic_ar": "روخو",
+   "pos": "صفة"
+  },
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "من فضلك",
+   "phonetic_ar": "بور فافور",
+   "pos": "عبارة"
+  },
+  {
+   "word": "menos",
+   "gender": "",
+   "plural": "",
+   "ar": "أقل",
+   "phonetic_ar": "مينوس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "perfecto",
+   "gender": "",
+   "plural": "",
+   "ar": "مثالي",
+   "phonetic_ar": "بيرفكتو",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.8,
+   "es": "Quiero un bistec, por favor.",
+   "ar": "أريد شريحة لحم، من فضلك"
+  },
+  {
+   "start_sec": 2.8,
+   "end_sec": 5.2,
+   "es": "¿Cómo quiere el bistec?",
+   "ar": "كيف تريد اللحم؟"
+  },
+  {
+   "start_sec": 5.2,
+   "end_sec": 8,
+   "es": "Bien cosido, por favor.",
+   "ar": "مطهو جيداً، من فضلك"
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 10.4,
+   "es": "Está muy duro.",
+   "ar": "صلب جداً"
+  },
+  {
+   "start_sec": 10.4,
+   "end_sec": 14.2,
+   "es": "Me puede traer otro.",
+   "ar": "هل يمكنك إحضار آخر؟"
+  },
+  {
+   "start_sec": 14.2,
+   "end_sec": 17,
+   "es": "Un poco menos cosido.",
+   "ar": "أقل قليلاً مطهو"
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 19.2,
+   "es": "Claro, señor.",
+   "ar": "طبعاً، سيدي"
+  },
+  {
+   "start_sec": 19.2,
+   "end_sec": 22,
+   "es": "Todavía está duro.",
+   "ar": "ما زال صلباً"
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 25.4,
+   "es": "Un poco menos cosido.",
+   "ar": "أقل قليلاً مطهو"
+  },
+  {
+   "start_sec": 25.4,
+   "end_sec": 27.4,
+   "es": "¿Menos cosido?",
+   "ar": "أقل مطهو؟"
+  },
+  {
+   "start_sec": 27.4,
+   "end_sec": 29.2,
+   "es": "¿Estás seguro?",
+   "ar": "هل أنت متأكد؟"
+  },
+  {
+   "start_sec": 29.2,
+   "end_sec": 30.8,
+   "es": "Sí.",
+   "ar": "نعم."
+  },
+  {
+   "start_sec": 30.8,
+   "end_sec": 33,
+   "es": "Un poco menos.",
+   "ar": "أقل قليلاً"
+  },
+  {
+   "start_sec": 33,
+   "end_sec": 36.6,
+   "es": "Está muy rojo por dentro.",
+   "ar": "أحمر جداً من الداخل"
+  },
+  {
+   "start_sec": 36.6,
+   "end_sec": 38.2,
+   "es": "Perfecto.",
+   "ar": "ممتاز"
+  },
+  {
+   "start_sec": 38.2,
+   "end_sec": 41.2,
+   "es": "Buen provecho.",
+   "ar": "صحة وعافية."
+  },
+  {
+   "start_sec": 41.2,
+   "end_sec": 44.2,
+   "es": "Por fin.",
+   "ar": "اخيرا."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El bistec está ______.",
+   "answer": "duro",
+   "hint_ar": "كلمة تصف اللحم"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: من فضلك",
+   "answer": "por favor",
+   "hint_ar": "عبارة طلب"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو لون اللحم داخلًا حسب النص؟",
+   "options": [
+    "أحمر",
+    "أزرق",
+    "أخضر"
+   ],
+   "answer": "أحمر",
+   "explanation_ar": "النص يقول: Está muy rojo por dentro."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "كيف يطلب الزبون أن يكون اللحم؟",
+   "options": [
+    "menos cosido",
+    "más cocido",
+    "bien cocido"
+   ],
+   "answer": "menos cosido",
+   "explanation_ar": "الزبون يطلب: Un poco menos cosido."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Está muy rojo por fuera.",
+   "correct": "Está muy rojo por dentro.",
+   "explanation_ar": "النص يذكر أن اللون داخل اللحم."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe cómo pide el cliente su bistec usando al menos tres palabras del vocabulario.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق واستخدام المفردات."
+  }
+ ]
+}

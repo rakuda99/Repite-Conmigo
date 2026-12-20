@@ -1,0 +1,335 @@
+{
+ "id": "7712466989918244109",
+ "title_es": "Conversación cotidiana básica",
+ "title_ar": "درس المحادثة اليومية",
+ "local_path": "assets/videos/tiktok/7712466989918244109.mp4",
+ "duration_sec": 43,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish speaking, reading... [7712466989918244109].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Hoy guapo!",
+   "ar": "اليوم يا وسيم!",
+   "target_words": [
+    "guapo"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "¡Ah! Me llama a mi.",
+   "ar": "آه! هو يناديني.",
+   "target_words": []
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 7,
+   "es": "Sí, a usted.",
+   "ar": "نعم، لك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 12,
+   "es": "Aquí no decimos guapo.",
+   "ar": "هنا لا نقول وسيم.",
+   "target_words": [
+    "guapo"
+   ]
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 16,
+   "es": "Puede ser un poco grosero.",
+   "ar": "قد يكون قليلًا وقحًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 17,
+   "es": "¿De verdad?",
+   "ar": "حقًا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 19,
+   "es": "En mi país sí.",
+   "ar": "في بلدي نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 22,
+   "es": "Y ¿cómo lo llamo?",
+   "ar": "وكيف أطلق عليه؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 24,
+   "es": "Aquí decimos...",
+   "ar": "هنا نقول...",
+   "target_words": []
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 27,
+   "es": "Disculpe o joven.",
+   "ar": "عذرًا يا شاب.",
+   "target_words": [
+    "joven",
+    "disculpe"
+   ]
+  },
+  {
+   "start_sec": 27,
+   "end_sec": 29,
+   "es": "Disculpe, joven.",
+   "ar": "عذرًا، يا شاب.",
+   "target_words": [
+    "joven",
+    "disculpe"
+   ]
+  },
+  {
+   "start_sec": 29,
+   "end_sec": 32,
+   "es": "Me puede traer agua por favor.",
+   "ar": "هل يمكنك إحضار الماء لي من فضلك؟",
+   "target_words": [
+    "agua",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 32,
+   "end_sec": 35,
+   "es": "Claro. Aquí tiene.",
+   "ar": "بالتأكيد. إليك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 35,
+   "end_sec": 37,
+   "es": "Gracias, joven.",
+   "ar": "شكرًا، يا شاب.",
+   "target_words": [
+    "joven",
+    "gracias"
+   ]
+  },
+  {
+   "start_sec": 37,
+   "end_sec": 39,
+   "es": "Buen provecho.",
+   "ar": "صحة وعافية.",
+   "target_words": [
+    "buen provecho"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "guapo",
+   "gender": "",
+   "plural": "",
+   "ar": "وسيم",
+   "phonetic_ar": "وا-سو-ب",
+   "pos": "صفة"
+  },
+  {
+   "word": "joven",
+   "gender": "m",
+   "plural": "jóvenes",
+   "ar": "شاب",
+   "phonetic_ar": "خوبين",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "agua",
+   "gender": "f",
+   "plural": "aguas",
+   "ar": "ماء",
+   "phonetic_ar": "ما-ء",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "gracias",
+   "gender": "",
+   "plural": "",
+   "ar": "شكراً",
+   "phonetic_ar": "شكرًا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "disculpe",
+   "gender": "",
+   "plural": "",
+   "ar": "عفواً",
+   "phonetic_ar": "ديسكولبي",
+   "pos": "فعل"
+  },
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "من فضلك",
+   "phonetic_ar": "بورفابور",
+   "pos": "عبارة"
+  },
+  {
+   "word": "buen provecho",
+   "gender": "",
+   "plural": "",
+   "ar": "صحة وعافية",
+   "phonetic_ar": "بوينبروبيتشو",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Hoy guapo!",
+   "ar": "اليوم يا وسيم!"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "¡Ah! Me llama a mi.",
+   "ar": "آه! هو يناديني."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 7,
+   "es": "Sí, a usted.",
+   "ar": "نعم، لك."
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 12,
+   "es": "Aquí no decimos guapo.",
+   "ar": "هنا لا نقول وسيم."
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 16,
+   "es": "Puede ser un poco grosero.",
+   "ar": "قد يكون قليلًا وقحًا."
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 17,
+   "es": "¿De verdad?",
+   "ar": "حقًا؟"
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 19,
+   "es": "En mi país sí.",
+   "ar": "في بلدي نعم."
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 22,
+   "es": "Y ¿cómo lo llamo?",
+   "ar": "وكيف أطلق عليه؟"
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 24,
+   "es": "Aquí decimos...",
+   "ar": "هنا نقول..."
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 27,
+   "es": "Disculpe o joven.",
+   "ar": "عذرًا يا شاب."
+  },
+  {
+   "start_sec": 27,
+   "end_sec": 29,
+   "es": "Disculpe, joven.",
+   "ar": "عذرًا، يا شاب."
+  },
+  {
+   "start_sec": 29,
+   "end_sec": 32,
+   "es": "Me puede traer agua por favor.",
+   "ar": "هل يمكنك إحضار الماء لي من فضلك؟"
+  },
+  {
+   "start_sec": 32,
+   "end_sec": 35,
+   "es": "Claro. Aquí tiene.",
+   "ar": "بالتأكيد. إليك."
+  },
+  {
+   "start_sec": 35,
+   "end_sec": 37,
+   "es": "Gracias, joven.",
+   "ar": "شكرًا، يا شاب."
+  },
+  {
+   "start_sec": 37,
+   "end_sec": 39,
+   "es": "Buen provecho.",
+   "ar": "صحة وعافية."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Me puede traer ______ por favor.",
+   "answer": "agua",
+   "hint_ar": "كلمة تشير إلى المشروب."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: شكراً",
+   "answer": "Gracias",
+   "hint_ar": "كلمة شكر."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "كيف تقول 'disculpe' بالإسبانية؟",
+   "options": [
+    "Disculpe",
+    "Perdón",
+    "Lo siento"
+   ],
+   "answer": "Disculpe",
+   "explanation_ar": "الكلمة نفسها تُستعمل للاعتذار."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني 'buen provecho'؟",
+   "options": [
+    "Enjoy your meal",
+    "Good luck",
+    "Thank you"
+   ],
+   "answer": "Enjoy your meal",
+   "explanation_ar": "تُقال قبل أو أثناء الأكل لتمني شهية طيبة."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Me llama a mi.",
+   "correct": "Me llamo a mí.",
+   "explanation_ar": "الفعل يجب أن يكون 'llamo' مع الضمير 'a mí'."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pide agua educadamente.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق واللباقة."
+  }
+ ]
+}

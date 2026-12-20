@@ -1,0 +1,174 @@
+{
+ "id": "7713158033165143310",
+ "title_es": "Conversación en la tienda",
+ "title_ar": "محادثة في المتجر",
+ "local_path": "assets/videos/tiktok/7713158033165143310.mp4",
+ "duration_sec": 45,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish speaking, reading... [7713158033165143310].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 6.7,
+   "es": "puede manejar más despacio claro ¿cuánto tiempo?",
+   "ar": "هل يمكنك القيادة ببطء أكثر، طبعاً، كم الوقت؟",
+   "target_words": [
+    "claro",
+    "despacio"
+   ]
+  },
+  {
+   "start_sec": 6.7,
+   "end_sec": 28.1,
+   "es": "30 minutos tengo calor puede abrir la ventana claro la música está muy alta claro vamos por la carretera sí cuesta 3 dólares más",
+   "ar": "30 دقيقة، أشعر بالحر، هل يمكنك فتح النافذة، طبعاً، الموسيقى عالية جداً، طبعاً، سنسلك الطريق، نعم، يكلف 3 دولارات إضافية",
+   "target_words": [
+    "ventana",
+    "carretera",
+    "dólar",
+    "música",
+    "claro"
+   ]
+  },
+  {
+   "start_sec": 28.1,
+   "end_sec": 43.2,
+   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el cambio gracias que tenga un buen día",
+   "ar": "لا أريد الدفع أكثر، طبعاً، وصلنا إلى 18 دولاراً، احتفظ بالباقي، شكراً، أتمنى لك يوماً طيباً",
+   "target_words": [
+    "dólar",
+    "claro",
+    "gracias"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "ventana",
+   "gender": "f",
+   "plural": "ventanas",
+   "ar": "نافذة",
+   "phonetic_ar": "بينتانا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "carretera",
+   "gender": "f",
+   "plural": "carreteras",
+   "ar": "طريق",
+   "phonetic_ar": "كاريتيرا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "dólar",
+   "gender": "m",
+   "plural": "dólares",
+   "ar": "دولار",
+   "phonetic_ar": "دولار",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "música",
+   "gender": "f",
+   "plural": "",
+   "ar": "موسيقى",
+   "phonetic_ar": "موسيكا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "claro",
+   "gender": "",
+   "plural": "",
+   "ar": "بالطبع",
+   "phonetic_ar": "كلارو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "despacio",
+   "gender": "",
+   "plural": "",
+   "ar": "ببطء",
+   "phonetic_ar": "ديسباسيو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "gracias",
+   "gender": "",
+   "plural": "",
+   "ar": "شكراً",
+   "phonetic_ar": "غراسياس",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 6.7,
+   "es": "puede manejar más despacio claro ¿cuánto tiempo?",
+   "ar": "هل يمكنك القيادة ببطء أكثر، طبعاً، كم الوقت؟"
+  },
+  {
+   "start_sec": 6.7,
+   "end_sec": 28.1,
+   "es": "30 minutos tengo calor puede abrir la ventana claro la música está muy alta claro vamos por la carretera sí cuesta 3 dólares más",
+   "ar": "30 دقيقة، أشعر بالحر، هل يمكنك فتح النافذة، طبعاً، الموسيقى عالية جداً، طبعاً، سنسلك الطريق، نعم، يكلف 3 دولارات إضافية"
+  },
+  {
+   "start_sec": 28.1,
+   "end_sec": 43.2,
+   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el cambio gracias que tenga un buen día",
+   "ar": "لا أريد الدفع أكثر، طبعاً، وصلنا إلى 18 دولاراً، احتفظ بالباقي، شكراً، أتمنى لك يوماً طيباً"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Puede abrir la ______.",
+   "sentence": "Puede abrir la ______.",
+   "answer": "ventana",
+   "hint_ar": "كلمة تشير إلى فتحة في الجدار."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: لدي حرارة",
+   "answer": "Tengo calor",
+   "hint_ar": "استخدم الفعل 'tener' مع 'calor'."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'claro' في هذا السياق؟",
+   "options": [
+    "obvio",
+    "rápido",
+    "lento"
+   ],
+   "answer": "obvio",
+   "explanation_ar": "في الحوار تُستعمل لتأكيد الموافقة، وتعني 'بالطبع' أو 'obvio'."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "كيف تُترجم الجملة '¿Cuánto tiempo?' إلى الإنجليزية؟",
+   "options": [
+    "How much time?",
+    "How many?",
+    "What time?"
+   ],
+   "answer": "How much time?",
+   "explanation_ar": "السؤال يُسأل عن مدة، لذا الترجمة الصحيحة هي 'How much time?'."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "puede manejar mas despacio",
+   "correct": "puede manejar más despacio",
+   "explanation_ar": "كلمة 'más' تحتاج إلى علامة التشكيل (accent) فوق الـ 'a'."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pide abrir la ventana y agradece.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّد النطق والإنجاز للطلب والشكر."
+  }
+ ]
+}

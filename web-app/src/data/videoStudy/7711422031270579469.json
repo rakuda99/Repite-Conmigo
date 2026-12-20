@@ -1,0 +1,319 @@
+{
+ "id": "7711422031270579469",
+ "title_es": "Fuerza de la familia",
+ "title_ar": "قوة العائلة اليومية",
+ "local_path": "assets/videos/tiktok/7711422031270579469.mp4",
+ "duration_sec": 46,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7711422031270579469].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Mi papá es muy fuerte.",
+   "ar": "أبي قوي جدًا.",
+   "target_words": [
+    "papá",
+    "fuerte"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4.5,
+   "es": "Levanta un coche.",
+   "ar": "يرفع سيارة.",
+   "target_words": [
+    "levanta",
+    "coche"
+   ]
+  },
+  {
+   "start_sec": 4.5,
+   "end_sec": 7,
+   "es": "Mi mamá levanta dos coches.",
+   "ar": "أمي ترفع سيارتين.",
+   "target_words": [
+    "mamá",
+    "levanta",
+    "coche"
+   ]
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9.3,
+   "es": "Mi papá levanta una casa.",
+   "ar": "أبي يرفع منزلًا.",
+   "target_words": [
+    "papá",
+    "levanta",
+    "casa"
+   ]
+  },
+  {
+   "start_sec": 9.3,
+   "end_sec": 14,
+   "es": "Mi mamá levanta tu casa con tu papá adentro.",
+   "ar": "أمي ترفع منزلك مع أبك بداخله.",
+   "target_words": [
+    "papá",
+    "mamá",
+    "levanta",
+    "casa"
+   ]
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17.5,
+   "es": "Y tu abuela tido.",
+   "ar": "وأمجدتك متعبة.",
+   "target_words": [
+    "abuela"
+   ]
+  },
+  {
+   "start_sec": 17.5,
+   "end_sec": 20,
+   "es": "Tiene 80 años.",
+   "ar": "عمره 80 سنة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 23,
+   "es": "80?",
+   "ar": "80؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 30.5,
+   "end_sec": 32,
+   "es": "Hola tito.",
+   "ar": "مرحبا يا تيتو.",
+   "target_words": []
+  },
+  {
+   "start_sec": 32,
+   "end_sec": 34,
+   "es": "El bus no funciona.",
+   "ar": "الحافلة لا تعمل.",
+   "target_words": []
+  },
+  {
+   "start_sec": 34,
+   "end_sec": 36,
+   "es": "Hola abuela.",
+   "ar": "مرحبا يا جدة.",
+   "target_words": [
+    "abuela"
+   ]
+  },
+  {
+   "start_sec": 39,
+   "end_sec": 42,
+   "es": "Mi papá levanta una silla.",
+   "ar": "والدي يرفع كرسي",
+   "target_words": [
+    "papá",
+    "levanta"
+   ]
+  },
+  {
+   "start_sec": 42,
+   "end_sec": 44,
+   "es": "Mi mamá también.",
+   "ar": "امي ايضا",
+   "target_words": [
+    "mamá"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "papá",
+   "gender": "m",
+   "plural": "papás",
+   "ar": "أب (بابا)",
+   "phonetic_ar": "بابا",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "mamá",
+   "gender": "f",
+   "plural": "mamás",
+   "ar": "أم (ماما)",
+   "phonetic_ar": "ماما",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "fuerte",
+   "gender": "",
+   "plural": "",
+   "ar": "قوي",
+   "phonetic_ar": "كويتي",
+   "pos": "صفة"
+  },
+  {
+   "word": "levanta",
+   "gender": "",
+   "plural": "",
+   "ar": "يرفع",
+   "phonetic_ar": "ليفانتا",
+   "pos": "فعل"
+  },
+  {
+   "word": "coche",
+   "gender": "m",
+   "plural": "coches",
+   "ar": "سيارة",
+   "phonetic_ar": "كوتشي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "casa",
+   "gender": "f",
+   "plural": "casas",
+   "ar": "منزل",
+   "phonetic_ar": "كاسا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "abuela",
+   "gender": "f",
+   "plural": "abuelas",
+   "ar": "جدة",
+   "phonetic_ar": "أبويلا",
+   "pos": "اسم مؤنث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Mi papá es muy fuerte.",
+   "ar": "أبي قوي جدًا."
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4.5,
+   "es": "Levanta un coche.",
+   "ar": "يرفع سيارة."
+  },
+  {
+   "start_sec": 4.5,
+   "end_sec": 7,
+   "es": "Mi mamá levanta dos coches.",
+   "ar": "أمي ترفع سيارتين."
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9.3,
+   "es": "Mi papá levanta una casa.",
+   "ar": "أبي يرفع منزلًا."
+  },
+  {
+   "start_sec": 9.3,
+   "end_sec": 14,
+   "es": "Mi mamá levanta tu casa con tu papá adentro.",
+   "ar": "أمي ترفع منزلك مع أبك بداخله."
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17.5,
+   "es": "Y tu abuela tido.",
+   "ar": "وأمجدتك متعبة."
+  },
+  {
+   "start_sec": 17.5,
+   "end_sec": 20,
+   "es": "Tiene 80 años.",
+   "ar": "عمره 80 سنة."
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 23,
+   "es": "80?",
+   "ar": "80؟"
+  },
+  {
+   "start_sec": 30.5,
+   "end_sec": 32,
+   "es": "Hola tito.",
+   "ar": "مرحبا يا تيتو."
+  },
+  {
+   "start_sec": 32,
+   "end_sec": 34,
+   "es": "El bus no funciona.",
+   "ar": "الحافلة لا تعمل."
+  },
+  {
+   "start_sec": 34,
+   "end_sec": 36,
+   "es": "Hola abuela.",
+   "ar": "مرحبا يا جدة."
+  },
+  {
+   "start_sec": 39,
+   "end_sec": 42,
+   "es": "Mi papá levanta una silla.",
+   "ar": "والدي يرفع كرسي"
+  },
+  {
+   "start_sec": 42,
+   "end_sec": 44,
+   "es": "Mi mamá también.",
+   "ar": "امي ايضا"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Mi papá levanta una ______.",
+   "answer": "casa",
+   "hint_ar": "استخدم كلمة من النص تشير إلى المبنى."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: مرحبا جدتي",
+   "answer": "Hola abuela",
+   "hint_ar": "استخدم التحية من النص."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يرفع الأب؟",
+   "options": [
+    "una casa",
+    "un coche",
+    "una silla"
+   ],
+   "answer": "un coche",
+   "explanation_ar": "في النص يقال: \"Levanta un coche\"."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "كم عمر الجدة؟",
+   "options": [
+    "80",
+    "70",
+    "90"
+   ],
+   "answer": "80",
+   "explanation_ar": "النص يذكر: \"Tiene 80 años\"."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Mi papá levanta una coche.",
+   "correct": "Mi papá levanta un coche.",
+   "explanation_ar": "مع الاسم المذكر يستخدم \"un\" وليس \"una\"."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe lo que hace tu mamá.",
+   "min_score": 80,
+   "explanation_ar": "استخدم الفعل \"levanta\" وأذكر ما تفعله الأم في النص."
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "id": "7706952159123819790",
+ "title_es": "Trabajar desde casa",
+ "title_ar": "العمل من المنزل",
+ "local_path": "assets/videos/tiktok/7706952159123819790.mp4",
+ "duration_sec": 112,
+ "source_file": "Slow Spanish podcast for beginners 🎧 Can you understand it all？ Try i... [7706952159123819790].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 25.5,
+   "es": "Hola y bienvenidos otra vez a mi podcast lento en español. Hoy quiero hablar de trabajar desde casa. Trabajar desde casa significa que no vas a la oficina, te quedas en casa,",
+   "ar": "مرحبًا وأهلاً بكم مرة أخرى في بودكاستي البطيء بالإسبانية. اليوم سأتحدث عن العمل من المنزل. العمل من المنزل يعني أنك لا تذهب إلى المكتب وتبقى في المنزل",
+   "target_words": [
+    "trabajar",
+    "casa",
+    "oficina"
+   ]
+  },
+  {
+   "start_sec": 25.5,
+   "end_sec": 54.7,
+   "es": "te sientas en tu propia silla, usas tu propia computadora. A mucha gente le gusta trabajar desde casa. ¿Por qué? ¿Tú qué crees? Yo creo que es porque pueden usar pijama todo el día.",
+   "ar": "لماذا؟ ما رأيك؟ أعتقد أنه لأنهم يمكنهم ارتداء البجامة طوال اليوم.",
+   "target_words": [
+    "trabajar",
+    "casa",
+    "pijama"
+   ]
+  },
+  {
+   "start_sec": 55.5,
+   "end_sec": 67.7,
+   "es": "¿También? Porque no hay tráfico y porque puedes estar con tu perro, con tu gato o con tu familia.",
+   "ar": "أليس كذلك؟ لأنه لا يوجد ازدحام ويمكنك البقاء مع كلبك أو قطك أو عائلتك",
+   "target_words": [
+    "perro",
+    "familia"
+   ]
+  },
+  {
+   "start_sec": 69.4,
+   "end_sec": 76.9,
+   "es": "¿Y tú? ¿Trabajas en una oficina o trabajas en casa?",
+   "ar": "وأنت؟ هل تعمل في مكتب أم تعمل من المنزل؟",
+   "target_words": [
+    "casa",
+    "oficina"
+   ]
+  },
+  {
+   "start_sec": 78.1,
+   "end_sec": 80,
+   "es": "¿Qué prefieres?",
+   "ar": "ماذا تفضل؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 80,
+   "end_sec": 88.6,
+   "es": "cuáles son las ventajas y las desventajas de trabajar en casa.",
+   "ar": "ما هي مزايا وعيوب العمل من المنزل؟",
+   "target_words": [
+    "trabajar",
+    "casa"
+   ]
+  },
+  {
+   "start_sec": 89.5,
+   "end_sec": 105.5,
+   "es": "Pero trabajar desde casa no siempre es fácil, porque a veces me siento solo y a veces extraño a mis compañeros de trabajo.",
+   "ar": "لكن العمل من المنزل ليس دائمًا سهلًا، فأحيانًا أشعر بالوحدة وأفتقد زملائي في العمل",
+   "target_words": [
+    "trabajar",
+    "casa"
+   ]
+  },
+  {
+   "start_sec": 105.5,
+   "end_sec": 111.4,
+   "es": "Síganme para más podcast lentos en español.",
+   "ar": "تابعوني للمزيد من البودكاستات البطيئة بالإسبانية",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "trabajar",
+   "gender": "",
+   "plural": "",
+   "ar": "يعمل",
+   "phonetic_ar": "تراباخار",
+   "pos": "فعل"
+  },
+  {
+   "word": "casa",
+   "gender": "f",
+   "plural": "casas",
+   "ar": "منزل",
+   "phonetic_ar": "كاسا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "oficina",
+   "gender": "f",
+   "plural": "oficinas",
+   "ar": "مكتب",
+   "phonetic_ar": "وفيسينا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "pijama",
+   "gender": "m",
+   "plural": "pijamas",
+   "ar": "بيجاما",
+   "phonetic_ar": "بيخاما",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "perro",
+   "gender": "m",
+   "plural": "perros",
+   "ar": "كلب",
+   "phonetic_ar": "بيرو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "familia",
+   "gender": "f",
+   "plural": "familias",
+   "ar": "عائلة",
+   "phonetic_ar": "فاميليا",
+   "pos": "اسم مؤنث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 25.5,
+   "es": "Hola y bienvenidos otra vez a mi podcast lento en español. Hoy quiero hablar de trabajar desde casa. Trabajar desde casa significa que no vas a la oficina, te quedas en casa,",
+   "ar": "مرحبًا وأهلاً بكم مرة أخرى في بودكاستي البطيء بالإسبانية. اليوم سأتحدث عن العمل من المنزل. العمل من المنزل يعني أنك لا تذهب إلى المكتب وتبقى في المنزل"
+  },
+  {
+   "start_sec": 25.5,
+   "end_sec": 54.7,
+   "es": "te sientas en tu propia silla, usas tu propia computadora. A mucha gente le gusta trabajar desde casa. ¿Por qué? ¿Tú qué crees? Yo creo que es porque pueden usar pijama todo el día.",
+   "ar": "لماذا؟ ما رأيك؟ أعتقد أنه لأنهم يمكنهم ارتداء البجامة طوال اليوم."
+  },
+  {
+   "start_sec": 55.5,
+   "end_sec": 67.7,
+   "es": "¿También? Porque no hay tráfico y porque puedes estar con tu perro, con tu gato o con tu familia.",
+   "ar": "أليس كذلك؟ لأنه لا يوجد ازدحام ويمكنك البقاء مع كلبك أو قطك أو عائلتك"
+  },
+  {
+   "start_sec": 69.4,
+   "end_sec": 76.9,
+   "es": "¿Y tú? ¿Trabajas en una oficina o trabajas en casa?",
+   "ar": "وأنت؟ هل تعمل في مكتب أم تعمل من المنزل؟"
+  },
+  {
+   "start_sec": 78.1,
+   "end_sec": 80,
+   "es": "¿Qué prefieres?",
+   "ar": "ماذا تفضل؟"
+  },
+  {
+   "start_sec": 80,
+   "end_sec": 88.6,
+   "es": "cuáles son las ventajas y las desventajas de trabajar en casa.",
+   "ar": "ما هي مزايا وعيوب العمل من المنزل؟"
+  },
+  {
+   "start_sec": 89.5,
+   "end_sec": 105.5,
+   "es": "Pero trabajar desde casa no siempre es fácil, porque a veces me siento solo y a veces extraño a mis compañeros de trabajo.",
+   "ar": "لكن العمل من المنزل ليس دائمًا سهلًا، فأحيانًا أشعر بالوحدة وأفتقد زملائي في العمل"
+  },
+  {
+   "start_sec": 105.5,
+   "end_sec": 111.4,
+   "es": "Síganme para más podcast lentos en español.",
+   "ar": "تابعوني للمزيد من البودكاستات البطيئة بالإسبانية"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Yo creo que es porque pueden usar ______ todo el día.",
+   "answer": "pijama",
+   "hint_ar": "ملابس النوم"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا أعمل من المنزل",
+   "answer": "Yo trabajo desde casa",
+   "hint_ar": "استخدم الفعل 'trabajar'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو معنى كلمة 'casa' بالإسبانية؟",
+   "options": [
+    "casa",
+    "perro",
+    "pijama"
+   ],
+   "answer": "casa",
+   "explanation_ar": "كلمة 'casa' تعني منزل."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي ليس من مزايا العمل من المنزل؟",
+   "options": [
+    "Puedes usar pijama",
+    "No hay tráfico",
+    "Puedes estar solo"
+   ],
+   "answer": "Puedes estar solo",
+   "explanation_ar": "العمل من المنزل قد يكون وحيدًا، لكنه ليس ميزة."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Yo trabajo en casa siempre.",
+   "correct": "Yo siempre trabajo en casa.",
+   "explanation_ar": "الظرف 'siempre' يضع قبل الفعل."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe una ventaja de trabajar desde casa en una frase.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق واستخدام المفردات."
+  }
+ ]
+}

@@ -1,0 +1,353 @@
+{
+ "id": "7710616330394701086",
+ "title_es": "Diálogo de sueño",
+ "title_ar": "حوار النوم والضوء",
+ "local_path": "assets/videos/tiktok/7710616330394701086.mp4",
+ "duration_sec": 37,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7710616330394701086].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Mico, ¿estás dormido?",
+   "ar": "مِيكو، هل نائم؟",
+   "target_words": [
+    "dormido"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "Sí?",
+   "ar": "نعم؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9,
+   "es": "Estoy dormido.",
+   "ar": "أنا نائم.",
+   "target_words": [
+    "dormido"
+   ]
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 11,
+   "es": "¿Y es a luz?",
+   "ar": "وهل ضوء؟",
+   "target_words": [
+    "luz"
+   ]
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 13,
+   "es": "Es... la luna.",
+   "ar": "إنها... القمر.",
+   "target_words": [
+    "luna"
+   ]
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 15,
+   "es": "La luna?",
+   "ar": "القمر؟",
+   "target_words": [
+    "luna"
+   ]
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17,
+   "es": "¿Y esto?",
+   "ar": "وهذا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 18,
+   "es": "Mi tableta.",
+   "ar": "جهازي اللوحي.",
+   "target_words": [
+    "tableta"
+   ]
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 19,
+   "es": "Dame.",
+   "ar": "أعطني.",
+   "target_words": []
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 20,
+   "es": "A dormir.",
+   "ar": "لننوم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 20,
+   "end_sec": 22,
+   "es": "Ay no.",
+   "ar": "أوه لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 27,
+   "end_sec": 29,
+   "es": "¿Auela? ¿Estás dormida?",
+   "ar": "الصف؟ هل نائمة؟",
+   "target_words": [
+    "dormida"
+   ]
+  },
+  {
+   "start_sec": 29,
+   "end_sec": 30,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32,
+   "es": "¿Y esa luz?",
+   "ar": "وهذا الضوء؟",
+   "target_words": [
+    "luz"
+   ]
+  },
+  {
+   "start_sec": 32,
+   "end_sec": 33,
+   "es": "Es la luna.",
+   "ar": "إنه القمر.",
+   "target_words": [
+    "luna"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "dormido",
+   "gender": "",
+   "plural": "",
+   "ar": "نائم",
+   "phonetic_ar": "دورميدو",
+   "pos": "صفة"
+  },
+  {
+   "word": "dormida",
+   "gender": "",
+   "plural": "",
+   "ar": "نائمة",
+   "phonetic_ar": "دورميدا",
+   "pos": "صفة"
+  },
+  {
+   "word": "luz",
+   "gender": "f",
+   "plural": "luces",
+   "ar": "ضوء",
+   "phonetic_ar": "لوس",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "luna",
+   "gender": "f",
+   "plural": "lunas",
+   "ar": "قمر",
+   "phonetic_ar": "لونا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "tableta",
+   "gender": "f",
+   "plural": "tabletas",
+   "ar": "جهاز لوحي",
+   "phonetic_ar": "تابليتا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "sí",
+   "gender": "",
+   "plural": "",
+   "ar": "نعم",
+   "phonetic_ar": "سي",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Mico, ¿estás dormido?",
+   "ar": "مِيكو، هل نائم؟"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Sí.",
+   "ar": "نعم."
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "Sí?",
+   "ar": "نعم؟"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "Sí.",
+   "ar": "نعم."
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9,
+   "es": "Estoy dormido.",
+   "ar": "أنا نائم."
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 11,
+   "es": "¿Y es a luz?",
+   "ar": "وهل ضوء؟"
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 13,
+   "es": "Es... la luna.",
+   "ar": "إنها... القمر."
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 15,
+   "es": "La luna?",
+   "ar": "القمر؟"
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17,
+   "es": "¿Y esto?",
+   "ar": "وهذا؟"
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 18,
+   "es": "Mi tableta.",
+   "ar": "جهازي اللوحي."
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 19,
+   "es": "Dame.",
+   "ar": "أعطني."
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 20,
+   "es": "A dormir.",
+   "ar": "لننوم."
+  },
+  {
+   "start_sec": 20,
+   "end_sec": 22,
+   "es": "Ay no.",
+   "ar": "أوه لا."
+  },
+  {
+   "start_sec": 27,
+   "end_sec": 29,
+   "es": "¿Auela? ¿Estás dormida?",
+   "ar": "الصف؟ هل نائمة؟"
+  },
+  {
+   "start_sec": 29,
+   "end_sec": 30,
+   "es": "Sí.",
+   "ar": "نعم."
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32,
+   "es": "¿Y esa luz?",
+   "ar": "وهذا الضوء؟"
+  },
+  {
+   "start_sec": 32,
+   "end_sec": 33,
+   "es": "Es la luna.",
+   "ar": "إنه القمر."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "La ___ está en el cielo.",
+   "answer": "luna",
+   "hint_ar": "كلمة تشير إلى القمر"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: نعم",
+   "answer": "sí",
+   "hint_ar": "كلمة موافقة"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو مصدر الضوء في الحوار؟",
+   "options": [
+    "الشمس",
+    "القمر",
+    "النجوم"
+   ],
+   "answer": "القمر",
+   "explanation_ar": "في الحوار يذكر أن الضوء هو القمر."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة تعني 'tablet' بالإنجليزية؟",
+   "options": [
+    "luz",
+    "tableta",
+    "dormido"
+   ],
+   "answer": "tableta",
+   "explanation_ar": "كلمة 'tableta' تعني جهاز لوحي."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "أنا dormido.",
+   "correct": "Yo estoy dormido.",
+   "explanation_ar": "استخدم الفعل الإسباني مع الضمير المناسب."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe la escena usando al menos tres palabras del vocabulario.",
+   "min_score": 80,
+   "explanation_ar": "يجب ذكر كلمات مثل 'luna', 'luz', 'dormido' وغيرها."
+  }
+ ]
+}

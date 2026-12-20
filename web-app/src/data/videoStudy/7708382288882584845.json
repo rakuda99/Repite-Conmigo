@@ -1,0 +1,325 @@
+{
+ "id": "7708382288882584845",
+ "title_es": "Español para principiantes",
+ "title_ar": "اللغة الإسبانية للمبتدئين",
+ "local_path": "assets/videos/tiktok/7708382288882584845.mp4",
+ "duration_sec": 47,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7708382288882584845].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Ah, qué bien!",
+   "ar": "آه، ما أجمل!",
+   "target_words": []
+  },
+  {
+   "start_sec": 2.9,
+   "end_sec": 4.3,
+   "es": "¡Uf! ¿Qué es eso?",
+   "ar": "أوه! ما هذا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 5.1,
+   "end_sec": 6.3,
+   "es": "Disculpe, señor.",
+   "ar": "عذرًا، سيدي.",
+   "target_words": [
+    "señor"
+   ]
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 7.7,
+   "es": "¿Sí?",
+   "ar": "نعم؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.5,
+   "end_sec": 10.9,
+   "es": "Póngase los zapatos, por favor.",
+   "ar": "ارتدِ الأحذية، من فضلك.",
+   "target_words": [
+    "zapatos",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 11.5,
+   "end_sec": 14.2,
+   "es": "Pero me duelen los pies.",
+   "ar": "لكن أوجعني قدمي.",
+   "target_words": [
+    "pies"
+   ]
+  },
+  {
+   "start_sec": 15.4,
+   "end_sec": 16.6,
+   "es": "Huele muy mal.",
+   "ar": "رائحته سيئة جدًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 17.5,
+   "end_sec": 18.9,
+   "es": "¿Mis pies? ¡No!",
+   "ar": "قدمي؟ لا!",
+   "target_words": [
+    "pies"
+   ]
+  },
+  {
+   "start_sec": 19.7,
+   "end_sec": 22.1,
+   "es": "Por favor, póngase los zapatos.",
+   "ar": "من فضلك، ارتدِ الأحذية.",
+   "target_words": [
+    "zapatos",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 23,
+   "end_sec": 25.2,
+   "es": "Bueno, está bien.",
+   "ar": "حسنًا، لا بأس.",
+   "target_words": []
+  },
+  {
+   "start_sec": 26.3,
+   "end_sec": 28.3,
+   "es": "Todavía huele mal.",
+   "ar": "ما زالت رائحته سيئة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 28.3,
+   "end_sec": 35,
+   "es": "Señora, ¿y eso?",
+   "ar": "سيدة، وماذا عن ذلك؟",
+   "target_words": [
+    "señor",
+    "señora"
+   ]
+  },
+  {
+   "start_sec": 35.7,
+   "end_sec": 37.7,
+   "es": "¿Mi sándwich de queso?",
+   "ar": "سندويش الجبن؟",
+   "target_words": [
+    "sándwich",
+    "queso"
+   ]
+  },
+  {
+   "start_sec": 38.5,
+   "end_sec": 44.9,
+   "es": "Guarde su sándwich, por favor Perdón",
+   "ar": "يرجى حفظ ساندويتشك",
+   "target_words": [
+    "sándwich",
+    "por favor"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "señor",
+   "gender": "m",
+   "plural": "señores",
+   "ar": "سينور",
+   "phonetic_ar": "سينيور",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "señora",
+   "gender": "f",
+   "plural": "señoras",
+   "ar": "سينورا",
+   "phonetic_ar": "سينيورا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "zapatos",
+   "gender": "m",
+   "plural": "zapatos",
+   "ar": "زاباتوس",
+   "phonetic_ar": "ساباتوس",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "pies",
+   "gender": "m",
+   "plural": "pies",
+   "ar": "أقدام",
+   "phonetic_ar": "بيس",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "sándwich",
+   "gender": "m",
+   "plural": "sándwiches",
+   "ar": "ساندويتش",
+   "phonetic_ar": "ساندويتش",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "queso",
+   "gender": "m",
+   "plural": "quesos",
+   "ar": "كيزوسو",
+   "phonetic_ar": "كيسو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "بور فافور",
+   "phonetic_ar": "بورفابور",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Ah, qué bien!",
+   "ar": "آه، ما أجمل!"
+  },
+  {
+   "start_sec": 2.9,
+   "end_sec": 4.3,
+   "es": "¡Uf! ¿Qué es eso?",
+   "ar": "أوه! ما هذا؟"
+  },
+  {
+   "start_sec": 5.1,
+   "end_sec": 6.3,
+   "es": "Disculpe, señor.",
+   "ar": "عذرًا، سيدي."
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 7.7,
+   "es": "¿Sí?",
+   "ar": "نعم؟"
+  },
+  {
+   "start_sec": 8.5,
+   "end_sec": 10.9,
+   "es": "Póngase los zapatos, por favor.",
+   "ar": "ارتدِ الأحذية، من فضلك."
+  },
+  {
+   "start_sec": 11.5,
+   "end_sec": 14.2,
+   "es": "Pero me duelen los pies.",
+   "ar": "لكن أوجعني قدمي."
+  },
+  {
+   "start_sec": 15.4,
+   "end_sec": 16.6,
+   "es": "Huele muy mal.",
+   "ar": "رائحته سيئة جدًا."
+  },
+  {
+   "start_sec": 17.5,
+   "end_sec": 18.9,
+   "es": "¿Mis pies? ¡No!",
+   "ar": "قدمي؟ لا!"
+  },
+  {
+   "start_sec": 19.7,
+   "end_sec": 22.1,
+   "es": "Por favor, póngase los zapatos.",
+   "ar": "من فضلك، ارتدِ الأحذية."
+  },
+  {
+   "start_sec": 23,
+   "end_sec": 25.2,
+   "es": "Bueno, está bien.",
+   "ar": "حسنًا، لا بأس."
+  },
+  {
+   "start_sec": 26.3,
+   "end_sec": 28.3,
+   "es": "Todavía huele mal.",
+   "ar": "ما زالت رائحته سيئة."
+  },
+  {
+   "start_sec": 28.3,
+   "end_sec": 35,
+   "es": "Señora, ¿y eso?",
+   "ar": "سيدة، وماذا عن ذلك؟"
+  },
+  {
+   "start_sec": 35.7,
+   "end_sec": 37.7,
+   "es": "¿Mi sándwich de queso?",
+   "ar": "سندويش الجبن؟"
+  },
+  {
+   "start_sec": 38.5,
+   "end_sec": 44.9,
+   "es": "Guarde su sándwich, por favor Perdón",
+   "ar": "يرجى حفظ ساندويتشك"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Los zapatos están ______.",
+   "answer": "mal",
+   "hint_ar": "كلمة تعني 'سيئ'"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ...",
+   "answer": "Me duelen los pies",
+   "hint_ar": "استخدم الكلمات الموجودة في النص"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "¿Qué significa 'póngase los zapatos'?",
+   "options": [
+    "Ponte los zapatos",
+    "Quita los zapatos",
+    "Lava los zapatos"
+   ],
+   "answer": "Ponte los zapatos",
+   "explanation_ar": "العبارة تعني وضع الأحذية على القدمين."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "¿Qué palabra indica que algo huele mal?",
+   "options": [
+    "huele",
+    "mal",
+    "huele mal"
+   ],
+   "answer": "huele mal",
+   "explanation_ar": "العبارة 'huele mal' تعني أن الرائحة غير جيدة."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Mis pies huele mal.",
+   "correct": "Mis pies huelen mal.",
+   "explanation_ar": "الفعل 'huelen' يتوافق مع الفاعل الجمع."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe cómo te sientes cuando tus pies duelen.",
+   "min_score": 80,
+   "explanation_ar": "يجب أن يستخدم الطالب عبارات مثل 'Me duelen los pies' و 'huele mal'."
+  }
+ ]
+}

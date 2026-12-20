@@ -1,0 +1,600 @@
+{
+ "id": "7706625563795950862",
+ "title_es": "Aventura en el pueblo",
+ "title_ar": "مغامرة في القرية",
+ "local_path": "assets/videos/tiktok/7706625563795950862.mp4",
+ "duration_sec": 177,
+ "source_file": "Learn Spanish for beginners from animation ｜ What if you could only s... [7706625563795950862].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.4,
+   "es": "En mi pueblo, cada persona tiene solo 10 palabras al día.",
+   "ar": "في قريتي، كل شخص يملك 10 كلمات يوميًا.",
+   "target_words": [
+    "pueblo",
+    "palabra"
+   ]
+  },
+  {
+   "start_sec": 5.2,
+   "end_sec": 9.6,
+   "es": "Cada mañana, a las 7, mi pulsera tiene 10 luces.",
+   "ar": "كل صباح عند السابعة، سوارتي يملك 10 أضواء.",
+   "target_words": [
+    "luces"
+   ]
+  },
+  {
+   "start_sec": 10.4,
+   "end_sec": 12.3,
+   "es": "Una palabra, una luz menos.",
+   "ar": "كلمة واحدة، ضوء أقل.",
+   "target_words": [
+    "palabra"
+   ]
+  },
+  {
+   "start_sec": 13.1,
+   "end_sec": 15.5,
+   "es": "Sin luces, solo puedes decir cuac.",
+   "ar": "بدون أضواء، فقط تقول 'كواك'.",
+   "target_words": [
+    "luces"
+   ]
+  },
+  {
+   "start_sec": 16.3,
+   "end_sec": 19.1,
+   "es": "Por eso mi papá respira antes de cada palabra.",
+   "ar": "لذلك أبوي يتنفس قبل كل كلمة.",
+   "target_words": [
+    "palabra"
+   ]
+  },
+  {
+   "start_sec": 19.7,
+   "end_sec": 25.2,
+   "es": "Más café, por favor.",
+   "ar": "أكثر قهوة، لو سمحت.",
+   "target_words": [
+    "café"
+   ]
+  },
+  {
+   "start_sec": 25.2,
+   "end_sec": 28.3,
+   "es": "Y por teléfono, mi abuela solo dice...",
+   "ar": "وبالهاتف، جدتي تقول فقط...",
+   "target_words": [
+    "abuela"
+   ]
+  },
+  {
+   "start_sec": 28.3,
+   "end_sec": 29.9,
+   "es": "Bien, adiós.",
+   "ar": "حسنًا، وداعًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 30.7,
+   "end_sec": 32.6,
+   "es": "Solo una persona habla mucho.",
+   "ar": "فرد واحد يتكلم كثيرًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 33.1,
+   "end_sec": 34.2,
+   "es": "El vendedor del mercado.",
+   "ar": "البائع في السوق.",
+   "target_words": [
+    "vendedor"
+   ]
+  },
+  {
+   "start_sec": 35,
+   "end_sec": 36.9,
+   "es": "Vende cien manzanas sin parar.",
+   "ar": "يبيع مئة تفاح بلا توقف.",
+   "target_words": [
+    "manzanas"
+   ]
+  },
+  {
+   "start_sec": 37.5,
+   "end_sec": 38.4,
+   "es": "Dicen que es mágico.",
+   "ar": "يقولون إنه سحري.",
+   "target_words": []
+  },
+  {
+   "start_sec": 39.3,
+   "end_sec": 42,
+   "es": "Mi tío cuenta un chiste muy largo en la cena.",
+   "ar": "عمّي يروي نكتة طويلة جدًا في العشاء.",
+   "target_words": []
+  },
+  {
+   "start_sec": 42.6,
+   "end_sec": 44,
+   "es": "Y sus luces se apagan.",
+   "ar": "وتتلاشى أضواؤه.",
+   "target_words": [
+    "luces"
+   ]
+  },
+  {
+   "start_sec": 44.8,
+   "end_sec": 47.1,
+   "es": "Toda la mesa dice, cuac, cuac.",
+   "ar": "كل الطاولة تقول، كواك، كواك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 47.9,
+   "end_sec": 48.7,
+   "es": "Nadie sabe el final.",
+   "ar": "لا أحد يعرف النهاية.",
+   "target_words": []
+  },
+  {
+   "start_sec": 49.6,
+   "end_sec": 51.6,
+   "es": "Y yo hablo demasiado.",
+   "ar": "وأنا أتحدث كثيرًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 51.6,
+   "end_sec": 54.8,
+   "es": "Antes del desayuno ya tengo una sola luz.",
+   "ar": "قبل الإفطار لدي ضوء واحد فقط.",
+   "target_words": []
+  },
+  {
+   "start_sec": 55.6,
+   "end_sec": 57.3,
+   "es": "En la escuela me llaman chico pato.",
+   "ar": "في المدرسة يطلقون عليّ لقب صبي البط.",
+   "target_words": []
+  },
+  {
+   "start_sec": 57.3,
+   "end_sec": 65.3,
+   "es": "Pero guardo mi última palabra para mi hermano Nico. Tiene seis años. Cada noche respira fuerte y dice...",
+   "ar": "لكن أحتفظ بكلمتي الأخيرة لابني نيكو. عمره ست سنوات. كل ليلة يتنفس بقوة ويقول...",
+   "target_words": [
+    "palabra",
+    "Nico"
+   ]
+  },
+  {
+   "start_sec": 65.3,
+   "end_sec": 69,
+   "es": "Hermano, mañana quiero jugar al fútbol contigo en el parque.",
+   "ar": "أخي، غدًا أريد أن نلعب كرة القدم معًا في الحديقة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 69.7,
+   "end_sec": 74.4,
+   "es": "Solo se apaga una luz. Yo digo mi última palabra. Duerme.",
+   "ar": "يطفئ ضوء واحد فقط. أقول كلمتي الأخيرة. نام.",
+   "target_words": [
+    "palabra"
+   ]
+  },
+  {
+   "start_sec": 75.4,
+   "end_sec": 81.7,
+   "es": "El viernes llueve todo el día. Nico se duerme temprano. Yo todavía tengo una luz.",
+   "ar": "يوم الجمعة تمطر طوال اليوم. ينام نيكو مبكرًا. ما زلت لدي ضوء واحد.",
+   "target_words": [
+    "Nico"
+   ]
+  },
+  {
+   "start_sec": 81.7,
+   "end_sec": 97.5,
+   "es": "A las 11 miro por la ventana El r pasa por encima del puente El agua va a la calle principal Corro a la torre del reloj y toco la campana Todos salen en pijama Pero los adultos ya",
+   "ar": "في الساعة الحادية عشرة أنظر من النافذة. يمر R فوق الجسر. الماء يذهب إلى الشارع الرئيسي. أركض إلى برج الساعة وأضرب الجرس. الجميع يخرجون بالبيجامة لكن البالغين",
+   "target_words": []
+  },
+  {
+   "start_sec": 97.5,
+   "end_sec": 111.7,
+   "es": "no tienen palabras. El vecino levanta el puño. Mamá señala nuestra casa. Yo señalo el río. Y piensan, otra vez el chico pato. Las puertas se cierran. El agua llega a las escaleras.",
+   "ar": "لا يملكون كلمات. الجار يرفع قبضته. الأم تشير إلى منزلنا. أتشير إلى النهر. ويظنون، مرة أخرى صبي البط. الأبواب تغلق. الماء يصل إلى الدرج.",
+   "target_words": [
+    "palabra"
+   ]
+  },
+  {
+   "start_sec": 111.7,
+   "end_sec": 124.4,
+   "es": "Tengo una palabra, solo una Entonces pienso en Nico Muchas palabras y solo una luz Subo al lado de la campana y respiro muy muy fuerte",
+   "ar": "لدي كلمة واحدة فقط. ثم أفكر في نيكو. كلمات كثيرة وأضواء واحدة. أرتفع بجانب الجرس وأتنفس بقوة جدًا.",
+   "target_words": [
+    "palabra",
+    "Nico"
+   ]
+  },
+  {
+   "start_sec": 124.4,
+   "end_sec": 127.5,
+   "es": "¡Escuchen todos! ¡No es un fuego!",
+   "ar": "اسمعوا جميعًا! ليس حريقًا!",
+   "target_words": []
+  },
+  {
+   "start_sec": 128,
+   "end_sec": 130.4,
+   "es": "¡El río está en la calle y el agua sube rápido!",
+   "ar": "النهر في الشارع والمياه ترتفع بسرعة!",
+   "target_words": []
+  },
+  {
+   "start_sec": 131,
+   "end_sec": 134,
+   "es": "¡Tomen a sus niños y a sus animales y corran a la colina!",
+   "ar": "خذوا أطفالكم وحيواناتكم واركضوا إلى التل!",
+   "target_words": []
+  },
+  {
+   "start_sec": 134.3,
+   "end_sec": 146,
+   "es": "Se apaga una luz, solo una Todo el pueblo corre a la colina Mamá lleva a Nico, el vecino lleva a su gato Abajo, el agua cubre la calle",
+   "ar": "يطفئ ضوء واحد فقط. يركض كل القرى إلى التل. الأم تحمل نيكو، الجار يحمل قطته. أسفل، يغطي الماء الشارع.",
+   "target_words": [
+    "pueblo",
+    "Nico"
+   ]
+  },
+  {
+   "start_sec": 146,
+   "end_sec": 158.6,
+   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son diez palabras Son diez respiraciones La noche siguiente, Nico respira fuerte",
+   "ar": "أنظر إلى معصمي. ثلاثون كلمة وضوء واحد. الحد ليس عشرة كلمات. هو عشرة تنفسات. الليلة التالية، يتنفس نيكو بقوة.",
+   "target_words": [
+    "palabra",
+    "Nico"
+   ]
+  },
+  {
+   "start_sec": 158.6,
+   "end_sec": 169.3,
+   "es": "Hermano, hoy salvaste a todo el pueblo Y yo le cuento todo En una sola respiración Y mi tío por fin termina su chiste",
+   "ar": "أخي، اليوم أنقذت كل القرى. وأخبرته بكل شيء في نفس التنفس. وأخيرًا ينهي عمّي نكتته.",
+   "target_words": [
+    "pueblo"
+   ]
+  },
+  {
+   "start_sec": 169.3,
+   "end_sec": 175.3,
+   "es": "Cuatro minutos Y no es gracioso Nada gracioso",
+   "ar": "أربع دقائق. وليس مضحكًا. لا شيء مضحك.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "pueblo",
+   "gender": "m",
+   "plural": "pueblos",
+   "ar": "القرية",
+   "phonetic_ar": "بوبليو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "palabra",
+   "gender": "f",
+   "plural": "palabras",
+   "ar": "كلمة",
+   "phonetic_ar": "بالابرا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "luces",
+   "gender": "f",
+   "plural": "luces",
+   "ar": "أضواء",
+   "phonetic_ar": "لوكس",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "café",
+   "gender": "m",
+   "plural": "cafés",
+   "ar": "قهوة",
+   "phonetic_ar": "كافيه",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "abuela",
+   "gender": "f",
+   "plural": "abuelas",
+   "ar": "جدة",
+   "phonetic_ar": "ابولا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "vendedor",
+   "gender": "m",
+   "plural": "vendedores",
+   "ar": "بائع",
+   "phonetic_ar": "فندور",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "manzanas",
+   "gender": "f",
+   "plural": "manzanas",
+   "ar": "تفاح",
+   "phonetic_ar": "مانزاناس",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "Nico",
+   "gender": "",
+   "plural": "",
+   "ar": "نيكو",
+   "phonetic_ar": "نيكو",
+   "pos": "اسم"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.4,
+   "es": "En mi pueblo, cada persona tiene solo 10 palabras al día.",
+   "ar": "في قريتي، كل شخص يملك 10 كلمات يوميًا."
+  },
+  {
+   "start_sec": 5.2,
+   "end_sec": 9.6,
+   "es": "Cada mañana, a las 7, mi pulsera tiene 10 luces.",
+   "ar": "كل صباح عند السابعة، سوارتي يملك 10 أضواء."
+  },
+  {
+   "start_sec": 10.4,
+   "end_sec": 12.3,
+   "es": "Una palabra, una luz menos.",
+   "ar": "كلمة واحدة، ضوء أقل."
+  },
+  {
+   "start_sec": 13.1,
+   "end_sec": 15.5,
+   "es": "Sin luces, solo puedes decir cuac.",
+   "ar": "بدون أضواء، فقط تقول 'كواك'."
+  },
+  {
+   "start_sec": 16.3,
+   "end_sec": 19.1,
+   "es": "Por eso mi papá respira antes de cada palabra.",
+   "ar": "لذلك أبوي يتنفس قبل كل كلمة."
+  },
+  {
+   "start_sec": 19.7,
+   "end_sec": 25.2,
+   "es": "Más café, por favor.",
+   "ar": "أكثر قهوة، لو سمحت."
+  },
+  {
+   "start_sec": 25.2,
+   "end_sec": 28.3,
+   "es": "Y por teléfono, mi abuela solo dice...",
+   "ar": "وبالهاتف، جدتي تقول فقط..."
+  },
+  {
+   "start_sec": 28.3,
+   "end_sec": 29.9,
+   "es": "Bien, adiós.",
+   "ar": "حسنًا، وداعًا."
+  },
+  {
+   "start_sec": 30.7,
+   "end_sec": 32.6,
+   "es": "Solo una persona habla mucho.",
+   "ar": "فرد واحد يتكلم كثيرًا."
+  },
+  {
+   "start_sec": 33.1,
+   "end_sec": 34.2,
+   "es": "El vendedor del mercado.",
+   "ar": "البائع في السوق."
+  },
+  {
+   "start_sec": 35,
+   "end_sec": 36.9,
+   "es": "Vende cien manzanas sin parar.",
+   "ar": "يبيع مئة تفاح بلا توقف."
+  },
+  {
+   "start_sec": 37.5,
+   "end_sec": 38.4,
+   "es": "Dicen que es mágico.",
+   "ar": "يقولون إنه سحري."
+  },
+  {
+   "start_sec": 39.3,
+   "end_sec": 42,
+   "es": "Mi tío cuenta un chiste muy largo en la cena.",
+   "ar": "عمّي يروي نكتة طويلة جدًا في العشاء."
+  },
+  {
+   "start_sec": 42.6,
+   "end_sec": 44,
+   "es": "Y sus luces se apagan.",
+   "ar": "وتتلاشى أضواؤه."
+  },
+  {
+   "start_sec": 44.8,
+   "end_sec": 47.1,
+   "es": "Toda la mesa dice, cuac, cuac.",
+   "ar": "كل الطاولة تقول، كواك، كواك."
+  },
+  {
+   "start_sec": 47.9,
+   "end_sec": 48.7,
+   "es": "Nadie sabe el final.",
+   "ar": "لا أحد يعرف النهاية."
+  },
+  {
+   "start_sec": 49.6,
+   "end_sec": 51.6,
+   "es": "Y yo hablo demasiado.",
+   "ar": "وأنا أتحدث كثيرًا."
+  },
+  {
+   "start_sec": 51.6,
+   "end_sec": 54.8,
+   "es": "Antes del desayuno ya tengo una sola luz.",
+   "ar": "قبل الإفطار لدي ضوء واحد فقط."
+  },
+  {
+   "start_sec": 55.6,
+   "end_sec": 57.3,
+   "es": "En la escuela me llaman chico pato.",
+   "ar": "في المدرسة يطلقون عليّ لقب صبي البط."
+  },
+  {
+   "start_sec": 57.3,
+   "end_sec": 65.3,
+   "es": "Pero guardo mi última palabra para mi hermano Nico. Tiene seis años. Cada noche respira fuerte y dice...",
+   "ar": "لكن أحتفظ بكلمتي الأخيرة لابني نيكو. عمره ست سنوات. كل ليلة يتنفس بقوة ويقول..."
+  },
+  {
+   "start_sec": 65.3,
+   "end_sec": 69,
+   "es": "Hermano, mañana quiero jugar al fútbol contigo en el parque.",
+   "ar": "أخي، غدًا أريد أن نلعب كرة القدم معًا في الحديقة."
+  },
+  {
+   "start_sec": 69.7,
+   "end_sec": 74.4,
+   "es": "Solo se apaga una luz. Yo digo mi última palabra. Duerme.",
+   "ar": "يطفئ ضوء واحد فقط. أقول كلمتي الأخيرة. نام."
+  },
+  {
+   "start_sec": 75.4,
+   "end_sec": 81.7,
+   "es": "El viernes llueve todo el día. Nico se duerme temprano. Yo todavía tengo una luz.",
+   "ar": "يوم الجمعة تمطر طوال اليوم. ينام نيكو مبكرًا. ما زلت لدي ضوء واحد."
+  },
+  {
+   "start_sec": 81.7,
+   "end_sec": 97.5,
+   "es": "A las 11 miro por la ventana El r pasa por encima del puente El agua va a la calle principal Corro a la torre del reloj y toco la campana Todos salen en pijama Pero los adultos ya",
+   "ar": "في الساعة الحادية عشرة أنظر من النافذة. يمر R فوق الجسر. الماء يذهب إلى الشارع الرئيسي. أركض إلى برج الساعة وأضرب الجرس. الجميع يخرجون بالبيجامة لكن البالغين"
+  },
+  {
+   "start_sec": 97.5,
+   "end_sec": 111.7,
+   "es": "no tienen palabras. El vecino levanta el puño. Mamá señala nuestra casa. Yo señalo el río. Y piensan, otra vez el chico pato. Las puertas se cierran. El agua llega a las escaleras.",
+   "ar": "لا يملكون كلمات. الجار يرفع قبضته. الأم تشير إلى منزلنا. أتشير إلى النهر. ويظنون، مرة أخرى صبي البط. الأبواب تغلق. الماء يصل إلى الدرج."
+  },
+  {
+   "start_sec": 111.7,
+   "end_sec": 124.4,
+   "es": "Tengo una palabra, solo una Entonces pienso en Nico Muchas palabras y solo una luz Subo al lado de la campana y respiro muy muy fuerte",
+   "ar": "لدي كلمة واحدة فقط. ثم أفكر في نيكو. كلمات كثيرة وأضواء واحدة. أرتفع بجانب الجرس وأتنفس بقوة جدًا."
+  },
+  {
+   "start_sec": 124.4,
+   "end_sec": 127.5,
+   "es": "¡Escuchen todos! ¡No es un fuego!",
+   "ar": "اسمعوا جميعًا! ليس حريقًا!"
+  },
+  {
+   "start_sec": 128,
+   "end_sec": 130.4,
+   "es": "¡El río está en la calle y el agua sube rápido!",
+   "ar": "النهر في الشارع والمياه ترتفع بسرعة!"
+  },
+  {
+   "start_sec": 131,
+   "end_sec": 134,
+   "es": "¡Tomen a sus niños y a sus animales y corran a la colina!",
+   "ar": "خذوا أطفالكم وحيواناتكم واركضوا إلى التل!"
+  },
+  {
+   "start_sec": 134.3,
+   "end_sec": 146,
+   "es": "Se apaga una luz, solo una Todo el pueblo corre a la colina Mamá lleva a Nico, el vecino lleva a su gato Abajo, el agua cubre la calle",
+   "ar": "يطفئ ضوء واحد فقط. يركض كل القرى إلى التل. الأم تحمل نيكو، الجار يحمل قطته. أسفل، يغطي الماء الشارع."
+  },
+  {
+   "start_sec": 146,
+   "end_sec": 158.6,
+   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son diez palabras Son diez respiraciones La noche siguiente, Nico respira fuerte",
+   "ar": "أنظر إلى معصمي. ثلاثون كلمة وضوء واحد. الحد ليس عشرة كلمات. هو عشرة تنفسات. الليلة التالية، يتنفس نيكو بقوة."
+  },
+  {
+   "start_sec": 158.6,
+   "end_sec": 169.3,
+   "es": "Hermano, hoy salvaste a todo el pueblo Y yo le cuento todo En una sola respiración Y mi tío por fin termina su chiste",
+   "ar": "أخي، اليوم أنقذت كل القرى. وأخبرته بكل شيء في نفس التنفس. وأخيرًا ينهي عمّي نكتته."
+  },
+  {
+   "start_sec": 169.3,
+   "end_sec": 175.3,
+   "es": "Cuatro minutos Y no es gracioso Nada gracioso",
+   "ar": "أربع دقائق. وليس مضحكًا. لا شيء مضحك."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El vendedor del mercado ______ cien manzanas.",
+   "answer": "vende",
+   "hint_ar": "فعل يدل على البيع"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أضواء",
+   "answer": "luces",
+   "hint_ar": "كلمة تشير إلى الضوء"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو معنى كلمة 'pueblo'؟",
+   "options": [
+    "قرية",
+    "مدينة",
+    "مزرعة"
+   ],
+   "answer": "قرية",
+   "explanation_ar": "كلمة 'pueblo' تعني القرية."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الفعل الذي يصف ما يفعله البائع؟",
+   "options": [
+    "يبيع",
+    "يأكل",
+    "يقرأ"
+   ],
+   "answer": "يبيع",
+   "explanation_ar": "في النص يقال 'vende cien manzanas'."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El vendedor del mercado vende cien manzana sin parar.",
+   "correct": "El vendedor del mercado vende cien manzanas sin parar.",
+   "explanation_ar": "العدد يجب أن يكون جمعًا."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe la escena donde el vendedor vende manzanas.",
+   "min_score": 80,
+   "explanation_ar": "يجب أن يذكر البائع، السوق، عدد التفاح، والعبارة 'sin parar'."
+  }
+ ]
+}

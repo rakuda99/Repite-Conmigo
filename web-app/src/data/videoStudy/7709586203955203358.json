@@ -1,0 +1,285 @@
+{
+ "id": "7709586203955203358",
+ "title_es": "Lección de la mañana",
+ "title_ar": "درس الصباح السريع",
+ "local_path": "assets/videos/tiktok/7709586203955203358.mp4",
+ "duration_sec": 36,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7709586203955203358].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Gus, despierta.",
+   "ar": "غوس، استيقظ.",
+   "target_words": [
+    "despierta"
+   ]
+  },
+  {
+   "start_sec": 3.5,
+   "end_sec": 5.7,
+   "es": "Cinco minutos más.",
+   "ar": "خمسة دقائق أخرى.",
+   "target_words": [
+    "minuto"
+   ]
+  },
+  {
+   "start_sec": 7.1,
+   "end_sec": 10.2,
+   "es": "Cinco minutos más.",
+   "ar": "خمسة دقائق أخرى.",
+   "target_words": [
+    "minuto"
+   ]
+  },
+  {
+   "start_sec": 12.4,
+   "end_sec": 15,
+   "es": "¿Qué hora es?",
+   "ar": "ما الوقت؟",
+   "target_words": [
+    "hora"
+   ]
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 17.8,
+   "es": "¡Llego tarde!",
+   "ar": "وصلت متأخرًا!",
+   "target_words": [
+    "llego"
+   ]
+  },
+  {
+   "start_sec": 18.9,
+   "end_sec": 20.7,
+   "es": "El desayuno.",
+   "ar": "الإفطار.",
+   "target_words": [
+    "desayuno"
+   ]
+  },
+  {
+   "start_sec": 21.5,
+   "end_sec": 23.7,
+   "es": "¿Qué haces?",
+   "ar": "ماذا تفعل؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 24.2,
+   "end_sec": 26.1,
+   "es": "La escuela.",
+   "ar": "المدرسة.",
+   "target_words": [
+    "escuela"
+   ]
+  },
+  {
+   "start_sec": 26.1,
+   "end_sec": 28.4,
+   "es": "Hoy es sábado.",
+   "ar": "اليوم السبت.",
+   "target_words": [
+    "sábado"
+   ]
+  },
+  {
+   "start_sec": 28.9,
+   "end_sec": 29.9,
+   "es": "¿Sábado?",
+   "ar": "السبت؟",
+   "target_words": [
+    "sábado"
+   ]
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 33.5,
+   "es": "Cinco minutos más.",
+   "ar": "خمسة دقائق أخرى.",
+   "target_words": [
+    "minuto"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "desayuno",
+   "gender": "m",
+   "plural": "desayunos",
+   "ar": "فطور",
+   "phonetic_ar": "فُطور",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "escuela",
+   "gender": "f",
+   "plural": "escuelas",
+   "ar": "مدرسة",
+   "phonetic_ar": "مَدْرَسَة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "sábado",
+   "gender": "m",
+   "plural": "sábados",
+   "ar": "سبت",
+   "phonetic_ar": "سَبْت",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "minuto",
+   "gender": "m",
+   "plural": "minutos",
+   "ar": "دقيقة",
+   "phonetic_ar": "دَقِيقَة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "hora",
+   "gender": "f",
+   "plural": "horas",
+   "ar": "ساعة",
+   "phonetic_ar": "ورا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "despierta",
+   "gender": "",
+   "plural": "",
+   "ar": "استيقظ",
+   "phonetic_ar": "اِسْتِيقَظ",
+   "pos": "فعل"
+  },
+  {
+   "word": "llego",
+   "gender": "",
+   "plural": "",
+   "ar": "أصل",
+   "phonetic_ar": "أَصِل",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Gus, despierta.",
+   "ar": "غوس، استيقظ."
+  },
+  {
+   "start_sec": 3.5,
+   "end_sec": 5.7,
+   "es": "Cinco minutos más.",
+   "ar": "خمسة دقائق أخرى."
+  },
+  {
+   "start_sec": 7.1,
+   "end_sec": 10.2,
+   "es": "Cinco minutos más.",
+   "ar": "خمسة دقائق أخرى."
+  },
+  {
+   "start_sec": 12.4,
+   "end_sec": 15,
+   "es": "¿Qué hora es?",
+   "ar": "ما الوقت؟"
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 17.8,
+   "es": "¡Llego tarde!",
+   "ar": "وصلت متأخرًا!"
+  },
+  {
+   "start_sec": 18.9,
+   "end_sec": 20.7,
+   "es": "El desayuno.",
+   "ar": "الإفطار."
+  },
+  {
+   "start_sec": 21.5,
+   "end_sec": 23.7,
+   "es": "¿Qué haces?",
+   "ar": "ماذا تفعل؟"
+  },
+  {
+   "start_sec": 24.2,
+   "end_sec": 26.1,
+   "es": "La escuela.",
+   "ar": "المدرسة."
+  },
+  {
+   "start_sec": 26.1,
+   "end_sec": 28.4,
+   "es": "Hoy es sábado.",
+   "ar": "اليوم السبت."
+  },
+  {
+   "start_sec": 28.9,
+   "end_sec": 29.9,
+   "es": "¿Sábado?",
+   "ar": "السبت؟"
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 33.5,
+   "es": "Cinco minutos más.",
+   "ar": "خمسة دقائق أخرى."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Cinco minutos ______.",
+   "answer": "más",
+   "hint_ar": "كلمة تعني زيادة الوقت"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ما هو الوقت؟",
+   "answer": "¿Qué hora es?",
+   "hint_ar": "استخدم السؤال الموجود في النص"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'desayuno'؟",
+   "options": [
+    "الفطور",
+    "العشاء",
+    "الغداء"
+   ],
+   "answer": "الفطور",
+   "explanation_ar": "كلمة 'desayuno' تعني الوجبة الصباحية."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي جملة صحيحة؟",
+   "options": [
+    "Hoy es sábado.",
+    "Hoy es domingo.",
+    "Hoy es viernes."
+   ],
+   "answer": "Hoy es sábado.",
+   "explanation_ar": "في النص يقال 'Hoy es sábado'."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Cinco minutos menos.",
+   "correct": "Cinco minutos más.",
+   "explanation_ar": "الكلمة الصحيحة هي 'más' تعني زيادة."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Graba una frase diciendo cuántos minutos necesitas.",
+   "min_score": 80,
+   "explanation_ar": "يجب أن تستخدم كلمة 'más' كما في النص."
+  }
+ ]
+}

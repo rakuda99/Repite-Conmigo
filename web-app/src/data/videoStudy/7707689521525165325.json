@@ -1,0 +1,331 @@
+{
+ "id": "7707689521525165325",
+ "title_es": "Viaje en taxi",
+ "title_ar": "رحلة بالتاكسي",
+ "local_path": "assets/videos/tiktok/7707689521525165325.mp4",
+ "duration_sec": 39,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7707689521525165325].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.1,
+   "es": "¡Taxi! ¡Taxi!",
+   "ar": "تاكسي! تاكسي!",
+   "target_words": [
+    "Taxi"
+   ]
+  },
+  {
+   "start_sec": 2.6,
+   "end_sec": 5.1,
+   "es": "Buenas tardes. ¿A dónde va?",
+   "ar": "مساء الخير. إلى أين تذهب؟",
+   "target_words": [
+    "Buenas tardes"
+   ]
+  },
+  {
+   "start_sec": 5.7,
+   "end_sec": 7.4,
+   "es": "Al museo, por favor.",
+   "ar": "إلى المتحف، من فضلك.",
+   "target_words": [
+    "museo",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 8.1,
+   "end_sec": 9.2,
+   "es": "¿Cuánto cuesta?",
+   "ar": "كم يكلف؟",
+   "target_words": [
+    "cuesta"
+   ]
+  },
+  {
+   "start_sec": 9.9,
+   "end_sec": 11.1,
+   "es": "Cien pesos.",
+   "ar": "مائة بيسو.",
+   "target_words": []
+  },
+  {
+   "start_sec": 11.8,
+   "end_sec": 13.3,
+   "es": "¿Y cuánto tiempo?",
+   "ar": "كم يستغرق؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16.6,
+   "es": "Diez minutos.",
+   "ar": "عشرة دقائق.",
+   "target_words": [
+    "minutos"
+   ]
+  },
+  {
+   "start_sec": 17.5,
+   "end_sec": 18.6,
+   "es": "¡Perfecto!",
+   "ar": "ممتاز!",
+   "target_words": [
+    "perfecto"
+   ]
+  },
+  {
+   "start_sec": 21.5,
+   "end_sec": 23,
+   "es": "¿Cuánto tiempo?",
+   "ar": "كم الوقت؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 24.7,
+   "end_sec": 26.4,
+   "es": "Diez minutos.",
+   "ar": "عشرة دقائق.",
+   "target_words": [
+    "minutos"
+   ]
+  },
+  {
+   "start_sec": 28.4,
+   "end_sec": 29.7,
+   "es": "¿Cuánto tiempo?",
+   "ar": "كم الوقت؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32.2,
+   "es": "10 minutos.",
+   "ar": "10 دقائق.",
+   "target_words": [
+    "minutos"
+   ]
+  },
+  {
+   "start_sec": 33.2,
+   "end_sec": 35.9,
+   "es": "Mejor camino. Aquí tiene.",
+   "ar": "أفضل طريق. إليك.",
+   "target_words": [
+    "aquí tiene"
+   ]
+  },
+  {
+   "start_sec": 37.1,
+   "end_sec": 38.1,
+   "es": "¿En serio?",
+   "ar": "حقاً؟",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Taxi",
+   "gender": "m",
+   "plural": "taxis",
+   "ar": "تاكسي",
+   "phonetic_ar": "تاكسي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "Buenas tardes",
+   "gender": "",
+   "plural": "",
+   "ar": "مساء الخير",
+   "phonetic_ar": "بويناستارديس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "museo",
+   "gender": "m",
+   "plural": "museos",
+   "ar": "متحف",
+   "phonetic_ar": "موسيو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "من فضلك",
+   "phonetic_ar": "بورفابور",
+   "pos": "عبارة"
+  },
+  {
+   "word": "cuesta",
+   "gender": "",
+   "plural": "",
+   "ar": "يكلف",
+   "phonetic_ar": "كويستا",
+   "pos": "فعل"
+  },
+  {
+   "word": "minutos",
+   "gender": "m",
+   "plural": "minutos",
+   "ar": "دقائق",
+   "phonetic_ar": "مينوتوس",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "perfecto",
+   "gender": "",
+   "plural": "",
+   "ar": "مثالي",
+   "phonetic_ar": "بيرفيكتو",
+   "pos": "صفة"
+  },
+  {
+   "word": "aquí tiene",
+   "gender": "",
+   "plural": "",
+   "ar": "تفضل",
+   "phonetic_ar": "اكيتيني",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.1,
+   "es": "¡Taxi! ¡Taxi!",
+   "ar": "تاكسي! تاكسي!"
+  },
+  {
+   "start_sec": 2.6,
+   "end_sec": 5.1,
+   "es": "Buenas tardes. ¿A dónde va?",
+   "ar": "مساء الخير. إلى أين تذهب؟"
+  },
+  {
+   "start_sec": 5.7,
+   "end_sec": 7.4,
+   "es": "Al museo, por favor.",
+   "ar": "إلى المتحف، من فضلك."
+  },
+  {
+   "start_sec": 8.1,
+   "end_sec": 9.2,
+   "es": "¿Cuánto cuesta?",
+   "ar": "كم يكلف؟"
+  },
+  {
+   "start_sec": 9.9,
+   "end_sec": 11.1,
+   "es": "Cien pesos.",
+   "ar": "مائة بيسو."
+  },
+  {
+   "start_sec": 11.8,
+   "end_sec": 13.3,
+   "es": "¿Y cuánto tiempo?",
+   "ar": "كم يستغرق؟"
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16.6,
+   "es": "Diez minutos.",
+   "ar": "عشرة دقائق."
+  },
+  {
+   "start_sec": 17.5,
+   "end_sec": 18.6,
+   "es": "¡Perfecto!",
+   "ar": "ممتاز!"
+  },
+  {
+   "start_sec": 21.5,
+   "end_sec": 23,
+   "es": "¿Cuánto tiempo?",
+   "ar": "كم الوقت؟"
+  },
+  {
+   "start_sec": 24.7,
+   "end_sec": 26.4,
+   "es": "Diez minutos.",
+   "ar": "عشرة دقائق."
+  },
+  {
+   "start_sec": 28.4,
+   "end_sec": 29.7,
+   "es": "¿Cuánto tiempo?",
+   "ar": "كم الوقت؟"
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32.2,
+   "es": "10 minutos.",
+   "ar": "10 دقائق."
+  },
+  {
+   "start_sec": 33.2,
+   "end_sec": 35.9,
+   "es": "Mejor camino. Aquí tiene.",
+   "ar": "أفضل طريق. إليك."
+  },
+  {
+   "start_sec": 37.1,
+   "end_sec": 38.1,
+   "es": "¿En serio?",
+   "ar": "حقاً؟"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: El taxi cuesta ______.",
+   "sentence": "El taxi cuesta ______.",
+   "answer": "cien",
+   "hint_ar": "الرقم المذكور للسعر في الحوار"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: كم الوقت؟",
+   "answer": "¿Cuánto tiempo?",
+   "hint_ar": "استخدم السؤال الموجود في النص"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو السعر الذي ذكره السائق؟",
+   "options": [
+    "cien pesos",
+    "diez pesos",
+    "veinte pesos"
+   ],
+   "answer": "cien pesos",
+   "explanation_ar": "السائق قال إن السعر هو مئة بيزو."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي عبارة تُستخدم للطلب بأدب؟",
+   "options": [
+    "¡Taxi!",
+    "por favor",
+    "En serio"
+   ],
+   "answer": "por favor",
+   "explanation_ar": "\"por favor\" تُستعمل لتقديم الطلب بأدب."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Aquí tienes",
+   "correct": "Aquí tiene",
+   "explanation_ar": "في النص الصحيح هو \"Aquí tiene\" عندما يعطي السائق شيئًا للراكب."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pide al taxista que te lleve al museo usando al menos tres palabras del vocabulario.",
+   "min_score": 80,
+   "explanation_ar": "يجب أن يستخدم المتعلم عبارات مثل \"por favor\", \"al museo\" و \"aquí tiene\" لتقييم النطق والفهم."
+  }
+ ]
+}

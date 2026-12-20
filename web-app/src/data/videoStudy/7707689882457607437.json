@@ -1,0 +1,317 @@
+{
+ "id": "7707689882457607437",
+ "title_es": "Buscar un vestido",
+ "title_ar": "طلب فستان صغير",
+ "local_path": "assets/videos/tiktok/7707689882457607437.mp4",
+ "duration_sec": 46,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7707689882457607437].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.6,
+   "es": "¡Hola! Busco un vestido.",
+   "ar": "مرحباً! أبحث عن فستان.",
+   "target_words": [
+    "hola",
+    "vestido"
+   ]
+  },
+  {
+   "start_sec": 3.2,
+   "end_sec": 4.8,
+   "es": "¿Este vestido rosa?",
+   "ar": "هل هذا الفستان وردي؟",
+   "target_words": [
+    "vestido",
+    "rosa"
+   ]
+  },
+  {
+   "start_sec": 5.3,
+   "end_sec": 7.2,
+   "es": "Sí, me gusta.",
+   "ar": "نعم، يعجبني.",
+   "target_words": []
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 8.8,
+   "es": "¿Qué talla?",
+   "ar": "ما المقاس؟",
+   "target_words": [
+    "talla"
+   ]
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 12.3,
+   "es": "Chica, muy chica.",
+   "ar": "فتاة، صغيرة جداً.",
+   "target_words": [
+    "chica"
+   ]
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 15.9,
+   "es": "¿Muy chica? Aquí tiene.",
+   "ar": "صغيرة جداً؟ ها هي.",
+   "target_words": [
+    "chica"
+   ]
+  },
+  {
+   "start_sec": 16.9,
+   "end_sec": 18.8,
+   "es": "¿Me lo puedo probar?",
+   "ar": "هل يمكنني تجربته؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 18.8,
+   "end_sec": 23.5,
+   "es": "Sí. El probador está allí.",
+   "ar": "نعم. غرفة التجربة هناك.",
+   "target_words": [
+    "probador"
+   ]
+  },
+  {
+   "start_sec": 26.1,
+   "end_sec": 27.9,
+   "es": "¿Qué tal?",
+   "ar": "كيف؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 27.9,
+   "end_sec": 32.5,
+   "es": "¿Es para el perro?",
+   "ar": "هل هو للكلب؟",
+   "target_words": [
+    "perro"
+   ]
+  },
+  {
+   "start_sec": 33.1,
+   "end_sec": 35.6,
+   "es": "¡Sí! ¡Es perfecto!",
+   "ar": "نعم! إنه مثالياً!",
+   "target_words": [
+    "perfecto"
+   ]
+  },
+  {
+   "start_sec": 36.1,
+   "end_sec": 40.9,
+   "es": "Son 100 pesos ¿100? ¡Es muy chico!",
+   "ar": "إنها 100 بيزو. 100؟ إنها صغيرة جدًا!",
+   "target_words": []
+  },
+  {
+   "start_sec": 41.7,
+   "end_sec": 44.4,
+   "es": "Bueno, 50",
+   "ar": "حسنا، 50",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "hola",
+   "gender": "",
+   "plural": "",
+   "ar": "مرحبا",
+   "phonetic_ar": "أولا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "vestido",
+   "gender": "m",
+   "plural": "vestidos",
+   "ar": "فستان",
+   "phonetic_ar": "فُستان",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "rosa",
+   "gender": "",
+   "plural": "",
+   "ar": "وردي",
+   "phonetic_ar": "روسا",
+   "pos": "صفة"
+  },
+  {
+   "word": "talla",
+   "gender": "f",
+   "plural": "tallas",
+   "ar": "مقاس",
+   "phonetic_ar": "تايا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "chica",
+   "gender": "",
+   "plural": "",
+   "ar": "صغيرة",
+   "phonetic_ar": "تشيكا",
+   "pos": "صفة"
+  },
+  {
+   "word": "probador",
+   "gender": "m",
+   "plural": "probadores",
+   "ar": "غرفة القياس",
+   "phonetic_ar": "بروبادور",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "perro",
+   "gender": "m",
+   "plural": "perros",
+   "ar": "كلب",
+   "phonetic_ar": "بيرو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "perfecto",
+   "gender": "",
+   "plural": "",
+   "ar": "مثالي",
+   "phonetic_ar": "بيرفيكتو",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.6,
+   "es": "¡Hola! Busco un vestido.",
+   "ar": "مرحباً! أبحث عن فستان."
+  },
+  {
+   "start_sec": 3.2,
+   "end_sec": 4.8,
+   "es": "¿Este vestido rosa?",
+   "ar": "هل هذا الفستان وردي؟"
+  },
+  {
+   "start_sec": 5.3,
+   "end_sec": 7.2,
+   "es": "Sí, me gusta.",
+   "ar": "نعم، يعجبني."
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 8.8,
+   "es": "¿Qué talla?",
+   "ar": "ما المقاس؟"
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 12.3,
+   "es": "Chica, muy chica.",
+   "ar": "فتاة، صغيرة جداً."
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 15.9,
+   "es": "¿Muy chica? Aquí tiene.",
+   "ar": "صغيرة جداً؟ ها هي."
+  },
+  {
+   "start_sec": 16.9,
+   "end_sec": 18.8,
+   "es": "¿Me lo puedo probar?",
+   "ar": "هل يمكنني تجربته؟"
+  },
+  {
+   "start_sec": 18.8,
+   "end_sec": 23.5,
+   "es": "Sí. El probador está allí.",
+   "ar": "نعم. غرفة التجربة هناك."
+  },
+  {
+   "start_sec": 26.1,
+   "end_sec": 27.9,
+   "es": "¿Qué tal?",
+   "ar": "كيف؟"
+  },
+  {
+   "start_sec": 27.9,
+   "end_sec": 32.5,
+   "es": "¿Es para el perro?",
+   "ar": "هل هو للكلب؟"
+  },
+  {
+   "start_sec": 33.1,
+   "end_sec": 35.6,
+   "es": "¡Sí! ¡Es perfecto!",
+   "ar": "نعم! إنه مثالياً!"
+  },
+  {
+   "start_sec": 36.1,
+   "end_sec": 40.9,
+   "es": "Son 100 pesos ¿100? ¡Es muy chico!",
+   "ar": "إنها 100 بيزو. 100؟ إنها صغيرة جدًا!"
+  },
+  {
+   "start_sec": 41.7,
+   "end_sec": 44.4,
+   "es": "Bueno, 50",
+   "ar": "حسنا، 50"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El vestido está ______.",
+   "answer": "rosa",
+   "hint_ar": "اللون في النص"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: هل هو للكلب؟",
+   "answer": "¿Es para el perro?",
+   "hint_ar": "كلمة 'الكلب' تعني 'perro'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'rosa' في النص؟",
+   "options": [
+    "color rosa",
+    "talla pequeña",
+    "nombre de un perro"
+   ],
+   "answer": "color rosa",
+   "explanation_ar": "كلمة 'rosa' تعني اللون الوردي."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما هو المقصود بـ 'probador'؟",
+   "options": [
+    "غرفة القياس",
+    "حذاء",
+    "قميص"
+   ],
+   "answer": "غرفة القياس",
+   "explanation_ar": "كلمة 'probador' تعني غرفة القياس."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El vestido está rosa.",
+   "correct": "El vestido es rosa.",
+   "explanation_ar": "الألوان تُستخدم مع 'es' وليس 'está'."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe cómo pedir un vestido en la tienda.",
+   "min_score": 80,
+   "explanation_ar": "يجب أن يذكر الطالب الكلمات الرئيسية مثل 'vestido', 'talla', 'rojo', 'prueba'."
+  }
+ ]
+}

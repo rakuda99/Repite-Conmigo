@@ -1,0 +1,4138 @@
+{
+ "7706541632832703758": {
+  "title_ar": "تعلم الاستماع الفعّال",
+  "title_es": "Escucha eficazmente",
+  "vocabulary": [
+   {
+    "word": "escuchar",
+    "gender": "",
+    "plural": "",
+    "ar": "استماع",
+    "phonetic_ar": "استماع",
+    "pos": "فعل"
+   },
+   {
+    "word": "palabra",
+    "gender": "f",
+    "plural": "palabras",
+    "ar": "كلمة",
+    "phonetic_ar": "كلمة",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "rápido",
+    "gender": "",
+    "plural": "",
+    "ar": "سريع",
+    "phonetic_ar": "سريع",
+    "pos": "صفة"
+   },
+   {
+    "word": "mensaje",
+    "gender": "m",
+    "plural": "mensajes",
+    "ar": "رسالة",
+    "phonetic_ar": "رسالة",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "familia",
+    "gender": "f",
+    "plural": "familias",
+    "ar": "عائلة",
+    "phonetic_ar": "عائلة",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "playa",
+    "gender": "f",
+    "plural": "playas",
+    "ar": "شاطئ",
+    "phonetic_ar": "شاطئ",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "Tomás",
+    "gender": "",
+    "plural": "",
+    "ar": "توماس",
+    "phonetic_ar": "توماس",
+    "pos": "اسم"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El mensaje es ______.",
+    "answer": "rápido",
+    "hint_ar": "كلمة تعني سريع"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: الرسالة سريعة",
+    "answer": "El mensaje es rápido",
+    "hint_ar": "كلمة الرسالة + سريع"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الشيء الذي يوصى بالبحث عنه في الجمل؟",
+    "options": [
+     "الكلمات الصغيرة",
+     "الكلمات الكبيرة",
+     "الترجمة"
+    ],
+    "answer": "الكلمات الكبيرة",
+    "explanation_ar": "الدرس يوضح أن الكلمات الكبيرة تحمل الرسالة"
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ما هو السبب الذي يجعل Tomás يتحدث بسرعة؟",
+    "options": [
+     "هو متحمس",
+     "هو يتحدث بسرعة",
+     "هو يتحدث ببطء"
+    ],
+    "answer": "هو يتحدث بسرعة",
+    "explanation_ar": "Tomás يتحدث بسرعة كما يذكر في النص"
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Los oídos trabajan con subtítulos.",
+    "correct": "Los oídos trabajan sin subtítulos.",
+    "explanation_ar": "الخطأ في النص: يجب أن يكون 'sin subtítulos'"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe cómo practicas la escucha según el texto.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن يذكر الطالب خطوات الاستماع: مشاهدة مشهد بدون ترجمة، ثم كتابة الكلمات الكبيرة"
+   }
+  ]
+ },
+ "7706625563795950862": {
+  "title_ar": "مغامرة في القرية",
+  "title_es": "Aventura en el pueblo",
+  "vocabulary": [
+   {
+    "word": "pueblo",
+    "gender": "m",
+    "plural": "pueblos",
+    "ar": "القرية",
+    "phonetic_ar": "بوبليو",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "palabra",
+    "gender": "f",
+    "plural": "palabras",
+    "ar": "كلمة",
+    "phonetic_ar": "بالابرا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "luces",
+    "gender": "f",
+    "plural": "luces",
+    "ar": "أضواء",
+    "phonetic_ar": "لوكس",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "café",
+    "gender": "m",
+    "plural": "cafés",
+    "ar": "قهوة",
+    "phonetic_ar": "كافيه",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "abuela",
+    "gender": "f",
+    "plural": "abuelas",
+    "ar": "جدة",
+    "phonetic_ar": "ابولا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "vendedor",
+    "gender": "m",
+    "plural": "vendedores",
+    "ar": "بائع",
+    "phonetic_ar": "فندور",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "manzanas",
+    "gender": "f",
+    "plural": "manzanas",
+    "ar": "تفاح",
+    "phonetic_ar": "مانزاناس",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "Nico",
+    "gender": "",
+    "plural": "",
+    "ar": "نيكو",
+    "phonetic_ar": "نيكو",
+    "pos": "اسم"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El vendedor del mercado ______ cien manzanas.",
+    "answer": "vende",
+    "hint_ar": "فعل يدل على البيع"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: أضواء",
+    "answer": "luces",
+    "hint_ar": "كلمة تشير إلى الضوء"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو معنى كلمة 'pueblo'؟",
+    "options": [
+     "قرية",
+     "مدينة",
+     "مزرعة"
+    ],
+    "answer": "قرية",
+    "explanation_ar": "كلمة 'pueblo' تعني القرية."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الذي يصف ما يفعله البائع؟",
+    "options": [
+     "يبيع",
+     "يأكل",
+     "يقرأ"
+    ],
+    "answer": "يبيع",
+    "explanation_ar": "في النص يقال 'vende cien manzanas'."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "El vendedor del mercado vende cien manzana sin parar.",
+    "correct": "El vendedor del mercado vende cien manzanas sin parar.",
+    "explanation_ar": "العدد يجب أن يكون جمعًا."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe la escena donde el vendedor vende manzanas.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن يذكر البائع، السوق، عدد التفاح، والعبارة 'sin parar'."
+   }
+  ]
+ },
+ "7706580068012805389": {
+  "title_ar": "تعلم الإسبانية يوميًا",
+  "title_es": "Aprende español diariamente",
+  "vocabulary": [
+   {
+    "word": "escucha",
+    "gender": "",
+    "plural": "",
+    "ar": "استماع",
+    "phonetic_ar": "إسْكُوشَا",
+    "pos": "فعل"
+   },
+   {
+    "word": "días",
+    "gender": "m",
+    "plural": "días",
+    "ar": "أيام",
+    "phonetic_ar": "دياس",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "minutos",
+    "gender": "m",
+    "plural": "minutos",
+    "ar": "دقائق",
+    "phonetic_ar": "مينوتوس",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "habla",
+    "gender": "",
+    "plural": "",
+    "ar": "يتكلم",
+    "phonetic_ar": "هَبْلا",
+    "pos": "فعل"
+   },
+   {
+    "word": "rápido",
+    "gender": "",
+    "plural": "",
+    "ar": "سريع",
+    "phonetic_ar": "رابيدو",
+    "pos": "صفة"
+   },
+   {
+    "word": "cocinas",
+    "gender": "",
+    "plural": "",
+    "ar": "تطبخ",
+    "phonetic_ar": "كوكيناس",
+    "pos": "فعل"
+   },
+   {
+    "word": "gimnasio",
+    "gender": "m",
+    "plural": "gimnasios",
+    "ar": "صالة الألعاب الرياضية",
+    "phonetic_ar": "جيمناسيو",
+    "pos": "اسم مذكر"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El español es ______.",
+    "answer": "rápido",
+    "hint_ar": "كلمة صفة"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: استمع كل يوم",
+    "answer": "Escucha todos los días",
+    "hint_ar": "فعل"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما الذي يحدث عندما تستمع؟",
+    "options": [
+     "a) تتكلم أسرع",
+     "b) تفهم دون ترجمة",
+     "c) تنام"
+    ],
+    "answer": "b",
+    "explanation_ar": "عند الاستماع، يتعلم المستمع الإيقاع ويفهم دون ترجمة."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "كم من الوقت يُنصح بالاستماع يوميًا؟",
+    "options": [
+     "a) 5 دقائق",
+     "b) 15 دقيقة",
+     "c) 30 دقيقة"
+    ],
+    "answer": "b",
+    "explanation_ar": "الملخص يوصي بـ15 دقيقة يوميًا."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Yo escucho todos los minutos.",
+    "correct": "Yo escucho todos los días.",
+    "explanation_ar": "الكلمة الصحيحة هي 'días' وليس 'minutos'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tu rutina diaria de escucha de español.",
+    "min_score": 80,
+    "explanation_ar": "يتم تقييم النطق واستخدام المفردات."
+   }
+  ]
+ },
+ "7707310543899512077": {
+  "title_ar": "الحرارة والراحة",
+  "title_es": "Frío, manta y té",
+  "vocabulary": [
+   {
+    "word": "Disculpe",
+    "gender": "",
+    "plural": "",
+    "ar": "ديسكولبي",
+    "phonetic_ar": "ديسكولبي",
+    "pos": "عبارة"
+   },
+   {
+    "word": "frío",
+    "gender": "m",
+    "plural": "fríos",
+    "ar": "فريو",
+    "phonetic_ar": "فريو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "manta",
+    "gender": "f",
+    "plural": "mantas",
+    "ar": "مانتا",
+    "phonetic_ar": "مانتا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "té",
+    "gender": "m",
+    "plural": "tés",
+    "ar": "تي",
+    "phonetic_ar": "تي",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "caliente",
+    "gender": "",
+    "plural": "",
+    "ar": "كالينتي",
+    "phonetic_ar": "كالينتي",
+    "pos": "صفة"
+   },
+   {
+    "word": "gracias",
+    "gender": "",
+    "plural": "",
+    "ar": "غراسياس",
+    "phonetic_ar": "غراسياس",
+    "pos": "عبارة"
+   },
+   {
+    "word": "noche",
+    "gender": "f",
+    "plural": "noches",
+    "ar": "نوچه",
+    "phonetic_ar": "نوچه",
+    "pos": "اسم مؤنّث"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El té está ______.",
+    "answer": "caliente",
+    "hint_ar": "الحرارة"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: ...",
+    "answer": "Tengo frío",
+    "hint_ar": "أشعر بالبرودة"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué quiere la persona?",
+    "options": [
+     "una manta",
+     "un té",
+     "una taza"
+    ],
+    "answer": "un té",
+    "explanation_ar": "العبارة تقول: \"¿Quiere una manta y un té?\""
+   },
+   {
+    "type": "mcq",
+    "question_ar": "¿Cómo está el té?",
+    "options": [
+     "frío",
+     "caliente",
+     "suave"
+    ],
+    "answer": "caliente",
+    "explanation_ar": "El narrador dice: \"Cuidado, está muy caliente.\""
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Aquí tienes su manta.",
+    "correct": "Aquí tienes tu manta.",
+    "explanation_ar": "El hablante usa \"tu\" para la segunda persona."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe cómo te sientes cuando hace frío.",
+    "min_score": 80,
+    "explanation_ar": "El estudiante debe usar vocabulario como \"tengo frío\", \"estoy frío\", \"me da frío\"."
+   }
+  ]
+ },
+ "7707310851685944590": {
+  "title_ar": "محادثة مطعم",
+  "title_es": "Situación en el restaurante",
+  "vocabulary": [
+   {
+    "word": "hola",
+    "gender": "",
+    "plural": "",
+    "ar": "مرحبا",
+    "phonetic_ar": "أوْلا",
+    "pos": "عبارة"
+   },
+   {
+    "word": "mesa",
+    "gender": "m",
+    "plural": "mesas",
+    "ar": "طاولة",
+    "phonetic_ar": "مِسَا",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "dos",
+    "gender": "",
+    "plural": "",
+    "ar": "اثنان",
+    "phonetic_ar": "دوس",
+    "pos": "عدد"
+   },
+   {
+    "word": "gente",
+    "gender": "f",
+    "plural": "gente",
+    "ar": "ناس",
+    "phonetic_ar": "جِنْت",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "esperar",
+    "gender": "",
+    "plural": "",
+    "ar": "انتظار",
+    "phonetic_ar": "إسْبِرار",
+    "pos": "فعل"
+   },
+   {
+    "word": "minutos",
+    "gender": "m",
+    "plural": "minutos",
+    "ar": "دقائق",
+    "phonetic_ar": "مينوتوس",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "agua",
+    "gender": "f",
+    "plural": "aguas",
+    "ar": "ماء",
+    "phonetic_ar": "أوغا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "lista",
+    "gender": "",
+    "plural": "",
+    "ar": "جاهز",
+    "phonetic_ar": "ليستا",
+    "pos": "صفة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El menú está ______.",
+    "answer": "listo",
+    "hint_ar": "الصفة التي تعني جاهز"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: ...",
+    "answer": "una mesa para dos",
+    "hint_ar": "عبارة تُستخدم لتحديد عدد الأشخاص"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuántos minutos deben esperar?",
+    "options": [
+     "10",
+     "15",
+     "20"
+    ],
+    "answer": "15",
+    "explanation_ar": "El texto dice 'esperar 15 minutos'."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué bebida pidieron?",
+    "options": [
+     "café",
+     "agua",
+     "té"
+    ],
+    "answer": "agua",
+    "explanation_ar": "El texto dice 'dos aguas'."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Aquí tienes el menú.",
+    "correct": "Aquí tienen el menú.",
+    "explanation_ar": "El hablante usa el plural 'tienen' porque se dirige a varias personas."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe la situación en la que te encuentras en el restaurante.",
+    "min_score": 80,
+    "explanation_ar": "Se evalúa la fluidez y uso de vocabulario aprendido."
+   }
+  ]
+ },
+ "7707689882457607437": {
+  "title_ar": "طلب فستان صغير",
+  "title_es": "Buscar un vestido",
+  "vocabulary": [
+   {
+    "word": "hola",
+    "gender": "",
+    "plural": "",
+    "ar": "مرحبا",
+    "phonetic_ar": "أولا",
+    "pos": "عبارة"
+   },
+   {
+    "word": "vestido",
+    "gender": "m",
+    "plural": "vestidos",
+    "ar": "فستان",
+    "phonetic_ar": "فُستان",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "rosa",
+    "gender": "",
+    "plural": "",
+    "ar": "وردي",
+    "phonetic_ar": "وردي",
+    "pos": "صفة"
+   },
+   {
+    "word": "talla",
+    "gender": "f",
+    "plural": "tallas",
+    "ar": "مقاس",
+    "phonetic_ar": "مقاس",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "chica",
+    "gender": "",
+    "plural": "",
+    "ar": "صغيرة",
+    "phonetic_ar": "صغيرة",
+    "pos": "صفة"
+   },
+   {
+    "word": "probador",
+    "gender": "m",
+    "plural": "probadores",
+    "ar": "غرفة القياس",
+    "phonetic_ar": "غرفة القياس",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "perro",
+    "gender": "m",
+    "plural": "perros",
+    "ar": "كلب",
+    "phonetic_ar": "كلب",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "perfecto",
+    "gender": "",
+    "plural": "",
+    "ar": "مثالي",
+    "phonetic_ar": "مثالي",
+    "pos": "صفة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El vestido está ______.",
+    "answer": "rosa",
+    "hint_ar": "اللون في النص"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: هل هو للكلب؟",
+    "answer": "¿Es para el perro?",
+    "hint_ar": "كلمة 'الكلب' تعني 'perro'"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما معنى كلمة 'rosa' في النص؟",
+    "options": [
+     "color rosa",
+     "talla pequeña",
+     "nombre de un perro"
+    ],
+    "answer": "color rosa",
+    "explanation_ar": "كلمة 'rosa' تعني اللون الوردي."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ما هو المقصود بـ 'probador'؟",
+    "options": [
+     "غرفة القياس",
+     "حذاء",
+     "قميص"
+    ],
+    "answer": "غرفة القياس",
+    "explanation_ar": "كلمة 'probador' تعني غرفة القياس."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "El vestido está rosa.",
+    "correct": "El vestido es rosa.",
+    "explanation_ar": "الألوان تُستخدم مع 'es' وليس 'está'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe cómo pedir un vestido en la tienda.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن يذكر الطالب الكلمات الرئيسية مثل 'vestido', 'talla', 'rojo', 'prueba'."
+   }
+  ]
+ },
+ "7708382288882584845": {
+  "title_ar": "اللغة الإسبانية للمبتدئين",
+  "title_es": "Español para principiantes",
+  "vocabulary": [
+   {
+    "word": "señor",
+    "gender": "m",
+    "plural": "señores",
+    "ar": "سينور",
+    "phonetic_ar": "سينور",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "señora",
+    "gender": "f",
+    "plural": "señoras",
+    "ar": "سينورا",
+    "phonetic_ar": "سينورا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "zapatos",
+    "gender": "m",
+    "plural": "zapatos",
+    "ar": "زاباتوس",
+    "phonetic_ar": "زاباتوس",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "pies",
+    "gender": "m",
+    "plural": "pies",
+    "ar": "بيس",
+    "phonetic_ar": "بيس",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "sándwich",
+    "gender": "m",
+    "plural": "sándwiches",
+    "ar": "ساندويتش",
+    "phonetic_ar": "ساندويتش",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "queso",
+    "gender": "m",
+    "plural": "quesos",
+    "ar": "كيزوسو",
+    "phonetic_ar": "كيزوسو",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "por favor",
+    "gender": "",
+    "plural": "",
+    "ar": "بور فافور",
+    "phonetic_ar": "بور فافور",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Los zapatos están ______.",
+    "answer": "mal",
+    "hint_ar": "كلمة تعني 'سيئ'"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: ...",
+    "answer": "Me duelen los pies",
+    "hint_ar": "استخدم الكلمات الموجودة في النص"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué significa 'póngase los zapatos'?",
+    "options": [
+     "Ponte los zapatos",
+     "Quita los zapatos",
+     "Lava los zapatos"
+    ],
+    "answer": "Ponte los zapatos",
+    "explanation_ar": "العبارة تعني وضع الأحذية على القدمين."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué palabra indica que algo huele mal?",
+    "options": [
+     "huele",
+     "mal",
+     "huele mal"
+    ],
+    "answer": "huele mal",
+    "explanation_ar": "العبارة 'huele mal' تعني أن الرائحة غير جيدة."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Mis pies huele mal.",
+    "correct": "Mis pies huelen mal.",
+    "explanation_ar": "الفعل 'huelen' يتوافق مع الفاعل الجمع."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe cómo te sientes cuando tus pies duelen.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن يستخدم الطالب عبارات مثل 'Me duelen los pies' و 'huele mal'."
+   }
+  ]
+ },
+ "7708819243411754253": {
+  "title_ar": "الشتاء والملابس",
+  "title_es": "El invierno y la ropa",
+  "vocabulary": [
+   {
+    "word": "frío",
+    "gender": "m",
+    "plural": "fríos",
+    "ar": "البرودة",
+    "phonetic_ar": "البرودة",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "viento",
+    "gender": "m",
+    "plural": "vientos",
+    "ar": "الريح",
+    "phonetic_ar": "الريح",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "invierno",
+    "gender": "m",
+    "plural": "inviernos",
+    "ar": "الشتاء",
+    "phonetic_ar": "الشتاء",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "gorro",
+    "gender": "m",
+    "plural": "gorro",
+    "ar": "القبعة",
+    "phonetic_ar": "القبعة",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "abrigo",
+    "gender": "m",
+    "plural": "abrigos",
+    "ar": "السترة",
+    "phonetic_ar": "السترة",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "calor",
+    "gender": "m",
+    "plural": "calores",
+    "ar": "الحرارة",
+    "phonetic_ar": "الحرارة",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "sol",
+    "gender": "m",
+    "plural": "soles",
+    "ar": "الشمس",
+    "phonetic_ar": "الشمس",
+    "pos": "اسم مذكر"
+   },
+   {
+    "word": "joven",
+    "gender": "",
+    "plural": "",
+    "ar": "شاب",
+    "phonetic_ar": "شاب",
+    "pos": "صفة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El café está ______.",
+    "answer": "frío",
+    "hint_ar": "كلمة تعبر عن درجة الحرارة الباردة"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: ...",
+    "answer": "Hace frío y hace viento",
+    "hint_ar": "كلمة تعبر عن الطقس"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الطقس في ديسمبر؟",
+    "options": [
+     "حار",
+     "بارد",
+     "معتدل"
+    ],
+    "answer": "بارد",
+    "explanation_ar": "في ديسمبر يكون الطقس باردًا"
+   },
+   {
+    "type": "mcq",
+    "question_ar": "من هو الشخص الذي يملك القميص؟",
+    "options": [
+     "نِيكو",
+     "أنت",
+     "أنا"
+    ],
+    "answer": "أنت",
+    "explanation_ar": "يُعطي القميص لك"
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "El abrigo es para ti.",
+    "correct": "Este abrigo es para mí.",
+    "explanation_ar": "الضمير الصحيح هو 'mí' وليس 'ti'"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tu ropa de invierno en español.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن يذكر الطالب الملابس والطقس"
+   }
+  ]
+ },
+ "7707689345745964319": {
+  "title_ar": "في عيادة الطبيب",
+  "title_es": "Síntomas y tratamiento",
+  "vocabulary": [
+   {
+    "word": "estómago",
+    "gender": "m",
+    "plural": "estómagos",
+    "ar": "المعدة",
+    "phonetic_ar": "ستوماغو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "diarrea",
+    "gender": "f",
+    "plural": "diarreas",
+    "ar": "الإسهال",
+    "phonetic_ar": "دياريّا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "baño",
+    "gender": "m",
+    "plural": "baños",
+    "ar": "الحمام",
+    "phonetic_ar": "بانيو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "fiebre",
+    "gender": "f",
+    "plural": "fiebres",
+    "ar": "الحمى",
+    "phonetic_ar": "فيبري",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "medicina",
+    "gender": "f",
+    "plural": "medicinas",
+    "ar": "الدواء",
+    "phonetic_ar": "ميديسينا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "pastilla",
+    "gender": "f",
+    "plural": "pastillas",
+    "ar": "حبوبة",
+    "phonetic_ar": "باستيا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "agua",
+    "gender": "f",
+    "plural": "aguas",
+    "ar": "ماء",
+    "phonetic_ar": "أغوا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "pesos",
+    "gender": "m",
+    "plural": "pesos",
+    "ar": "بيزو",
+    "phonetic_ar": "بيسوس",
+    "pos": "اسم مذكّر"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Tómela con ______.",
+    "answer": "agua",
+    "hint_ar": "سائل للشرب"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: المعدة تؤلمني",
+    "answer": "Me duele el estómago",
+    "hint_ar": "استخدم الفعل \"duele\""
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا سأل الطبيب عن الحمى؟",
+    "options": [
+     "¿Tiene fiebre?",
+     "¿Cuándo empezó?",
+     "¿Cuánto es?"
+    ],
+    "answer": "¿Tiene fiebre?",
+    "explanation_ar": "السؤال عن وجود حرارة هو \"¿Tiene fiebre?\"."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "كم مرة في اليوم يجب أن يأخذ المريض الدواء؟",
+    "options": [
+     "Una vez al día",
+     "Dos veces al día",
+     "Tres veces al día"
+    ],
+    "answer": "Dos veces al día",
+    "explanation_ar": "الطبيب قال \"Dos veces al día\"."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "El medicina es para la diarrea.",
+    "correct": "La medicina es para la diarrea.",
+    "explanation_ar": "كلمة \"medicina\" مؤنثة، لذا يجب أن تكون \"La\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tus síntomas al médico en español.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق، المفردات، والتركيب النحوي. يجب أن يذكر المتعلم الألم في المعدة والإسهال وعدد مرات الذهاب إلى الحمام."
+   }
+  ]
+ },
+ "7707689521525165325": {
+  "title_ar": "رحلة بالتاكسي",
+  "title_es": "Viaje en taxi",
+  "vocabulary": [
+   {
+    "word": "Taxi",
+    "gender": "m",
+    "plural": "taxis",
+    "ar": "تاكسي",
+    "phonetic_ar": "تاكسي",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "Buenas tardes",
+    "gender": "",
+    "plural": "",
+    "ar": "مساء الخير",
+    "phonetic_ar": "مساء الخير",
+    "pos": "عبارة"
+   },
+   {
+    "word": "museo",
+    "gender": "m",
+    "plural": "museos",
+    "ar": "متحف",
+    "phonetic_ar": "متحف",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "por favor",
+    "gender": "",
+    "plural": "",
+    "ar": "من فضلك",
+    "phonetic_ar": "من فضلك",
+    "pos": "عبارة"
+   },
+   {
+    "word": "cuesta",
+    "gender": "",
+    "plural": "",
+    "ar": "يكلف",
+    "phonetic_ar": "يكلف",
+    "pos": "فعل"
+   },
+   {
+    "word": "minutos",
+    "gender": "m",
+    "plural": "minutos",
+    "ar": "دقائق",
+    "phonetic_ar": "دقائق",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "perfecto",
+    "gender": "",
+    "plural": "",
+    "ar": "مثالي",
+    "phonetic_ar": "مثالي",
+    "pos": "صفة"
+   },
+   {
+    "word": "aquí tiene",
+    "gender": "",
+    "plural": "",
+    "ar": "تفضل",
+    "phonetic_ar": "تفضل",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: El taxi cuesta ______.",
+    "sentence": "El taxi cuesta ______.",
+    "answer": "cien",
+    "hint_ar": "الرقم المذكور للسعر في الحوار"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: كم الوقت؟",
+    "answer": "¿Cuánto tiempo?",
+    "hint_ar": "استخدم السؤال الموجود في النص"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو السعر الذي ذكره السائق؟",
+    "options": [
+     "cien pesos",
+     "diez pesos",
+     "veinte pesos"
+    ],
+    "answer": "cien pesos",
+    "explanation_ar": "السائق قال إن السعر هو مئة بيزو."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي عبارة تُستخدم للطلب بأدب؟",
+    "options": [
+     "¡Taxi!",
+     "por favor",
+     "En serio"
+    ],
+    "answer": "por favor",
+    "explanation_ar": "\"por favor\" تُستعمل لتقديم الطلب بأدب."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Aquí tienes",
+    "correct": "Aquí tiene",
+    "explanation_ar": "في النص الصحيح هو \"Aquí tiene\" عندما يعطي السائق شيئًا للراكب."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pide al taxista que te lleve al museo usando al menos tres palabras del vocabulario.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن يستخدم المتعلم عبارات مثل \"por favor\", \"al museo\" و \"aquí tiene\" لتقييم النطق والفهم."
+   }
+  ]
+ },
+ "7707690110803791118": {
+  "title_ar": "في المطار",
+  "title_es": "En el aeropuerto",
+  "vocabulary": [
+   {
+    "word": "Hola",
+    "gender": "",
+    "plural": "",
+    "ar": "مرحبا",
+    "phonetic_ar": "هولا",
+    "pos": "عبارة"
+   },
+   {
+    "word": "pasaporte",
+    "gender": "m",
+    "plural": "pasaportes",
+    "ar": "جواز السفر",
+    "phonetic_ar": "باسابورتي",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "señor",
+    "gender": "m",
+    "plural": "señores",
+    "ar": "سيد",
+    "phonetic_ar": "سينور",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "maleta",
+    "gender": "f",
+    "plural": "maletas",
+    "ar": "حقيبة",
+    "phonetic_ar": "ماليتا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "ventana",
+    "gender": "f",
+    "plural": "ventanas",
+    "ar": "نافذة",
+    "phonetic_ar": "فنتانا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "pasillo",
+    "gender": "m",
+    "plural": "pasillos",
+    "ar": "ممر",
+    "phonetic_ar": "باسيو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "llegó",
+    "gender": "",
+    "plural": "",
+    "ar": "وصل",
+    "phonetic_ar": "ليغو",
+    "pos": "فعل"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El pasaporte está ______.",
+    "answer": "aquí",
+    "hint_ar": "كلمة تُستخدم عندما يُظهر شيء قريب."
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: أريد حقيبة.",
+    "answer": "Quiero una maleta",
+    "hint_ar": "استخدم الفعل 'querer' مع المفعول."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا قال الشخص عندما وصل؟",
+    "options": [
+     "Hola",
+     "Adiós",
+     "Gracias"
+    ],
+    "answer": "Hola",
+    "explanation_ar": "الكلمة 'Hola' هي التحية التي قالها عند الدخول."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي مقعد طلب؟",
+    "options": [
+     "Ventana",
+     "Pasillo",
+     "Centro"
+    ],
+    "answer": "Ventana",
+    "explanation_ar": "طلب مقعد بجانب النافذة."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Yo soy el señor Miller?",
+    "correct": "Yo soy el señor Miller.",
+    "explanation_ar": "الجملة سؤال لا تحتاج علامة استفهام."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pide una ventana en el avión.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن يستخدم المتعلم عبارة 'Ventana, por favor' بوضوح."
+   }
+  ]
+ },
+ "7708382042664209678": {
+  "title_ar": "محادثة عن الامتحان",
+  "title_es": "Conversación del examen",
+  "vocabulary": [
+   {
+    "word": "hola",
+    "gender": "",
+    "plural": "",
+    "ar": "مرحبا",
+    "phonetic_ar": "هولا",
+    "pos": "عبارة"
+   },
+   {
+    "word": "abuela",
+    "gender": "f",
+    "plural": "abuelas",
+    "ar": "جدة",
+    "phonetic_ar": "أبويلا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "examen",
+    "gender": "m",
+    "plural": "exámenes",
+    "ar": "امتحان",
+    "phonetic_ar": "إكزامين",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "lunes",
+    "gender": "m",
+    "plural": "lunes",
+    "ar": "الإثنين",
+    "phonetic_ar": "لونيز",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "mañana",
+    "gender": "f",
+    "plural": "mañanas",
+    "ar": "غداً",
+    "phonetic_ar": "مانانا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "estudiar",
+    "gender": "",
+    "plural": "",
+    "ar": "يدرس",
+    "phonetic_ar": "إستوديار",
+    "pos": "فعل"
+   },
+   {
+    "word": "enfermo",
+    "gender": "",
+    "plural": "",
+    "ar": "مريض",
+    "phonetic_ar": "إنفيرمو",
+    "pos": "صفة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: اليوم هو ______.",
+    "sentence": "Hoy es ______.",
+    "answer": "lunes",
+    "hint_ar": "اليوم الأول في الأسبوع"
+   },
+   "{\"type\":\"translate\",\"prompt_ar\":\"ترجم إلى الإسبانية: هل أنت مريض؟\",\"answer\":\"¿Estás enfermo?\",\"hint_ar\":\"استخدم كلمة 'enfermo' من النص\"}"
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو اليوم عندما تقول \"¡Hola, abuela!\"؟",
+    "options": [
+     "lunes",
+     "martes",
+     "miércoles"
+    ],
+    "answer": "lunes",
+    "explanation_ar": "في بداية الحوار تقول المتحدثة \"¡Hola, abuela!\" وهذا يحدث يوم lunes."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "متى سيكون الامتحان التالي؟",
+    "options": [
+     "jueves",
+     "viernes",
+     "sábado"
+    ],
+    "answer": "viernes",
+    "explanation_ar": "في النص يذكرون أن هناك امتحان آخر يوم viernes."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Mañana es lunes.",
+    "correct": "Mañana es martes.",
+    "explanation_ar": "بعد \"Hoy es lunes\" يأتي \"Mañana es martes\" في الحوار."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tu rutina de estudio usando al menos tres palabras del vocabulario.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن يستخدم المتعلم كلمات مثل \"estudiar\", \"examen\", \"mañana\" أو \"hoy\" لتقييم النطق والفهم."
+   }
+  ]
+ },
+ "7708382580755713294": {
+  "title_ar": "الدرس: التعب والراحة",
+  "title_es": "Cansancio y descanso",
+  "vocabulary": [
+   {
+    "word": "cansado",
+    "gender": "",
+    "plural": "",
+    "ar": "متعب",
+    "phonetic_ar": "كانسادو",
+    "pos": "صفة"
+   },
+   {
+    "word": "cárgame",
+    "gender": "",
+    "plural": "",
+    "ar": "احملني",
+    "phonetic_ar": "كارغامي",
+    "pos": "فعل"
+   },
+   {
+    "word": "pierna",
+    "gender": "f",
+    "plural": "piernas",
+    "ar": "ساق",
+    "phonetic_ar": "بيرنا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "banca",
+    "gender": "f",
+    "plural": "bancas",
+    "ar": "مقعد",
+    "phonetic_ar": "بانكا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "jugo",
+    "gender": "m",
+    "plural": "jugos",
+    "ar": "عصير",
+    "phonetic_ar": "هوجو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "taxi",
+    "gender": "m",
+    "plural": "taxis",
+    "ar": "تاكسي",
+    "phonetic_ar": "تاكسي",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "carro",
+    "gender": "m",
+    "plural": "carros",
+    "ar": "سيارة",
+    "phonetic_ar": "كاررو",
+    "pos": "اسم مذكّر"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: Me duelen las ______.",
+    "sentence": "Me duelen las ______.",
+    "answer": "piernas",
+    "hint_ar": "استخدم كلمة من النص تعني 'legs'"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: أريد عصير",
+    "answer": "Quiero jugo",
+    "hint_ar": "استخدم الفعل 'querer' مع 'jugo'"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا تقول الجدة عندما تكون متعبة؟",
+    "options": [
+     "¡Abuela, estoy cansado!",
+     "¡Cárgame!",
+     "¡Vamos a descansar!"
+    ],
+    "answer": "¡Abuela, estoy cansado!",
+    "explanation_ar": "الجملة تُظهر أن المتحدث يخاطب جدته ويعبر عن التعب"
+   },
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué quiere beber primero?",
+    "options": [
+     "jugo",
+     "taxi",
+     "banca"
+    ],
+    "answer": "jugo",
+    "explanation_ar": "في النص يقال '¡Jugo primero!'"
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Yo voy por el jugos.",
+    "correct": "Yo voy por el jugo.",
+    "explanation_ar": "الكلمة 'jugo' اسم مفرد لا تُجمع هنا"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre tus piernas después de caminar.",
+    "min_score": 80,
+    "explanation_ar": "قيّم النطق واستخدام المفردات المتعلقة بالجزء الجسدي"
+   }
+  ]
+ },
+ "7708819850311027982": {
+  "title_ar": "محادثة في السفر",
+  "title_es": "Viaje y transporte",
+  "vocabulary": [
+   {
+    "word": "roto",
+    "gender": "",
+    "plural": "",
+    "ar": "مكسور",
+    "phonetic_ar": "مكسور",
+    "pos": "صفة"
+   },
+   {
+    "word": "ayuda",
+    "gender": "f",
+    "plural": "ayudas",
+    "ar": "مساعدة",
+    "phonetic_ar": "مساعدة",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "autobús",
+    "gender": "m",
+    "plural": "autobuses",
+    "ar": "حافلة",
+    "phonetic_ar": "حافلة",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "metro",
+    "gender": "m",
+    "plural": "metros",
+    "ar": "مترو",
+    "phonetic_ar": "مترو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "barco",
+    "gender": "m",
+    "plural": "barcos",
+    "ar": "قارب",
+    "phonetic_ar": "قارب",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "bicicleta",
+    "gender": "f",
+    "plural": "bicicletas",
+    "ar": "دراجة هوائية",
+    "phonetic_ar": "دراجة هوائية",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "hotel",
+    "gender": "m",
+    "plural": "hoteles",
+    "ar": "فندق",
+    "phonetic_ar": "فندق",
+    "pos": "اسم مذكّر"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: El autobús está ______.",
+    "sentence": "El autobús está ______.",
+    "answer": "roto",
+    "hint_ar": "كلمة صفة تصف حالة شيء مكسور."
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: أين تقع المحطة؟",
+    "answer": "¿Dónde está la estación?",
+    "hint_ar": "استخدم كلمة 'estación'."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما معنى كلمة 'horrible' في النص؟",
+    "options": [
+     "feo",
+     "terrible",
+     "bonito"
+    ],
+    "answer": "terrible",
+    "explanation_ar": "في السياق تعبر عن شيء سيء جداً."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي من الكلمات تشير إلى وسيلة نقل تُستَخدم بالدواسة؟",
+    "options": [
+     "autobús",
+     "bicicleta",
+     "metro"
+    ],
+    "answer": "bicicleta",
+    "explanation_ar": "الدراجة الهوائية تُستَخدم بالدواسة."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "¡Ay, no! ¡Esta roto!",
+    "correct": "¡Ay, no! ¡Está roto!",
+    "explanation_ar": "الفعل 'estar' يحتاج إلى علامة التشكيل 'á' وتكتب 'está'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe cómo llegas al hotel usando al menos dos medios de transporte.",
+    "min_score": 80,
+    "explanation_ar": "قيّم النطق واستخدام المفردات من النص."
+   }
+  ]
+ },
+ "7709585730279918862": {
+  "title_ar": "محادثة الصباح الباردة",
+  "title_es": "Conversación de la mañana",
+  "vocabulary": [
+   {
+    "word": "frío",
+    "gender": "",
+    "plural": "",
+    "ar": "فريو",
+    "phonetic_ar": "فريو",
+    "pos": "صفة"
+   },
+   {
+    "word": "gorro",
+    "gender": "m",
+    "plural": "gorras",
+    "ar": "غورو",
+    "phonetic_ar": "غورو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "bufanda",
+    "gender": "f",
+    "plural": "bufandas",
+    "ar": "بوفاندا",
+    "phonetic_ar": "بوفاندا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "guantes",
+    "gender": "m",
+    "plural": "guantes",
+    "ar": "غوانتس",
+    "phonetic_ar": "غوانتس",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "abrigo",
+    "gender": "m",
+    "plural": "abrigos",
+    "ar": "أبريغو",
+    "phonetic_ar": "أبريغو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "calor",
+    "gender": "m",
+    "plural": "",
+    "ar": "كالور",
+    "phonetic_ar": "كالور",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "adiós",
+    "gender": "",
+    "plural": "",
+    "ar": "أديوس",
+    "phonetic_ar": "أديوس",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: Hace ______.",
+    "sentence": "Hace ______.",
+    "answer": "frío",
+    "hint_ar": "طقس بارد"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: أنا أشعر بالحر",
+    "answer": "Tengo calor",
+    "hint_ar": "استخدم كلمة 'calor'"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الشيء الذي يُلبس على الرأس عندما يكون الجو باردًا؟",
+    "options": [
+     "gorro",
+     "bufanda",
+     "guantes"
+    ],
+    "answer": "gorro",
+    "explanation_ar": "يُلبس الغورو لتدفئة الرأس."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ما معنى كلمة 'adiós'?",
+    "options": [
+     "hola",
+     "gracias",
+     "adiós"
+    ],
+    "answer": "adiós",
+    "explanation_ar": "كلمة 'adiós' تعني الوداع."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Ponte la gorro.",
+    "correct": "Ponte el gorro.",
+    "explanation_ar": "المقالة يجب أن تكون 'el' لأن 'gorro' مذكر."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe lo que lleva la mamá en la mañana.",
+    "min_score": 80,
+    "explanation_ar": "يُقيم النطق والمفردات المستخدمة."
+   }
+  ]
+ },
+ "7709586203955203358": {
+  "title_ar": "درس الصباح السريع",
+  "title_es": "Lección de la mañana",
+  "vocabulary": [
+   {
+    "word": "desayuno",
+    "gender": "m",
+    "plural": "desayunos",
+    "ar": "فطور",
+    "phonetic_ar": "فُطور",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "escuela",
+    "gender": "f",
+    "plural": "escuelas",
+    "ar": "مدرسة",
+    "phonetic_ar": "مَدْرَسَة",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "sábado",
+    "gender": "m",
+    "plural": "sábados",
+    "ar": "سبت",
+    "phonetic_ar": "سَبْت",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "minuto",
+    "gender": "m",
+    "plural": "minutos",
+    "ar": "دقيقة",
+    "phonetic_ar": "دَقِيقَة",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "hora",
+    "gender": "f",
+    "plural": "horas",
+    "ar": "ساعة",
+    "phonetic_ar": "ساعة",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "despierta",
+    "gender": "",
+    "plural": "",
+    "ar": "استيقظ",
+    "phonetic_ar": "اِسْتِيقَظ",
+    "pos": "فعل"
+   },
+   {
+    "word": "llego",
+    "gender": "",
+    "plural": "",
+    "ar": "أصل",
+    "phonetic_ar": "أَصِل",
+    "pos": "فعل"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Cinco minutos ______.",
+    "answer": "más",
+    "hint_ar": "كلمة تعني زيادة الوقت"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: ما هو الوقت؟",
+    "answer": "¿Qué hora es?",
+    "hint_ar": "استخدم السؤال الموجود في النص"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما معنى كلمة 'desayuno'؟",
+    "options": [
+     "الفطور",
+     "العشاء",
+     "الغداء"
+    ],
+    "answer": "الفطور",
+    "explanation_ar": "كلمة 'desayuno' تعني الوجبة الصباحية."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي جملة صحيحة؟",
+    "options": [
+     "Hoy es sábado.",
+     "Hoy es domingo.",
+     "Hoy es viernes."
+    ],
+    "answer": "Hoy es sábado.",
+    "explanation_ar": "في النص يقال 'Hoy es sábado'."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Cinco minutos menos.",
+    "correct": "Cinco minutos más.",
+    "explanation_ar": "الكلمة الصحيحة هي 'más' تعني زيادة."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Graba una frase diciendo cuántos minutos necesitas.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن تستخدم كلمة 'más' كما في النص."
+   }
+  ]
+ },
+ "7710295362967276814": {
+  "title_ar": "درس الليمونادة",
+  "title_es": "Lección de limonada",
+  "vocabulary": [
+   {
+    "word": "limonada",
+    "gender": "f",
+    "plural": "limonadas",
+    "ar": "ليمونادة",
+    "phonetic_ar": "لي-مو-نا-دا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "fría",
+    "gender": "",
+    "plural": "",
+    "ar": "باردة",
+    "phonetic_ar": "فري-ا",
+    "pos": "صفة"
+   },
+   {
+    "word": "hola",
+    "gender": "",
+    "plural": "",
+    "ar": "مرحبا",
+    "phonetic_ar": "هولا",
+    "pos": "عبارة"
+   },
+   {
+    "word": "gracias",
+    "gender": "",
+    "plural": "",
+    "ar": "شكراً",
+    "phonetic_ar": "غرا-ثياس",
+    "pos": "عبارة"
+   },
+   {
+    "word": "señor",
+    "gender": "m",
+    "plural": "señores",
+    "ar": "سينيور",
+    "phonetic_ar": "سين-يور",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "buenos días",
+    "gender": "",
+    "plural": "",
+    "ar": "صباح الخير",
+    "phonetic_ar": "بوي-نوس دياس",
+    "pos": "عبارة"
+   },
+   {
+    "word": "por favor",
+    "gender": "",
+    "plural": "",
+    "ar": "من فضلك",
+    "phonetic_ar": "بور فافور",
+    "pos": "عبارة"
+   },
+   {
+    "word": "claro",
+    "gender": "",
+    "plural": "",
+    "ar": "طبعاً",
+    "phonetic_ar": "كلا-رو",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Dos ______, por favor.",
+    "answer": "limonadas",
+    "hint_ar": "عدد المشروبات المطلوبة"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: شكراً",
+    "answer": "Gracias",
+    "hint_ar": "كلمة شكر"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "كيف تقول 'hello' بالإسبانية؟",
+    "options": [
+     "Hola",
+     "Adiós",
+     "Gracias"
+    ],
+    "answer": "Hola",
+    "explanation_ar": "كلمة التحية الشائعة."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ما معنى كلمة 'fría'؟",
+    "options": [
+     "cold",
+     "hot",
+     "sweet"
+    ],
+    "answer": "cold",
+    "explanation_ar": "تعني باردة."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "¡Claro, abuela!",
+    "correct": "¡Claro, señor!",
+    "explanation_ar": "الكلمة المناسبة هي 'señor' لأن المتحدث يخاطب الزبون."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pide una limonada usando 'por favor' y 'gracias'.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق واستخدام العبارات."
+   }
+  ]
+ },
+ "7710295472027487501": {
+  "title_ar": "درس غسل اليدين",
+  "title_es": "Lección de lavado",
+  "vocabulary": [
+   {
+    "word": "lavarse",
+    "gender": "",
+    "plural": "",
+    "ar": "يغسل نفسه",
+    "phonetic_ar": "يغسل نفسه",
+    "pos": "فعل"
+   },
+   {
+    "word": "mano",
+    "gender": "f",
+    "plural": "manos",
+    "ar": "يد",
+    "phonetic_ar": "يد",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "mamá",
+    "gender": "f",
+    "plural": "mamás",
+    "ar": "أم",
+    "phonetic_ar": "أم",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "cara",
+    "gender": "f",
+    "plural": "caras",
+    "ar": "وجه",
+    "phonetic_ar": "وجه",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "todo",
+    "gender": "",
+    "plural": "",
+    "ar": "كل شيء",
+    "phonetic_ar": "كل شيء",
+    "pos": "عبارة"
+   },
+   {
+    "word": "listo",
+    "gender": "",
+    "plural": "",
+    "ar": "جاهز",
+    "phonetic_ar": "جاهز",
+    "pos": "صفة"
+   },
+   {
+    "word": "hola",
+    "gender": "",
+    "plural": "",
+    "ar": "مرحبا",
+    "phonetic_ar": "مرحبا",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Él está ______.",
+    "answer": "listo",
+    "hint_ar": "كلمة تصف حالة الشخص"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: اغسل يديك",
+    "answer": "Lávate las manos",
+    "hint_ar": "استخدم الفعل الأمر"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا تقول الأم؟",
+    "options": [
+     "¡Hola, familia!",
+     "Lávate las manos.",
+     "Todo limpio."
+    ],
+    "answer": "Lávate las manos.",
+    "explanation_ar": "الأم تطلب غسل اليدين."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ماذا يرد غس؟",
+    "options": [
+     "Sí, mamá.",
+     "No, papá.",
+     "Tal vez."
+    ],
+    "answer": "Sí, mamá.",
+    "explanation_ar": "غس يوافق على طلب أمه."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "¡Listo! Todo limpió.",
+    "correct": "¡Listo! Todo limpio.",
+    "explanation_ar": "الفعل يجب أن يكون صفة لا فعل."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Saluda a tu familia diciendo '¡Hola, familia!'",
+    "min_score": 80,
+    "explanation_ar": "تقييم النطق والإنطلاقة."
+   }
+  ]
+ },
+ "7710315227803405582": {
+  "title_ar": "حوار الطعام والملك",
+  "title_es": "Diálogo de comida y rey",
+  "vocabulary": [
+   {
+    "word": "bebé",
+    "gender": "m",
+    "plural": "bebés",
+    "ar": "بيبي",
+    "phonetic_ar": "بيبي",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "gigante",
+    "gender": "m",
+    "plural": "gigantes",
+    "ar": "جيجانتي",
+    "phonetic_ar": "جيجانتي",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "hambre",
+    "gender": "f",
+    "plural": "hambres",
+    "ar": "أمبري",
+    "phonetic_ar": "أمبري",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "queso",
+    "gender": "m",
+    "plural": "quesos",
+    "ar": "كيسو",
+    "phonetic_ar": "كيسو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "casa",
+    "gender": "f",
+    "plural": "casas",
+    "ar": "كاسا",
+    "phonetic_ar": "كاسا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "jamón",
+    "gender": "m",
+    "plural": "jamones",
+    "ar": "خامون",
+    "phonetic_ar": "خامون",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "leche",
+    "gender": "f",
+    "plural": "leches",
+    "ar": "ليتش",
+    "phonetic_ar": "ليتش",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "rey",
+    "gender": "m",
+    "plural": "reyes",
+    "ar": "ري",
+    "phonetic_ar": "ري",
+    "pos": "اسم مذكّر"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Puedo comer el ______.",
+    "answer": "jamón",
+    "hint_ar": "كلمة تشير إلى لحم الخنزير"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: أستطيع أن آكل الجبن",
+    "answer": "¡Puedo comer el queso!",
+    "hint_ar": "استخدم الفعل 'poder' مع الفعل 'comer'"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو ما يُقال عندما يُرى الطفل في النص؟",
+    "options": [
+     "¡No! ¡Esto es nuestro bebé!",
+     "¡Hola! ¡Gigante!",
+     "¡Puedo comer el queso!"
+    ],
+    "answer": "¡No! ¡Esto es nuestro bebé!",
+    "explanation_ar": "هذه العبارة تُظهر أن المتحدث يحدد الطفل كـ 'bebé'."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ما هي المشروب المذكور في الحوار؟",
+    "options": [
+     "leche",
+     "agua",
+     "vino"
+    ],
+    "answer": "leche",
+    "explanation_ar": "في أحد الأسطر سُئل: '¿Puedo beber la leche?' أي 'هل يمكنني شرب الحليب؟'."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "¡Puedo comer la jamón!",
+    "correct": "¡Puedo comer el jamón!",
+    "explanation_ar": "كلمة 'jamón' مذكر، لذا يجب استعمال الأداة 'el'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe en español qué puedes comer según el diálogo.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق، المفردات، واستخدام الفعل 'poder' مع الأطعمة المذكورة مثل 'queso', 'jamón', 'huevo'."
+   }
+  ]
+ },
+ "7710616203189816590": {
+  "title_ar": "الآيس كريم والصف",
+  "title_es": "Helado y la fila",
+  "vocabulary": [
+   {
+    "word": "fila",
+    "gender": "f",
+    "plural": "filas",
+    "ar": "صف",
+    "phonetic_ar": "صَف",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "helado",
+    "gender": "m",
+    "plural": "helados",
+    "ar": "آيس كريم",
+    "phonetic_ar": "آيس كريـم",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "grande",
+    "gender": "",
+    "plural": "",
+    "ar": "كبير",
+    "phonetic_ar": "كبير",
+    "pos": "صفة"
+   },
+   {
+    "word": "pequeño",
+    "gender": "",
+    "plural": "",
+    "ar": "صغير",
+    "phonetic_ar": "صغِير",
+    "pos": "صفة"
+   },
+   {
+    "word": "amor",
+    "gender": "m",
+    "plural": "amores",
+    "ar": "حب",
+    "phonetic_ar": "حبّ",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "uno",
+    "gender": "",
+    "plural": "",
+    "ar": "واحد",
+    "phonetic_ar": "واحد",
+    "pos": "عبارة"
+   },
+   {
+    "word": "por favor",
+    "gender": "",
+    "plural": "",
+    "ar": "من فضلك",
+    "phonetic_ar": "من فَضلِك",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El helado es ______.",
+    "answer": "grande",
+    "hint_ar": "استخدم صفة من النص."
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: من فضلك، واحد صغير",
+    "answer": "uno pequeño",
+    "hint_ar": "استخدم كلمة 'uno' و'pequeño'."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الجنس اللغوي لكلمة 'fila'؟",
+    "options": [
+     "masculino",
+     "femenino",
+     "neutro"
+    ],
+    "answer": "femenino",
+    "explanation_ar": "كلمة 'fila' مؤنثة."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي كلمة تعني 'big' في النص؟",
+    "options": [
+     "pequeño",
+     "grande",
+     "uno"
+    ],
+    "answer": "grande",
+    "explanation_ar": "كلمة 'grande' تعني كبير."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "El helado es grandé.",
+    "correct": "El helado es grande.",
+    "explanation_ar": "الصيغة الصحيحة هي 'grande' بدون علامة."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe el helado usando dos adjetivos.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الصفتين من النص مثل 'grande' و'pequeño'."
+   }
+  ]
+ },
+ "7710616330394701086": {
+  "title_ar": "حوار النوم والضوء",
+  "title_es": "Diálogo de sueño",
+  "vocabulary": [
+   {
+    "word": "dormido",
+    "gender": "",
+    "plural": "",
+    "ar": "نائم",
+    "phonetic_ar": "نائم",
+    "pos": "صفة"
+   },
+   {
+    "word": "dormida",
+    "gender": "",
+    "plural": "",
+    "ar": "نائمة",
+    "phonetic_ar": "نائمة",
+    "pos": "صفة"
+   },
+   {
+    "word": "luz",
+    "gender": "f",
+    "plural": "luces",
+    "ar": "ضوء",
+    "phonetic_ar": "ضوء",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "luna",
+    "gender": "f",
+    "plural": "lunas",
+    "ar": "قمر",
+    "phonetic_ar": "قمر",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "tableta",
+    "gender": "f",
+    "plural": "tabletas",
+    "ar": "جهاز لوحي",
+    "phonetic_ar": "جهاز لوحي",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "sí",
+    "gender": "",
+    "plural": "",
+    "ar": "نعم",
+    "phonetic_ar": "نعم",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "La ___ está en el cielo.",
+    "answer": "luna",
+    "hint_ar": "كلمة تشير إلى القمر"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: نعم",
+    "answer": "sí",
+    "hint_ar": "كلمة موافقة"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو مصدر الضوء في الحوار؟",
+    "options": [
+     "الشمس",
+     "القمر",
+     "النجوم"
+    ],
+    "answer": "القمر",
+    "explanation_ar": "في الحوار يذكر أن الضوء هو القمر."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي كلمة تعني 'tablet' بالإنجليزية؟",
+    "options": [
+     "luz",
+     "tableta",
+     "dormido"
+    ],
+    "answer": "tableta",
+    "explanation_ar": "كلمة 'tableta' تعني جهاز لوحي."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "أنا dormido.",
+    "correct": "Yo estoy dormido.",
+    "explanation_ar": "استخدم الفعل الإسباني مع الضمير المناسب."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe la escena usando al menos tres palabras del vocabulario.",
+    "min_score": 80,
+    "explanation_ar": "يجب ذكر كلمات مثل 'luna', 'luz', 'dormido' وغيرها."
+   }
+  ]
+ },
+ "7710616361348680973": {
+  "title_ar": "درس قصير عن العائلة",
+  "title_es": "Lección corta de familia",
+  "vocabulary": [
+   {
+    "word": "Abuela",
+    "gender": "f",
+    "plural": "Abuelas",
+    "ar": "جدة",
+    "phonetic_ar": "أبويلا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "baño",
+    "gender": "m",
+    "plural": "baños",
+    "ar": "حمام",
+    "phonetic_ar": "بانو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "minuto",
+    "gender": "m",
+    "plural": "minutos",
+    "ar": "دقيقة",
+    "phonetic_ar": "مينوتو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "amor",
+    "gender": "m",
+    "plural": "amores",
+    "ar": "حب",
+    "phonetic_ar": "أمور",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "llegar",
+    "gender": "",
+    "plural": "",
+    "ar": "وصل",
+    "phonetic_ar": "ليغار",
+    "pos": "فعل"
+   },
+   {
+    "word": "casi",
+    "gender": "",
+    "plural": "",
+    "ar": "تقريباً",
+    "phonetic_ar": "كاسي",
+    "pos": "عبارة"
+   },
+   {
+    "word": "primero",
+    "gender": "",
+    "plural": "",
+    "ar": "أول",
+    "phonetic_ar": "بريمييرو",
+    "pos": "صفة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ¡El ___!",
+    "sentence": "¡El ___!",
+    "answer": "baño",
+    "hint_ar": "كلمة تشير إلى الحمام"
+   },
+   "",
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: خمس دقائق يا حبيبي",
+    "answer": "¡Cinco minutos, mi amor!",
+    "hint_ar": "استخدم العدد الصحيح"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو معنى كلمة 'Abuela'؟",
+    "options": [
+     "أب",
+     "جدة",
+     "أم"
+    ],
+    "answer": "جدة",
+    "explanation_ar": "كلمة 'Abuela' تعني الجدة."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي كلمة تعني 'bathroom'؟",
+    "options": [
+     "baño",
+     "casa",
+     "coche"
+    ],
+    "answer": "baño",
+    "explanation_ar": "كلمة 'baño' تعني الحمام."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Sinco minutos, mi amor",
+    "correct": "¡Cinco minutos, mi amor!",
+    "explanation_ar": "الكلمة الصحيحة هي 'Cinco' وليس 'Sinco'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di en voz alta: '¡Ya llegamos!'",
+    "min_score": 80,
+    "explanation_ar": "يجب النطق بوضوح مع التشديد على الحروف."
+   }
+  ]
+ },
+ "7710616650705390862": {
+  "title_ar": "طلب طعام في مطعم",
+  "title_es": "Pedido en restaurante",
+  "vocabulary": [
+   {
+    "word": "hola",
+    "gender": "",
+    "plural": "",
+    "ar": "مرحبا",
+    "phonetic_ar": "هولا",
+    "pos": "عبارة"
+   },
+   {
+    "word": "taco",
+    "gender": "m",
+    "plural": "tacos",
+    "ar": "تاكو",
+    "phonetic_ar": "تاكو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "salsa",
+    "gender": "f",
+    "plural": "salsas",
+    "ar": "صلصة",
+    "phonetic_ar": "سالسا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "pica",
+    "gender": "",
+    "plural": "",
+    "ar": "حار",
+    "phonetic_ar": "بيكا",
+    "pos": "فعل"
+   },
+   {
+    "word": "agua",
+    "gender": "f",
+    "plural": "aguas",
+    "ar": "ماء",
+    "phonetic_ar": "أغوا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "cuenta",
+    "gender": "f",
+    "plural": "cuentas",
+    "ar": "الفاتورة",
+    "phonetic_ar": "كونتا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "por favor",
+    "gender": "",
+    "plural": "",
+    "ar": "من فضلك",
+    "phonetic_ar": "بور فافور",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "La salsa ______ mucho.",
+    "answer": "pica",
+    "hint_ar": "الفعل الذي يدل على الحار"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: من فضلك ماء",
+    "answer": "Agua, por favor",
+    "hint_ar": "استخدم كلمة 'agua' وعبارة 'por favor'"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا يعني كلمة 'pica' في الحوار؟",
+    "options": [
+     "حار",
+     "بارد",
+     "حلو"
+    ],
+    "answer": "حار",
+    "explanation_ar": "في السياق يقال إن الصلصة 'pica', أي أنها حارة."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ما وظيفة العبارة 'por favor' في الجملة؟",
+    "options": [
+     "طلب شيء بأدب",
+     "شكر",
+     "تحية"
+    ],
+    "answer": "طلب شيء بأدب",
+    "explanation_ar": "تُستعمل لتقديم طلب بأدب."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "El taco es picante.",
+    "correct": "El taco pica mucho.",
+    "explanation_ar": "في النص يُستعمل الفعل 'pica' وليس الصفة 'picante'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pide un taco y agua en español usando 'por favor'.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق واستخدام العبارات المطلوبة."
+   }
+  ]
+ },
+ "7710954479260044557": {
+  "title_ar": "اختيار طعام العشاء",
+  "title_es": "Elección de la cena",
+  "vocabulary": [
+   {
+    "word": "cenar",
+    "gender": "",
+    "plural": "",
+    "ar": "يتناول العشاء",
+    "phonetic_ar": "يتناول العشاء",
+    "pos": "فعل"
+   },
+   {
+    "word": "pizza",
+    "gender": "f",
+    "plural": "pizzas",
+    "ar": "بيتزا",
+    "phonetic_ar": "بيتزا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "pasta",
+    "gender": "f",
+    "plural": "pastas",
+    "ar": "معكرونة",
+    "phonetic_ar": "معكرونة",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "sopa",
+    "gender": "f",
+    "plural": "sopas",
+    "ar": "حساء",
+    "phonetic_ar": "حساء",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "brócoli",
+    "gender": "m",
+    "plural": "brócolis",
+    "ar": "بروكلي",
+    "phonetic_ar": "بروكلي",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "gracias",
+    "gender": "",
+    "plural": "",
+    "ar": "شكرًا",
+    "phonetic_ar": "شكرًا",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Quiero ______.",
+    "answer": "pizza",
+    "hint_ar": "طعام إيطالي"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: ...",
+    "answer": "Gracias",
+    "hint_ar": "كلمة شكر"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الذي يعني 'to eat dinner'؟",
+    "options": [
+     "cenar",
+     "comer",
+     "beber"
+    ],
+    "answer": "cenar",
+    "explanation_ar": "cenar يعني تناول العشاء."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي من الكلمات التالية هو اسم مذكر؟",
+    "options": [
+     "pizza",
+     "pasta",
+     "brócoli"
+    ],
+    "answer": "brócoli",
+    "explanation_ar": "brócoli مذكر في الإسبانية."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Yo quiero brocoli.",
+    "correct": "Yo quiero brócoli.",
+    "explanation_ar": "كلمة brócoli تحتاج إلى علامة التشكيل."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di en voz alta: 'Quiero pizza'",
+    "min_score": 80,
+    "explanation_ar": "النطق الصحيح للفظ 'pizza' مهم."
+   }
+  ]
+ },
+ "7711422031270579469": {
+  "title_ar": "قوة العائلة اليومية",
+  "title_es": "Fuerza de la familia",
+  "vocabulary": [
+   {
+    "word": "papá",
+    "gender": "m",
+    "plural": "papás",
+    "ar": "بابا",
+    "phonetic_ar": "بابا",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "mamá",
+    "gender": "f",
+    "plural": "mamás",
+    "ar": "ماما",
+    "phonetic_ar": "ماما",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "fuerte",
+    "gender": "",
+    "plural": "",
+    "ar": "قوي",
+    "phonetic_ar": "كويتي",
+    "pos": "صفة"
+   },
+   {
+    "word": "levanta",
+    "gender": "",
+    "plural": "",
+    "ar": "يرفع",
+    "phonetic_ar": "ليفانتا",
+    "pos": "فعل"
+   },
+   {
+    "word": "coche",
+    "gender": "m",
+    "plural": "coches",
+    "ar": "سيارة",
+    "phonetic_ar": "كوتشي",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "casa",
+    "gender": "f",
+    "plural": "casas",
+    "ar": "منزل",
+    "phonetic_ar": "كاسا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "abuela",
+    "gender": "f",
+    "plural": "abuelas",
+    "ar": "جدة",
+    "phonetic_ar": "أبويلا",
+    "pos": "اسم مؤنث"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Mi papá levanta una ______.",
+    "answer": "casa",
+    "hint_ar": "استخدم كلمة من النص تشير إلى المبنى."
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: مرحبا جدتي",
+    "answer": "Hola abuela",
+    "hint_ar": "استخدم التحية من النص."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا يرفع الأب؟",
+    "options": [
+     "una casa",
+     "un coche",
+     "una silla"
+    ],
+    "answer": "un coche",
+    "explanation_ar": "في النص يقال: \"Levanta un coche\"."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "كم عمر الجدة؟",
+    "options": [
+     "80",
+     "70",
+     "90"
+    ],
+    "answer": "80",
+    "explanation_ar": "النص يذكر: \"Tiene 80 años\"."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Mi papá levanta una coche.",
+    "correct": "Mi papá levanta un coche.",
+    "explanation_ar": "مع الاسم المذكر يستخدم \"un\" وليس \"una\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe lo que hace tu mamá.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الفعل \"levanta\" وأذكر ما تفعله الأم في النص."
+   }
+  ]
+ },
+ "7711422188460510478": {
+  "title_ar": "الدرس الأول",
+  "title_es": "Lección Uno Básico",
+  "vocabulary": [
+   {
+    "word": "por favor",
+    "gender": "",
+    "plural": "",
+    "ar": "من فضلك",
+    "phonetic_ar": "بور فافور",
+    "pos": "عبارة"
+   },
+   {
+    "word": "nieve",
+    "gender": "f",
+    "plural": "nieves",
+    "ar": "ثلج",
+    "phonetic_ar": "نيفيه",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "escuela",
+    "gender": "f",
+    "plural": "escuelas",
+    "ar": "مدرسة",
+    "phonetic_ar": "إسكويلا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "Nacho",
+    "gender": "",
+    "plural": "",
+    "ar": "ناشو",
+    "phonetic_ar": "ناشو",
+    "pos": "اسم علم"
+   },
+   {
+    "word": "nevando",
+    "gender": "",
+    "plural": "",
+    "ar": "يتساقط الثلج",
+    "phonetic_ar": "نيفاندو",
+    "pos": "فعل"
+   },
+   {
+    "word": "el bus",
+    "gender": "m",
+    "plural": "buses",
+    "ar": "الحافلة",
+    "phonetic_ar": "إلبوس",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "de nada",
+    "gender": "",
+    "plural": "",
+    "ar": "على الرحب والسعة",
+    "phonetic_ar": "دي نادا",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Por favor, ______, no más escuela.",
+    "answer": "nieve",
+    "hint_ar": "كلمة تعني الثلج"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: مدرسة",
+    "answer": "escuela",
+    "hint_ar": "كلمة تبدأ بـ e"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا يعني 'por favor'؟",
+    "options": [
+     "من فضلك",
+     "شكراً",
+     "مع السلامة"
+    ],
+    "answer": "من فضلك",
+    "explanation_ar": "تُستعمل لطلب شيء بأدب."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ما المقابل العربي لـ 'de nada'؟",
+    "options": [
+     "عفواً",
+     "على الرحب والسعة",
+     "مع السلامة"
+    ],
+    "answer": "على الرحب والسعة",
+    "explanation_ar": "تُقال كرد على الشكر."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Nacho, está nevando.",
+    "correct": "Nacho, no está nevando.",
+    "explanation_ar": "يجب إضافة 'no' للنفي."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di la frase completa: Por favor, nieve, por favor, nieve, no más escuela.",
+    "min_score": 80,
+    "explanation_ar": "تقييم النطق والطلاقة."
+   }
+  ]
+ },
+ "7711422258962500878": {
+  "title_ar": "حوار الصف الصباحي",
+  "title_es": "Diálogo de la mañana",
+  "vocabulary": [
+   {
+    "word": "niños",
+    "gender": "m",
+    "plural": "niños",
+    "ar": "أطفال",
+    "phonetic_ar": "أطفال",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "tarea",
+    "gender": "f",
+    "plural": "tareas",
+    "ar": "واجب",
+    "phonetic_ar": "واجب",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "maestra",
+    "gender": "f",
+    "plural": "maestras",
+    "ar": "معلمة",
+    "phonetic_ar": "معلمة",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "perro",
+    "gender": "m",
+    "plural": "perros",
+    "ar": "كلب",
+    "phonetic_ar": "كلب",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "gato",
+    "gender": "m",
+    "plural": "gatos",
+    "ar": "قط",
+    "phonetic_ar": "قط",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "comió",
+    "gender": "",
+    "plural": "",
+    "ar": "أكل",
+    "phonetic_ar": "أكل",
+    "pos": "فعل"
+   },
+   {
+    "word": "rica",
+    "gender": "",
+    "plural": "",
+    "ar": "لذيذة",
+    "phonetic_ar": "لذيذة",
+    "pos": "صفة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: Mi perro comió mi ______.",
+    "sentence": "Mi perro comió mi ______.",
+    "answer": "tarea",
+    "hint_ar": "Es una obligación escolar"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: أنا لا أملك قطة",
+    "answer": "No tengo gato",
+    "hint_ar": "Usa la negación con 'no'"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا أكل الكلب؟",
+    "options": [
+     "mi tarea",
+     "un hueso",
+     "un juguete"
+    ],
+    "answer": "mi tarea",
+    "explanation_ar": "En el diálogo el perro comió la tarea."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "من قال 'Estaba rica'؟",
+    "options": [
+     "Tito",
+     "Nacho",
+     "Maestra"
+    ],
+    "answer": "Tito",
+    "explanation_ar": "Tito comentó que la tarea estaba rica."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Nacho, no tienes perra.",
+    "correct": "Nacho, no tienes perro.",
+    "explanation_ar": "La palabra 'perra' es femenino; el animal es masculino en el contexto."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe qué hizo tu mascota con la tarea.",
+    "min_score": 80,
+    "explanation_ar": "Evalúa pronunciación y uso de vocabulario."
+   }
+  ]
+ },
+ "7712096000747293966": {
+  "title_ar": "طلب طعام في القطار",
+  "title_es": "Orden en el tren",
+  "vocabulary": [
+   {
+    "word": "sandwich",
+    "gender": "m",
+    "plural": "sandwiches",
+    "ar": "سندويش",
+    "phonetic_ar": "سَنْدُويش",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "café",
+    "gender": "m",
+    "plural": "cafés",
+    "ar": "قهوة",
+    "phonetic_ar": "قَهْوة",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "jamón",
+    "gender": "m",
+    "plural": "jamones",
+    "ar": "لحم خنزير",
+    "phonetic_ar": "لَحم خِنْزير",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "leche",
+    "gender": "f",
+    "plural": "leches",
+    "ar": "حليب",
+    "phonetic_ar": "حَلِيب",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "azúcar",
+    "gender": "m",
+    "plural": "azúcares",
+    "ar": "سكر",
+    "phonetic_ar": "سُكّر",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "tren",
+    "gender": "m",
+    "plural": "trenes",
+    "ar": "قطار",
+    "phonetic_ar": "قِطار",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "gracias",
+    "gender": "",
+    "plural": "",
+    "ar": "شكراً",
+    "phonetic_ar": "شُكْراً",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: أريد ______ و قهوة، من فضلك.",
+    "sentence": "Quiero un ______ y un café, por favor.",
+    "answer": "sandwich",
+    "hint_ar": "كلمة طلب طعام."
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: شكراً",
+    "answer": "Gracias",
+    "hint_ar": "كلمة شكر."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا طلب الزبون أولاً؟",
+    "options": [
+     "سندويش",
+     "قهوة",
+     "قطار"
+    ],
+    "answer": "سندويش",
+    "explanation_ar": "قال: «Quiero un sandwich…»"
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي جملة تعني «لأخذ»؟",
+    "options": [
+     "Para aquí",
+     "Para llevar",
+     "Buen viaje"
+    ],
+    "answer": "Para llevar",
+    "explanation_ar": "«Para llevar» تعني للذهاب مع الطعام."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Aquí está su sándwich.",
+    "correct": "Aquí está su sandwich.",
+    "explanation_ar": "الكلمة تُكتب بدون علامة التشكيل."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Diga: «Gracias y buen viaje»",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق والإنطلاقة."
+   }
+  ]
+ },
+ "7712115956960562445": {
+  "title_ar": "طلب الطعام في مطعم",
+  "title_es": "Orden de comida",
+  "vocabulary": [
+   {
+    "word": "bistec",
+    "gender": "m",
+    "plural": "bistecs",
+    "ar": "ستيك",
+    "phonetic_ar": "ستيك",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "cosido",
+    "gender": "",
+    "plural": "",
+    "ar": "مطهو",
+    "phonetic_ar": "كوسيدو",
+    "pos": "صفة"
+   },
+   {
+    "word": "duro",
+    "gender": "",
+    "plural": "",
+    "ar": "قاسي",
+    "phonetic_ar": "دورو",
+    "pos": "صفة"
+   },
+   {
+    "word": "rojo",
+    "gender": "",
+    "plural": "",
+    "ar": "أحمر",
+    "phonetic_ar": "روخو",
+    "pos": "صفة"
+   },
+   {
+    "word": "por favor",
+    "gender": "",
+    "plural": "",
+    "ar": "من فضلك",
+    "phonetic_ar": "بور فافور",
+    "pos": "عبارة"
+   },
+   {
+    "word": "menos",
+    "gender": "",
+    "plural": "",
+    "ar": "أقل",
+    "phonetic_ar": "مينوس",
+    "pos": "عبارة"
+   },
+   {
+    "word": "perfecto",
+    "gender": "",
+    "plural": "",
+    "ar": "مثالي",
+    "phonetic_ar": "بيرفكتو",
+    "pos": "صفة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El bistec está ______.",
+    "answer": "duro",
+    "hint_ar": "كلمة تصف اللحم"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: من فضلك",
+    "answer": "por favor",
+    "hint_ar": "عبارة طلب"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو لون اللحم داخلًا حسب النص؟",
+    "options": [
+     "أحمر",
+     "أزرق",
+     "أخضر"
+    ],
+    "answer": "أحمر",
+    "explanation_ar": "النص يقول: Está muy rojo por dentro."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "كيف يطلب الزبون أن يكون اللحم؟",
+    "options": [
+     "menos cosido",
+     "más cocido",
+     "bien cocido"
+    ],
+    "answer": "menos cosido",
+    "explanation_ar": "الزبون يطلب: Un poco menos cosido."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Está muy rojo por fuera.",
+    "correct": "Está muy rojo por dentro.",
+    "explanation_ar": "النص يذكر أن اللون داخل اللحم."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe cómo pide el cliente su bistec usando al menos tres palabras del vocabulario.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق واستخدام المفردات."
+   }
+  ]
+ },
+ "7712466989918244109": {
+  "title_ar": "درس المحادثة اليومية",
+  "title_es": "Conversación cotidiana básica",
+  "vocabulary": [
+   {
+    "word": "guapo",
+    "gender": "",
+    "plural": "",
+    "ar": "وسيم",
+    "phonetic_ar": "وا-سو-ب",
+    "pos": "صفة"
+   },
+   {
+    "word": "joven",
+    "gender": "m",
+    "plural": "jóvenes",
+    "ar": "شاب",
+    "phonetic_ar": "شاب",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "agua",
+    "gender": "f",
+    "plural": "aguas",
+    "ar": "ماء",
+    "phonetic_ar": "ما-ء",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "gracias",
+    "gender": "",
+    "plural": "",
+    "ar": "شكراً",
+    "phonetic_ar": "شكرًا",
+    "pos": "عبارة"
+   },
+   {
+    "word": "disculpe",
+    "gender": "",
+    "plural": "",
+    "ar": "عفواً",
+    "phonetic_ar": "عفواً",
+    "pos": "فعل"
+   },
+   {
+    "word": "por favor",
+    "gender": "",
+    "plural": "",
+    "ar": "من فضلك",
+    "phonetic_ar": "من فضلك",
+    "pos": "عبارة"
+   },
+   {
+    "word": "buen provecho",
+    "gender": "",
+    "plural": "",
+    "ar": "صحة وعافية",
+    "phonetic_ar": "صحة وعافية",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Me puede traer ______ por favor.",
+    "answer": "agua",
+    "hint_ar": "كلمة تشير إلى المشروب."
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: شكراً",
+    "answer": "Gracias",
+    "hint_ar": "كلمة شكر."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "كيف تقول 'disculpe' بالإسبانية؟",
+    "options": [
+     "Disculpe",
+     "Perdón",
+     "Lo siento"
+    ],
+    "answer": "Disculpe",
+    "explanation_ar": "الكلمة نفسها تُستعمل للاعتذار."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "ماذا يعني 'buen provecho'؟",
+    "options": [
+     "Enjoy your meal",
+     "Good luck",
+     "Thank you"
+    ],
+    "answer": "Enjoy your meal",
+    "explanation_ar": "تُقال قبل أو أثناء الأكل لتمني شهية طيبة."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Me llama a mi.",
+    "correct": "Me llamo a mí.",
+    "explanation_ar": "الفعل يجب أن يكون 'llamo' مع الضمير 'a mí'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pide agua educadamente.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق واللباقة."
+   }
+  ]
+ },
+ "7712467516739620109": {
+  "title_ar": "محادثة في المطعم",
+  "title_es": "Diálogo en restaurante",
+  "vocabulary": [
+   {
+    "word": "Disculpe",
+    "gender": "",
+    "plural": "",
+    "ar": "عفواً",
+    "phonetic_ar": "ديسكولبي",
+    "pos": "عبارة"
+   },
+   {
+    "word": "cancelar",
+    "gender": "",
+    "plural": "",
+    "ar": "إلغاء",
+    "phonetic_ar": "كانسيلار",
+    "pos": "فعل"
+   },
+   {
+    "word": "plato",
+    "gender": "m",
+    "plural": "platos",
+    "ar": "طبق",
+    "phonetic_ar": "بلاتو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "llena",
+    "gender": "",
+    "plural": "",
+    "ar": "ممتلئة",
+    "phonetic_ar": "ياينا",
+    "pos": "صفة"
+   },
+   {
+    "word": "listo",
+    "gender": "",
+    "plural": "",
+    "ar": "جاهز",
+    "phonetic_ar": "ليستو",
+    "pos": "صفة"
+   },
+   {
+    "word": "bolsa",
+    "gender": "f",
+    "plural": "bolsas",
+    "ar": "كيس",
+    "phonetic_ar": "بولسا",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "gracias",
+    "gender": "",
+    "plural": "",
+    "ar": "شكراً",
+    "phonetic_ar": "غراسياز",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Estoy ______.",
+    "answer": "llena",
+    "hint_ar": "حالة المتحدثة"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: ...",
+    "answer": "Gracias",
+    "hint_ar": "كلمة شكر"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا تعني كلمة \"Disculpe\"؟",
+    "options": [
+     "من فضلك",
+     "عفواً",
+     "شكراً"
+    ],
+    "answer": "عفواً",
+    "explanation_ar": "تُستعمل للاعتذار أو طلب الانتباه"
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي من الكلمات التالية اسم مذكر؟",
+    "options": [
+     "bolsa",
+     "plato",
+     "llena"
+    ],
+    "answer": "plato",
+    "explanation_ar": "كلمة 'plato' هي اسم مذكر"
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Yo soy lleno.",
+    "correct": "Yo estoy llena.",
+    "explanation_ar": "يجب استعمال الفعل \"estar\" مع الحالة وليس \"ser\""
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pida la cuenta para llevar.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق والطلاقة"
+   }
+  ]
+ },
+ "7712787551374806285": {
+  "title_ar": "حجز الفندق",
+  "title_es": "Reserva de hotel",
+  "vocabulary": [
+   {
+    "word": "reserva",
+    "gender": "f",
+    "plural": "reservas",
+    "ar": "حجز",
+    "phonetic_ar": "ريزيرفا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "nombre",
+    "gender": "m",
+    "plural": "nombres",
+    "ar": "اسم",
+    "phonetic_ar": "نومبر",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "cuarto",
+    "gender": "m",
+    "plural": "cuartos",
+    "ar": "غرفة",
+    "phonetic_ar": "كوارْتو",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "tranquilo",
+    "gender": "",
+    "plural": "",
+    "ar": "هادئ",
+    "phonetic_ar": "ترانكويلو",
+    "pos": "صفة"
+   },
+   {
+    "word": "vista",
+    "gender": "f",
+    "plural": "vistas",
+    "ar": "منظر",
+    "phonetic_ar": "فيستا",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "pasaporte",
+    "gender": "m",
+    "plural": "pasaportes",
+    "ar": "جواز سفر",
+    "phonetic_ar": "باسابورتي",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "llave",
+    "gender": "f",
+    "plural": "llaves",
+    "ar": "مفتاح",
+    "phonetic_ar": "يافي",
+    "pos": "اسم مؤنث"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "El desayuno es de ______ a diez.",
+    "answer": "siete",
+    "hint_ar": "الرقم الذي يسبق الثامنة"
+   },
+   "",
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: مفتاحك",
+    "answer": "Su llave",
+    "hint_ar": "كلمة 'مفتاح' بالإسبانية هي 'llave'"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا يعني كلمة 'tranquilo'؟",
+    "options": [
+     "هادئ",
+     "سريع",
+     "قوي"
+    ],
+    "answer": "هادئ",
+    "explanation_ar": "كلمة 'tranquilo' تعني هادئ."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué indica la palabra 'vista' en la frase 'con una buena vista'?",
+    "options": [
+     "منظر",
+     "طعام",
+     "مفتاح"
+    ],
+    "answer": "منظر",
+    "explanation_ar": "Vista significa منظر."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "El cuarto es en el último piso.",
+    "correct": "El cuarto está en el último piso.",
+    "explanation_ar": "يستخدم الفعل 'estar' للموقع."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tu habitación usando al menos tres palabras del vocabulario.",
+    "min_score": 80,
+    "explanation_ar": "استخدم كلمات مثل 'cuarto', 'tranquilo', 'vista', 'llave' لتقييم النطق."
+   }
+  ]
+ },
+ "7712788641759743245": {
+  "title_ar": "الطلب في المقهى",
+  "title_es": "Pedido en café",
+  "vocabulary": [
+   {
+    "word": "hola",
+    "gender": "",
+    "plural": "",
+    "ar": "مرحبا",
+    "phonetic_ar": "هولا",
+    "pos": "عبارة"
+   },
+   {
+    "word": "prisa",
+    "gender": "f",
+    "plural": "prisas",
+    "ar": "عجلة",
+    "phonetic_ar": "عجلة",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "café",
+    "gender": "m",
+    "plural": "cafés",
+    "ar": "قهوة",
+    "phonetic_ar": "قهوة",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "leche",
+    "gender": "f",
+    "plural": "leches",
+    "ar": "حليب",
+    "phonetic_ar": "حليب",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "frío",
+    "gender": "",
+    "plural": "",
+    "ar": "بارد",
+    "phonetic_ar": "بارد",
+    "pos": "صفة"
+   },
+   {
+    "word": "caliente",
+    "gender": "",
+    "plural": "",
+    "ar": "ساخن",
+    "phonetic_ar": "ساخن",
+    "pos": "صفة"
+   },
+   {
+    "word": "para llevar",
+    "gender": "",
+    "plural": "",
+    "ar": "للتوصيل",
+    "phonetic_ar": "للتوصيل",
+    "pos": "عبارة"
+   },
+   {
+    "word": "gracias",
+    "gender": "",
+    "plural": "",
+    "ar": "شكراً",
+    "phonetic_ar": "شكراً",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Un ______ con leche, por favor.",
+    "answer": "café",
+    "hint_ar": "مشروب"
+   },
+   "{\"type\":\"translate\",\"prompt_ar\":\"ترجم إلى الإسبانية: شكراً\",\"answer\":\"Gracias\",\"hint_ar\":\"كلمة شكر\"}"
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ماذا طلب الزبون؟",
+    "options": [
+     "Un café con leche",
+     "Un té",
+     "Un jugo"
+    ],
+    "answer": "Un café con leche",
+    "explanation_ar": "الزبون طلب قهوة بالحليب."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "كيف يفضل الزبون المشروب؟",
+    "options": [
+     "Frío",
+     "Caliente",
+     "Tibio"
+    ],
+    "answer": "Frío",
+    "explanation_ar": "اختار المشروب البارد."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Aquí tienes.",
+    "correct": "Aquí tiene.",
+    "explanation_ar": "الصيغة الصحيحة هي \"Aquí tiene\" عند تقديم الطلب للزبون."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pide un café con leche frío para llevar.",
+    "min_score": 80,
+    "explanation_ar": "قيّم النطق والسرعة في الطلب."
+   }
+  ]
+ },
+ "7713158033165143310": {
+  "title_ar": "محادثة في المتجر",
+  "title_es": "Conversación en la tienda",
+  "vocabulary": [
+   {
+    "word": "ventana",
+    "gender": "f",
+    "plural": "ventanas",
+    "ar": "نافذة",
+    "phonetic_ar": "نافذة",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "carretera",
+    "gender": "f",
+    "plural": "carreteras",
+    "ar": "طريق",
+    "phonetic_ar": "طريق",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "dólar",
+    "gender": "m",
+    "plural": "dólares",
+    "ar": "دولار",
+    "phonetic_ar": "دولار",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "música",
+    "gender": "f",
+    "plural": "",
+    "ar": "موسيقى",
+    "phonetic_ar": "موسيقى",
+    "pos": "اسم مؤنّث"
+   },
+   {
+    "word": "claro",
+    "gender": "",
+    "plural": "",
+    "ar": "بالطبع",
+    "phonetic_ar": "بالطبع",
+    "pos": "عبارة"
+   },
+   {
+    "word": "despacio",
+    "gender": "",
+    "plural": "",
+    "ar": "ببطء",
+    "phonetic_ar": "ببطء",
+    "pos": "عبارة"
+   },
+   {
+    "word": "gracias",
+    "gender": "",
+    "plural": "",
+    "ar": "شكراً",
+    "phonetic_ar": "شكراً",
+    "pos": "عبارة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: Puede abrir la ______.",
+    "sentence": "Puede abrir la ______.",
+    "answer": "ventana",
+    "hint_ar": "كلمة تشير إلى فتحة في الجدار."
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: لدي حرارة",
+    "answer": "Tengo calor",
+    "hint_ar": "استخدم الفعل 'tener' مع 'calor'."
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما معنى كلمة 'claro' في هذا السياق؟",
+    "options": [
+     "obvio",
+     "rápido",
+     "lento"
+    ],
+    "answer": "obvio",
+    "explanation_ar": "في الحوار تُستعمل لتأكيد الموافقة، وتعني 'بالطبع' أو 'obvio'."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "كيف تُترجم الجملة '¿Cuánto tiempo?' إلى الإنجليزية؟",
+    "options": [
+     "How much time?",
+     "How many?",
+     "What time?"
+    ],
+    "answer": "How much time?",
+    "explanation_ar": "السؤال يُسأل عن مدة، لذا الترجمة الصحيحة هي 'How much time?'."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "puede manejar mas despacio",
+    "correct": "puede manejar más despacio",
+    "explanation_ar": "كلمة 'más' تحتاج إلى علامة التشكيل (accent) فوق الـ 'a'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pide abrir la ventana y agradece.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّد النطق والإنجاز للطلب والشكر."
+   }
+  ]
+ },
+ "7706949323409476877": {
+  "title_ar": "درس الكلمات الأساسية",
+  "title_es": "Vocabulario básico de la cocina",
+  "vocabulary": [
+   {
+    "word": "café",
+    "gender": "m",
+    "plural": "cafés",
+    "ar": "قهوة",
+    "phonetic_ar": "قهوة",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "taza",
+    "gender": "f",
+    "plural": "tazas",
+    "ar": "فنجان",
+    "phonetic_ar": "فنجان",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "puerta",
+    "gender": "f",
+    "plural": "puertas",
+    "ar": "باب",
+    "phonetic_ar": "باب",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "llaves",
+    "gender": "f",
+    "plural": "llaves",
+    "ar": "مفاتيح",
+    "phonetic_ar": "مفاتيح",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "mesa",
+    "gender": "f",
+    "plural": "mesas",
+    "ar": "طاولة",
+    "phonetic_ar": "طاولة",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "caliente",
+    "gender": "",
+    "plural": "",
+    "ar": "حار",
+    "phonetic_ar": "حار",
+    "pos": "صفة"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: El café está ______.",
+    "sentence": "El café está ______.",
+    "answer": "caliente",
+    "hint_ar": "ضد كلمة frío"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: المفاتيح على الطاولة.",
+    "answer": "Las llaves están en la mesa.",
+    "hint_ar": "استخدم كلمة 'llaves' و'mesa'"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هي كلمة 'café' بالإسبانية؟",
+    "options": [
+     "café",
+     "té",
+     "agua"
+    ],
+    "answer": "café",
+    "explanation_ar": "كلمة 'café' تعني مشروب القهوة."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي صفة تعني 'hot' بالإسبانية؟",
+    "options": [
+     "frío",
+     "caliente",
+     "tibio"
+    ],
+    "answer": "caliente",
+    "explanation_ar": "الصفة 'caliente' تعني حار."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "El café está frio.",
+    "correct": "El café está frío.",
+    "explanation_ar": "يجب وضع علامة التشكيل على 'frío' وتكتب مع tilde."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe en español lo que ves en tu cocina usando al menos cinco palabras del vocabulario.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق والمفردات."
+   }
+  ]
+ },
+ "7706952159123819790": {
+  "title_ar": "العمل من المنزل",
+  "title_es": "Trabajar desde casa",
+  "vocabulary": [
+   {
+    "word": "trabajar",
+    "gender": "",
+    "plural": "",
+    "ar": "يعمل",
+    "phonetic_ar": "يعمل",
+    "pos": "فعل"
+   },
+   {
+    "word": "casa",
+    "gender": "f",
+    "plural": "casas",
+    "ar": "منزل",
+    "phonetic_ar": "منزل",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "oficina",
+    "gender": "f",
+    "plural": "oficinas",
+    "ar": "مكتب",
+    "phonetic_ar": "مكتب",
+    "pos": "اسم مؤنث"
+   },
+   {
+    "word": "pijama",
+    "gender": "m",
+    "plural": "pijamas",
+    "ar": "بيجاما",
+    "phonetic_ar": "بيجاما",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "perro",
+    "gender": "m",
+    "plural": "perros",
+    "ar": "كلب",
+    "phonetic_ar": "كلب",
+    "pos": "اسم مذكّر"
+   },
+   {
+    "word": "familia",
+    "gender": "f",
+    "plural": "familias",
+    "ar": "عائلة",
+    "phonetic_ar": "عائلة",
+    "pos": "اسم مؤنث"
+   }
+  ],
+  "drills": [
+   {
+    "type": "fill_blank",
+    "prompt_ar": "أكمل الفراغ: ...",
+    "sentence": "Yo creo que es porque pueden usar ______ todo el día.",
+    "answer": "pijama",
+    "hint_ar": "ملابس النوم"
+   },
+   {
+    "type": "translate",
+    "prompt_ar": "ترجم إلى الإسبانية: أنا أعمل من المنزل",
+    "answer": "Yo trabajo desde casa",
+    "hint_ar": "استخدم الفعل 'trabajar'"
+   }
+  ],
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو معنى كلمة 'casa' بالإسبانية؟",
+    "options": [
+     "casa",
+     "perro",
+     "pijama"
+    ],
+    "answer": "casa",
+    "explanation_ar": "كلمة 'casa' تعني منزل."
+   },
+   {
+    "type": "mcq",
+    "question_ar": "أي من التالي ليس من مزايا العمل من المنزل؟",
+    "options": [
+     "Puedes usar pijama",
+     "No hay tráfico",
+     "Puedes estar solo"
+    ],
+    "answer": "Puedes estar solo",
+    "explanation_ar": "العمل من المنزل قد يكون وحيدًا، لكنه ليس ميزة."
+   },
+   {
+    "type": "trap_fix",
+    "question_ar": "صحّح الجملة",
+    "error": "Yo trabajo en casa siempre.",
+    "correct": "Yo siempre trabajo en casa.",
+    "explanation_ar": "الظرف 'siempre' يضع قبل الفعل."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe una ventaja de trabajar desde casa en una frase.",
+    "min_score": 80,
+    "explanation_ar": "يُقَيَّم النطق واستخدام المفردات."
+   }
+  ]
+ }
+}

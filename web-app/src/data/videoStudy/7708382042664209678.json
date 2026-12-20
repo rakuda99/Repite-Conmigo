@@ -1,0 +1,366 @@
+{
+ "id": "7708382042664209678",
+ "title_es": "Conversación del examen",
+ "title_ar": "محادثة عن الامتحان",
+ "local_path": "assets/videos/tiktok/7708382042664209678.mp4",
+ "duration_sec": 47,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7708382042664209678].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.4,
+   "es": "¡Hola, abuela!",
+   "ar": "أهلاً يا جدتي!",
+   "target_words": [
+    "hola",
+    "abuela"
+   ]
+  },
+  {
+   "start_sec": 2.1,
+   "end_sec": 4.6,
+   "es": "Nico, el viernes hay examen.",
+   "ar": "نيكو، الجمعة اختبار.",
+   "target_words": [
+    "examen"
+   ]
+  },
+  {
+   "start_sec": 5.3,
+   "end_sec": 7.4,
+   "es": "Hoy es lunes. ¿Estudias?",
+   "ar": "اليوم الاثنين. تدرس؟",
+   "target_words": [
+    "lunes"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9.1,
+   "es": "Mañana.",
+   "ar": "غداً.",
+   "target_words": [
+    "mañana"
+   ]
+  },
+  {
+   "start_sec": 9.6,
+   "end_sec": 11.5,
+   "es": "Hoy es martes, Nico.",
+   "ar": "اليوم الثلاثاء، نيكو.",
+   "target_words": []
+  },
+  {
+   "start_sec": 12.5,
+   "end_sec": 13.3,
+   "es": "Mañana.",
+   "ar": "غداً.",
+   "target_words": [
+    "mañana"
+   ]
+  },
+  {
+   "start_sec": 13.9,
+   "end_sec": 15,
+   "es": "Hoy no.",
+   "ar": "اليوم لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 15.9,
+   "end_sec": 17.2,
+   "es": "Es miércoles.",
+   "ar": "إنه الأربعاء.",
+   "target_words": []
+  },
+  {
+   "start_sec": 18.1,
+   "end_sec": 19.4,
+   "es": "Mañana, abuela.",
+   "ar": "غداً يا جدتي.",
+   "target_words": [
+    "abuela",
+    "mañana"
+   ]
+  },
+  {
+   "start_sec": 20.4,
+   "end_sec": 22.3,
+   "es": "Jueves. ¿Y el examen?",
+   "ar": "الخميس. وما الاختبار؟",
+   "target_words": [
+    "examen"
+   ]
+  },
+  {
+   "start_sec": 23,
+   "end_sec": 25.2,
+   "es": "Mañana. Prometido.",
+   "ar": "غداً. موعود.",
+   "target_words": [
+    "mañana"
+   ]
+  },
+  {
+   "start_sec": 26.2,
+   "end_sec": 29.1,
+   "es": "¿Viernes? ¡El examen!",
+   "ar": "الجمعة؟ الاختبار!",
+   "target_words": [
+    "examen"
+   ]
+  },
+  {
+   "start_sec": 29.1,
+   "end_sec": 31,
+   "es": "¿Y el examen?",
+   "ar": "ما الاختبار؟",
+   "target_words": [
+    "examen"
+   ]
+  },
+  {
+   "start_sec": 31.6,
+   "end_sec": 33.2,
+   "es": "¡Muy mal!",
+   "ar": "سيئ جداً!",
+   "target_words": []
+  },
+  {
+   "start_sec": 35.2,
+   "end_sec": 39,
+   "es": "Otro examen el viernes. ¿Estudias?",
+   "ar": "اختبار آخر الجمعة. هل تدرس؟",
+   "target_words": [
+    "examen"
+   ]
+  },
+  {
+   "start_sec": 39.4,
+   "end_sec": 42.7,
+   "es": "¡Sí! ¡Hoy! ¡No más mañana!",
+   "ar": "نعم! اليوم! لا غداً!",
+   "target_words": [
+    "mañana"
+   ]
+  },
+  {
+   "start_sec": 44.3,
+   "end_sec": 46.2,
+   "es": "¿Estás enfermo?",
+   "ar": "هل انت مريض؟",
+   "target_words": [
+    "enfermo"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "hola",
+   "gender": "",
+   "plural": "",
+   "ar": "مرحبا",
+   "phonetic_ar": "هولا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "abuela",
+   "gender": "f",
+   "plural": "abuelas",
+   "ar": "جدة",
+   "phonetic_ar": "أبويلا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "examen",
+   "gender": "m",
+   "plural": "exámenes",
+   "ar": "امتحان",
+   "phonetic_ar": "إكزامين",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "lunes",
+   "gender": "m",
+   "plural": "lunes",
+   "ar": "الإثنين",
+   "phonetic_ar": "لونيز",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "mañana",
+   "gender": "f",
+   "plural": "mañanas",
+   "ar": "غداً",
+   "phonetic_ar": "مانانا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "estudiar",
+   "gender": "",
+   "plural": "",
+   "ar": "يدرس",
+   "phonetic_ar": "إستوديار",
+   "pos": "فعل"
+  },
+  {
+   "word": "enfermo",
+   "gender": "",
+   "plural": "",
+   "ar": "مريض",
+   "phonetic_ar": "إنفيرمو",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.4,
+   "es": "¡Hola, abuela!",
+   "ar": "أهلاً يا جدتي!"
+  },
+  {
+   "start_sec": 2.1,
+   "end_sec": 4.6,
+   "es": "Nico, el viernes hay examen.",
+   "ar": "نيكو، الجمعة اختبار."
+  },
+  {
+   "start_sec": 5.3,
+   "end_sec": 7.4,
+   "es": "Hoy es lunes. ¿Estudias?",
+   "ar": "اليوم الاثنين. تدرس؟"
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9.1,
+   "es": "Mañana.",
+   "ar": "غداً."
+  },
+  {
+   "start_sec": 9.6,
+   "end_sec": 11.5,
+   "es": "Hoy es martes, Nico.",
+   "ar": "اليوم الثلاثاء، نيكو."
+  },
+  {
+   "start_sec": 12.5,
+   "end_sec": 13.3,
+   "es": "Mañana.",
+   "ar": "غداً."
+  },
+  {
+   "start_sec": 13.9,
+   "end_sec": 15,
+   "es": "Hoy no.",
+   "ar": "اليوم لا."
+  },
+  {
+   "start_sec": 15.9,
+   "end_sec": 17.2,
+   "es": "Es miércoles.",
+   "ar": "إنه الأربعاء."
+  },
+  {
+   "start_sec": 18.1,
+   "end_sec": 19.4,
+   "es": "Mañana, abuela.",
+   "ar": "غداً يا جدتي."
+  },
+  {
+   "start_sec": 20.4,
+   "end_sec": 22.3,
+   "es": "Jueves. ¿Y el examen?",
+   "ar": "الخميس. وما الاختبار؟"
+  },
+  {
+   "start_sec": 23,
+   "end_sec": 25.2,
+   "es": "Mañana. Prometido.",
+   "ar": "غداً. موعود."
+  },
+  {
+   "start_sec": 26.2,
+   "end_sec": 29.1,
+   "es": "¿Viernes? ¡El examen!",
+   "ar": "الجمعة؟ الاختبار!"
+  },
+  {
+   "start_sec": 29.1,
+   "end_sec": 31,
+   "es": "¿Y el examen?",
+   "ar": "ما الاختبار؟"
+  },
+  {
+   "start_sec": 31.6,
+   "end_sec": 33.2,
+   "es": "¡Muy mal!",
+   "ar": "سيئ جداً!"
+  },
+  {
+   "start_sec": 35.2,
+   "end_sec": 39,
+   "es": "Otro examen el viernes. ¿Estudias?",
+   "ar": "اختبار آخر الجمعة. هل تدرس؟"
+  },
+  {
+   "start_sec": 39.4,
+   "end_sec": 42.7,
+   "es": "¡Sí! ¡Hoy! ¡No más mañana!",
+   "ar": "نعم! اليوم! لا غداً!"
+  },
+  {
+   "start_sec": 44.3,
+   "end_sec": 46.2,
+   "es": "¿Estás enfermo?",
+   "ar": "هل انت مريض؟"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: اليوم هو ______.",
+   "sentence": "Hoy es ______.",
+   "answer": "lunes",
+   "hint_ar": "اليوم الأول في الأسبوع"
+  },
+  "{\"type\":\"translate\",\"prompt_ar\":\"ترجم إلى الإسبانية: هل أنت مريض؟\",\"answer\":\"¿Estás enfermo?\",\"hint_ar\":\"استخدم كلمة 'enfermo' من النص\"}"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو اليوم عندما تقول \"¡Hola, abuela!\"؟",
+   "options": [
+    "lunes",
+    "martes",
+    "miércoles"
+   ],
+   "answer": "lunes",
+   "explanation_ar": "في بداية الحوار تقول المتحدثة \"¡Hola, abuela!\" وهذا يحدث يوم lunes."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "متى سيكون الامتحان التالي؟",
+   "options": [
+    "jueves",
+    "viernes",
+    "sábado"
+   ],
+   "answer": "viernes",
+   "explanation_ar": "في النص يذكرون أن هناك امتحان آخر يوم viernes."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Mañana es lunes.",
+   "correct": "Mañana es martes.",
+   "explanation_ar": "بعد \"Hoy es lunes\" يأتي \"Mañana es martes\" في الحوار."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe tu rutina de estudio usando al menos tres palabras del vocabulario.",
+   "min_score": 80,
+   "explanation_ar": "يجب أن يستخدم المتعلم كلمات مثل \"estudiar\", \"examen\", \"mañana\" أو \"hoy\" لتقييم النطق والفهم."
+  }
+ ]
+}

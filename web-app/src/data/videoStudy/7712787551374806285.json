@@ -1,0 +1,339 @@
+{
+ "id": "7712787551374806285",
+ "title_es": "Reserva de hotel",
+ "title_ar": "حجز الفندق",
+ "local_path": "assets/videos/tiktok/7712787551374806285.mp4",
+ "duration_sec": 46,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish speaking, reading... [7712787551374806285].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.1,
+   "es": "Hola, tengo una reserva.",
+   "ar": "مرحبا، لدي حجز.",
+   "target_words": [
+    "reserva"
+   ]
+  },
+  {
+   "start_sec": 4.1,
+   "end_sec": 6.2,
+   "es": "¿Su nombre, por favor?",
+   "ar": "ما اسمك، من فضلك؟",
+   "target_words": [
+    "nombre"
+   ]
+  },
+  {
+   "start_sec": 6.2,
+   "end_sec": 8.3,
+   "es": "Victoria Reyes.",
+   "ar": "فيكتوريا ريس.",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.3,
+   "end_sec": 11,
+   "es": "Sí, la encontré.",
+   "ar": "نعم، وجدتها.",
+   "target_words": []
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 16.2,
+   "es": "Quiero un cuarto tranquilo con una buena vista.",
+   "ar": "أريد غرفة هادئة مع إطلالة جيدة.",
+   "target_words": [
+    "cuarto",
+    "tranquilo",
+    "vista"
+   ]
+  },
+  {
+   "start_sec": 16.2,
+   "end_sec": 19.4,
+   "es": "Tengo un cuarto en el último piso.",
+   "ar": "لدي غرفة في الطابق الأخير.",
+   "target_words": [
+    "cuarto"
+   ]
+  },
+  {
+   "start_sec": 19.4,
+   "end_sec": 23.6,
+   "es": "Es muy tranquilo, con vista a la ciudad.",
+   "ar": "إنه هادئ جدًا، مع إطلالة على المدينة.",
+   "target_words": [
+    "tranquilo",
+    "vista"
+   ]
+  },
+  {
+   "start_sec": 23.6,
+   "end_sec": 26.1,
+   "es": "¿Su pasaporte, por favor?",
+   "ar": "جواز سفرك، من فضلك؟",
+   "target_words": [
+    "pasaporte"
+   ]
+  },
+  {
+   "start_sec": 26.1,
+   "end_sec": 28.1,
+   "es": "Aquí tiene.",
+   "ar": "إليك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 28.1,
+   "end_sec": 29.6,
+   "es": "Su llave.",
+   "ar": "مفتاحك.",
+   "target_words": [
+    "llave"
+   ]
+  },
+  {
+   "start_sec": 29.6,
+   "end_sec": 32.2,
+   "es": "Cuarto, ochocientos, doce.",
+   "ar": "غرفة، ٨٠٠، ١٢",
+   "target_words": [
+    "cuarto"
+   ]
+  },
+  {
+   "start_sec": 32.2,
+   "end_sec": 35.6,
+   "es": "El desayuno es de siete a diez.",
+   "ar": "الإفطار من السابعة إلى العاشرة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 35.6,
+   "end_sec": 38.4,
+   "es": "La salida es a las doce.",
+   "ar": "المغادرة الساعة الثانية عشرة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 38.4,
+   "end_sec": 43.1,
+   "es": "Disfrute su cuarto.",
+   "ar": "استمتع بغرفتك.",
+   "target_words": [
+    "cuarto"
+   ]
+  },
+  {
+   "start_sec": 43.1,
+   "end_sec": 44.8,
+   "es": "Perfecto.",
+   "ar": "ممتاز",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "reserva",
+   "gender": "f",
+   "plural": "reservas",
+   "ar": "حجز",
+   "phonetic_ar": "ريزيرفا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "nombre",
+   "gender": "m",
+   "plural": "nombres",
+   "ar": "اسم",
+   "phonetic_ar": "نومبر",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "cuarto",
+   "gender": "m",
+   "plural": "cuartos",
+   "ar": "غرفة",
+   "phonetic_ar": "كوارْتو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "tranquilo",
+   "gender": "",
+   "plural": "",
+   "ar": "هادئ",
+   "phonetic_ar": "ترانكويلو",
+   "pos": "صفة"
+  },
+  {
+   "word": "vista",
+   "gender": "f",
+   "plural": "vistas",
+   "ar": "منظر",
+   "phonetic_ar": "فيستا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "pasaporte",
+   "gender": "m",
+   "plural": "pasaportes",
+   "ar": "جواز سفر",
+   "phonetic_ar": "باسابورتي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "llave",
+   "gender": "f",
+   "plural": "llaves",
+   "ar": "مفتاح",
+   "phonetic_ar": "يافي",
+   "pos": "اسم مؤنث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.1,
+   "es": "Hola, tengo una reserva.",
+   "ar": "مرحبا، لدي حجز."
+  },
+  {
+   "start_sec": 4.1,
+   "end_sec": 6.2,
+   "es": "¿Su nombre, por favor?",
+   "ar": "ما اسمك، من فضلك؟"
+  },
+  {
+   "start_sec": 6.2,
+   "end_sec": 8.3,
+   "es": "Victoria Reyes.",
+   "ar": "فيكتوريا ريس."
+  },
+  {
+   "start_sec": 8.3,
+   "end_sec": 11,
+   "es": "Sí, la encontré.",
+   "ar": "نعم، وجدتها."
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 16.2,
+   "es": "Quiero un cuarto tranquilo con una buena vista.",
+   "ar": "أريد غرفة هادئة مع إطلالة جيدة."
+  },
+  {
+   "start_sec": 16.2,
+   "end_sec": 19.4,
+   "es": "Tengo un cuarto en el último piso.",
+   "ar": "لدي غرفة في الطابق الأخير."
+  },
+  {
+   "start_sec": 19.4,
+   "end_sec": 23.6,
+   "es": "Es muy tranquilo, con vista a la ciudad.",
+   "ar": "إنه هادئ جدًا، مع إطلالة على المدينة."
+  },
+  {
+   "start_sec": 23.6,
+   "end_sec": 26.1,
+   "es": "¿Su pasaporte, por favor?",
+   "ar": "جواز سفرك، من فضلك؟"
+  },
+  {
+   "start_sec": 26.1,
+   "end_sec": 28.1,
+   "es": "Aquí tiene.",
+   "ar": "إليك."
+  },
+  {
+   "start_sec": 28.1,
+   "end_sec": 29.6,
+   "es": "Su llave.",
+   "ar": "مفتاحك."
+  },
+  {
+   "start_sec": 29.6,
+   "end_sec": 32.2,
+   "es": "Cuarto, ochocientos, doce.",
+   "ar": "غرفة، ٨٠٠، ١٢"
+  },
+  {
+   "start_sec": 32.2,
+   "end_sec": 35.6,
+   "es": "El desayuno es de siete a diez.",
+   "ar": "الإفطار من السابعة إلى العاشرة."
+  },
+  {
+   "start_sec": 35.6,
+   "end_sec": 38.4,
+   "es": "La salida es a las doce.",
+   "ar": "المغادرة الساعة الثانية عشرة."
+  },
+  {
+   "start_sec": 38.4,
+   "end_sec": 43.1,
+   "es": "Disfrute su cuarto.",
+   "ar": "استمتع بغرفتك."
+  },
+  {
+   "start_sec": 43.1,
+   "end_sec": 44.8,
+   "es": "Perfecto.",
+   "ar": "ممتاز"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El desayuno es de ______ a diez.",
+   "answer": "siete",
+   "hint_ar": "الرقم الذي يسبق الثامنة"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: مفتاحك",
+   "answer": "Su llave",
+   "hint_ar": "كلمة 'مفتاح' بالإسبانية هي 'llave'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني كلمة 'tranquilo'؟",
+   "options": [
+    "هادئ",
+    "سريع",
+    "قوي"
+   ],
+   "answer": "هادئ",
+   "explanation_ar": "كلمة 'tranquilo' تعني هادئ."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "¿Qué indica la palabra 'vista' en la frase 'con una buena vista'?",
+   "options": [
+    "منظر",
+    "طعام",
+    "مفتاح"
+   ],
+   "answer": "منظر",
+   "explanation_ar": "Vista significa منظر."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El cuarto es en el último piso.",
+   "correct": "El cuarto está en el último piso.",
+   "explanation_ar": "يستخدم الفعل 'estar' للموقع."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe tu habitación usando al menos tres palabras del vocabulario.",
+   "min_score": 80,
+   "explanation_ar": "استخدم كلمات مثل 'cuarto', 'tranquilo', 'vista', 'llave' لتقييم النطق."
+  }
+ ]
+}

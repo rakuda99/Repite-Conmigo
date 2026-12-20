@@ -1,0 +1,353 @@
+{
+ "id": "7707690110803791118",
+ "title_es": "En el aeropuerto",
+ "title_ar": "في المطار",
+ "local_path": "assets/videos/tiktok/7707690110803791118.mp4",
+ "duration_sec": 45,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7707690110803791118].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.1,
+   "es": "¡Hola! ¡Voy a Cancún!",
+   "ar": "مرحبا! أذهب إلى كانكون!",
+   "target_words": [
+    "Hola"
+   ]
+  },
+  {
+   "start_sec": 2.4,
+   "end_sec": 5.3,
+   "es": "Hola. Su pasaporte, por favor.",
+   "ar": "مرحبا. جواز سفرك، من فضلك.",
+   "target_words": [
+    "Hola",
+    "pasaporte"
+   ]
+  },
+  {
+   "start_sec": 6.1,
+   "end_sec": 7.4,
+   "es": "Aquí está.",
+   "ar": "هذا هنا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.4,
+   "end_sec": 9.8,
+   "es": "¿Usted es el señor Miller?",
+   "ar": "هل أنت السيد ميلر؟",
+   "target_words": [
+    "señor"
+   ]
+  },
+  {
+   "start_sec": 10.3,
+   "end_sec": 11.9,
+   "es": "Sí, soy yo.",
+   "ar": "نعم، أنا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 13.6,
+   "end_sec": 15.3,
+   "es": "¿Tiene equipaje?",
+   "ar": "هل لديك أمتعة؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 17.8,
+   "es": "Sí, una maleta.",
+   "ar": "نعم، حقيبة واحدة.",
+   "target_words": [
+    "maleta"
+   ]
+  },
+  {
+   "start_sec": 19.2,
+   "end_sec": 20.5,
+   "es": "¿Ventana o pasillo?",
+   "ar": "نافذة أم ممر؟",
+   "target_words": [
+    "ventana",
+    "pasillo"
+   ]
+  },
+  {
+   "start_sec": 21.2,
+   "end_sec": 22.7,
+   "es": "Ventana, por favor.",
+   "ar": "نافذة، من فضلك.",
+   "target_words": [
+    "ventana"
+   ]
+  },
+  {
+   "start_sec": 23.1,
+   "end_sec": 26.4,
+   "es": "Lo siento, no hay ventana.",
+   "ar": "آسف، لا توجد نافذة.",
+   "target_words": [
+    "ventana"
+   ]
+  },
+  {
+   "start_sec": 26.8,
+   "end_sec": 28.6,
+   "es": "¿Y pasillo?",
+   "ar": "وممر؟",
+   "target_words": [
+    "pasillo"
+   ]
+  },
+  {
+   "start_sec": 28.6,
+   "end_sec": 32,
+   "es": "No hay pasillo. Llegó tarde.",
+   "ar": "لا يوجد ممر. وصل متأخرًا.",
+   "target_words": [
+    "pasillo",
+    "llegó"
+   ]
+  },
+  {
+   "start_sec": 32.7,
+   "end_sec": 33.5,
+   "es": "¿Y qué hay?",
+   "ar": "وماذا يوجد؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 34.5,
+   "end_sec": 36.6,
+   "es": "Solo en medio.",
+   "ar": "فقط في الوسط.",
+   "target_words": []
+  },
+  {
+   "start_sec": 38.1,
+   "end_sec": 38.9,
+   "es": "¡Ay, no!",
+   "ar": "أوه، لا!",
+   "target_words": []
+  },
+  {
+   "start_sec": 40.1,
+   "end_sec": 43.9,
+   "es": "La próxima vez, llego temprano.",
+   "ar": "في المرة القادمة، أصل مبكرًا.",
+   "target_words": [
+    "llegó"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Hola",
+   "gender": "",
+   "plural": "",
+   "ar": "مرحبا",
+   "phonetic_ar": "هولا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "pasaporte",
+   "gender": "m",
+   "plural": "pasaportes",
+   "ar": "جواز السفر",
+   "phonetic_ar": "باسابورتي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "señor",
+   "gender": "m",
+   "plural": "señores",
+   "ar": "سيد",
+   "phonetic_ar": "سينور",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "maleta",
+   "gender": "f",
+   "plural": "maletas",
+   "ar": "حقيبة",
+   "phonetic_ar": "ماليتا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "ventana",
+   "gender": "f",
+   "plural": "ventanas",
+   "ar": "نافذة",
+   "phonetic_ar": "فنتانا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "pasillo",
+   "gender": "m",
+   "plural": "pasillos",
+   "ar": "ممر",
+   "phonetic_ar": "باسيو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "llegó",
+   "gender": "",
+   "plural": "",
+   "ar": "وصل",
+   "phonetic_ar": "ليغو",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.1,
+   "es": "¡Hola! ¡Voy a Cancún!",
+   "ar": "مرحبا! أذهب إلى كانكون!"
+  },
+  {
+   "start_sec": 2.4,
+   "end_sec": 5.3,
+   "es": "Hola. Su pasaporte, por favor.",
+   "ar": "مرحبا. جواز سفرك، من فضلك."
+  },
+  {
+   "start_sec": 6.1,
+   "end_sec": 7.4,
+   "es": "Aquí está.",
+   "ar": "هذا هنا."
+  },
+  {
+   "start_sec": 8.4,
+   "end_sec": 9.8,
+   "es": "¿Usted es el señor Miller?",
+   "ar": "هل أنت السيد ميلر؟"
+  },
+  {
+   "start_sec": 10.3,
+   "end_sec": 11.9,
+   "es": "Sí, soy yo.",
+   "ar": "نعم، أنا."
+  },
+  {
+   "start_sec": 13.6,
+   "end_sec": 15.3,
+   "es": "¿Tiene equipaje?",
+   "ar": "هل لديك أمتعة؟"
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 17.8,
+   "es": "Sí, una maleta.",
+   "ar": "نعم، حقيبة واحدة."
+  },
+  {
+   "start_sec": 19.2,
+   "end_sec": 20.5,
+   "es": "¿Ventana o pasillo?",
+   "ar": "نافذة أم ممر؟"
+  },
+  {
+   "start_sec": 21.2,
+   "end_sec": 22.7,
+   "es": "Ventana, por favor.",
+   "ar": "نافذة، من فضلك."
+  },
+  {
+   "start_sec": 23.1,
+   "end_sec": 26.4,
+   "es": "Lo siento, no hay ventana.",
+   "ar": "آسف، لا توجد نافذة."
+  },
+  {
+   "start_sec": 26.8,
+   "end_sec": 28.6,
+   "es": "¿Y pasillo?",
+   "ar": "وممر؟"
+  },
+  {
+   "start_sec": 28.6,
+   "end_sec": 32,
+   "es": "No hay pasillo. Llegó tarde.",
+   "ar": "لا يوجد ممر. وصل متأخرًا."
+  },
+  {
+   "start_sec": 32.7,
+   "end_sec": 33.5,
+   "es": "¿Y qué hay?",
+   "ar": "وماذا يوجد؟"
+  },
+  {
+   "start_sec": 34.5,
+   "end_sec": 36.6,
+   "es": "Solo en medio.",
+   "ar": "فقط في الوسط."
+  },
+  {
+   "start_sec": 38.1,
+   "end_sec": 38.9,
+   "es": "¡Ay, no!",
+   "ar": "أوه، لا!"
+  },
+  {
+   "start_sec": 40.1,
+   "end_sec": 43.9,
+   "es": "La próxima vez, llego temprano.",
+   "ar": "في المرة القادمة، أصل مبكرًا."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El pasaporte está ______.",
+   "answer": "aquí",
+   "hint_ar": "كلمة تُستخدم عندما يُظهر شيء قريب."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أريد حقيبة.",
+   "answer": "Quiero una maleta",
+   "hint_ar": "استخدم الفعل 'querer' مع المفعول."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا قال الشخص عندما وصل؟",
+   "options": [
+    "Hola",
+    "Adiós",
+    "Gracias"
+   ],
+   "answer": "Hola",
+   "explanation_ar": "الكلمة 'Hola' هي التحية التي قالها عند الدخول."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي مقعد طلب؟",
+   "options": [
+    "Ventana",
+    "Pasillo",
+    "Centro"
+   ],
+   "answer": "Ventana",
+   "explanation_ar": "طلب مقعد بجانب النافذة."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Yo soy el señor Miller?",
+   "correct": "Yo soy el señor Miller.",
+   "explanation_ar": "الجملة سؤال لا تحتاج علامة استفهام."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pide una ventana en el avión.",
+   "min_score": 80,
+   "explanation_ar": "يجب أن يستخدم المتعلم عبارة 'Ventana, por favor' بوضوح."
+  }
+ ]
+}

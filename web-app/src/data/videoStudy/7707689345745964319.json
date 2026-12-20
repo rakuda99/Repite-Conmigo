@@ -1,0 +1,329 @@
+{
+ "id": "7707689345745964319",
+ "title_es": "Síntomas y tratamiento",
+ "title_ar": "في عيادة الطبيب",
+ "local_path": "assets/videos/tiktok/7707689345745964319.mp4",
+ "duration_sec": 44,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7707689345745964319].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 5.2,
+   "es": "Disculpe, me duele el estómago y tengo diarrea.",
+   "ar": "عذرًا، أوجعني المعدة ولدي إسهال.",
+   "target_words": [
+    "estómago",
+    "diarrea"
+   ]
+  },
+  {
+   "start_sec": 5.9,
+   "end_sec": 8,
+   "es": "Ay, lo siento. ¿Cuándo empezó?",
+   "ar": "آه، آسف. متى بدأ؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.6,
+   "end_sec": 12.2,
+   "es": "Hace tres horas. Voy mucho al baño.",
+   "ar": "بدأ منذ ثلاث ساعات. أذهب كثيرًا إلى المرحاض.",
+   "target_words": [
+    "baño"
+   ]
+  },
+  {
+   "start_sec": 13.3,
+   "end_sec": 14.1,
+   "es": "¿Tiene fiebre?",
+   "ar": "هل لديك حمى؟",
+   "target_words": [
+    "fiebre"
+   ]
+  },
+  {
+   "start_sec": 14.7,
+   "end_sec": 15.3,
+   "es": "No.",
+   "ar": "لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 18.6,
+   "es": "Esta medicina es para la diarrea.",
+   "ar": "هذه الدواء لعلاج الإسهال.",
+   "target_words": [
+    "diarrea",
+    "medicina"
+   ]
+  },
+  {
+   "start_sec": 19.2,
+   "end_sec": 20.7,
+   "es": "¿Cuántas veces al día?",
+   "ar": "كم مرة في اليوم؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 21.4,
+   "end_sec": 26.6,
+   "es": "Dos veces al día. Una pastilla. Tómela con agua.",
+   "ar": "مرتين في اليوم. حبة واحدة. خذها مع الماء.",
+   "target_words": [
+    "pastilla",
+    "agua"
+   ]
+  },
+  {
+   "start_sec": 26.6,
+   "end_sec": 28.8,
+   "es": "¿Tiene efectos secundarios?",
+   "ar": "هل توجد آثار جانبية؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 28.8,
+   "end_sec": 32.9,
+   "es": "Puede tener la boca seca. Tome mucha agua.",
+   "ar": "قد تكون جفاف الفم. اشرب الكثير من الماء.",
+   "target_words": [
+    "agua"
+   ]
+  },
+  {
+   "start_sec": 33.8,
+   "end_sec": 35.6,
+   "es": "Muy bien. ¿Cuánto es?",
+   "ar": "حسنًا. كم هو؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 36.1,
+   "end_sec": 37.4,
+   "es": "Son 50 pesos.",
+   "ar": "إنها ٥٠ بيسو.",
+   "target_words": [
+    "pesos"
+   ]
+  },
+  {
+   "start_sec": 38.1,
+   "end_sec": 40.1,
+   "es": "Aquí tiene. Gracias.",
+   "ar": "إليك. شكرًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 40.8,
+   "end_sec": 42.1,
+   "es": "¡Que se mejore!",
+   "ar": "أتمنى لك الشفاء!",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "estómago",
+   "gender": "m",
+   "plural": "estómagos",
+   "ar": "المعدة",
+   "phonetic_ar": "ستوماغو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "diarrea",
+   "gender": "f",
+   "plural": "diarreas",
+   "ar": "الإسهال",
+   "phonetic_ar": "دياريّا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "baño",
+   "gender": "m",
+   "plural": "baños",
+   "ar": "الحمام",
+   "phonetic_ar": "بانيو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "fiebre",
+   "gender": "f",
+   "plural": "fiebres",
+   "ar": "الحمى",
+   "phonetic_ar": "فيبري",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "medicina",
+   "gender": "f",
+   "plural": "medicinas",
+   "ar": "الدواء",
+   "phonetic_ar": "ميديسينا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "pastilla",
+   "gender": "f",
+   "plural": "pastillas",
+   "ar": "حبوبة",
+   "phonetic_ar": "باستيا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "agua",
+   "gender": "f",
+   "plural": "aguas",
+   "ar": "ماء",
+   "phonetic_ar": "أغوا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "pesos",
+   "gender": "m",
+   "plural": "pesos",
+   "ar": "بيزو",
+   "phonetic_ar": "بيسوس",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 5.2,
+   "es": "Disculpe, me duele el estómago y tengo diarrea.",
+   "ar": "عذرًا، أوجعني المعدة ولدي إسهال."
+  },
+  {
+   "start_sec": 5.9,
+   "end_sec": 8,
+   "es": "Ay, lo siento. ¿Cuándo empezó?",
+   "ar": "آه، آسف. متى بدأ؟"
+  },
+  {
+   "start_sec": 8.6,
+   "end_sec": 12.2,
+   "es": "Hace tres horas. Voy mucho al baño.",
+   "ar": "بدأ منذ ثلاث ساعات. أذهب كثيرًا إلى المرحاض."
+  },
+  {
+   "start_sec": 13.3,
+   "end_sec": 14.1,
+   "es": "¿Tiene fiebre?",
+   "ar": "هل لديك حمى؟"
+  },
+  {
+   "start_sec": 14.7,
+   "end_sec": 15.3,
+   "es": "No.",
+   "ar": "لا."
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 18.6,
+   "es": "Esta medicina es para la diarrea.",
+   "ar": "هذه الدواء لعلاج الإسهال."
+  },
+  {
+   "start_sec": 19.2,
+   "end_sec": 20.7,
+   "es": "¿Cuántas veces al día?",
+   "ar": "كم مرة في اليوم؟"
+  },
+  {
+   "start_sec": 21.4,
+   "end_sec": 26.6,
+   "es": "Dos veces al día. Una pastilla. Tómela con agua.",
+   "ar": "مرتين في اليوم. حبة واحدة. خذها مع الماء."
+  },
+  {
+   "start_sec": 26.6,
+   "end_sec": 28.8,
+   "es": "¿Tiene efectos secundarios?",
+   "ar": "هل توجد آثار جانبية؟"
+  },
+  {
+   "start_sec": 28.8,
+   "end_sec": 32.9,
+   "es": "Puede tener la boca seca. Tome mucha agua.",
+   "ar": "قد تكون جفاف الفم. اشرب الكثير من الماء."
+  },
+  {
+   "start_sec": 33.8,
+   "end_sec": 35.6,
+   "es": "Muy bien. ¿Cuánto es?",
+   "ar": "حسنًا. كم هو؟"
+  },
+  {
+   "start_sec": 36.1,
+   "end_sec": 37.4,
+   "es": "Son 50 pesos.",
+   "ar": "إنها ٥٠ بيسو."
+  },
+  {
+   "start_sec": 38.1,
+   "end_sec": 40.1,
+   "es": "Aquí tiene. Gracias.",
+   "ar": "إليك. شكرًا."
+  },
+  {
+   "start_sec": 40.8,
+   "end_sec": 42.1,
+   "es": "¡Que se mejore!",
+   "ar": "أتمنى لك الشفاء!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Tómela con ______.",
+   "answer": "agua",
+   "hint_ar": "سائل للشرب"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: المعدة تؤلمني",
+   "answer": "Me duele el estómago",
+   "hint_ar": "استخدم الفعل \"duele\""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا سأل الطبيب عن الحمى؟",
+   "options": [
+    "¿Tiene fiebre?",
+    "¿Cuándo empezó?",
+    "¿Cuánto es?"
+   ],
+   "answer": "¿Tiene fiebre?",
+   "explanation_ar": "السؤال عن وجود حرارة هو \"¿Tiene fiebre?\"."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "كم مرة في اليوم يجب أن يأخذ المريض الدواء؟",
+   "options": [
+    "Una vez al día",
+    "Dos veces al día",
+    "Tres veces al día"
+   ],
+   "answer": "Dos veces al día",
+   "explanation_ar": "الطبيب قال \"Dos veces al día\"."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El medicina es para la diarrea.",
+   "correct": "La medicina es para la diarrea.",
+   "explanation_ar": "كلمة \"medicina\" مؤنثة، لذا يجب أن تكون \"La\"."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe tus síntomas al médico en español.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق، المفردات، والتركيب النحوي. يجب أن يذكر المتعلم الألم في المعدة والإسهال وعدد مرات الذهاب إلى الحمام."
+  }
+ ]
+}

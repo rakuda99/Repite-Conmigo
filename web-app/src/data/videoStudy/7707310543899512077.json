@@ -1,0 +1,254 @@
+{
+ "id": "7707310543899512077",
+ "title_es": "Frío, manta y té",
+ "title_ar": "الحرارة والراحة",
+ "local_path": "assets/videos/tiktok/7707310543899512077.mp4",
+ "duration_sec": 29,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7707310543899512077].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.1,
+   "es": "Disculpe, tengo frío. Hace mucho frío aquí.",
+   "ar": "عذرًا، أشعر بالبرد. الجو بارد جدًا هنا.",
+   "target_words": [
+    "Disculpe",
+    "frío"
+   ]
+  },
+  {
+   "start_sec": 4.8,
+   "end_sec": 8.7,
+   "es": "Claro. Un momento. ¿Está mejor?",
+   "ar": "بالتأكيد. لحظة. هل أنت بخير؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 9.4,
+   "end_sec": 12.3,
+   "es": "Un poco, pero todavía tengo frío.",
+   "ar": "قليلاً، لكن ما زلت أبرد.",
+   "target_words": [
+    "frío"
+   ]
+  },
+  {
+   "start_sec": 12.7,
+   "end_sec": 14.4,
+   "es": "¿Quiere una manta y un té?",
+   "ar": "هل تريد بطانية وشاي؟",
+   "target_words": [
+    "manta"
+   ]
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16.2,
+   "es": "Sí, por favor.",
+   "ar": "نعم، من فضلك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 16.9,
+   "end_sec": 18.4,
+   "es": "Aquí tienes su manta.",
+   "ar": "إليك بطانيتك.",
+   "target_words": [
+    "manta"
+   ]
+  },
+  {
+   "start_sec": 19.8,
+   "end_sec": 24.4,
+   "es": "Y aquí está su té. Cuidado, está muy caliente.",
+   "ar": "وهنا شايك. احذر، إنه ساخن جدًا.",
+   "target_words": [
+    "caliente"
+   ]
+  },
+  {
+   "start_sec": 25.3,
+   "end_sec": 26.3,
+   "es": "Muchas gracias.",
+   "ar": "شكرًا جزيلًا.",
+   "target_words": [
+    "gracias"
+   ]
+  },
+  {
+   "start_sec": 26.8,
+   "end_sec": 29.3,
+   "es": "De nada. Buenas noches.",
+   "ar": "على الرحب والسعة. تصبح على خير.",
+   "target_words": [
+    "noche"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Disculpe",
+   "gender": "",
+   "plural": "",
+   "ar": "عفوًا / المعذرة",
+   "phonetic_ar": "ديسكولبي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "frío",
+   "gender": "m",
+   "plural": "fríos",
+   "ar": "برد / بارد",
+   "phonetic_ar": "فريو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "manta",
+   "gender": "f",
+   "plural": "mantas",
+   "ar": "بطانية",
+   "phonetic_ar": "مانتا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "té",
+   "gender": "m",
+   "plural": "tés",
+   "ar": "شاي",
+   "phonetic_ar": "تي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "caliente",
+   "gender": "",
+   "plural": "",
+   "ar": "ساخن",
+   "phonetic_ar": "كالينتي",
+   "pos": "صفة"
+  },
+  {
+   "word": "gracias",
+   "gender": "",
+   "plural": "",
+   "ar": "شكرًا",
+   "phonetic_ar": "غراسياس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "noche",
+   "gender": "f",
+   "plural": "noches",
+   "ar": "نوچه",
+   "phonetic_ar": "نوتشي",
+   "pos": "اسم مؤنّث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.1,
+   "es": "Disculpe, tengo frío. Hace mucho frío aquí.",
+   "ar": "عذرًا، أشعر بالبرد. الجو بارد جدًا هنا."
+  },
+  {
+   "start_sec": 4.8,
+   "end_sec": 8.7,
+   "es": "Claro. Un momento. ¿Está mejor?",
+   "ar": "بالتأكيد. لحظة. هل أنت بخير؟"
+  },
+  {
+   "start_sec": 9.4,
+   "end_sec": 12.3,
+   "es": "Un poco, pero todavía tengo frío.",
+   "ar": "قليلاً، لكن ما زلت أبرد."
+  },
+  {
+   "start_sec": 12.7,
+   "end_sec": 14.4,
+   "es": "¿Quiere una manta y un té?",
+   "ar": "هل تريد بطانية وشاي؟"
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16.2,
+   "es": "Sí, por favor.",
+   "ar": "نعم، من فضلك."
+  },
+  {
+   "start_sec": 16.9,
+   "end_sec": 18.4,
+   "es": "Aquí tienes su manta.",
+   "ar": "إليك بطانيتك."
+  },
+  {
+   "start_sec": 19.8,
+   "end_sec": 24.4,
+   "es": "Y aquí está su té. Cuidado, está muy caliente.",
+   "ar": "وهنا شايك. احذر، إنه ساخن جدًا."
+  },
+  {
+   "start_sec": 25.3,
+   "end_sec": 26.3,
+   "es": "Muchas gracias.",
+   "ar": "شكرًا جزيلًا."
+  },
+  {
+   "start_sec": 26.8,
+   "end_sec": 29.3,
+   "es": "De nada. Buenas noches.",
+   "ar": "على الرحب والسعة. تصبح على خير."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El té está ______.",
+   "answer": "caliente",
+   "hint_ar": "الحرارة"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ...",
+   "answer": "Tengo frío",
+   "hint_ar": "أشعر بالبرودة"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "¿Qué quiere la persona?",
+   "options": [
+    "una manta",
+    "un té",
+    "una taza"
+   ],
+   "answer": "un té",
+   "explanation_ar": "العبارة تقول: \"¿Quiere una manta y un té?\""
+  },
+  {
+   "type": "mcq",
+   "question_ar": "¿Cómo está el té?",
+   "options": [
+    "frío",
+    "caliente",
+    "suave"
+   ],
+   "answer": "caliente",
+   "explanation_ar": "El narrador dice: \"Cuidado, está muy caliente.\""
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Aquí tienes su manta.",
+   "correct": "Aquí tienes tu manta.",
+   "explanation_ar": "El hablante usa \"tu\" para la segunda persona."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe cómo te sientes cuando hace frío.",
+   "min_score": 80,
+   "explanation_ar": "El estudiante debe usar vocabulario como \"tengo frío\", \"estoy frío\", \"me da frío\"."
+  }
+ ]
+}

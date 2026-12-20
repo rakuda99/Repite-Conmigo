@@ -1,0 +1,310 @@
+{
+ "id": "7708382580755713294",
+ "title_es": "Cansancio y descanso",
+ "title_ar": "الدرس: التعب والراحة",
+ "local_path": "assets/videos/tiktok/7708382580755713294.mp4",
+ "duration_sec": 45,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7708382580755713294].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.2,
+   "es": "¡Abuela, estoy cansado! ¡Cárgame!",
+   "ar": "أمّتي، أنا متعب! أخرجني!",
+   "target_words": [
+    "cansado",
+    "cárgame"
+   ]
+  },
+  {
+   "start_sec": 4.2,
+   "end_sec": 9,
+   "es": "¡Uf! No puedo, mi amor. Estás muy pesado.",
+   "ar": "أوه! لا أستطيع، حبي. أنت ثقيل جدًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 9.6,
+   "end_sec": 11.8,
+   "es": "Pero me duelen las piernas.",
+   "ar": "لكن ساقاي تؤلمني.",
+   "target_words": [
+    "pierna"
+   ]
+  },
+  {
+   "start_sec": 12.6,
+   "end_sec": 17.1,
+   "es": "Vamos a descansar. Mira, una banca.",
+   "ar": "لنستريح. انظر، مقعد.",
+   "target_words": [
+    "banca"
+   ]
+  },
+  {
+   "start_sec": 18.7,
+   "end_sec": 20.3,
+   "es": "¿Falta mucho?",
+   "ar": "هل تبقى كثير؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 20.6,
+   "end_sec": 25.3,
+   "es": "Cinco minutos más. Y luego, un jugo.",
+   "ar": "خمسة دقائق أخرى. ثم، عصير.",
+   "target_words": [
+    "jugo"
+   ]
+  },
+  {
+   "start_sec": 25.7,
+   "end_sec": 26.9,
+   "es": "¿Y un taxi?",
+   "ar": "أمّ تاكسي؟",
+   "target_words": [
+    "taxi"
+   ]
+  },
+  {
+   "start_sec": 26.9,
+   "end_sec": 30.6,
+   "es": "No, aquí no hay carros.",
+   "ar": "لا، هنا لا توجد سيارات.",
+   "target_words": [
+    "carro"
+   ]
+  },
+  {
+   "start_sec": 31.1,
+   "end_sec": 33.3,
+   "es": "Entonces me quedo aquí.",
+   "ar": "إذن أبقى هنا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 34.2,
+   "end_sec": 36.9,
+   "es": "Está bien, voy por el jugo.",
+   "ar": "حسنًا، سأذهب للعصير.",
+   "target_words": [
+    "jugo"
+   ]
+  },
+  {
+   "start_sec": 37.4,
+   "end_sec": 39,
+   "es": "¡Espera! ¡Ya voy!",
+   "ar": "انتظر! أنا في الطريق!",
+   "target_words": []
+  },
+  {
+   "start_sec": 39.4,
+   "end_sec": 40.7,
+   "es": "¿Y tus piernas?",
+   "ar": "وأما ساقيك؟",
+   "target_words": [
+    "pierna"
+   ]
+  },
+  {
+   "start_sec": 42.3,
+   "end_sec": 43.9,
+   "es": "¡Jugo primero!",
+   "ar": "العصير أولاً",
+   "target_words": [
+    "jugo"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "cansado",
+   "gender": "",
+   "plural": "",
+   "ar": "متعب",
+   "phonetic_ar": "كانسادو",
+   "pos": "صفة"
+  },
+  {
+   "word": "cárgame",
+   "gender": "",
+   "plural": "",
+   "ar": "احملني",
+   "phonetic_ar": "كارغامي",
+   "pos": "فعل"
+  },
+  {
+   "word": "pierna",
+   "gender": "f",
+   "plural": "piernas",
+   "ar": "ساق",
+   "phonetic_ar": "بيرنا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "banca",
+   "gender": "f",
+   "plural": "bancas",
+   "ar": "مقعد",
+   "phonetic_ar": "بانكا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "jugo",
+   "gender": "m",
+   "plural": "jugos",
+   "ar": "عصير",
+   "phonetic_ar": "هوجو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "taxi",
+   "gender": "m",
+   "plural": "taxis",
+   "ar": "تاكسي",
+   "phonetic_ar": "تاكسي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "carro",
+   "gender": "m",
+   "plural": "carros",
+   "ar": "سيارة",
+   "phonetic_ar": "كاررو",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.2,
+   "es": "¡Abuela, estoy cansado! ¡Cárgame!",
+   "ar": "أمّتي، أنا متعب! أخرجني!"
+  },
+  {
+   "start_sec": 4.2,
+   "end_sec": 9,
+   "es": "¡Uf! No puedo, mi amor. Estás muy pesado.",
+   "ar": "أوه! لا أستطيع، حبي. أنت ثقيل جدًا."
+  },
+  {
+   "start_sec": 9.6,
+   "end_sec": 11.8,
+   "es": "Pero me duelen las piernas.",
+   "ar": "لكن ساقاي تؤلمني."
+  },
+  {
+   "start_sec": 12.6,
+   "end_sec": 17.1,
+   "es": "Vamos a descansar. Mira, una banca.",
+   "ar": "لنستريح. انظر، مقعد."
+  },
+  {
+   "start_sec": 18.7,
+   "end_sec": 20.3,
+   "es": "¿Falta mucho?",
+   "ar": "هل تبقى كثير؟"
+  },
+  {
+   "start_sec": 20.6,
+   "end_sec": 25.3,
+   "es": "Cinco minutos más. Y luego, un jugo.",
+   "ar": "خمسة دقائق أخرى. ثم، عصير."
+  },
+  {
+   "start_sec": 25.7,
+   "end_sec": 26.9,
+   "es": "¿Y un taxi?",
+   "ar": "أمّ تاكسي؟"
+  },
+  {
+   "start_sec": 26.9,
+   "end_sec": 30.6,
+   "es": "No, aquí no hay carros.",
+   "ar": "لا، هنا لا توجد سيارات."
+  },
+  {
+   "start_sec": 31.1,
+   "end_sec": 33.3,
+   "es": "Entonces me quedo aquí.",
+   "ar": "إذن أبقى هنا."
+  },
+  {
+   "start_sec": 34.2,
+   "end_sec": 36.9,
+   "es": "Está bien, voy por el jugo.",
+   "ar": "حسنًا، سأذهب للعصير."
+  },
+  {
+   "start_sec": 37.4,
+   "end_sec": 39,
+   "es": "¡Espera! ¡Ya voy!",
+   "ar": "انتظر! أنا في الطريق!"
+  },
+  {
+   "start_sec": 39.4,
+   "end_sec": 40.7,
+   "es": "¿Y tus piernas?",
+   "ar": "وأما ساقيك؟"
+  },
+  {
+   "start_sec": 42.3,
+   "end_sec": 43.9,
+   "es": "¡Jugo primero!",
+   "ar": "العصير أولاً"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Me duelen las ______.",
+   "sentence": "Me duelen las ______.",
+   "answer": "piernas",
+   "hint_ar": "استخدم كلمة من النص تعني 'legs'"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أريد عصير",
+   "answer": "Quiero jugo",
+   "hint_ar": "استخدم الفعل 'querer' مع 'jugo'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا تقول الجدة عندما تكون متعبة؟",
+   "options": [
+    "¡Abuela, estoy cansado!",
+    "¡Cárgame!",
+    "¡Vamos a descansar!"
+   ],
+   "answer": "¡Abuela, estoy cansado!",
+   "explanation_ar": "الجملة تُظهر أن المتحدث يخاطب جدته ويعبر عن التعب"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "¿Qué quiere beber primero?",
+   "options": [
+    "jugo",
+    "taxi",
+    "banca"
+   ],
+   "answer": "jugo",
+   "explanation_ar": "في النص يقال '¡Jugo primero!'"
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Yo voy por el jugos.",
+   "correct": "Yo voy por el jugo.",
+   "explanation_ar": "الكلمة 'jugo' اسم مفرد لا تُجمع هنا"
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Habla sobre tus piernas después de caminar.",
+   "min_score": 80,
+   "explanation_ar": "قيّم النطق واستخدام المفردات المتعلقة بالجزء الجسدي"
+  }
+ ]
+}

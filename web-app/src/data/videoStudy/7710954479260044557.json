@@ -1,0 +1,310 @@
+{
+ "id": "7710954479260044557",
+ "title_es": "Elección de la cena",
+ "title_ar": "اختيار طعام العشاء",
+ "local_path": "assets/videos/tiktok/7710954479260044557.mp4",
+ "duration_sec": 26,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7710954479260044557].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¿Qué quieres cenar?",
+   "ar": "ما الذي تريد للعشاء؟",
+   "target_words": [
+    "cenar"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "No sé.",
+   "ar": "لا أعرف.",
+   "target_words": []
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "¿Pizza?",
+   "ar": "بيتزا؟",
+   "target_words": [
+    "pizza"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "No.",
+   "ar": "لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "¿Pasta?",
+   "ar": "باستا؟",
+   "target_words": [
+    "pasta"
+   ]
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "No.",
+   "ar": "لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "¿Sopa?",
+   "ar": "شوربة؟",
+   "target_words": [
+    "sopa"
+   ]
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 10,
+   "es": "No.",
+   "ar": "لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 11,
+   "es": "¿Follo?",
+   "ar": "فولو؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 12,
+   "es": "No.",
+   "ar": "لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 15,
+   "es": "Bueno, brocoli.",
+   "ar": "حسناً، بروكلي.",
+   "target_words": [
+    "brócoli"
+   ]
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17,
+   "es": "Pizza, quiero pizza.",
+   "ar": "بيتزا، أريد بيتزا.",
+   "target_words": [
+    "pizza"
+   ]
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 19,
+   "es": "Muy tarde.",
+   "ar": "متأخر جداً.",
+   "target_words": []
+  },
+  {
+   "start_sec": 20,
+   "end_sec": 21,
+   "es": "Gracias.",
+   "ar": "شكرًا.",
+   "target_words": [
+    "gracias"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "cenar",
+   "gender": "",
+   "plural": "",
+   "ar": "يتناول العشاء",
+   "phonetic_ar": "سينار",
+   "pos": "فعل"
+  },
+  {
+   "word": "pizza",
+   "gender": "f",
+   "plural": "pizzas",
+   "ar": "بيتزا",
+   "phonetic_ar": "بيسسا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "pasta",
+   "gender": "f",
+   "plural": "pastas",
+   "ar": "معكرونة",
+   "phonetic_ar": "باستا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "sopa",
+   "gender": "f",
+   "plural": "sopas",
+   "ar": "حساء",
+   "phonetic_ar": "سوبا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "brócoli",
+   "gender": "m",
+   "plural": "brócolis",
+   "ar": "بروكلي",
+   "phonetic_ar": "بروكولي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "gracias",
+   "gender": "",
+   "plural": "",
+   "ar": "شكرًا",
+   "phonetic_ar": "غراسياس",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¿Qué quieres cenar?",
+   "ar": "ما الذي تريد للعشاء؟"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "No sé.",
+   "ar": "لا أعرف."
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "¿Pizza?",
+   "ar": "بيتزا؟"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "No.",
+   "ar": "لا."
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "¿Pasta?",
+   "ar": "باستا؟"
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "No.",
+   "ar": "لا."
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "¿Sopa?",
+   "ar": "شوربة؟"
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 10,
+   "es": "No.",
+   "ar": "لا."
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 11,
+   "es": "¿Follo?",
+   "ar": "فولو؟"
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 12,
+   "es": "No.",
+   "ar": "لا."
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 15,
+   "es": "Bueno, brocoli.",
+   "ar": "حسناً، بروكلي."
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17,
+   "es": "Pizza, quiero pizza.",
+   "ar": "بيتزا، أريد بيتزا."
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 19,
+   "es": "Muy tarde.",
+   "ar": "متأخر جداً."
+  },
+  {
+   "start_sec": 20,
+   "end_sec": 21,
+   "es": "Gracias.",
+   "ar": "شكرًا."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Quiero ______.",
+   "answer": "pizza",
+   "hint_ar": "طعام إيطالي"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ...",
+   "answer": "Gracias",
+   "hint_ar": "كلمة شكر"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الفعل الذي يعني 'to eat dinner'؟",
+   "options": [
+    "cenar",
+    "comer",
+    "beber"
+   ],
+   "answer": "cenar",
+   "explanation_ar": "cenar يعني تناول العشاء."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من الكلمات التالية هو اسم مذكر؟",
+   "options": [
+    "pizza",
+    "pasta",
+    "brócoli"
+   ],
+   "answer": "brócoli",
+   "explanation_ar": "brócoli مذكر في الإسبانية."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Yo quiero brocoli.",
+   "correct": "Yo quiero brócoli.",
+   "explanation_ar": "كلمة brócoli تحتاج إلى علامة التشكيل."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: 'Quiero pizza'",
+   "min_score": 80,
+   "explanation_ar": "النطق الصحيح للفظ 'pizza' مهم."
+  }
+ ]
+}

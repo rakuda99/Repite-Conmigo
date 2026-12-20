@@ -1,0 +1,295 @@
+{
+ "id": "7708819243411754253",
+ "title_es": "El invierno y la ropa",
+ "title_ar": "الشتاء والملابس",
+ "local_path": "assets/videos/tiktok/7708819243411754253.mp4",
+ "duration_sec": 43,
+ "source_file": "Learn Spanish from cartoons for beginners ｜ Spanish reading, speaking... [7708819243411754253].mp4",
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.8,
+   "es": "¡Brr! ¡Hace frío y hace viento!",
+   "ar": "برو! الجو بارد والريح شديدة!",
+   "target_words": [
+    "frío",
+    "viento"
+   ]
+  },
+  {
+   "start_sec": 4.7,
+   "end_sec": 7,
+   "es": "Es diciembre, es invierno.",
+   "ar": "إنه ديسمبر، فصل الشتاء.",
+   "target_words": [
+    "invierno"
+   ]
+  },
+  {
+   "start_sec": 7.8,
+   "end_sec": 9.4,
+   "es": "Este gorro es para ti.",
+   "ar": "هذا القبعة لك.",
+   "target_words": [
+    "gorro"
+   ]
+  },
+  {
+   "start_sec": 10.2,
+   "end_sec": 12.1,
+   "es": "¡Gracias! ¡Eres la mejor!",
+   "ar": "شكرًا! أنت الأفضل!",
+   "target_words": []
+  },
+  {
+   "start_sec": 13.5,
+   "end_sec": 16.2,
+   "es": "Y este abrigo es para mí.",
+   "ar": "وهذا المعطف لي.",
+   "target_words": [
+    "abrigo"
+   ]
+  },
+  {
+   "start_sec": 16.9,
+   "end_sec": 18.1,
+   "es": "¿Y mi abrigo?",
+   "ar": "ومعطفي؟",
+   "target_words": [
+    "abrigo"
+   ]
+  },
+  {
+   "start_sec": 18.7,
+   "end_sec": 20.2,
+   "es": "Tú eres joven.",
+   "ar": "أنت شاب.",
+   "target_words": [
+    "joven"
+   ]
+  },
+  {
+   "start_sec": 23,
+   "end_sec": 26.2,
+   "es": "¡Qué calor! ¡Hace sol!",
+   "ar": "يا حر! الشمس مشرقة!",
+   "target_words": [
+    "calor",
+    "sol"
+   ]
+  },
+  {
+   "start_sec": 26.2,
+   "end_sec": 30,
+   "es": "¿Invierno? ¡Es verano!",
+   "ar": "شتاء؟ إنه صيف!",
+   "target_words": [
+    "invierno"
+   ]
+  },
+  {
+   "start_sec": 30.8,
+   "end_sec": 33.3,
+   "es": "Nico, ¿quieres mi abrigo?",
+   "ar": "نيكو، هل تريد معطفي؟",
+   "target_words": [
+    "abrigo"
+   ]
+  },
+  {
+   "start_sec": 33.9,
+   "end_sec": 36.2,
+   "es": "No, gracias. Yo soy joven.",
+   "ar": "لا، شكرًا. أنا شاب.",
+   "target_words": [
+    "joven"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "frío",
+   "gender": "m",
+   "plural": "fríos",
+   "ar": "البرودة",
+   "phonetic_ar": "فريو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "viento",
+   "gender": "m",
+   "plural": "vientos",
+   "ar": "الريح",
+   "phonetic_ar": "بينتو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "invierno",
+   "gender": "m",
+   "plural": "inviernos",
+   "ar": "الشتاء",
+   "phonetic_ar": "ينبيرنو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "gorro",
+   "gender": "m",
+   "plural": "gorro",
+   "ar": "القبعة",
+   "phonetic_ar": "غورو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "abrigo",
+   "gender": "m",
+   "plural": "abrigos",
+   "ar": "السترة",
+   "phonetic_ar": "ابريغو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "calor",
+   "gender": "m",
+   "plural": "calores",
+   "ar": "الحرارة",
+   "phonetic_ar": "كالور",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "sol",
+   "gender": "m",
+   "plural": "soles",
+   "ar": "الشمس",
+   "phonetic_ar": "سول",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "joven",
+   "gender": "",
+   "plural": "",
+   "ar": "شاب",
+   "phonetic_ar": "خوبين",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.8,
+   "es": "¡Brr! ¡Hace frío y hace viento!",
+   "ar": "برو! الجو بارد والريح شديدة!"
+  },
+  {
+   "start_sec": 4.7,
+   "end_sec": 7,
+   "es": "Es diciembre, es invierno.",
+   "ar": "إنه ديسمبر، فصل الشتاء."
+  },
+  {
+   "start_sec": 7.8,
+   "end_sec": 9.4,
+   "es": "Este gorro es para ti.",
+   "ar": "هذا القبعة لك."
+  },
+  {
+   "start_sec": 10.2,
+   "end_sec": 12.1,
+   "es": "¡Gracias! ¡Eres la mejor!",
+   "ar": "شكرًا! أنت الأفضل!"
+  },
+  {
+   "start_sec": 13.5,
+   "end_sec": 16.2,
+   "es": "Y este abrigo es para mí.",
+   "ar": "وهذا المعطف لي."
+  },
+  {
+   "start_sec": 16.9,
+   "end_sec": 18.1,
+   "es": "¿Y mi abrigo?",
+   "ar": "ومعطفي؟"
+  },
+  {
+   "start_sec": 18.7,
+   "end_sec": 20.2,
+   "es": "Tú eres joven.",
+   "ar": "أنت شاب."
+  },
+  {
+   "start_sec": 23,
+   "end_sec": 26.2,
+   "es": "¡Qué calor! ¡Hace sol!",
+   "ar": "يا حر! الشمس مشرقة!"
+  },
+  {
+   "start_sec": 26.2,
+   "end_sec": 30,
+   "es": "¿Invierno? ¡Es verano!",
+   "ar": "شتاء؟ إنه صيف!"
+  },
+  {
+   "start_sec": 30.8,
+   "end_sec": 33.3,
+   "es": "Nico, ¿quieres mi abrigo?",
+   "ar": "نيكو، هل تريد معطفي؟"
+  },
+  {
+   "start_sec": 33.9,
+   "end_sec": 36.2,
+   "es": "No, gracias. Yo soy joven.",
+   "ar": "لا، شكرًا. أنا شاب."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El café está ______.",
+   "answer": "frío",
+   "hint_ar": "كلمة تعبر عن درجة الحرارة الباردة"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ...",
+   "answer": "Hace frío y hace viento",
+   "hint_ar": "كلمة تعبر عن الطقس"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الطقس في ديسمبر؟",
+   "options": [
+    "حار",
+    "بارد",
+    "معتدل"
+   ],
+   "answer": "بارد",
+   "explanation_ar": "في ديسمبر يكون الطقس باردًا"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "من هو الشخص الذي يملك القميص؟",
+   "options": [
+    "نِيكو",
+    "أنت",
+    "أنا"
+   ],
+   "answer": "أنت",
+   "explanation_ar": "يُعطي القميص لك"
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El abrigo es para ti.",
+   "correct": "Este abrigo es para mí.",
+   "explanation_ar": "الضمير الصحيح هو 'mí' وليس 'ti'"
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe tu ropa de invierno en español.",
+   "min_score": 80,
+   "explanation_ar": "يجب أن يذكر الطالب الملابس والطقس"
+  }
+ ]
+}
