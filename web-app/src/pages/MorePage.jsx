@@ -11,6 +11,7 @@ import {
   Info,
   Database,
   Sparkles,
+  Map as MapIcon,
 } from 'lucide-react';
 import { TopBar } from '../ui/TopBar';
 import { useSync } from '../logic/useSync';
@@ -76,6 +77,13 @@ export const MorePage = () => {
             title="تقدّمي"
             sub="المراجعات، السلسلة، وأضعف الكلمات"
             onClick={() => navigate('/progress')}
+          />
+          <Row
+            icon={<MapIcon size={20} />}
+            tone="purple"
+            title="الخرائط البصرية"
+            sub="قاعدة · أمثلة · مصيدة · مراجعة · اختبار"
+            onClick={() => navigate('/maps')}
           />
           <Row
             icon={<Sparkles size={20} />}

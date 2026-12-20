@@ -8,7 +8,7 @@ import { startSTT } from '../logic/speech';
  * Self-contained: no props beyond the target text, so it can be dropped into
  * the lesson "learn" step, the story reader or the study screen.
  */
-export function PronounceButton({ text, label = 'تدرّب على النطق', compact = false }) {
+export function PronounceButton({ text, label = 'تدرّب على النطق', compact = false, onResult = null }) {
   const [recording, setRecording] = useState(false);
   const [evaluating, setEvaluating] = useState(false);
   const [result, setResult] = useState(null);
@@ -18,6 +18,11 @@ export function PronounceButton({ text, label = 'تدرّب على النطق', 
   const streamRef = useRef(null);
   const chunksRef = useRef([]);
   const transcriptRef = useRef('');
+
+  const finish = useCallback((r) => {
+    setResult(r);
+    if (onResult) onResult(r);
+  }, [onResult]);
 
   const stopTracks = () => {
     if (streamRef.current) {
@@ -71,9 +76,9 @@ export function PronounceButton({ text, label = 'تدرّب على النطق', 
             }
             if (transcriptRef.current) res = await evaluatePronunciation(blob, text || '', transcriptRef.current);
           }
-          setResult(res);
+          finish(res);
         } catch (e) {
-          setResult({ score: null, grade: 'تعذّر التحليل', feedback: 'أعد المحاولة.' });
+          finish({ score: null, grade: 'تعذّر التحليل', feedback: 'أعد المحاولة.' });
         } finally {
           setEvaluating(false);
         }
@@ -96,7 +101,7 @@ export function PronounceButton({ text, label = 'تدرّب على النطق', 
       setRecording(false);
       setError('تعذر فتح الميكروفون — تحقق من الصلاحيات.');
     }
-  }, [recording, stop, text]);
+  }, [recording, stop, text, onResult, finish]);
 
   const color =
     result?.score == null
@@ -170,3 +175,5 @@ export function PronounceButton({ text, label = 'تدرّب على النطق', 
     </div>
   );
 }
+
+

@@ -5,6 +5,7 @@ import urllib.request
 import urllib.parse
 import os
 import sys
+from validate_maps import validate_maps
 
 HOST = "0.0.0.0" 
 PORT = 9009
@@ -98,6 +99,25 @@ class FinalHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_response(500); self._send_cors_headers(); self.end_headers()
                 self.wfile.write(str(e).encode())
 
+        elif self.path == '/api/save-maps':
+            try:
+                maps = json.loads(post_data.decode('utf-8'))
+                if not isinstance(maps, list):
+                    raise ValueError('expected a JSON array of Visual Maps')
+                errs = validate_maps(maps)
+                if errs:
+                    raise ValueError('visual-map contract: ' + '; '.join(errs[:20]))
+                out = os.path.join(BASE_DIR, 'web-app/src/data/maps/maps.json')
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                with open(out, 'w', encoding='utf-8') as f:
+                    json.dump(maps, f, ensure_ascii=False, indent=1)
+                self.send_response(200); self.send_header('Content-Type', 'application/json')
+                self._send_cors_headers(); self.end_headers()
+                self.wfile.write(json.dumps({'status': 'success', 'maps': len(maps)}).encode())
+            except Exception as e:
+                self.send_response(400); self._send_cors_headers(); self.end_headers()
+                self.wfile.write(str(e).encode())
+
         elif self.path.startswith('/api/upload'):
             try:
                 req = urllib.request.Request('https://jsonblob.com/api/jsonBlob', data=post_data, headers={'Content-Type': 'application/json'}, method='POST')
@@ -120,3 +140,4 @@ print(f"💎 Super Factory GLOBAL v4.5 Ready on http://localhost:{PORT}")
 sys.stdout.flush()
 with socketserver.TCPServer(("", PORT), FinalHandler) as httpd:
     httpd.serve_forever()
+

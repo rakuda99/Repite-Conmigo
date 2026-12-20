@@ -1,0 +1,4143 @@
+{
+ "a1_politeness_l1_1": {
+  "id": "a1_politeness_l1_1",
+  "learner_trap": {
+   "wrong": "de nada",
+   "correct": "no pasa nada",
+   "note_ar": "تُستخدم \"de nada\" للإشارة إلى \"لا شكر على واجب\"، بينما \"no pasa nada\" تُستخدم للقول \"لا مشكلة\""
+  },
+  "quick_tip_ar": "للتعبير عن \"لا مشكلة\" استخدم \"no pasa nada\" وليس \"de nada\"",
+  "practice_sentence": {
+   "es": "No pasa nada, gracias por tu ayuda.",
+   "ar": "لا مشكلة، شكرًا لمساعدتك.",
+   "focus_words": [
+    "no pasa nada",
+    "gracias"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la expresión correcta para decir 'no problem'?",
+    "options": [
+     "de nada",
+     "no pasa nada",
+     "claro"
+    ],
+    "answer": "no pasa nada",
+    "explanation_ar": "La expresión correcta es 'no pasa nada'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "de nada",
+    "correct": "no pasa nada",
+    "explanation_ar": "لا تُستخدم \"de nada\" للقول \"لا مشكلة\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Dime 'no pasa nada' cuando alguien te agradece.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن تستخدم التعبير الصحيح مع نطق واضح."
+   }
+  ]
+ },
+ "a1_politeness_l1_2": {
+  "id": "a1_politeness_l1_2",
+  "learner_trap": {
+   "wrong": "sí",
+   "correct": "vale",
+   "note_ar": "كلمة \"sí\" تعني \"نعم\"، بينما \"vale\" تعني \"حسنًا\" أو \"موافق\""
+  },
+  "quick_tip_ar": "للتعبير عن \"حسنًا\" استخدم \"vale\"، وللقول \"نعم\" استخدم \"sí\"",
+  "practice_sentence": {
+   "es": "Vale, me encantaría ayudarte.",
+   "ar": "حسنًا، سأساعدك بسرور.",
+   "focus_words": [
+    "vale",
+    "me encantaría"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué palabra se usa para indicar acuerdo informal?",
+    "options": [
+     "sí",
+     "vale",
+     "no pasa nada"
+    ],
+    "answer": "vale",
+    "explanation_ar": "Vale indica acuerdo informal."
+   },
+   {
+    "type": "trap_fix",
+    "error": "sí",
+    "correct": "vale",
+    "explanation_ar": "\"sí\" تعني \"نعم\"، لا تستخدمها للقول \"حسنًا\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di 'vale' cuando alguien te pide permiso.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن تستخدم الكلمة الصحيحة مع نطق واضح."
+   }
+  ]
+ },
+ "a1_politeness_l2_1": {
+  "id": "a1_politeness_l2_1",
+  "learner_trap": {
+   "wrong": "me puede ayudar",
+   "correct": "puede ayudarme",
+   "note_ar": "في الإسبانية يجب وضع الضمير بعد الفعل، لذا \"puede ayudarme\" هو الصحيح"
+  },
+  "quick_tip_ar": "استخدم \"puede ayudarme\" بدلاً من \"me puede ayudar\"",
+  "practice_sentence": {
+   "es": "¿Puede ayudarme a encontrar el baño?",
+   "ar": "هل يمكنك مساعدتي في العثور على الحمام؟",
+   "focus_words": [
+    "puede ayudarme",
+    "encontrar"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de preguntar 'Can you help me'?",
+    "options": [
+     "me puede ayudar",
+     "puede ayudarme",
+     "puede ayudar a mí"
+    ],
+    "answer": "puede ayudarme",
+    "explanation_ar": "El pronombre debe ir después del verbo."
+   },
+   {
+    "type": "trap_fix",
+    "error": "me puede ayudar",
+    "correct": "puede ayudarme",
+    "explanation_ar": "الترتيب الصحيح هو الفعل ثم الضمير."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pregunta '¿Puede ayudarme a encontrar el baño?'",
+    "min_score": 80,
+    "explanation_ar": "Pronunciación واضحة واستخدام الضمير الصحيح."
+   }
+  ]
+ },
+ "a1_politeness_l2_2": {
+  "id": "a1_politeness_l2_2",
+  "learner_trap": {
+   "wrong": "hablo un poco español",
+   "correct": "hablo un poco de español",
+   "note_ar": "يجب وضع حرف الجر \"de\" بعد \"poco\""
+  },
+  "quick_tip_ar": "أضف \"de\" بعد \"poco\" في الجملة \"hablo un poco de español\"",
+  "practice_sentence": {
+   "es": "Hablo un poco de español, pero necesito ayuda.",
+   "ar": "أتحدث الإسبانية قليلًا، لكن أحتاج مساعدة.",
+   "focus_words": [
+    "hablo un poco de español",
+    "necesito ayuda"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'I speak a little Spanish'?",
+    "options": [
+     "hablo un poco español",
+     "hablo un poco de español",
+     "hablo poco español"
+    ],
+    "answer": "hablo un poco de español",
+    "explanation_ar": "Se usa 'de' después de 'poco'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "hablo un poco español",
+    "correct": "hablo un poco de español",
+    "explanation_ar": "فقدان حرف الجر \"de\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di 'hablo un poco de español' cuando alguien te pregunta tu nivel.",
+    "min_score": 80,
+    "explanation_ar": "Pronunciación واضحة واستخدام حرف الجر الصحيح."
+   }
+  ]
+ },
+ "a1_politeness_g1": {
+  "id": "a1_politeness_g1",
+  "learner_trap": {
+   "wrong": "disculpa",
+   "correct": "disculpe",
+   "note_ar": "كلمة \"disculpa\" غير رسمية، بينما \"disculpe\" رسمية"
+  },
+  "quick_tip_ar": "للتعبير عن الاعتذار الرسمي استخدم \"disculpe\"",
+  "practice_sentence": {
+   "es": "Disculpe, ¿puede decirme la hora?",
+   "ar": "عفوًا، هل يمكنك أن تخبرني بالساعة؟",
+   "focus_words": [
+    "disculpe",
+    "puede decirme"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma formal de pedir disculpas?",
+    "options": [
+     "disculpa",
+     "disculpe",
+     "perdón"
+    ],
+    "answer": "disculpe",
+    "explanation_ar": "Disculpe es formal."
+   },
+   {
+    "type": "trap_fix",
+    "error": "disculpa",
+    "correct": "disculpe",
+    "explanation_ar": "\"disculpa\" غير رسمية."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pregunta 'Disculpe, ¿puede ayudarme?'",
+    "min_score": 80,
+    "explanation_ar": "استخدم الشكل الصحيح ونبرة الاحترام."
+   }
+  ]
+ },
+ "a1_articles_l1_1": {
+  "id": "a1_articles_l1_1",
+  "learner_trap": {
+   "wrong": "el agua",
+   "correct": "la agua",
+   "note_ar": "الـ لا يسبق الأسماء المؤنثة التي تبدأ بـ a"
+  },
+  "quick_tip_ar": "استخدم \"el\" مع الأسماء المذكرة، \"la\" مع المؤنثة",
+  "practice_sentence": {
+   "es": "El perro está en la casa.",
+   "ar": "الكلب موجود في البيت.",
+   "focus_words": [
+    "el",
+    "la",
+    "casa"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir \"the water\"?",
+    "options": [
+     "el agua",
+     "la agua",
+     "los agua"
+    ],
+    "answer": "la agua",
+    "explanation_ar": "El agua es femenino, por eso se usa la"
+   },
+   {
+    "type": "trap_fix",
+    "error": "el agua",
+    "question_ar": "صحّح",
+    "correct": "la agua",
+    "explanation_ar": "El agua es femenino"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di la frase \"El perro está en la casa\"",
+    "min_score": 80,
+    "explanation_ar": "Para evaluar la pronunciación y uso correcto de artículos"
+   }
+  ]
+ },
+ "a1_articles_l1_2": {
+  "id": "a1_articles_l1_2",
+  "learner_trap": {
+   "wrong": "los la mesa",
+   "correct": "la mesa",
+   "note_ar": "لا تضع \"los\" مع اسم مفرد"
+  },
+  "quick_tip_ar": "مفرد: el libro, la mesa; جمع: los libros, las mesas",
+  "practice_sentence": {
+   "es": "Los amigos están en las casas.",
+   "ar": "الأصدقاء موجودون في البيوت.",
+   "focus_words": [
+    "los amigos",
+    "las casas"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir \"the friends\"?",
+    "options": [
+     "el amigos",
+     "los amigos",
+     "las amigos"
+    ],
+    "answer": "los amigos",
+    "explanation_ar": "Los amigos es masculino plural"
+   },
+   {
+    "type": "trap_fix",
+    "error": "los la mesa",
+    "question_ar": "صحّح",
+    "correct": "la mesa",
+    "explanation_ar": "El artículo debe concordar con el nombre"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di la frase \"Los amigos están en las casas\"",
+    "min_score": 80,
+    "explanation_ar": "Para evaluar la pronunciación y uso correcto de artículos"
+   }
+  ]
+ },
+ "a1_articles_l2_1": {
+  "id": "a1_articles_l2_1",
+  "learner_trap": {
+   "wrong": "un mesa",
+   "correct": "una mesa",
+   "note_ar": "un para masculino، una para femenino"
+  },
+  "quick_tip_ar": "un libro, una mesa",
+  "practice_sentence": {
+   "es": "Un niño y una niña juegan.",
+   "ar": "ولد وفتاة يلعبان",
+   "focus_words": [
+    "un niño",
+    "una niña"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir \"a girl\"?",
+    "options": [
+     "un niña",
+     "una niña",
+     "los niña"
+    ],
+    "answer": "una niña",
+    "explanation_ar": "Niña es femenino"
+   },
+   {
+    "type": "trap_fix",
+    "error": "un mesa",
+    "question_ar": "صحّح",
+    "correct": "una mesa",
+    "explanation_ar": "Mesa es femenino"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di la frase \"Un niño y una niña juegan\"",
+    "min_score": 80,
+    "explanation_ar": "Para evaluar la pronunciación y uso correcto de artículos"
+   }
+  ]
+ },
+ "a1_articles_l2_2": {
+  "id": "a1_articles_l2_2",
+  "learner_trap": {
+   "wrong": "unos flores",
+   "correct": "unas flores",
+   "note_ar": "unos para masculino plural، unas para femenino plural"
+  },
+  "quick_tip_ar": "unos libros, unas flores",
+  "practice_sentence": {
+   "es": "Unos libros y unas flores están en la mesa.",
+   "ar": "بعض الكتب وبعض الزهور على الطاولة",
+   "focus_words": [
+    "unos libros",
+    "unas flores",
+    "la mesa"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir \"some flowers\"?",
+    "options": [
+     "unos flores",
+     "unas flores",
+     "los flores"
+    ],
+    "answer": "unas flores",
+    "explanation_ar": "Flores es femenino plural"
+   },
+   {
+    "type": "trap_fix",
+    "error": "unos flores",
+    "question_ar": "صحّح",
+    "correct": "unas flores",
+    "explanation_ar": "Flores es femenino"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di la frase \"Unos libros y unas flores están en la mesa\"",
+    "min_score": 80,
+    "explanation_ar": "Para evaluar la pronunciación y uso correcto de artículos"
+   }
+  ]
+ },
+ "a1_articles_g1": {
+  "id": "a1_articles_g1",
+  "learner_trap": {
+   "wrong": "el agua",
+   "correct": "la agua",
+   "note_ar": "الـ لا يسبق الأسماء المؤنثة التي تبدأ بـ a"
+  },
+  "quick_tip_ar": "مذكر: el, los; مؤنث: la, las",
+  "practice_sentence": {
+   "es": "El gato y la gata están en el jardín.",
+   "ar": "القط والقطّة في الحديقة",
+   "focus_words": [
+    "el gato",
+    "la gata",
+    "el jardín"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir \"the garden\"?",
+    "options": [
+     "el jardín",
+     "la jardín",
+     "los jardín"
+    ],
+    "answer": "el jardín",
+    "explanation_ar": "Jardín es masculino"
+   },
+   {
+    "type": "trap_fix",
+    "error": "la gato",
+    "question_ar": "صحّح",
+    "correct": "el gato",
+    "explanation_ar": "Gato es masculino"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di la frase \"El gato y la gata están en el jardín\"",
+    "min_score": 80,
+    "explanation_ar": "Para evaluar la pronunciación y uso correcto de artículos"
+   }
+  ]
+ },
+ "a1_numbers_l1_1": {
+  "id": "a1_numbers_l1_1",
+  "learner_trap": {
+   "wrong": "Tengo el tres años",
+   "correct": "Tengo tres años",
+   "note_ar": "العدد لا يحتاج أداة تعريف؛ \"el\" غير صحيح قبل الأعداد."
+  },
+  "quick_tip_ar": "الأعداد من 1 إلى 10 محايدة؛ لا تُضاف أداة تعريف قبلها.",
+  "practice_sentence": {
+   "es": "Tengo tres años.",
+   "ar": "عمري ثلاثة سنوات.",
+   "focus_words": [
+    "tengo",
+    "tres",
+    "años"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "كيف تقول \"I have 3 years\"؟",
+    "options": [
+     "Tengo tres años",
+     "Tengo el tres años",
+     "Tengo tres año"
+    ],
+    "answer": "Tengo tres años",
+    "explanation_ar": "العدد محايد ولا يحتاج أداة تعريف؛ كما يجب أن يكون \"años\" بصيغة الجمع."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Tengo el tres años",
+    "correct": "Tengo tres años",
+    "explanation_ar": "العدد لا يحتاج \"el\"؛ والصيغة الصحيحة هي \"Tengo tres años\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame cuántos años tienes",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام \"tengo\" مع العدد الصحيح وتذكير بالجمع \"años\"."
+   }
+  ]
+ },
+ "a1_numbers_l1_2": {
+  "id": "a1_numbers_l1_2",
+  "learner_trap": {
+   "wrong": "Tengo el ocho años",
+   "correct": "Tengo ocho años",
+   "note_ar": "لا تُضاف أداة تعريف قبل الأعداد؛ \"el\" غير صحيح."
+  },
+  "quick_tip_ar": "الأعداد من 5 إلى 10 محايدة؛ لا تحتاج أداة تعريف.",
+  "practice_sentence": {
+   "es": "Tengo ocho años.",
+   "ar": "عمري ثمانية سنوات.",
+   "focus_words": [
+    "tengo",
+    "ocho",
+    "años"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "كيف تقول \"I have 8 years\"؟",
+    "options": [
+     "Tengo ocho años",
+     "Soy ocho años",
+     "Tengo ocho año"
+    ],
+    "answer": "Tengo ocho años",
+    "explanation_ar": "العدد محايد ولا يحتاج أداة تعريف؛ ويجب أن تكون \"años\" بصيغة الجمع."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Tengo el ocho años",
+    "correct": "Tengo ocho años",
+    "explanation_ar": "الأعداد لا تحتاج \"el\"؛ والصيغة الصحيحة هي \"Tengo ocho años\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame cuántos años tienes",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام \"tengo\" مع العدد الصحيح وتذكير بالجمع \"años\"."
+   }
+  ]
+ },
+ "a1_numbers_l2_1": {
+  "id": "a1_numbers_l2_1",
+  "learner_trap": {
+   "wrong": "Tengo el doce años",
+   "correct": "Tengo doce años",
+   "note_ar": "لا تُضاف أداة تعريف قبل الأعداد؛ \"el\" غير صحيح."
+  },
+  "quick_tip_ar": "الأعداد من 9 إلى 12 محايدة؛ لا تحتاج أداة تعريف.",
+  "practice_sentence": {
+   "es": "Tengo doce años.",
+   "ar": "عمري اثني عشر سنة.",
+   "focus_words": [
+    "tengo",
+    "doce",
+    "años"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "كيف تقول \"I have 12 years\"؟",
+    "options": [
+     "Tengo doce años",
+     "Tengo el doce años",
+     "Tengo doce año"
+    ],
+    "answer": "Tengo doce años",
+    "explanation_ar": "العدد محايد ولا يحتاج أداة تعريف؛ ويجب أن تكون \"años\" بصيغة الجمع."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Tengo el doce años",
+    "correct": "Tengo doce años",
+    "explanation_ar": "الأعداد لا تحتاج \"el\"؛ والصيغة الصحيحة هي \"Tengo doce años\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame cuántos años tienes",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام \"tengo\" مع العدد الصحيح وتذكير بالجمع \"años\"."
+   }
+  ]
+ },
+ "a1_numbers_l2_2": {
+  "id": "a1_numbers_l2_2",
+  "learner_trap": {
+   "wrong": "Tengo el veinte años",
+   "correct": "Tengo veinte años",
+   "note_ar": "لا تُضاف أداة تعريف قبل الأعداد؛ \"el\" غير صحيح."
+  },
+  "quick_tip_ar": "الأعداد من 20 إلى 100 محايدة؛ لا تحتاج أداة تعريف.",
+  "practice_sentence": {
+   "es": "Tengo veinte años.",
+   "ar": "عمري عشرون سنة.",
+   "focus_words": [
+    "tengo",
+    "veinte",
+    "años"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "كيف تقول \"I have 20 years\"؟",
+    "options": [
+     "Tengo veinte años",
+     "Tengo el veinte años",
+     "Tengo veinte año"
+    ],
+    "answer": "Tengo veinte años",
+    "explanation_ar": "العدد محايد ولا يحتاج أداة تعريف؛ ويجب أن تكون \"años\" بصيغة الجمع."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Tengo el veinte años",
+    "correct": "Tengo veinte años",
+    "explanation_ar": "الأعداد لا تحتاج \"el\"؛ والصيغة الصحيحة هي \"Tengo veinte años\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame cuántos años tienes",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام \"tengo\" مع العدد الصحيح وتذكير بالجمع \"años\"."
+   }
+  ]
+ },
+ "a1_family_l1_1": {
+  "id": "a1_family_l1_1",
+  "learner_trap": {
+   "wrong": "el madre",
+   "correct": "la madre",
+   "note_ar": "الضمير يتبع جنس الاسم"
+  },
+  "quick_tip_ar": "الضمائر تتبع جنس الاسم",
+  "practice_sentence": {
+   "es": "Mi madre y mi padre están en la casa.",
+   "ar": "أمي وأبي في البيت.",
+   "focus_words": [
+    "mi madre",
+    "mi padre"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'the mother' en español?",
+    "options": [
+     "el madre",
+     "la madre",
+     "el hija"
+    ],
+    "answer": "la madre",
+    "explanation_ar": "el هو مذكر، la هو مؤنث. لذلك la madre هو الصحيح."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el madre",
+    "correct": "la madre",
+    "explanation_ar": "el هو مذكر، la مؤنث. لذلك لا تستخدم el مع كلمة مؤنثة."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe a tu familia usando la madre, el padre, el hijo y la hija.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الكلمات الصحيحة مع التوضيح البسيط"
+   }
+  ]
+ },
+ "a1_family_l1_2": {
+  "id": "a1_family_l1_2",
+  "learner_trap": {
+   "wrong": "los padre",
+   "correct": "los padres",
+   "note_ar": "العدد الجمع"
+  },
+  "quick_tip_ar": "الضمائر تتغير مع الجمع",
+  "practice_sentence": {
+   "es": "Mi hermano y mi hermana son parte de la familia.",
+   "ar": "أخي وأختي جزء من العائلة.",
+   "focus_words": [
+    "mi hermano",
+    "mi hermana",
+    "la familia"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cómo se dice 'the sister' en español?",
+    "options": [
+     "el hermana",
+     "la hermana",
+     "el hermana"
+    ],
+    "answer": "la hermana",
+    "explanation_ar": "la hermana هو المؤنث، لذلك تستخدم la."
+   },
+   {
+    "type": "trap_fix",
+    "error": "los padre",
+    "correct": "los padres",
+    "explanation_ar": "los هو جمع، لذلك يجب أن يكون الاسم جمعاً: los padres."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre tu familia usando el hermano, la hermana, la familia y los padres.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الكلمات الصحيحة مع التوضيح البسيط"
+   }
+  ]
+ },
+ "a1_family_l2_1": {
+  "id": "a1_family_l2_1",
+  "learner_trap": {
+   "wrong": "el abuela",
+   "correct": "la abuela",
+   "note_ar": "الضمير يتبع جنس الاسم"
+  },
+  "quick_tip_ar": "الأسماء التي تنتهي بـ -a غالباً مؤنثة",
+  "practice_sentence": {
+   "es": "Mi abuelo y mi abuela viven en la ciudad.",
+   "ar": "جدّي وجدتي في المدينة.",
+   "focus_words": [
+    "mi abuelo",
+    "mi abuela"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'the grandfather' en español?",
+    "options": [
+     "el abuelo",
+     "la abuelo",
+     "el abuela"
+    ],
+    "answer": "el abuelo",
+    "explanation_ar": "el abuelo هو مذكر، لذلك يستخدم el."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el abuela",
+    "correct": "la abuela",
+    "explanation_ar": "el هو مذكر، la مؤنث. لذلك لا تستخدم el مع كلمة مؤنثة."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe a tus abuelos usando el abuelo y la abuela.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الكلمات الصحيحة مع التوضيح البسيط"
+   }
+  ]
+ },
+ "a1_family_l2_2": {
+  "id": "a1_family_l2_2",
+  "learner_trap": {
+   "wrong": "el esposa",
+   "correct": "la esposa",
+   "note_ar": "الضمير يتبع جنس الاسم"
+  },
+  "quick_tip_ar": "el للذكور، la للأنثى",
+  "practice_sentence": {
+   "es": "Mi primo es mi amigo y mi prima es mi compañera.",
+   "ar": "ابن عمي صديقي وابنة عمي زميلتي.",
+   "focus_words": [
+    "mi primo",
+    "mi prima"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cómo se dice 'the wife' en español?",
+    "options": [
+     "el esposa",
+     "la esposa",
+     "el esposa"
+    ],
+    "answer": "la esposa",
+    "explanation_ar": "la esposa هو المؤنث، لذلك تستخدم la."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el esposa",
+    "correct": "la esposa",
+    "explanation_ar": "el هو مذكر، la مؤنث. لذلك لا تستخدم el مع كلمة مؤنثة."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre tu primo y tu prima usando el primo y la prima.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الكلمات الصحيحة مع التوضيح البسيط"
+   }
+  ]
+ },
+ "a1_family_g1": {
+  "id": "a1_family_g1",
+  "learner_trap": {
+   "wrong": "mis padre",
+   "correct": "mis padres",
+   "note_ar": "مع mis + جمع، الاسم يجب أن يكون جمعاً"
+  },
+  "quick_tip_ar": "مع mis + جمع، الاسم يجب أن يكون جمعاً",
+  "practice_sentence": {
+   "es": "Mis hermanos son pequeños.",
+   "ar": "إخوتي صغار.",
+   "focus_words": [
+    "mis hermanos"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'my parents' en español?",
+    "options": [
+     "mi padre y mi madre",
+     "mis padre y mis madre",
+     "mis padres y mis madres"
+    ],
+    "answer": "mis padres y mis madres",
+    "explanation_ar": "mis + جمع، لذلك يجب أن يكون الاسم جمعاً: mis padres y mis madres."
+   },
+   {
+    "type": "trap_fix",
+    "error": "mis padre",
+    "correct": "mis padres",
+    "explanation_ar": "مع mis + جمع، الاسم يجب أن يكون جمعاً: mis padres."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe a tus padres usando mi padre y mi madre.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الكلمات الصحيحة مع التوضيح البسيط"
+   }
+  ]
+ },
+ "a1_food_l1_1": {
+  "id": "a1_food_l1_1",
+  "learner_trap": {
+   "wrong": "la agua",
+   "correct": "el agua",
+   "note_ar": "الاسم ماء مذكر لذلك نستخدم المقال el"
+  },
+  "quick_tip_ar": "تذكر أن كلمة ماء مذكر حتى لو انتهت بـ a",
+  "practice_sentence": {
+   "es": "Quiero beber el agua.",
+   "ar": "أريد أن أشتري الماء.",
+   "focus_words": [
+    "el agua",
+    "el pan",
+    "la leche",
+    "el café"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو المقال الصحيح لكلمة agua؟",
+    "options": [
+     "la agua",
+     "el agua",
+     "el agua y la agua"
+    ],
+    "answer": "el agua",
+    "explanation_ar": "كلمة ماء مذكر، لذلك نستخدم المقال el."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la pan",
+    "question_ar": "صحّح",
+    "correct": "el pan",
+    "explanation_ar": "كلمة pan مذكر، لذلك نستخدم el."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Dime cómo pedirías un café y un pan en un restaurante.",
+    "min_score": 80,
+    "explanation_ar": "تقييم النطق واستخدام المقالات الصحيحة."
+   }
+  ]
+ },
+ "a1_food_l1_2": {
+  "id": "a1_food_l1_2",
+  "learner_trap": {
+   "wrong": "la arroz",
+   "correct": "el arroz",
+   "note_ar": "كلمة arroz مذكر لذلك نستخدم el"
+  },
+  "quick_tip_ar": "الأرز مذكر، لا تستخدم la",
+  "practice_sentence": {
+   "es": "Me gusta el té y el arroz.",
+   "ar": "أحب الشاي والأرز.",
+   "focus_words": [
+    "el té",
+    "el arroz",
+    "el huevo",
+    "el queso"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو المقال الصحيح لكلمة arroz؟",
+    "options": [
+     "el arroz",
+     "la arroz",
+     "el arroz y la arroz"
+    ],
+    "answer": "el arroz",
+    "explanation_ar": "كلمة arroz مذكر، لذلك نستخدم el."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la queso",
+    "question_ar": "صحّح",
+    "correct": "el queso",
+    "explanation_ar": "كلمة queso مذكر، لذلك نستخدم el."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "صف وجبة الإفطار المفضلة لديك باستخدام الشاي، الأرز، البيضة، والجبن.",
+    "min_score": 80,
+    "explanation_ar": "تقييم النطق واستخدام المفردات الصحيحة."
+   }
+  ]
+ },
+ "a1_food_l2_1": {
+  "id": "a1_food_l2_1",
+  "learner_trap": {
+   "wrong": "el carne",
+   "correct": "la carne",
+   "note_ar": "كلمة carne مؤنثة لذلك نستخدم la"
+  },
+  "quick_tip_ar": "الحمص والفاكهة مؤنثة، لا تستخدم el",
+  "practice_sentence": {
+   "es": "Quiero comer el pollo y la fruta.",
+   "ar": "أريد أن أكل الدجاج والفاكهة.",
+   "focus_words": [
+    "el pollo",
+    "el pescado",
+    "la carne",
+    "la fruta"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو المقال الصحيح لكلمة carne؟",
+    "options": [
+     "el carne",
+     "la carne",
+     "el carne y la carne"
+    ],
+    "answer": "la carne",
+    "explanation_ar": "كلمة carne مؤنثة، لذلك نستخدم la."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el fruta",
+    "question_ar": "صحّح",
+    "correct": "la fruta",
+    "explanation_ar": "كلمة fruta مؤنثة، لذلك نستخدم la."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "تحدث عن طعامك المفضل في مطعم، مستخدمًا الدجاج، السمك، اللحم، والفاكهة.",
+    "min_score": 80,
+    "explanation_ar": "تقييم النطق واستخدام المفردات الصحيحة."
+   }
+  ]
+ },
+ "a1_food_l2_2": {
+  "id": "a1_food_l2_2",
+  "learner_trap": {
+   "wrong": "el ensalada",
+   "correct": "la ensalada",
+   "note_ar": "كلمة ensalada مؤنثة لذلك نستخدم la"
+  },
+  "quick_tip_ar": "السلطة مؤنثة، لا تستخدم el",
+  "practice_sentence": {
+   "es": "Puedo ver la ensalada en el menú.",
+   "ar": "أستطيع أن أرى السلطة في القائمة.",
+   "focus_words": [
+    "la ensalada",
+    "el menú",
+    "la cuenta",
+    "el vaso"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو المقال الصحيح لكلمة ensalada؟",
+    "options": [
+     "el ensalada",
+     "la ensalada",
+     "el ensalada y la ensalada"
+    ],
+    "answer": "la ensalada",
+    "explanation_ar": "كلمة ensalada مؤنثة، لذلك نستخدم la."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la menú",
+    "question_ar": "صحّح",
+    "correct": "el menú",
+    "explanation_ar": "كلمة menú مذكر، لذلك نستخدم el."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "اطلب الحساب والكوب في مطعم.",
+    "min_score": 80,
+    "explanation_ar": "تقييم النطق واستخدام المفردات الصحيحة."
+   }
+  ]
+ },
+ "a1_food_g1": {
+  "id": "a1_food_g1",
+  "learner_trap": {
+   "wrong": "Quiero la agua",
+   "correct": "Quiero el agua",
+   "note_ar": "بعد querer، المقال يتبع جنس الاسم"
+  },
+  "quick_tip_ar": "بعد querer، استخدم المقال المناسب للاسم",
+  "practice_sentence": {
+   "es": "Quiero un café y una leche.",
+   "ar": "أريد قهوة وحليب.",
+   "focus_words": [
+    "quiero",
+    "un",
+    "el agua",
+    "el pan",
+    "la leche",
+    "el café",
+    "el té"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "كيف تقول 'أريد قهوة'؟",
+    "options": [
+     "Quiero la café",
+     "Quiero un café",
+     "Quiero el café"
+    ],
+    "answer": "Quiero un café",
+    "explanation_ar": "كلمة café مذكر، لذلك نستخدم un."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Quiero la pan",
+    "question_ar": "صحّح",
+    "correct": "Quiero un pan",
+    "explanation_ar": "كلمة pan مذكر، لذلك نستخدم un."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "اشرح ما تريد أكله باستخدام querer + اسم.",
+    "min_score": 80,
+    "explanation_ar": "تقييم النطق واستخدام القواعد الصحيحة."
+   }
+  ]
+ },
+ "a2_home_l1_1": {
+  "id": "a2_home_l1_1",
+  "learner_trap": {
+   "wrong": "la baño",
+   "correct": "el baño",
+   "note_ar": "الخطأ في الجنس والضمير"
+  },
+  "quick_tip_ar": "الاسماء التي تنتهي بـ -a غالباً مؤنثة",
+  "practice_sentence": {
+   "es": "La sala está limpia.",
+   "ar": "غرفة الجلوس نظيفة.",
+   "focus_words": [
+    "la sala",
+    "está",
+    "limpia"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'the kitchen'?",
+    "options": [
+     "la cocina",
+     "el cocina",
+     "la cocinaa"
+    ],
+    "answer": "la cocina",
+    "explanation_ar": "الكلمة مؤنثة وتستخدم artículo la."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la baño",
+    "question_ar": "صحّح",
+    "correct": "el baño",
+    "explanation_ar": "الاسم مذكر."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe la sala y la cocina.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام الأسماء الصحيحة والضمائر."
+   }
+  ]
+ },
+ "a2_home_l1_2": {
+  "id": "a2_home_l1_2",
+  "learner_trap": {
+   "wrong": "la balcón",
+   "correct": "el balcón",
+   "note_ar": "الخطأ في استخدام artículo"
+  },
+  "quick_tip_ar": "الأسماء التي تنتهي بـ -ón غالباً مذكر",
+  "practice_sentence": {
+   "es": "El balcón tiene una vista bonita.",
+   "ar": "الشرفة لها منظر جميل.",
+   "focus_words": [
+    "el balcón",
+    "tiene",
+    "vista"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es el artículo correcto para 'balcón'?",
+    "options": [
+     "el balcón",
+     "la balcón",
+     "el balcóno"
+    ],
+    "answer": "el balcón",
+    "explanation_ar": "الكلمة مذكر."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la jardín",
+    "question_ar": "صحّح",
+    "correct": "el jardín",
+    "explanation_ar": "الاسم مذكر."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre la puerta y la ventana de tu casa.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الأسماء الصحيحة."
+   }
+  ]
+ },
+ "a2_home_l2_1": {
+  "id": "a2_home_l2_1",
+  "learner_trap": {
+   "wrong": "la sofá",
+   "correct": "el sofá",
+   "note_ar": "الخطأ في الجنس"
+  },
+  "quick_tip_ar": "الأسماء التي تنتهي بـ -a غالباً مؤنثة",
+  "practice_sentence": {
+   "es": "La mesa está en el comedor.",
+   "ar": "الطاولة في غرفة الطعام.",
+   "focus_words": [
+    "la mesa",
+    "está",
+    "comedor"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'the sofa'?",
+    "options": [
+     "la sofá",
+     "el sofá",
+     "la sofáa"
+    ],
+    "answer": "el sofá",
+    "explanation_ar": "الكلمة مذكر."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el cama",
+    "question_ar": "صحّح",
+    "correct": "la cama",
+    "explanation_ar": "الاسم مؤنث."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe la cama y la silla de tu habitación.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الأسماء الصحيحة."
+   }
+  ]
+ },
+ "a2_home_l2_2": {
+  "id": "a2_home_l2_2",
+  "learner_trap": {
+   "wrong": "la espejo",
+   "correct": "el espejo",
+   "note_ar": "الخطأ في الجنس"
+  },
+  "quick_tip_ar": "الأسماء التي تنتهي بـ -o غالباً مذكر",
+  "practice_sentence": {
+   "es": "El espejo está colgado en la pared.",
+   "ar": "المرآة معلقة على الحائط.",
+   "focus_words": [
+    "el espejo",
+    "está",
+    "colgado"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es el artículo correcto para 'espejo'?",
+    "options": [
+     "el espejo",
+     "la espejo",
+     "el espejoo"
+    ],
+    "answer": "el espejo",
+    "explanation_ar": "الكلمة مذكر."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el lámpara",
+    "question_ar": "صحّح",
+    "correct": "la lámpara",
+    "explanation_ar": "الاسم مؤنث."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre la lámpara y el espejo de tu cuarto.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الأسماء الصحيحة."
+   }
+  ]
+ },
+ "a2_home_g1": {
+  "id": "a2_home_g1",
+  "learner_trap": {
+   "wrong": "hay la cocina",
+   "correct": "está la cocina",
+   "note_ar": "الخطأ في استخدام hay vs está"
+  },
+  "quick_tip_ar": "hay = يوجد غير محدد, está = موجود محدد",
+  "practice_sentence": {
+   "es": "El baño está en la casa.",
+   "ar": "الحمام موجود في المنزل.",
+   "focus_words": [
+    "el baño",
+    "está",
+    "casa"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta para indicar que algo está en un lugar específico?",
+    "options": [
+     "hay la cocina",
+     "está la cocina",
+     "hay la cocinaa"
+    ],
+    "answer": "está la cocina",
+    "explanation_ar": "Para indicar ubicación específica se usa está."
+   },
+   {
+    "type": "trap_fix",
+    "error": "hay la sala",
+    "question_ar": "صحّح",
+    "correct": "está la sala",
+    "explanation_ar": "hay se usa para existencia general."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe dónde están la cocina y el baño en tu casa.",
+    "min_score": 80,
+    "explanation_ar": "استخدم está للموضع المحدد."
+   }
+  ]
+ },
+ "a1_places_l1_1": {
+  "id": "a1_places_l1_1",
+  "learner_trap": {
+   "wrong": "El casa",
+   "correct": "La casa",
+   "note_ar": "El artículo debe concordar en género y número. Casa es femenino, por eso se usa 'la'."
+  },
+  "quick_tip_ar": "Recuerda que los sustantivos femeninos usan 'la' y los masculinos 'el'.",
+  "practice_sentence": {
+   "es": "La casa está en la calle.",
+   "ar": "البيت موجود في الشارع.",
+   "focus_words": [
+    "la casa",
+    "la calle"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'the house' en español?",
+    "options": [
+     "El casa",
+     "La casa",
+     "El casa y la casa"
+    ],
+    "answer": "La casa",
+    "explanation_ar": "Casa es femenino, por eso se usa 'la'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "El casa",
+    "question_ar": "صحّح",
+    "correct": "La casa",
+    "explanation_ar": "El artículo debe concordar en género."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe dónde está tu casa.",
+    "min_score": 80,
+    "explanation_ar": "Para obtener 80%, debes usar la estructura correcta: 'La casa está en la calle' y mencionar la ubicación."
+   }
+  ]
+ },
+ "a1_places_l1_2": {
+  "id": "a1_places_l1_2",
+  "learner_trap": {
+   "wrong": "La hospital",
+   "correct": "El hospital",
+   "note_ar": "Hospital es masculino, por eso se usa 'el'."
+  },
+  "quick_tip_ar": "Revisa el género de los sustantivos: hospital, banco, parque son masculinos.",
+  "practice_sentence": {
+   "es": "El hospital está cerca de la escuela.",
+   "ar": "المستشفى قريب من المدرسة.",
+   "focus_words": [
+    "el hospital",
+    "la escuela"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'the hospital' en español?",
+    "options": [
+     "El hospital",
+     "La hospital",
+     "El hospital y la hospital"
+    ],
+    "answer": "El hospital",
+    "explanation_ar": "Hospital es masculino."
+   },
+   {
+    "type": "trap_fix",
+    "error": "La hospital",
+    "question_ar": "صحّح",
+    "correct": "El hospital",
+    "explanation_ar": "El artículo debe concordar en género."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre la ubicación del hospital en tu ciudad.",
+    "min_score": 80,
+    "explanation_ar": "Debes usar 'el hospital está cerca de la escuela' y mencionar la ubicación."
+   }
+  ]
+ },
+ "a1_places_l2_1": {
+  "id": "a1_places_l2_1",
+  "learner_trap": {
+   "wrong": "La restaurante",
+   "correct": "El restaurante",
+   "note_ar": "Restaurante es masculino, se usa 'el'."
+  },
+  "quick_tip_ar": "Los lugares de comida y alojamiento suelen ser masculinos.",
+  "practice_sentence": {
+   "es": "El restaurante está en la estación.",
+   "ar": "المطعم موجود في المحطة.",
+   "focus_words": [
+    "el restaurante",
+    "la estación"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'the restaurant' en español?",
+    "options": [
+     "El restaurante",
+     "La restaurante",
+     "El restaurante y la restaurante"
+    ],
+    "answer": "El restaurante",
+    "explanation_ar": "Restaurante es masculino."
+   },
+   {
+    "type": "trap_fix",
+    "error": "La restaurante",
+    "question_ar": "صحّح",
+    "correct": "El restaurante",
+    "explanation_ar": "El artículo debe concordar."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe dónde está el restaurante que más te gusta.",
+    "min_score": 80,
+    "explanation_ar": "Usa la estructura correcta y menciona la ubicación."
+   }
+  ]
+ },
+ "a1_places_l2_2": {
+  "id": "a1_places_l2_2",
+  "learner_trap": {
+   "wrong": "El playa",
+   "correct": "La playa",
+   "note_ar": "Playa es femenino, se usa 'la'."
+  },
+  "quick_tip_ar": "Revisa el género: playa, oficina son femeninos; mercado, centro son masculinos.",
+  "practice_sentence": {
+   "es": "La playa está al lado del mercado.",
+   "ar": "الشاطئ بجوار السوق.",
+   "focus_words": [
+    "la playa",
+    "el mercado"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'the beach' en español?",
+    "options": [
+     "El playa",
+     "La playa",
+     "El playa y la playa"
+    ],
+    "answer": "La playa",
+    "explanation_ar": "Playa es femenino."
+   },
+   {
+    "type": "trap_fix",
+    "error": "El playa",
+    "question_ar": "صحّح",
+    "correct": "La playa",
+    "explanation_ar": "El artículo debe concordar."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre la playa que más te gusta.",
+    "min_score": 80,
+    "explanation_ar": "Debes usar 'la playa' y describir su ubicación."
+   }
+  ]
+ },
+ "a1_places_g1": {
+  "id": "a1_places_g1",
+  "learner_trap": {
+   "wrong": "La casa es en la calle",
+   "correct": "La casa está en la calle",
+   "note_ar": "Para indicar ubicación se usa 'estar', no 'ser'."
+  },
+  "quick_tip_ar": "Recuerda que 'estar' indica posición.",
+  "practice_sentence": {
+   "es": "¿Dónde está la escuela?",
+   "ar": "أين المدرسة؟",
+   "focus_words": [
+    "¿Dónde está…?",
+    "en"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cómo se dice 'Where is the school?' en español?",
+    "options": [
+     "¿Dónde es la escuela?",
+     "¿Dónde está la escuela?",
+     "¿Dónde está la escuela en?"
+    ],
+    "answer": "¿Dónde está la escuela?",
+    "explanation_ar": "Se usa 'estar' para preguntar ubicación."
+   },
+   {
+    "type": "trap_fix",
+    "error": "¿Dónde es la escuela?",
+    "question_ar": "صحّح",
+    "correct": "¿Dónde está la escuela?",
+    "explanation_ar": "Para ubicación se usa 'estar'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pregunta a tu compañero dónde está la tienda.",
+    "min_score": 80,
+    "explanation_ar": "Debes usar la estructura correcta: '¿Dónde está la tienda?'"
+   }
+  ]
+ },
+ "a1_prepositions_l1_1": {
+  "id": "a1_prepositions_l1_1",
+  "learner_trap": {
+   "wrong": "yo es",
+   "correct": "yo soy",
+   "note_ar": "الضمائر لا تتغير مع الفعل، لكن الفعل يتغير حسب الضمير"
+  },
+  "quick_tip_ar": "تذكر أن الفعل يتغير مع الضمير، لا الضمير مع الفعل",
+  "practice_sentence": {
+   "es": "Yo soy estudiante.",
+   "ar": "أنا طالب.",
+   "focus_words": [
+    "yo",
+    "soy",
+    "estudiante"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الصحيح مع الضمير 'yo'؟",
+    "options": [
+     "es",
+     "soy",
+     "son"
+    ],
+    "answer": "soy",
+    "explanation_ar": "مع 'yo' يستخدم الفعل 'soy'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "yo es",
+    "correct": "yo soy",
+    "explanation_ar": "الفعل يجب أن يتطابق مع الضمير."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Dime tu nombre usando 'yo'.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على النطق الصحيح للضمير والفعل"
+   }
+  ]
+ },
+ "a1_prepositions_l1_2": {
+  "id": "a1_prepositions_l1_2",
+  "learner_trap": {
+   "wrong": "nosotros es",
+   "correct": "nosotros somos",
+   "note_ar": "الفعل 'ser' مع 'nosotros' هو 'somos'"
+  },
+  "quick_tip_ar": "تذكر أن 'nosotros' يتطلب 'somos'",
+  "practice_sentence": {
+   "es": "Nosotros somos amigos.",
+   "ar": "نحن أصدقاء.",
+   "focus_words": [
+    "nosotros",
+    "somos",
+    "amigos"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الصحيح مع 'nosotros'؟",
+    "options": [
+     "es",
+     "somos",
+     "son"
+    ],
+    "answer": "somos",
+    "explanation_ar": "مع 'nosotros' يستخدم الفعل 'somos'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "nosotros es",
+    "correct": "nosotros somos",
+    "explanation_ar": "الفعل يجب أن يتطابق مع الضمير."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre tu familia usando 'vosotros'.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على الضمير 'vosotros' والنطق"
+   }
+  ]
+ },
+ "a1_prepositions_l2_1": {
+  "id": "a1_prepositions_l2_1",
+  "learner_trap": {
+   "wrong": "Voy en la casa",
+   "correct": "Voy a la casa",
+   "note_ar": "حرف الجر 'a' يستخدم للوجهة"
+  },
+  "quick_tip_ar": "استخدم 'a' للوجهة، 'en' للمكان",
+  "practice_sentence": {
+   "es": "Voy a la casa de mi amigo.",
+   "ar": "أذهب إلى بيت صديقي.",
+   "focus_words": [
+    "voy",
+    "a",
+    "la",
+    "casa",
+    "de",
+    "mi",
+    "amigo"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "أي حرف جر يستخدم للوجهة؟",
+    "options": [
+     "de",
+     "en",
+     "a"
+    ],
+    "answer": "a",
+    "explanation_ar": "حرف الجر 'a' يستخدم للوجهة."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Voy en la casa",
+    "correct": "Voy a la casa",
+    "explanation_ar": "حرف الجر الصحيح للوجهة هو 'a'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Dime dónde vives usando 'en'.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام 'en' للمكان"
+   }
+  ]
+ },
+ "a1_prepositions_l2_2": {
+  "id": "a1_prepositions_l2_2",
+  "learner_trap": {
+   "wrong": "para sin",
+   "correct": "sin",
+   "note_ar": "حرف الجر 'para' يستخدم للغرض، 'sin' يعني 'بدون'"
+  },
+  "quick_tip_ar": "para = من أجل، sin = بدون",
+  "practice_sentence": {
+   "es": "Necesito un libro sin tinta.",
+   "ar": "أحتاج كتابًا بدون حبر.",
+   "focus_words": [
+    "necesito",
+    "un",
+    "libro",
+    "sin",
+    "tinta"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو حرف الجر الذي يعني 'بدون'؟",
+    "options": [
+     "para",
+     "sin",
+     "entre"
+    ],
+    "answer": "sin",
+    "explanation_ar": "حرف الجر 'sin' يعني 'بدون'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "para sin",
+    "correct": "sin",
+    "explanation_ar": "حرف الجر الصحيح هو 'sin'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Explica algo que haces sin ayuda.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على حرف الجر 'sin'"
+   }
+  ]
+ },
+ "a1_prepositions_g1": {
+  "id": "a1_prepositions_g1",
+  "learner_trap": {
+   "wrong": "Yo es la casa de mi amigo",
+   "correct": "Yo voy a la casa de mi amigo",
+   "note_ar": "الضمير 'yo' يتطلب الفعل 'voy' مع 'a'"
+  },
+  "quick_tip_ar": "تأكد من ترتيب الفعل والضمير وحرف الجر",
+  "practice_sentence": {
+   "es": "Yo voy a la casa de mi amigo.",
+   "ar": "أنا أذهب إلى بيت صديقي.",
+   "focus_words": [
+    "yo",
+    "voy",
+    "a",
+    "la",
+    "casa",
+    "de",
+    "mi",
+    "amigo"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الصحيح مع 'yo' في الجملة؟",
+    "options": [
+     "es",
+     "voy",
+     "soy"
+    ],
+    "answer": "voy",
+    "explanation_ar": "مع 'yo' في هذه الجملة يستخدم الفعل 'voy'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Yo es la casa",
+    "correct": "Yo voy a la casa",
+    "explanation_ar": "الفعل الصحيح مع 'yo' هو 'voy' مع حرف الجر 'a'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame tu rutina diaria usando 'yo' و 'a'.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على ترتيب الفعل والضمير وحرف الجر"
+   }
+  ]
+ },
+ "a2_directions_l1_1": {
+  "id": "a2_directions_l1_1",
+  "learner_trap": {
+   "wrong": "la derecha",
+   "correct": "a la derecha",
+   "note_ar": "الخطأ في استخدام اسم بدل preposición"
+  },
+  "quick_tip_ar": "استخدم 'a' مع الاتجاهات",
+  "practice_sentence": {
+   "es": "Gira a la derecha y luego sigue todo recto.",
+   "ar": "انعطف على اليمين ثم تابع مستقيمًا.",
+   "focus_words": [
+    "gira",
+    "a la derecha",
+    "todo recto"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la traducción correcta de 'a la izquierda'?",
+    "options": [
+     "على اليمين",
+     "على اليسار",
+     "على الوسط"
+    ],
+    "answer": "على اليسار",
+    "explanation_ar": "الترجمة الصحيحة هي على اليسار"
+   },
+   {
+    "type": "trap_fix",
+    "error": "girar a la derecha",
+    "question_ar": "صحّح",
+    "correct": "gira a la derecha",
+    "explanation_ar": "عند استخدام 'girar' لا تحتاج إلى 'a' مع الاتجاه"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Sigue todo recto y luego gira a la izquierda.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على نطق 'gira' و 'a la izquierda'"
+   }
+  ]
+ },
+ "a2_directions_l1_2": {
+  "id": "a2_directions_l1_2",
+  "learner_trap": {
+   "wrong": "delante",
+   "correct": "delante de",
+   "note_ar": "نقص حرف الجر 'de'"
+  },
+  "quick_tip_ar": "تذكر أن 'delante' يحتاج إلى 'de' مع الاسم",
+  "practice_sentence": {
+   "es": "El parque está delante de la escuela y lejos del centro.",
+   "ar": "الحديقة أمام المدرسة وبعيدة عن المركز.",
+   "focus_words": [
+    "delante de",
+    "lejos"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué significa 'lejos'?",
+    "options": [
+     "قريب",
+     "بعيد",
+     "موجود"
+    ],
+    "answer": "بعيد",
+    "explanation_ar": "كلمة 'lejos' تعني بعيد"
+   },
+   {
+    "type": "trap_fix",
+    "error": "cerca parque",
+    "question_ar": "صحّح",
+    "correct": "cerca del parque",
+    "explanation_ar": "يجب إضافة 'del' بعد 'cerca'"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "El museo está detrás de la biblioteca y lejos de la estación.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على نطق 'detrás de' و 'lejos'"
+   }
+  ]
+ },
+ "a2_directions_l2_1": {
+  "id": "a2_directions_l2_1",
+  "learner_trap": {
+   "wrong": "Donde está el restaurante?",
+   "correct": "¿Dónde está el restaurante?",
+   "note_ar": "نقص علامة التشكيل على 'dónde'"
+  },
+  "quick_tip_ar": "ضع علامة التشكيل على 'dónde'",
+  "practice_sentence": {
+   "es": "¿Dónde está la biblioteca?",
+   "ar": "أين توجد المكتبة؟",
+   "focus_words": [
+    "¿Dónde está…?",
+    "sigue recto"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué significa 'sigue recto'?",
+    "options": [
+     "تابع مستقيمًا",
+     "انحني",
+     "توقف"
+    ],
+    "answer": "تابع مستقيمًا",
+    "explanation_ar": "تعني متابعة الطريق بدون انحراف"
+   },
+   {
+    "type": "trap_fix",
+    "error": "¿Cómo llego a la estación?",
+    "question_ar": "صحّح",
+    "correct": "¿Cómo llego a la estación?",
+    "explanation_ar": "يجب وضع علامة التشكيل على 'cómo'"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Sigue recto hasta la primera calle y luego gira a la derecha.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على نطق 'sigue recto' و 'la primera calle'"
+   }
+  ]
+ },
+ "a2_directions_l2_2": {
+  "id": "a2_directions_l2_2",
+  "learner_trap": {
+   "wrong": "la semáforo",
+   "correct": "el semáforo",
+   "note_ar": "الخطأ في تحديد الجنس للمصطلح"
+  },
+  "quick_tip_ar": "الاسم 'semáforo' مذكر",
+  "practice_sentence": {
+   "es": "El semáforo está cerca de aquí, pero estoy perdido.",
+   "ar": "إشارة المرور قريبة من هنا، لكني تائه.",
+   "focus_words": [
+    "el semáforo",
+    "está cerca de aquí",
+    "estoy perdido"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es el artículo correcto para 'plaza'?",
+    "options": [
+     "el plaza",
+     "la plaza",
+     "el plaza"
+    ],
+    "answer": "la plaza",
+    "explanation_ar": "'plaza' مؤنث"
+   },
+   {
+    "type": "trap_fix",
+    "error": "está cerca aquí",
+    "question_ar": "صحّح",
+    "correct": "está cerca de aquí",
+    "explanation_ar": "يجب إضافة 'de' بعد 'cerca'"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Estoy perdido, ¿dónde está la plaza?",
+    "min_score": 80,
+    "explanation_ar": "التركيز على نطق 'estoy perdido' و 'la plaza'"
+   }
+  ]
+ },
+ "a2_directions_g1": {
+  "id": "a2_directions_g1",
+  "learner_trap": {
+   "wrong": "cerca",
+   "correct": "está cerca",
+   "note_ar": "نقص الفعل 'está'"
+  },
+  "quick_tip_ar": "لا تنس الفعل 'está' مع 'cerca'",
+  "practice_sentence": {
+   "es": "La estación está cerca de aquí, sigue todo recto y gira a la derecha.",
+   "ar": "المحطة قريبة من هنا، تابع مستقيمًا ثم انعطف يمينًا.",
+   "focus_words": [
+    "está cerca de aquí",
+    "todo recto",
+    "gira a la derecha"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué significa 'todo recto'?",
+    "options": [
+     "على طول",
+     "على الجانب",
+     "على اليسار"
+    ],
+    "answer": "على طول",
+    "explanation_ar": "تعني متابعة الطريق مستقيمًا"
+   },
+   {
+    "type": "trap_fix",
+    "error": "girar a la derecha",
+    "question_ar": "صحّح",
+    "correct": "gira a la derecha",
+    "explanation_ar": "عند استخدام 'girar' لا تحتاج إلى 'a' مع الاتجاه"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Sigue todo recto y gira a la izquierda, la estación está cerca de aquí.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على نطق 'todo recto' و 'gira a la izquierda'"
+   }
+  ]
+ },
+ "a2_weather_l1_1": {
+  "id": "a2_weather_l1_1",
+  "learner_trap": {
+   "wrong": "la sol",
+   "correct": "el sol",
+   "note_ar": "الخطأ شائع عند المتحدثين العرب: استخدام حرف الجر غير الصحيح مع الاسم"
+  },
+  "quick_tip_ar": "الاسم 'sol' مذكر، لذا نستخدم 'el'.",
+  "practice_sentence": {
+   "es": "El sol brilla en el cielo.",
+   "ar": "الشمس تشرق في السماء.",
+   "focus_words": [
+    "el sol",
+    "la lluvia",
+    "la nieve",
+    "el viento"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'the sun'?",
+    "options": [
+     "el sol",
+     "la sol",
+     "el luna"
+    ],
+    "answer": "el sol",
+    "explanation_ar": "El nombre 'sol' es masculino, por eso se usa 'el'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la sol",
+    "question_ar": "صحّح",
+    "correct": "el sol",
+    "explanation_ar": "El artículo debe ser 'el' porque 'sol' es masculino."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe el clima de hoy usando 'el sol' y 'la lluvia'.",
+    "min_score": 80,
+    "explanation_ar": "Para evaluar la pronunciación y uso correcto de los artículos."
+   }
+  ]
+ },
+ "a2_weather_l1_2": {
+  "id": "a2_weather_l1_2",
+  "learner_trap": {
+   "wrong": "la calor",
+   "correct": "el calor",
+   "note_ar": "الخطأ شائع في استخدام الجنس مع الأسماء"
+  },
+  "quick_tip_ar": "Los sustantivos 'calor' y 'frío' son masculinos.",
+  "practice_sentence": {
+   "es": "Hace calor y está nublado.",
+   "ar": "الجو حار وغائم.",
+   "focus_words": [
+    "el calor",
+    "el frío",
+    "nublado",
+    "la temperatura"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es el artículo correcto para 'frío'?",
+    "options": [
+     "el frío",
+     "la frío",
+     "el fríos"
+    ],
+    "answer": "el frío",
+    "explanation_ar": "Frío es masculino, se usa 'el'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la frío",
+    "question_ar": "صحّح",
+    "correct": "el frío",
+    "explanation_ar": "El artículo debe ser 'el'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Explica cómo es el clima cuando hace frío y está nublado.",
+    "min_score": 80,
+    "explanation_ar": "Se evalúa la correcta conjugación de 'hacer' y el uso de artículos."
+   }
+  ]
+ },
+ "a2_weather_l2_1": {
+  "id": "a2_weather_l2_1",
+  "learner_trap": {
+   "wrong": "el primavera",
+   "correct": "la primavera",
+   "note_ar": "الخطأ في استخدام الجنس مع الفصول"
+  },
+  "quick_tip_ar": "Primavera es femenino, los demás son masculinos.",
+  "practice_sentence": {
+   "es": "La primavera llega después del invierno.",
+   "ar": "يأتي الربيع بعد الشتاء.",
+   "focus_words": [
+    "la primavera",
+    "el verano",
+    "el otoño",
+    "el invierno"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es el artículo correcto para 'primavera'?",
+    "options": [
+     "el primavera",
+     "la primavera",
+     "el primaveras"
+    ],
+    "answer": "la primavera",
+    "explanation_ar": "Primavera es femenino."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el primavera",
+    "question_ar": "صحّح",
+    "correct": "la primavera",
+    "explanation_ar": "El artículo debe ser 'la'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame sobre la estación que prefieres y por qué.",
+    "min_score": 80,
+    "explanation_ar": "Se evalúa la expresión de preferencias y uso de artículos."
+   }
+  ]
+ },
+ "a2_weather_l2_2": {
+  "id": "a2_weather_l2_2",
+  "learner_trap": {
+   "wrong": "hace frio",
+   "correct": "hace frío",
+   "note_ar": "الخطأ في كتابة التنوين أو التشكيل"
+  },
+  "quick_tip_ar": "Escriba 'frío' con tilde.",
+  "practice_sentence": {
+   "es": "Cuando llueve, hace frío.",
+   "ar": "عندما تمطر، الجو بارد.",
+   "focus_words": [
+    "hace calor",
+    "hace frío",
+    "llueve",
+    "nieva"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cómo se escribe correctamente 'frío'?",
+    "options": [
+     "frio",
+     "frío",
+     "frió"
+    ],
+    "answer": "frío",
+    "explanation_ar": "Se necesita tilde en la 'i'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "hace frio",
+    "question_ar": "صحّح",
+    "correct": "hace frío",
+    "explanation_ar": "La palabra 'frío' lleva tilde."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe una mañana cuando llueve y hace frío.",
+    "min_score": 80,
+    "explanation_ar": "Se evalúa la descripción y uso de verbos."
+   }
+  ]
+ },
+ "a2_weather_g1": {
+  "id": "a2_weather_g1",
+  "learner_trap": {
+   "wrong": "hace el calor",
+   "correct": "hace calor",
+   "note_ar": "الخطأ في تركيب الجملة مع 'hace'"
+  },
+  "quick_tip_ar": "Con 'hace', no se usa artículo.",
+  "practice_sentence": {
+   "es": "Hoy hace calor y llueve.",
+   "ar": "اليوم الجو حار وتمطر.",
+   "focus_words": [
+    "el sol",
+    "la lluvia",
+    "la nieve",
+    "el viento",
+    "el calor",
+    "hace calor",
+    "hace frío",
+    "llueve",
+    "nieva"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'it is hot'?",
+    "options": [
+     "hace el calor",
+     "hace calor",
+     "el hace calor"
+    ],
+    "answer": "hace calor",
+    "explanation_ar": "Con 'hace', no se coloca artículo."
+   },
+   {
+    "type": "trap_fix",
+    "error": "hace el calor",
+    "question_ar": "صحّح",
+    "correct": "hace calor",
+    "explanation_ar": "El artículo se omite después de 'hace'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pregunta a un amigo: ¿Qué tiempo hace hoy?",
+    "min_score": 80,
+    "explanation_ar": "Se evalúa la pregunta y respuesta correcta."
+   }
+  ]
+ },
+ "a2_past_l1_1": {
+  "id": "a2_past_l1_1",
+  "learner_trap": {
+   "wrong": "fue",
+   "correct": "fui",
+   "note_ar": "الفعل 'fui' هو تصريف الماضي للفعل 'ir' للمبتدأ 'yo'، بينما 'fue' هو الماضي للفعل 'ser'"
+  },
+  "quick_tip_ar": "استخدم 'fui' للتعبير عن 'I went'",
+  "practice_sentence": {
+   "es": "Yo fui al cine ayer.",
+   "ar": "ذهبت إلى السينما أمس.",
+   "focus_words": [
+    "fui",
+    "al cine",
+    "ayer"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الصحيح للتعبير عن 'I went'؟",
+    "options": [
+     "fue",
+     "fui",
+     "fuiste"
+    ],
+    "answer": "fui",
+    "explanation_ar": "الفعل 'fui' هو تصريف الماضي للفعل 'ir' للمبتدأ 'yo'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "fue al cine",
+    "question_ar": "صحّح",
+    "correct": "fui al cine",
+    "explanation_ar": "الخطأ في استخدام 'fue' بدلاً من 'fui'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tu viaje al cine ayer.",
+    "min_score": 80,
+    "explanation_ar": "التقييم يعتمد على استخدام الفعل الماضي الصحيح والضمائر."
+   }
+  ]
+ },
+ "a2_past_l1_2": {
+  "id": "a2_past_l1_2",
+  "learner_trap": {
+   "wrong": "veo",
+   "correct": "vi",
+   "note_ar": "الفعل 'veo' هو المضارع للفعل 'ver'، بينما 'vi' هو الماضي"
+  },
+  "quick_tip_ar": "استخدم 'vi' للتعبير عن 'I saw'",
+  "practice_sentence": {
+   "es": "Yo vi una película.",
+   "ar": "رأيت فيلمًا.",
+   "focus_words": [
+    "vi",
+    "una película"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "أي صيغة تعبر عن 'I saw'؟",
+    "options": [
+     "veo",
+     "vi",
+     "ver"
+    ],
+    "answer": "vi",
+    "explanation_ar": "العبارة 'vi' هي الماضي للفعل 'ver'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "veo una película",
+    "question_ar": "صحّح",
+    "correct": "vi una película",
+    "explanation_ar": "الخطأ في استخدام صيغة المضارع بدلاً من الماضي."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame sobre la película que viste.",
+    "min_score": 80,
+    "explanation_ar": "استخدام الفعل الماضي والضمائر."
+   }
+  ]
+ },
+ "a2_past_l2_1": {
+  "id": "a2_past_l2_1",
+  "learner_trap": {
+   "wrong": "la mercado",
+   "correct": "el mercado",
+   "note_ar": "الاسم 'mercado' مذكر، لذلك يستخدم 'el'"
+  },
+  "quick_tip_ar": "تذكر أن 'mercado' مذكر، لذا استخدم 'el'",
+  "practice_sentence": {
+   "es": "Ayer fui al mercado y comí con mis amigos.",
+   "ar": "أمس ذهبت إلى السوق وأكلت مع أصدقائي.",
+   "focus_words": [
+    "ayer fui al mercado",
+    "comí con mis amigos"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الاسم الصحيح للمكان الذي يذهب إليه؟",
+    "options": [
+     "la mercado",
+     "el mercado",
+     "el mercado"
+    ],
+    "answer": "el mercado",
+    "explanation_ar": "الاسم 'mercado' مذكر، لذلك يستخدم 'el'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Ayer fui la mercado",
+    "question_ar": "صحّح",
+    "correct": "Ayer fui al mercado",
+    "explanation_ar": "الخطأ في استخدام 'la' بدلاً من 'el' و 'al' بدلاً من 'a el'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe lo que hiciste ayer en el mercado.",
+    "min_score": 80,
+    "explanation_ar": "استخدام الجمل الصحيحة مع الفعل الماضي."
+   }
+  ]
+ },
+ "a2_past_l2_2": {
+  "id": "a2_past_l2_2",
+  "learner_trap": {
+   "wrong": "fui un día largo",
+   "correct": "fue un día largo",
+   "note_ar": "الفعل 'fue' هو الماضي للفعل 'ser' ويستخدم هنا"
+  },
+  "quick_tip_ar": "استخدم 'fue' للتعبير عن 'It was a long day'",
+  "practice_sentence": {
+   "es": "No dormí bien y llegué tarde a casa.",
+   "ar": "لم أنم جيدًا ووصلت متأخرًا إلى البيت.",
+   "focus_words": [
+    "no dormí bien",
+    "llegué tarde a casa"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "أي صيغة تعبر عن 'It was a long day'؟",
+    "options": [
+     "fui un día largo",
+     "fue un día largo",
+     "fui un día largo"
+    ],
+    "answer": "fue un día largo",
+    "explanation_ar": "الفعل 'fue' هو الماضي للفعل 'ser' ويستخدم هنا."
+   },
+   {
+    "type": "trap_fix",
+    "error": "fui un día largo",
+    "question_ar": "صحّح",
+    "correct": "fue un día largo",
+    "explanation_ar": "الخطأ في استخدام 'fui' بدلاً من 'fue'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame por qué fue un día largo.",
+    "min_score": 80,
+    "explanation_ar": "استخدام الفعل الماضي والضمائر."
+   }
+  ]
+ },
+ "a2_past_g1": {
+  "id": "a2_past_g1",
+  "learner_trap": {
+   "wrong": "trabaje",
+   "correct": "trabajé",
+   "note_ar": "التصريف الصحيح للفعل 'trabajar' في الماضي للمبتدأ 'yo' هو 'trabajé'"
+  },
+  "quick_tip_ar": "استخدم التصريف المضارع للماضي 'trabajé'",
+  "practice_sentence": {
+   "es": "Yo trabajé en la oficina.",
+   "ar": "عملت في المكتب.",
+   "focus_words": [
+    "trabajé",
+    "en la oficina"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو التصريف الصحيح للفعل 'trabajar' في الماضي للمبتدأ 'yo'؟",
+    "options": [
+     "trabaje",
+     "trabajé",
+     "trabajara"
+    ],
+    "answer": "trabajé",
+    "explanation_ar": "التصريف الصحيح هو 'trabajé'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Yo trabaje en la oficina",
+    "question_ar": "صحّح",
+    "correct": "Yo trabajé en la oficina",
+    "explanation_ar": "الخطأ في استخدام صيغة الشرط بدلاً من الماضي."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame sobre tu trabajo ayer.",
+    "min_score": 80,
+    "explanation_ar": "استخدام الفعل الماضي والضمائر."
+   }
+  ]
+ },
+ "a2_clothes_l1_1": {
+  "id": "a2_clothes_l1_1",
+  "learner_trap": {
+   "wrong": "la pantalón",
+   "correct": "el pantalón",
+   "note_ar": "المقالة يجب أن تتطابق مع جنس الاسم"
+  },
+  "quick_tip_ar": "تأكد من أن المقالة تتطابق مع جنس الاسم",
+  "practice_sentence": {
+   "es": "Me gusta la camisa azul y el pantalón negro.",
+   "ar": "أحب القميص الأزرق والبنطال الأسود.",
+   "focus_words": [
+    "la camisa",
+    "el pantalón"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta?",
+    "options": [
+     "la camisa",
+     "el camisa",
+     "la pantalón"
+    ],
+    "answer": "la camisa",
+    "explanation_ar": "El artículo debe concordar con el género del sustantivo."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la pantalón",
+    "question_ar": "صحّح",
+    "correct": "el pantalón",
+    "explanation_ar": "El artículo debe ser 'el' porque pantalón es masculino."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tu ropa favorita usando la camisa y el pantalón.",
+    "min_score": 80,
+    "explanation_ar": "El estudiante debe usar correctamente los artículos y describir la ropa."
+   }
+  ]
+ },
+ "a2_clothes_l1_2": {
+  "id": "a2_clothes_l1_2",
+  "learner_trap": {
+   "wrong": "la abrigo",
+   "correct": "el abrigo",
+   "note_ar": "المقالة يجب أن تتطابق مع جنس الاسم"
+  },
+  "quick_tip_ar": "اختر المقالة الصحيحة حسب جنس الاسم",
+  "practice_sentence": {
+   "es": "El abrigo es muy cálido, pero la falda es ligera.",
+   "ar": "المعطف دافئ جدًا، لكن التنورة خفيفة.",
+   "focus_words": [
+    "el abrigo",
+    "la falda"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta del artículo para 'abrigo'?",
+    "options": [
+     "la abrigo",
+     "el abrigo",
+     "los abrigo"
+    ],
+    "answer": "el abrigo",
+    "explanation_ar": "Abrigo es masculino, por eso se usa 'el'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la abrigo",
+    "question_ar": "صحّح",
+    "correct": "el abrigo",
+    "explanation_ar": "El artículo debe ser 'el'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame sobre tu abrigo y tu falda.",
+    "min_score": 80,
+    "explanation_ar": "El estudiante debe usar los artículos y describir la ropa."
+   }
+  ]
+ },
+ "a2_clothes_l2_1": {
+  "id": "a2_clothes_l2_1",
+  "learner_trap": {
+   "wrong": "el talla",
+   "correct": "la talla",
+   "note_ar": "المقالة يجب أن تتطابق مع جنس الاسم"
+  },
+  "quick_tip_ar": "المقالة تتطابق مع جنس الاسم",
+  "practice_sentence": {
+   "es": "La talla es pequeña, pero el precio es caro.",
+   "ar": "المقاس صغير، لكن السعر غالي.",
+   "focus_words": [
+    "la talla",
+    "el precio",
+    "caro"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta del artículo para 'talla'?",
+    "options": [
+     "el talla",
+     "la talla",
+     "los talla"
+    ],
+    "answer": "la talla",
+    "explanation_ar": "Talla es femenino, por eso se usa 'la'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el talla",
+    "question_ar": "صحّح",
+    "correct": "la talla",
+    "explanation_ar": "El artículo debe ser 'la'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Pregunta al vendedor por la talla y el precio.",
+    "min_score": 80,
+    "explanation_ar": "El estudiante debe usar los artículos y preguntar correctamente."
+   }
+  ]
+ },
+ "a2_clothes_l2_2": {
+  "id": "a2_clothes_l2_2",
+  "learner_trap": {
+   "wrong": "el pago con tarjeta",
+   "correct": "pago con tarjeta",
+   "note_ar": "العبارة لا تحتاج إلى مقالة"
+  },
+  "quick_tip_ar": "العبارات لا تحتاج إلى مقالة",
+  "practice_sentence": {
+   "es": "El descuento es grande, pero el pago con tarjeta es fácil.",
+   "ar": "الخصم كبير، لكن الدفع بالبطاقة سهل.",
+   "focus_words": [
+    "el descuento",
+    "pago con tarjeta"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta para 'pago con tarjeta'?",
+    "options": [
+     "el pago con tarjeta",
+     "pago con tarjeta",
+     "los pago con tarjeta"
+    ],
+    "answer": "pago con tarjeta",
+    "explanation_ar": "No lleva artículo."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el pago con tarjeta",
+    "question_ar": "صحّح",
+    "correct": "pago con tarjeta",
+    "explanation_ar": "La frase no lleva artículo."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Explica cómo pagas en la tienda usando tarjeta.",
+    "min_score": 80,
+    "explanation_ar": "El estudiante debe usar la frase 'pago con tarjeta'."
+   }
+  ]
+ },
+ "a2_clothes_g1": {
+  "id": "a2_clothes_g1",
+  "learner_trap": {
+   "wrong": "la abrigo",
+   "correct": "el abrigo",
+   "note_ar": "المقالة يجب أن تتطابق مع جنس الاسم"
+  },
+  "quick_tip_ar": "المقالة يجب أن تتطابق مع جنس الاسم",
+  "practice_sentence": {
+   "es": "Me gusta la camisa y el abrigo cuando hace frío.",
+   "ar": "أحب القميص والمعطف عندما يكون الجو باردًا.",
+   "focus_words": [
+    "la camisa",
+    "el abrigo"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta del artículo para 'abrigo'?",
+    "options": [
+     "la abrigo",
+     "el abrigo",
+     "los abrigo"
+    ],
+    "answer": "el abrigo",
+    "explanation_ar": "Abrigo es masculino, por eso se usa 'el'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la abrigo",
+    "question_ar": "صحّح",
+    "correct": "el abrigo",
+    "explanation_ar": "El artículo debe ser 'el'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tu atuendo cuando hace frío.",
+    "min_score": 80,
+    "explanation_ar": "El estudiante debe usar los artículos y describir la ropa."
+   }
+  ]
+ },
+ "a2_animals_l1_1": {
+  "id": "a2_animals_l1_1",
+  "learner_trap": {
+   "wrong": "la gato",
+   "correct": "el gato",
+   "note_ar": "الاسم مذكر، لذلك يستخدم المقال el"
+  },
+  "quick_tip_ar": "تأكد من جنس الكلمة قبل اختيار المقالة",
+  "practice_sentence": {
+   "es": "El perro corre en el parque.",
+   "ar": "الكلب يركض في الحديقة.",
+   "focus_words": [
+    "el perro",
+    "corre",
+    "parque"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو المقال الصحيح لكلمة 'gato'؟",
+    "options": [
+     "el",
+     "la",
+     "un"
+    ],
+    "answer": "el",
+    "explanation_ar": "الكلمة 'gato' مذكر، لذلك يستخدم المقال el"
+   },
+   {
+    "type": "trap_fix",
+    "error": "la gato",
+    "question_ar": "صحّح",
+    "correct": "el gato",
+    "explanation_ar": "الاسم مذكر، لا تستخدم la"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe a tu perro favorito.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن تستخدم المفردات الصحيحة والجمل البسيطة"
+   }
+  ]
+ },
+ "a2_animals_l1_2": {
+  "id": "a2_animals_l1_2",
+  "learner_trap": {
+   "wrong": "la pez",
+   "correct": "el pez",
+   "note_ar": "السمكة مذكر، لذلك يستخدم المقال el"
+  },
+  "quick_tip_ar": "تأكد من جنس الكلمة قبل المقالة",
+  "practice_sentence": {
+   "es": "El pez nada en el agua.",
+   "ar": "السمكة تسبح في الماء.",
+   "focus_words": [
+    "el pez",
+    "nada",
+    "agua"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو المقال الصحيح لكلمة 'vaca'؟",
+    "options": [
+     "el",
+     "la",
+     "un"
+    ],
+    "answer": "la",
+    "explanation_ar": "الكلمة 'vaca' مؤنث، لذلك يستخدم la"
+   },
+   {
+    "type": "trap_fix",
+    "error": "la pez",
+    "question_ar": "صحّح",
+    "correct": "el pez",
+    "explanation_ar": "السمكة مذكر، لا تستخدم la"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame sobre la vaca que ves en el campo.",
+    "min_score": 80,
+    "explanation_ar": "استخدم المفردات الصحيحة"
+   }
+  ]
+ },
+ "a2_animals_l2_1": {
+  "id": "a2_animals_l2_1",
+  "learner_trap": {
+   "wrong": "me gusta los animales",
+   "correct": "me gustan los animales",
+   "note_ar": "الفاعل جمع، لذلك يستخدم gustan"
+  },
+  "quick_tip_ar": "مفرد vs جمع في verb gusta",
+  "practice_sentence": {
+   "es": "Tengo un gato y el perro come.",
+   "ar": "عندي قط والكلب يأكل.",
+   "focus_words": [
+    "tengo",
+    "un gato",
+    "el perro",
+    "come"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الصحيح في الجملة 'me gustan los animales'؟",
+    "options": [
+     "gusta",
+     "gustan",
+     "gustó"
+    ],
+    "answer": "gustan",
+    "explanation_ar": "الفاعل جمع، لذلك يستخدم gustan"
+   },
+   {
+    "type": "trap_fix",
+    "error": "me gusta los animales",
+    "question_ar": "صحّح",
+    "correct": "me gustan los animales",
+    "explanation_ar": "الفاعل جمع، لذلك يستخدم gustan"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Dime qué animales tienes en casa.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الجمل البسيطة مع المفردات"
+   }
+  ]
+ },
+ "a2_animals_l2_2": {
+  "id": "a2_animals_l2_2",
+  "learner_trap": {
+   "wrong": "en el ciudad",
+   "correct": "en la ciudad",
+   "note_ar": "المدينة مؤنثة، لذلك يستخدم la"
+  },
+  "quick_tip_ar": "الموقع يستخدم en la ciudad",
+  "practice_sentence": {
+   "es": "El caballo es muy grande en la ciudad.",
+   "ar": "الحصان كبير جدًا في المدينة.",
+   "focus_words": [
+    "el caballo",
+    "es muy grande",
+    "en la ciudad"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل المناسب لوصف حالة شيء ثابت؟",
+    "options": [
+     "ser",
+     "estar",
+     "ir"
+    ],
+    "answer": "ser",
+    "explanation_ar": "الصفة الثابتة تستخدم ser"
+   },
+   {
+    "type": "trap_fix",
+    "error": "en el ciudad",
+    "question_ar": "صحّح",
+    "correct": "en la ciudad",
+    "explanation_ar": "المدينة مؤنثة، لذلك يستخدم la"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe el tamaño del perro que ves.",
+    "min_score": 80,
+    "explanation_ar": "استخدم es muy grande أو es pequeño"
+   }
+  ]
+ },
+ "a2_animals_g1": {
+  "id": "a2_animals_g1",
+  "learner_trap": {
+   "wrong": "me gusta los perros",
+   "correct": "me gustan los perros",
+   "note_ar": "الفاعل جمع، لذلك يستخدم gustan"
+  },
+  "quick_tip_ar": "مفرد vs جمع في me gusta",
+  "practice_sentence": {
+   "es": "Me gustan los perros y los gatos.",
+   "ar": "أحب الكلاب والقطط.",
+   "focus_words": [
+    "me gustan",
+    "los perros",
+    "los gatos"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الصحيح في الجملة 'Me gustan los perros'؟",
+    "options": [
+     "gusta",
+     "gustan",
+     "gustó"
+    ],
+    "answer": "gustan",
+    "explanation_ar": "الفاعل جمع، لذلك يستخدم gustan"
+   },
+   {
+    "type": "trap_fix",
+    "error": "me gusta los perros",
+    "question_ar": "صحّح",
+    "correct": "me gustan los perros",
+    "explanation_ar": "الفاعل جمع، لذلك يستخدم gustan"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame por qué te gustan los animales.",
+    "min_score": 80,
+    "explanation_ar": "استخدم me gustan"
+   }
+  ]
+ },
+ "a2_work_l1_1": {
+  "id": "a2_work_l1_1",
+  "learner_trap": {
+   "wrong": "la médico",
+   "correct": "el médico",
+   "note_ar": "الـ 'la' غير صحيحة مع الاسم المذكر"
+  },
+  "quick_tip_ar": "استخدم 'el' مع الأسماء المذكرة المفردة، و 'la' مع الأسماء المؤنثة المفردة.",
+  "practice_sentence": {
+   "es": "El médico trabaja en el hospital.",
+   "ar": "الطبيب يعمل في المستشفى.",
+   "focus_words": [
+    "el médico",
+    "trabaja",
+    "hospital"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "اختر الصيغة الصحيحة لـ 'profesor'.",
+    "options": [
+     "el profesor",
+     "la profesor",
+     "el profe"
+    ],
+    "answer": "el profesor",
+    "explanation_ar": "الـ 'el' يستخدم مع الأسماء المذكرة المفردة."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la médico",
+    "question_ar": "صحّح",
+    "correct": "el médico",
+    "explanation_ar": "الـ 'la' غير صحيحة مع الاسم المذكر."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "¿Qué hace el médico?",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام 'el' مع الأسماء المذكرة."
+   }
+  ]
+ },
+ "a2_work_l1_2": {
+  "id": "a2_work_l1_2",
+  "learner_trap": {
+   "wrong": "la programador",
+   "correct": "el programador",
+   "note_ar": "الـ 'la' غير صحيحة مع الاسم المذكر"
+  },
+  "quick_tip_ar": "استخدم 'el' مع الأسماء المذكرة المفردة، و 'la' مع الأسماء المؤنثة المفردة.",
+  "practice_sentence": {
+   "es": "El camarero sirve la comida.",
+   "ar": "النادل يقدم الطعام.",
+   "focus_words": [
+    "el camarero",
+    "sirve",
+    "comida"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "اختر الصيغة الصحيحة لـ 'camarero'.",
+    "options": [
+     "el camarero",
+     "la camarero",
+     "el camarera"
+    ],
+    "answer": "el camarero",
+    "explanation_ar": "الـ 'el' يستخدم مع الأسماء المذكرة المفردة."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la programador",
+    "question_ar": "صحّح",
+    "correct": "el programador",
+    "explanation_ar": "الـ 'la' غير صحيحة مع الاسم المذكر."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "¿Qué hace el camarero?",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام 'el' مع الأسماء المذكرة."
+   }
+  ]
+ },
+ "a2_work_l2_1": {
+  "id": "a2_work_l2_1",
+  "learner_trap": {
+   "wrong": "la trabajo",
+   "correct": "el trabajo",
+   "note_ar": "الـ 'la' غير صحيحة مع الاسم المذكر"
+  },
+  "quick_tip_ar": "استخدم 'el' مع الأسماء المذكرة المفردة، و 'la' مع الأسماء المؤنثة المفردة.",
+  "practice_sentence": {
+   "es": "El trabajo en la oficina es importante.",
+   "ar": "العمل في المكتب مهم.",
+   "focus_words": [
+    "el trabajo",
+    "oficina",
+    "importante"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "اختر الصيغة الصحيحة لـ 'trabajo'.",
+    "options": [
+     "el trabajo",
+     "la trabajo",
+     "el trabajo"
+    ],
+    "answer": "el trabajo",
+    "explanation_ar": "الـ 'el' يستخدم مع الأسماء المذكرة المفردة."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la trabajo",
+    "question_ar": "صحّح",
+    "correct": "el trabajo",
+    "explanation_ar": "الـ 'la' غير صحيحة مع الاسم المذكر."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "¿Dónde está el trabajo?",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام 'el' مع الأسماء المذكرة."
+   }
+  ]
+ },
+ "a2_work_l2_2": {
+  "id": "a2_work_l2_2",
+  "learner_trap": {
+   "wrong": "el reunión",
+   "correct": "la reunión",
+   "note_ar": "الـ 'el' غير صحيحة مع الاسم المؤنث"
+  },
+  "quick_tip_ar": "استخدم 'el' مع الأسماء المذكرة المفردة، و 'la' مع الأسماء المؤنثة المفردة.",
+  "practice_sentence": {
+   "es": "La reunión empieza a las ocho.",
+   "ar": "الاجتماع يبدأ في الثامنة.",
+   "focus_words": [
+    "la reunión",
+    "empieza",
+    "ocho"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "اختر الصيغة الصحيحة لـ 'reunión'.",
+    "options": [
+     "la reunión",
+     "el reunión",
+     "la reunión"
+    ],
+    "answer": "la reunión",
+    "explanation_ar": "الـ 'la' يستخدم مع الأسماء المؤنثة المفردة."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el reunión",
+    "question_ar": "صحّح",
+    "correct": "la reunión",
+    "explanation_ar": "الـ 'el' غير صحيحة مع الاسم المؤنث."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "¿A qué hora empieza la reunión?",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام 'la' مع الأسماء المؤنثة."
+   }
+  ]
+ },
+ "a2_work_g1": {
+  "id": "a2_work_g1",
+  "learner_trap": {
+   "wrong": "Soy el médico",
+   "correct": "Soy médico",
+   "note_ar": "بعد 'soy' لا نستخدم 'el' مع المهنة"
+  },
+  "quick_tip_ar": "بعد 'soy' لا نستخدم 'el' مع المهنة، نكتب المهنة بدون أداة.",
+  "practice_sentence": {
+   "es": "Soy estudiante.",
+   "ar": "أنا طالب.",
+   "focus_words": [
+    "Soy",
+    "estudiante"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو التعبير الصحيح للقول 'أنا طبيب'؟",
+    "options": [
+     "Soy el médico",
+     "Soy médico",
+     "Soy el médico"
+    ],
+    "answer": "Soy médico",
+    "explanation_ar": "بعد 'soy' لا نستخدم 'el' مع المهنة."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Soy el médico",
+    "question_ar": "صحّح",
+    "correct": "Soy médico",
+    "explanation_ar": "بعد 'soy' لا نستخدم 'el' مع المهنة."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "¿Qué haces? Soy estudiante.",
+    "min_score": 80,
+    "explanation_ar": "التركيز على عدم استخدام 'el' بعد 'soy'."
+   }
+  ]
+ },
+ "a2_travel_l1_1": {
+  "id": "a2_travel_l1_1",
+  "learner_trap": {
+   "wrong": "la tren",
+   "correct": "el tren",
+   "note_ar": "الخطأ في استخدام أداة التعريف غير الصحيحة مع الاسم المذكر"
+  },
+  "quick_tip_ar": "استخدم \"el\" مع الأسماء المذكرة",
+  "practice_sentence": {
+   "es": "Voy en el tren a Madrid.",
+   "ar": "أنا أذهب بالقطار إلى مدريد.",
+   "focus_words": [
+    "el tren",
+    "a Madrid"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الخيار الصحيح للجملة: ___ tren es rápido?",
+    "options": [
+     "El",
+     "La",
+     "Los"
+    ],
+    "answer": "El",
+    "explanation_ar": "الاسم \"tren\" مذكر، لذا نستخدم \"el\"."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la coche",
+    "question_ar": "صحّح",
+    "correct": "el coche",
+    "explanation_ar": "الاسم \"coche\" مذكر، لذا نستخدم \"el\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tu viaje en el tren.",
+    "min_score": 80,
+    "explanation_ar": "التحدث عن تفاصيل السفر باستخدام \"el tren\"."
+   }
+  ]
+ },
+ "a2_travel_l1_2": {
+  "id": "a2_travel_l1_2",
+  "learner_trap": {
+   "wrong": "el bicicleta",
+   "correct": "la bicicleta",
+   "note_ar": "الخطأ في استخدام أداة التعريف مع الاسم المؤنث"
+  },
+  "quick_tip_ar": "الأسماء المؤنثة تستخدم \"la\"",
+  "practice_sentence": {
+   "es": "Tomé el taxi para llegar al barco.",
+   "ar": "استقلت التاكسي للوصول إلى السفينة.",
+   "focus_words": [
+    "el taxi",
+    "el barco"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "اختر الأداة الصحيحة: ___ bicicleta es rápida.",
+    "options": [
+     "El",
+     "La",
+     "Los"
+    ],
+    "answer": "La",
+    "explanation_ar": "الكلمة \"bicicleta\" مؤنثة، لذا نستخدم \"la\"."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el bicicleta",
+    "question_ar": "صحّح",
+    "correct": "la bicicleta",
+    "explanation_ar": "الاسم مؤنث."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame sobre tu paseo en la bicicleta.",
+    "min_score": 80,
+    "explanation_ar": "التحدث عن ركوب الدراجة."
+   }
+  ]
+ },
+ "a2_travel_l2_1": {
+  "id": "a2_travel_l2_1",
+  "learner_trap": {
+   "wrong": "la billete",
+   "correct": "el billete",
+   "note_ar": "الخطأ في تحديد الجنس للاسم \"billete\""
+  },
+  "quick_tip_ar": "الكلمة \"billete\" مذكر",
+  "practice_sentence": {
+   "es": "Compré el billete en la estación.",
+   "ar": "اشتريت التذكرة في المحطة.",
+   "focus_words": [
+    "el billete",
+    "la estación"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "اختر الأداة الصحيحة: ___ billete es caro.",
+    "options": [
+     "El",
+     "La",
+     "Los"
+    ],
+    "answer": "El",
+    "explanation_ar": "الكلمة \"billete\" مذكر."
+   },
+   {
+    "type": "trap_fix",
+    "error": "la billete",
+    "question_ar": "صحّح",
+    "correct": "el billete",
+    "explanation_ar": "الاسم مذكر."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe la compra de tu billete en la estación.",
+    "min_score": 80,
+    "explanation_ar": "التحدث عن شراء التذكرة."
+   }
+  ]
+ },
+ "a2_travel_l2_2": {
+  "id": "a2_travel_l2_2",
+  "learner_trap": {
+   "wrong": "el salida",
+   "correct": "la salida",
+   "note_ar": "الخطأ في استخدام أداة التعريف مع الاسم المؤنث"
+  },
+  "quick_tip_ar": "الأسماء المؤنثة تستخدم \"la\"",
+  "practice_sentence": {
+   "es": "La salida del avión está retrasada.",
+   "ar": "مغادرة الطائرة متأخرة.",
+   "focus_words": [
+    "la salida",
+    "el retraso"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "اختر الأداة الصحيحة: ___ salida es importante.",
+    "options": [
+     "El",
+     "La",
+     "Los"
+    ],
+    "answer": "La",
+    "explanation_ar": "الكلمة \"salida\" مؤنثة."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el salida",
+    "question_ar": "صحّح",
+    "correct": "la salida",
+    "explanation_ar": "الاسم مؤنث."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Explica por qué es importante la salida del avión.",
+    "min_score": 80,
+    "explanation_ar": "التحدث عن أهمية المغادرة."
+   }
+  ]
+ },
+ "a2_travel_g1": {
+  "id": "a2_travel_g1",
+  "learner_trap": {
+   "wrong": "El tren es en Madrid",
+   "correct": "El tren está en Madrid",
+   "note_ar": "الخطأ في استخدام \"ser\" بدلاً من \"estar\" لوصف مكان"
+  },
+  "quick_tip_ar": "استخدم \"estar\" لوصف المكان",
+  "practice_sentence": {
+   "es": "El tren está en la estación.",
+   "ar": "القطار في المحطة.",
+   "focus_words": [
+    "el tren",
+    "está",
+    "en la estación"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "اختر الفعل الصحيح لوصف مكان: ___ tren está en la estación.",
+    "options": [
+     "es",
+     "está",
+     "son"
+    ],
+    "answer": "está",
+    "explanation_ar": "للوصف المكان نستخدم \"estar\"."
+   },
+   {
+    "type": "trap_fix",
+    "error": "El tren es en la estación",
+    "question_ar": "صحّح",
+    "correct": "El tren está en la estación",
+    "explanation_ar": "العبارة الصحيحة تستخدم \"está\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe dónde está el tren.",
+    "min_score": 80,
+    "explanation_ar": "التحدث عن موقع القطار."
+   }
+  ]
+ },
+ "a1_greetings_l1_1": {
+  "id": "a1_greetings_l1_1",
+  "learner_trap": {
+   "wrong": "el hola",
+   "correct": "hola",
+   "note_ar": "الضمير غير ضروري"
+  },
+  "quick_tip_ar": "لا تحتاج إلى حرف تعريف مع التحيات",
+  "practice_sentence": {
+   "es": "Hola, ¿cómo estás?",
+   "ar": "مرحبًا، كيف حالك؟",
+   "focus_words": [
+    "hola",
+    "cómo",
+    "estás"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو التحية الصحيحة صباحًا؟",
+    "options": [
+     "buenas tardes",
+     "buenos días",
+     "buenas noches"
+    ],
+    "answer": "buenos días",
+    "explanation_ar": "صباح الخير يُقال في الصباح."
+   },
+   {
+    "type": "trap_fix",
+    "error": "el buenos días",
+    "question_ar": "صحّح",
+    "correct": "buenos días",
+    "explanation_ar": "لا تحتاج إلى حرف تعريف."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di 'Hola, buenos días'",
+    "min_score": 80,
+    "explanation_ar": "تأكد من نطق الحروف"
+   }
+  ]
+ },
+ "a1_greetings_l1_2": {
+  "id": "a1_greetings_l1_2",
+  "learner_trap": {
+   "wrong": "hasta pronto",
+   "correct": "hasta luego",
+   "note_ar": "العبارة الصحيحة للوداع"
+  },
+  "quick_tip_ar": "استخدم 'hasta luego' للقاء لاحق",
+  "practice_sentence": {
+   "es": "Adiós, hasta luego",
+   "ar": "وداعًا، إلى اللقاء",
+   "focus_words": [
+    "adiós",
+    "hasta luego"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو التعبير الصحيح للطلب؟",
+    "options": [
+     "por favor",
+     "por favoré",
+     "por favoré"
+    ],
+    "answer": "por favor",
+    "explanation_ar": "العبارة الصحيحة للطلب."
+   },
+   {
+    "type": "trap_fix",
+    "error": "adios",
+    "question_ar": "صحّح",
+    "correct": "adiós",
+    "explanation_ar": "الفتحة على الألف."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di 'Adiós, hasta luego'",
+    "min_score": 80,
+    "explanation_ar": "تأكد من نطق الألف"
+   }
+  ]
+ },
+ "a1_greetings_l2_1": {
+  "id": "a1_greetings_l2_1",
+  "learner_trap": {
+   "wrong": "Soy Ahmed",
+   "correct": "Me llamo Ahmed",
+   "note_ar": "استخدم 'me llamo' للتعريف"
+  },
+  "quick_tip_ar": "لا تستخدم 'soy' للتعريف بالاسم",
+  "practice_sentence": {
+   "es": "Me llamo Ahmed, ¿cómo estás?",
+   "ar": "اسمي أحمد، كيف حالك؟",
+   "focus_words": [
+    "me llamo",
+    "cómo",
+    "estás"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الصحيح في '¿Cómo estás?'؟",
+    "options": [
+     "ser",
+     "estar",
+     "tener"
+    ],
+    "answer": "estar",
+    "explanation_ar": "العبارة تتطلب 'estar'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Soy bien",
+    "question_ar": "صحّح",
+    "correct": "Estoy bien",
+    "explanation_ar": "العبارة الصحيحة 'Estoy bien'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di 'Me llamo Ahmed, estoy bien'",
+    "min_score": 80,
+    "explanation_ar": "تأكد من نطق 'estoy'"
+   }
+  ]
+ },
+ "a1_greetings_l2_2": {
+  "id": "a1_greetings_l2_2",
+  "learner_trap": {
+   "wrong": "si",
+   "correct": "sí",
+   "note_ar": "الفتحة على الألف"
+  },
+  "quick_tip_ar": "استخدم 'sí' مع علامة التشكيل",
+  "practice_sentence": {
+   "es": "Sí, mucho gusto",
+   "ar": "نعم، تشرفنا",
+   "focus_words": [
+    "sí",
+    "mucho gusto"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الكلمة الصحيحة للرفض؟",
+    "options": [
+     "no",
+     "noo",
+     "no"
+    ],
+    "answer": "no",
+    "explanation_ar": "الكلمة الصحيحة 'no'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "si",
+    "question_ar": "صحّح",
+    "correct": "sí",
+    "explanation_ar": "الفتحة على الألف."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di 'Sí, mucho gusto'",
+    "min_score": 80,
+    "explanation_ar": "تأكد من نطق 'sí'"
+   }
+  ]
+ },
+ "a1_greetings_g1": {
+  "id": "a1_greetings_g1",
+  "learner_trap": {
+   "wrong": "Estoy profesor",
+   "correct": "Soy profesor",
+   "note_ar": "لا تستخدم 'estar' مع المهنة"
+  },
+  "quick_tip_ar": "لا تستخدم 'estar' مع المهنة",
+  "practice_sentence": {
+   "es": "Yo soy Ahmed, soy profesor",
+   "ar": "أنا أحمد، أنا أستاذ",
+   "focus_words": [
+    "soy",
+    "profesor"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو الفعل الصحيح في 'Yo soy profesor'؟",
+    "options": [
+     "soy",
+     "estoy",
+     "tengo"
+    ],
+    "answer": "soy",
+    "explanation_ar": "'soy' يُستخدم مع المهنة."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Estoy profesor",
+    "question_ar": "صحّح",
+    "correct": "Soy profesor",
+    "explanation_ar": "لا تستخدم 'estar' مع المهنة."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di 'Yo soy Ahmed, soy profesor'",
+    "min_score": 80,
+    "explanation_ar": "تأكد من نطق 'soy'"
+   }
+  ]
+ },
+ "a1_numbers_g1": {
+  "id": "a1_numbers_g1",
+  "learner_trap": {
+   "wrong": "Soy veinte años",
+   "correct": "Tengo veinte años",
+   "note_ar": "للتعبير عن العمر نستخدم \"tener\" وليس \"ser\"."
+  },
+  "quick_tip_ar": "للتعبير عن العمر نستخدم \"tengo\" مع العدد، لا \"soy\".",
+  "practice_sentence": {
+   "es": "Tengo veinte años.",
+   "ar": "عمري عشرون سنة.",
+   "focus_words": [
+    "tengo",
+    "veinte",
+    "años"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "ما هو التعبير الصحيح لـ \"I have 20 years\"؟",
+    "options": [
+     "Tengo veinte años",
+     "Soy veinte años",
+     "Tengo veinte año"
+    ],
+    "answer": "Tengo veinte años",
+    "explanation_ar": "للتعبير عن العمر نستخدم \"tengo\" مع العدد؛ \"soy\" غير صحيح."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Soy veinte años",
+    "correct": "Tengo veinte años",
+    "explanation_ar": "للتعبير عن العمر نستخدم \"tengo\" مع العدد، لا \"soy\"."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame cuántos años tienes",
+    "min_score": 80,
+    "explanation_ar": "التركيز على استخدام \"tengo\" مع العدد الصحيح وتذكير بالجمع \"años\"."
+   }
+  ]
+ },
+ "a2_verbs_l1_1": {
+  "id": "a2_verbs_l1_1",
+  "learner_trap": {
+   "wrong": "Yo es estudiante",
+   "correct": "Yo soy estudiante",
+   "note_ar": "الخطأ في استخدام الفعل ser مع الضمير"
+  },
+  "quick_tip_ar": "للتعبير عن الهوية استخدم \"soy\"، وللحالة استخدم \"estoy\".",
+  "practice_sentence": {
+   "es": "Yo soy estudiante y estoy en la universidad.",
+   "ar": "أنا طالب وأدرس في الجامعة.",
+   "focus_words": [
+    "soy",
+    "estoy",
+    "estudiante",
+    "universidad"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'I am a teacher'?",
+    "options": [
+     "Yo es profesor",
+     "Yo soy profesor",
+     "Yo estar profesor"
+    ],
+    "answer": "Yo soy profesor",
+    "explanation_ar": "El verbo ser se conjuga con 'soy' para la primera persona del singular."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Yo es profesor",
+    "question_ar": "صحّح",
+    "correct": "Yo soy profesor",
+    "explanation_ar": "El verbo ser debe ir en primera persona: soy."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Dime cómo te llamas y dónde vives.",
+    "min_score": 80,
+    "explanation_ar": "Debes usar 'soy' y 'estoy' correctamente."
+   }
+  ]
+ },
+ "a2_verbs_l1_2": {
+  "id": "a2_verbs_l1_2",
+  "learner_trap": {
+   "wrong": "Yo voy comer una manzana",
+   "correct": "Yo voy a comer una manzana",
+   "note_ar": "الخطأ في استخدام 'ir a' مع الفعل المضارع"
+  },
+  "quick_tip_ar": "للتعبير عن المستقبل القريب استخدم \"voy a + infinitivo\".",
+  "practice_sentence": {
+   "es": "Yo voy a comer una manzana.",
+   "ar": "أنا ذاهب أكل تفاحة.",
+   "focus_words": [
+    "voy",
+    "comer",
+    "manzana"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Qué frase indica que vas a comer?",
+    "options": [
+     "Yo voy comer una manzana",
+     "Yo voy a comer una manzana",
+     "Yo comeré una manzana"
+    ],
+    "answer": "Yo voy a comer una manzana",
+    "explanation_ar": "Se usa 'voy a + infinitivo' para futuro cercano."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Yo voy comer una manzana",
+    "question_ar": "صحّح",
+    "correct": "Yo voy a comer una manzana",
+    "explanation_ar": "Falta la preposición 'a'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Cuéntame qué vas a hacer después de comer.",
+    "min_score": 80,
+    "explanation_ar": "Usa la estructura 'voy a + infinitivo' y describe la acción."
+   }
+  ]
+ },
+ "a2_verbs_l2_1": {
+  "id": "a2_verbs_l2_1",
+  "learner_trap": {
+   "wrong": "Yo trabajo en oficina",
+   "correct": "Yo trabajo en la oficina",
+   "note_ar": "الخطأ في استخدام الأداة 'la' مع 'oficina'"
+  },
+  "quick_tip_ar": "كلمة 'oficina' مؤنثة، استخدم 'la' قبلها.",
+  "practice_sentence": {
+   "es": "Yo vivo en Madrid y trabajo en la oficina.",
+   "ar": "أنا أعيش في مدريد وأعمل في المكتب.",
+   "focus_words": [
+    "vivo",
+    "trabajo",
+    "oficina"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'I work in the office'?",
+    "options": [
+     "Yo trabajo en la oficina",
+     "Yo trabajo en la oficina",
+     "Yo trabajo en oficina"
+    ],
+    "answer": "Yo trabajo en la oficina",
+    "explanation_ar": "Se necesita el artículo 'la' antes de 'oficina'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Yo trabajo en oficina",
+    "question_ar": "صحّح",
+    "correct": "Yo trabajo en la oficina",
+    "explanation_ar": "Falta el artículo 'la'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe dónde vives y a qué te dedicas.",
+    "min_score": 80,
+    "explanation_ar": "Incluye verbos vivir y trabajar con artículos correctos."
+   }
+  ]
+ },
+ "a2_verbs_l2_2": {
+  "id": "a2_verbs_l2_2",
+  "learner_trap": {
+   "wrong": "Yo puedo ver coche",
+   "correct": "Yo puedo ver el coche",
+   "note_ar": "الخطأ في استخدام الأداة 'el' مع 'coche'"
+  },
+  "quick_tip_ar": "كلمة 'coche' مذكر، استخدم 'el' قبلها.",
+  "practice_sentence": {
+   "es": "Yo puedo ver el coche que está en la calle.",
+   "ar": "أستطيع أن أرى السيارة التي في الشارع.",
+   "focus_words": [
+    "puedo",
+    "ver",
+    "coche"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta de decir 'I can see the car'?",
+    "options": [
+     "Yo puedo ver el coche",
+     "Yo puedo ver coche",
+     "Yo puedo ver la coche"
+    ],
+    "answer": "Yo puedo ver el coche",
+    "explanation_ar": "Se necesita el artículo 'el' antes de 'coche'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Yo puedo ver coche",
+    "question_ar": "صحّح",
+    "correct": "Yo puedo ver el coche",
+    "explanation_ar": "Falta el artículo 'el'."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Explica qué puedes hacer y qué ves.",
+    "min_score": 80,
+    "explanation_ar": "Usa el verbo poder y ver con artículos."
+   }
+  ]
+ },
+ "a2_verbs_g1": {
+  "id": "a2_verbs_g1",
+  "learner_trap": {
+   "wrong": "Tú hablo español",
+   "correct": "Tú hablas español",
+   "note_ar": "الخطأ في تصريف الفعل 'hablar' مع الضمير 'tú'"
+  },
+  "quick_tip_ar": "للتصريف مع 'tú' أضف 's' إلى الفعل.",
+  "practice_sentence": {
+   "es": "Tú hablas español muy bien.",
+   "ar": "أنت تتكلم الإسبانية جيدًا.",
+   "focus_words": [
+    "hablas",
+    "español"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cómo se conjuga 'hablar' en segunda persona del singular?",
+    "options": [
+     "hablo",
+     "hablas",
+     "habla"
+    ],
+    "answer": "hablas",
+    "explanation_ar": "Con 'tú' se añade 's' al infinitivo."
+   },
+   {
+    "type": "trap_fix",
+    "error": "Tú hablo español",
+    "question_ar": "صحّح",
+    "correct": "Tú hablas español",
+    "explanation_ar": "El verbo debe ir en segunda persona: hablas."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Di una frase usando 'hablas' y 'español'.",
+    "min_score": 80,
+    "explanation_ar": "Incluye la conjugación correcta."
+   }
+  ]
+ },
+ "a1_adjectives_l1_1": {
+  "id": "a1_adjectives_l1_1",
+  "learner_trap": {
+   "wrong": "El rojo es bonita.",
+   "correct": "El rojo es bonito.",
+   "note_ar": "الصفة تتبع الاسم في الجنس."
+  },
+  "quick_tip_ar": "اللون لا يغير جنس الاسم.",
+  "practice_sentence": {
+   "es": "El coche rojo es rápido.",
+   "ar": "السيارة الحمراء سريعة.",
+   "focus_words": [
+    "rojo",
+    "coche",
+    "rápido"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta?",
+    "options": [
+     "El coche rojo es rápido",
+     "El coche rojo es rápida",
+     "El coche rojo es rápidoa"
+    ],
+    "answer": "El coche rojo es rápido",
+    "explanation_ar": "الصفة 'rojo' لا تتغير مع الاسم لأنه صفة لون."
+   },
+   {
+    "type": "trap_fix",
+    "error": "El coche rojo es rápida",
+    "question_ar": "صحّح",
+    "correct": "El coche rojo es rápido",
+    "explanation_ar": "الصفة لا تتغير مع الاسم."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe tu coche favorito usando los colores.",
+    "min_score": 80,
+    "explanation_ar": "يجب أن تستخدم الصفة الصحيحة وتطابق الجنس."
+   }
+  ]
+ },
+ "a1_adjectives_l1_2": {
+  "id": "a1_adjectives_l1_2",
+  "learner_trap": {
+   "wrong": "La negro es oscuro.",
+   "correct": "El negro es oscuro.",
+   "note_ar": "اللون يتبع الاسم المفرد المذكر."
+  },
+  "quick_tip_ar": "الألوان عادةً تستخدم مع الاسم المفرد المذكر.",
+  "practice_sentence": {
+   "es": "La casa blanca es grande.",
+   "ar": "البيت الأبيض كبير.",
+   "focus_words": [
+    "blanco",
+    "casa",
+    "grande"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la frase correcta?",
+    "options": [
+     "La casa blanca es grande",
+     "La casa blanco es grande",
+     "La casa blanca es grandea"
+    ],
+    "answer": "La casa blanca es grande",
+    "explanation_ar": "الصفة 'blanca' تتبع الاسم 'casa' وتطابق الجنس."
+   },
+   {
+    "type": "trap_fix",
+    "error": "La casa blanco es grande",
+    "question_ar": "صحّح",
+    "correct": "La casa blanca es grande",
+    "explanation_ar": "الصفة يجب أن تتطابق مع الاسم."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre la casa que te gusta.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الصفة الصحيحة وتطابق الجنس."
+   }
+  ]
+ },
+ "a1_adjectives_l2_1": {
+  "id": "a1_adjectives_l2_1",
+  "learner_trap": {
+   "wrong": "El coche grande es buena.",
+   "correct": "El coche grande es bueno.",
+   "note_ar": "الصفة تتبع الاسم وتطابق الجنس."
+  },
+  "quick_tip_ar": "الصفة تأتي بعد الاسم وتطابق الجنس.",
+  "practice_sentence": {
+   "es": "El niño pequeño es malo.",
+   "ar": "الطفل الصغير سيء.",
+   "focus_words": [
+    "pequeño",
+    "niño",
+    "malo"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la frase correcta?",
+    "options": [
+     "El niño pequeño es malo",
+     "El niño pequeño es mala",
+     "El niño pequeño es maloa"
+    ],
+    "answer": "El niño pequeño es malo",
+    "explanation_ar": "الصفة 'pequeño' تتطابق مع الاسم 'niño'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "El niño pequeño es mala",
+    "question_ar": "صحّح",
+    "correct": "El niño pequeño es malo",
+    "explanation_ar": "الصفة يجب أن تتطابق مع الاسم."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe a tu hermano usando los adjetivos.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الصفة الصحيحة وتطابق الجنس."
+   }
+  ]
+ },
+ "a1_adjectives_l2_2": {
+  "id": "a1_adjectives_l2_2",
+  "learner_trap": {
+   "wrong": "El coche nuevo es feliza.",
+   "correct": "El coche nuevo es feliz.",
+   "note_ar": "الصفة تتبع الاسم وتطابق الجنس."
+  },
+  "quick_tip_ar": "الصفة تأتي بعد الاسم وتطابق الجنس.",
+  "practice_sentence": {
+   "es": "La mujer vieja es triste.",
+   "ar": "المرأة القديمة حزينة.",
+   "focus_words": [
+    "vieja",
+    "mujer",
+    "triste"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la frase correcta?",
+    "options": [
+     "La mujer vieja es triste",
+     "La mujer viejo es triste",
+     "La mujer vieja es trista"
+    ],
+    "answer": "La mujer vieja es triste",
+    "explanation_ar": "الصفة 'vieja' تتطابق مع الاسم 'mujer'."
+   },
+   {
+    "type": "trap_fix",
+    "error": "La mujer viejo es triste",
+    "question_ar": "صحّح",
+    "correct": "La mujer vieja es triste",
+    "explanation_ar": "الصفة يجب أن تتطابق مع الاسم."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Habla sobre tu abuela usando los adjetivos.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الصفة الصحيحة وتطابق الجنس."
+   }
+  ]
+ },
+ "a1_adjectives_g1": {
+  "id": "a1_adjectives_g1",
+  "learner_trap": {
+   "wrong": "rojo la casa",
+   "correct": "la casa roja",
+   "note_ar": "الصفة تأتي بعد الاسم في الإسبانية."
+  },
+  "quick_tip_ar": "الصفة عادةً تأتي بعد الاسم.",
+  "practice_sentence": {
+   "es": "La casa roja está sucia.",
+   "ar": "البيت الأحمر متسخ.",
+   "focus_words": [
+    "roja",
+    "casa",
+    "sucia"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "¿Cuál es la forma correcta?",
+    "options": [
+     "rojo la casa",
+     "la casa roja",
+     "la casa rojo"
+    ],
+    "answer": "la casa roja",
+    "explanation_ar": "الصفة تأتي بعد الاسم."
+   },
+   {
+    "type": "trap_fix",
+    "error": "rojo la casa",
+    "question_ar": "صحّح",
+    "correct": "la casa roja",
+    "explanation_ar": "الصفة تأتي بعد الاسم."
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Describe la casa que ves.",
+    "min_score": 80,
+    "explanation_ar": "استخدم الصفة بعد الاسم وتطابق الجنس."
+   }
+  ]
+ },
+ "a2_cafe_l1_1": {
+  "id": "a2_cafe_l1_1",
+  "learner_trap": {
+   "wrong": "un mesa para dos",
+   "correct": "una mesa para dos",
+   "note_ar": "كلمة mesa هي مؤنث، لذا نستخدم una"
+  },
+  "quick_tip_ar": "استخدم \"una\" قبل كلمة mesa",
+  "practice_sentence": {
+   "es": "Quisiera una mesa para dos, por favor.",
+   "ar": "أرغب بطاولة لشخصين، لو سمحت",
+   "focus_words": [
+    "una mesa para dos",
+    "Quisiera una mesa para dos"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "أي صيغة صحيحة؟",
+    "options": [
+     "un mesa para dos",
+     "una mesa para dos",
+     "un mesa para dos"
+    ],
+    "answer": "una mesa para dos",
+    "explanation_ar": "كلمة mesa مؤنثة، لذا نستخدم \"una\""
+   },
+   {
+    "type": "trap_fix",
+    "error": "un agua",
+    "correct": "una agua",
+    "explanation_ar": "كلمة agua مؤنثة، لذا نستخدم \"una\""
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Quisiera un café con leche, por favor",
+    "min_score": 80,
+    "explanation_ar": "استخدم \"Quisiera\" لطلب بلطف"
+   }
+  ]
+ },
+ "a2_cafe_l1_2": {
+  "id": "a2_cafe_l1_2",
+  "learner_trap": {
+   "wrong": "el cuenta",
+   "correct": "la cuenta",
+   "note_ar": "كلمة cuenta هي مؤنث، لذا نستخدم la"
+  },
+  "quick_tip_ar": "استخدم \"la\" قبل كلمة cuenta",
+  "practice_sentence": {
+   "es": "La cuenta, por favor.",
+   "ar": "الحساب لو سمحت",
+   "focus_words": [
+    "la cuenta, por favor"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "أي صيغة صحيحة؟",
+    "options": [
+     "el cuenta",
+     "la cuenta",
+     "el cuenta"
+    ],
+    "answer": "la cuenta",
+    "explanation_ar": "كلمة cuenta مؤنثة"
+   },
+   {
+    "type": "trap_fix",
+    "error": "el cuenta",
+    "correct": "la cuenta",
+    "explanation_ar": "كلمة cuenta مؤنثة"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "¿Puedo pagar con tarjeta?",
+    "min_score": 80,
+    "explanation_ar": "استخدم \"¿Puedo pagar con tarjeta?\" لطلب الدفع"
+   }
+  ]
+ },
+ "a2_cafe_l2_1": {
+  "id": "a2_cafe_l2_1",
+  "learner_trap": {
+   "wrong": "la azúcar",
+   "correct": "el azúcar",
+   "note_ar": "كلمة azúcar هي مذكر، لذا نستخدم el"
+  },
+  "quick_tip_ar": "استخدم \"el\" قبل كلمة azúcar",
+  "practice_sentence": {
+   "es": "El azúcar está en la mesa.",
+   "ar": "السكر على الطاولة",
+   "focus_words": [
+    "el azúcar"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "أي صيغة صحيحة؟",
+    "options": [
+     "el azúcar",
+     "la azúcar",
+     "el azúcar"
+    ],
+    "answer": "el azúcar",
+    "explanation_ar": "كلمة azúcar مذكر"
+   },
+   {
+    "type": "trap_fix",
+    "error": "la azúcar",
+    "correct": "el azúcar",
+    "explanation_ar": "كلمة azúcar مذكر"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "El camarero trae el azúcar.",
+    "min_score": 80,
+    "explanation_ar": "استخدم \"El camarero trae el azúcar.\""
+   }
+  ]
+ },
+ "a2_cafe_l2_2": {
+  "id": "a2_cafe_l2_2",
+  "learner_trap": {
+   "wrong": "el propina",
+   "correct": "la propina",
+   "note_ar": "كلمة propina هي مؤنث، لذا نستخدم la"
+  },
+  "quick_tip_ar": "استخدم \"la\" قبل كلمة propina",
+  "practice_sentence": {
+   "es": "La propina es importante.",
+   "ar": "البقشيش مهم",
+   "focus_words": [
+    "la propina"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "أي صيغة صحيحة؟",
+    "options": [
+     "el propina",
+     "la propina",
+     "el propina"
+    ],
+    "answer": "la propina",
+    "explanation_ar": "كلمة propina مؤنثة"
+   },
+   {
+    "type": "trap_fix",
+    "error": "el propina",
+    "correct": "la propina",
+    "explanation_ar": "كلمة propina مؤنثة"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "Quiero dejar una propina.",
+    "min_score": 80,
+    "explanation_ar": "استخدم \"Quiero dejar una propina.\""
+   }
+  ]
+ },
+ "a2_cafe_g1": {
+  "id": "a2_cafe_g1",
+  "learner_trap": {
+   "wrong": "quiero un café",
+   "correct": "quisiera un café",
+   "note_ar": "كلمة quisiera أكثر أدبًا من quiero"
+  },
+  "quick_tip_ar": "استخدم \"quisiera\" لطلب بلطف",
+  "practice_sentence": {
+   "es": "Quisiera un café con leche, por favor.",
+   "ar": "أرغب بقهوة بالحليب، لو سمحت",
+   "focus_words": [
+    "quisiera un café con leche"
+   ]
+  },
+  "quiz": [
+   {
+    "type": "mcq",
+    "question_ar": "أي صيغة أكثر أدبًا؟",
+    "options": [
+     "quiero un café",
+     "quisiera un café",
+     "quiero un café"
+    ],
+    "answer": "quisiera un café",
+    "explanation_ar": "كلمة quisiera أكثر أدبًا"
+   },
+   {
+    "type": "trap_fix",
+    "error": "quiero un café",
+    "correct": "quisiera un café",
+    "explanation_ar": "كلمة quisiera أكثر أدبًا"
+   },
+   {
+    "type": "speaking",
+    "prompt_es": "¿Algo más?",
+    "min_score": 80,
+    "explanation_ar": "استخدم \"¿Algo más?\" للسؤال عن شيء آخر"
+   }
+  ]
+ }
+}
