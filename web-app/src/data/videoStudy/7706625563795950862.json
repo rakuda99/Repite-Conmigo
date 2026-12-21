@@ -225,16 +225,30 @@
   },
   {
    "start_sec": 81.7,
+   "end_sec": 87.2,
+   "es": "A las 11 miro por la ventana El r pasa por encima del puente",
+   "ar": "الساعة 11 أنظر من النافذة، يمر r فوق الجسر",
+   "target_words": []
+  },
+  {
+   "start_sec": 87.2,
    "end_sec": 87.8,
-   "es": "A las 11 miro por la ventana El r pasa por encima del puente El agua",
-   "ar": "الساعة 11 أنظر من النافذة، النهر يمر فوق الجسر، الماء",
+   "es": "El agua",
+   "ar": "الماء",
    "target_words": []
   },
   {
    "start_sec": 87.8,
+   "end_sec": 93.2,
+   "es": "va a la calle principal Corro a la torre del reloj y toco la",
+   "ar": "تذهب إلى الشارع الرئيسي، أركض إلى برج الساعة وألمس",
+   "target_words": []
+  },
+  {
+   "start_sec": 93.2,
    "end_sec": 93.8,
-   "es": "va a la calle principal Corro a la torre del reloj y toco la campana",
-   "ar": "يذهب إلى الشارع الرئيسي، أركض إلى برج الساعة وأضرب الجرس.",
+   "es": "campana",
+   "ar": "الجرس",
    "target_words": []
   },
   {
@@ -306,13 +320,20 @@
   },
   {
    "start_sec": 113.4,
-   "end_sec": 124.4,
-   "es": "solo una Entonces pienso en Nico Muchas palabras y solo una luz Subo al lado de la campana y respiro muy muy fuerte",
-   "ar": "فقط واحدة أفكر في نيكو كلمات كثيرة وضوء واحد أصعد بجانب الجرس وأتنفس بقوة",
+   "end_sec": 119.1,
+   "es": "solo una Entonces pienso en Nico Muchas palabras y solo una",
+   "ar": "واحدة فقط، أفكر في نيكو، كلمات كثيرة وواحدة",
    "target_words": [
     "palabra",
     "Nico"
    ]
+  },
+  {
+   "start_sec": 119.1,
+   "end_sec": 124.4,
+   "es": "luz Subo al lado de la campana y respiro muy muy fuerte",
+   "ar": "ضوء، أصعد بجانب الجرس وأتنفس بقوة",
+   "target_words": []
   },
   {
    "start_sec": 124.4,
@@ -361,9 +382,18 @@
   },
   {
    "start_sec": 146,
+   "end_sec": 151.5,
+   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son",
+   "ar": "أنظر إلى سوارى، ثلاثون كلمة وضوء، الحد ليس",
+   "target_words": [
+    "palabra"
+   ]
+  },
+  {
+   "start_sec": 151.5,
    "end_sec": 156.8,
-   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son diez palabras Son diez respiraciones La noche siguiente,",
-   "ar": "أنظر إلى سوارى، ثلاثون كلمة وضوء واحد، الحد ليس عشر كلمات بل عشر أنفاس، الليلة التالية",
+   "es": "diez palabras Son diez respiraciones La noche siguiente,",
+   "ar": "عشر كلمات، عشر أنفاس، الليلة التالية",
    "target_words": [
     "palabra"
    ]
@@ -386,12 +416,19 @@
   },
   {
    "start_sec": 159.3,
-   "end_sec": 169.3,
-   "es": "hoy salvaste a todo el pueblo Y yo le cuento todo En una sola respiración Y mi tío por fin termina su chiste",
-   "ar": "أنقذت اليوم كل القرية، وأنا أحكي كل شيء في نفس النفس، وعمي أخيراً ينهى نكتته",
+   "end_sec": 165,
+   "es": "hoy salvaste a todo el pueblo Y yo le cuento todo En una sola",
+   "ar": "أنقذت اليوم القرية كلها، وأنا أحكي له كل شيء في جملة واحدة",
    "target_words": [
     "pueblo"
    ]
+  },
+  {
+   "start_sec": 165,
+   "end_sec": 169.3,
+   "es": "respiración Y mi tío por fin termina su chiste",
+   "ar": "نفسة، وعمي أخيراً ينهى نكتته",
+   "target_words": []
   },
   {
    "start_sec": 169.3,
@@ -632,15 +669,27 @@
   },
   {
    "start_sec": 81.7,
+   "end_sec": 87.2,
+   "es": "A las 11 miro por la ventana El r pasa por encima del puente",
+   "ar": "الساعة 11 أنظر من النافذة، يمر r فوق الجسر"
+  },
+  {
+   "start_sec": 87.2,
    "end_sec": 87.8,
-   "es": "A las 11 miro por la ventana El r pasa por encima del puente El agua",
-   "ar": "الساعة 11 أنظر من النافذة، النهر يمر فوق الجسر، الماء"
+   "es": "El agua",
+   "ar": "الماء"
   },
   {
    "start_sec": 87.8,
+   "end_sec": 93.2,
+   "es": "va a la calle principal Corro a la torre del reloj y toco la",
+   "ar": "تذهب إلى الشارع الرئيسي، أركض إلى برج الساعة وألمس"
+  },
+  {
+   "start_sec": 93.2,
    "end_sec": 93.8,
-   "es": "va a la calle principal Corro a la torre del reloj y toco la campana",
-   "ar": "يذهب إلى الشارع الرئيسي، أركض إلى برج الساعة وأضرب الجرس."
+   "es": "campana",
+   "ar": "الجرس"
   },
   {
    "start_sec": 93.8,
@@ -698,9 +747,15 @@
   },
   {
    "start_sec": 113.4,
+   "end_sec": 119.1,
+   "es": "solo una Entonces pienso en Nico Muchas palabras y solo una",
+   "ar": "واحدة فقط، أفكر في نيكو، كلمات كثيرة وواحدة"
+  },
+  {
+   "start_sec": 119.1,
    "end_sec": 124.4,
-   "es": "solo una Entonces pienso en Nico Muchas palabras y solo una luz Subo al lado de la campana y respiro muy muy fuerte",
-   "ar": "فقط واحدة أفكر في نيكو كلمات كثيرة وضوء واحد أصعد بجانب الجرس وأتنفس بقوة"
+   "es": "luz Subo al lado de la campana y respiro muy muy fuerte",
+   "ar": "ضوء، أصعد بجانب الجرس وأتنفس بقوة"
   },
   {
    "start_sec": 124.4,
@@ -740,9 +795,15 @@
   },
   {
    "start_sec": 146,
+   "end_sec": 151.5,
+   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son",
+   "ar": "أنظر إلى سوارى، ثلاثون كلمة وضوء، الحد ليس"
+  },
+  {
+   "start_sec": 151.5,
    "end_sec": 156.8,
-   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son diez palabras Son diez respiraciones La noche siguiente,",
-   "ar": "أنظر إلى سوارى، ثلاثون كلمة وضوء واحد، الحد ليس عشر كلمات بل عشر أنفاس، الليلة التالية"
+   "es": "diez palabras Son diez respiraciones La noche siguiente,",
+   "ar": "عشر كلمات، عشر أنفاس، الليلة التالية"
   },
   {
    "start_sec": 156.8,
@@ -758,9 +819,15 @@
   },
   {
    "start_sec": 159.3,
+   "end_sec": 165,
+   "es": "hoy salvaste a todo el pueblo Y yo le cuento todo En una sola",
+   "ar": "أنقذت اليوم القرية كلها، وأنا أحكي له كل شيء في جملة واحدة"
+  },
+  {
+   "start_sec": 165,
    "end_sec": 169.3,
-   "es": "hoy salvaste a todo el pueblo Y yo le cuento todo En una sola respiración Y mi tío por fin termina su chiste",
-   "ar": "أنقذت اليوم كل القرية، وأنا أحكي كل شيء في نفس النفس، وعمي أخيراً ينهى نكتته"
+   "es": "respiración Y mi tío por fin termina su chiste",
+   "ar": "نفسة، وعمي أخيراً ينهى نكتته"
   },
   {
    "start_sec": 169.3,

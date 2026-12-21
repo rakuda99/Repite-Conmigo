@@ -200,25 +200,49 @@
   },
   {
    "start_sec": 67.5,
-   "end_sec": 71.9,
-   "es": "Haz esto cada mañana. ¿Con tu café? Cinco cosas, cinco palabras.",
-   "ar": "افعل هذا كل صباح. مع قهوتك؟ خمسة أشياء، خمس كلمات.",
+   "end_sec": 69,
+   "es": "Haz esto cada mañana.",
+   "ar": "افعل هذا كل صباح",
    "target_words": [
-    "palabra",
-    "café",
     "mañana"
    ]
   },
   {
+   "start_sec": 69,
+   "end_sec": 69.9,
+   "es": "¿Con tu café?",
+   "ar": "مع قهوتك؟",
+   "target_words": [
+    "café"
+   ]
+  },
+  {
+   "start_sec": 69.9,
+   "end_sec": 71.9,
+   "es": "Cinco cosas, cinco palabras.",
+   "ar": "خمسة أشياء، خمسة كلمات",
+   "target_words": [
+    "palabra"
+   ]
+  },
+  {
    "start_sec": 72.6,
+   "end_sec": 73.6,
+   "es": "Una semana después,",
+   "ar": "بعد أسبوع",
+   "target_words": [
+    "semana"
+   ]
+  },
+  {
+   "start_sec": 73.6,
    "end_sec": 76,
-   "es": "Una semana después, su amiga pregunta otra vez: ¿quieres un café?",
-   "ar": "بعد أسبوع، تسأله صديقته مرة أخرى: هل تريد قهوة؟",
+   "es": "su amiga pregunta otra vez: ¿quieres un café?",
+   "ar": "صديقتها تسأل مرة أخرى: تريد قهوة؟",
    "target_words": [
     "amiga",
     "pregunta",
-    "café",
-    "semana"
+    "café"
    ]
   },
   {
@@ -471,9 +495,8 @@
   {
    "start_sec": 3,
    "end_sec": 6.4,
-   "es": "Su amiga le pregunta.",
-   "ar": "صديقته تسأله.",
-   "tip_ar": "le = له (مفعول غير مباشر). «su» = ـه/ـها."
+   "es": "Mira a Leo. Su amiga le pregunta.",
+   "ar": "انظر إلى ليو. صديقته تسأله."
   },
   {
    "start_sec": 6.4,
@@ -488,6 +511,12 @@
    "es": "Leo traduce cada palabra.",
    "ar": "ليو يترجم كل كلمة.",
    "tip_ar": "cada لا يتغير: cada palabra = كل كلمة."
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 13.6,
+   "es": "Después piensa la respuesta.",
+   "ar": "ثم يفكّر في الردّ."
   },
   {
    "start_sec": 13.6,
@@ -525,6 +554,24 @@
    "tip_ar": "لاحظ الجنس: el café مذكّر، والباقي مؤنّث."
   },
   {
+   "start_sec": 36.2,
+   "end_sec": 39.2,
+   "es": "Sin traducir. Sólo la cosa y la palabra.",
+   "ar": "بلا ترجمة. فقط الشيء والكلمة."
+  },
+  {
+   "start_sec": 39.2,
+   "end_sec": 43,
+   "es": "Muy fácil, ¿verdad?",
+   "ar": "سهل جدًا، أليس كذلك؟"
+  },
+  {
+   "start_sec": 43,
+   "end_sec": 45.3,
+   "es": "Ahora una frase corta.",
+   "ar": "الآن جملة قصيرة."
+  },
+  {
    "start_sec": 45.3,
    "end_sec": 48.3,
    "es": "El café está caliente.",
@@ -539,11 +586,29 @@
    "tip_ar": "الجمع المؤنّث las ← están. المكان بـ en."
   },
   {
+   "start_sec": 50.8,
+   "end_sec": 53.8,
+   "es": "La puerta está cerrada.",
+   "ar": "الباب مغلق."
+  },
+  {
    "start_sec": 53.8,
    "end_sec": 57.5,
    "es": "Y si no sabes una palabra, usa una imagen.",
    "ar": "وإذا لم تعرف كلمة، استخدم صورة.",
    "tip_ar": "si = إذا. usa أمر من usar."
+  },
+  {
+   "start_sec": 57.5,
+   "end_sec": 60.8,
+   "es": "Por ejemplo, frío: imagina hielo y nieve.",
+   "ar": "مثلًا، البرد: تخيّل الثلج والجليد."
+  },
+  {
+   "start_sec": 60.8,
+   "end_sec": 64.1,
+   "es": "Otra, calor: imagina el sol.",
+   "ar": "وأخرى، الحرارة: تخيّل الشمس."
   },
   {
    "start_sec": 64.1,
@@ -554,10 +619,34 @@
   },
   {
    "start_sec": 67.5,
-   "end_sec": 71.9,
+   "end_sec": 69,
    "es": "Haz esto cada mañana.",
-   "ar": "افعل هذا كل صباح.",
+   "ar": "افعل هذا كل صباح",
    "tip_ar": "haz أمر شاذ من hacer. cada mañana = كل صباح."
+  },
+  {
+   "start_sec": 69,
+   "end_sec": 69.9,
+   "es": "¿Con tu café?",
+   "ar": "مع قهوتك؟"
+  },
+  {
+   "start_sec": 69.9,
+   "end_sec": 71.9,
+   "es": "Cinco cosas, cinco palabras.",
+   "ar": "خمسة أشياء، خمسة كلمات"
+  },
+  {
+   "start_sec": 72.6,
+   "end_sec": 73.6,
+   "es": "Una semana después,",
+   "ar": "بعد أسبوع"
+  },
+  {
+   "start_sec": 73.6,
+   "end_sec": 76,
+   "es": "su amiga pregunta otra vez: ¿quieres un café?",
+   "ar": "صديقتها تسأل مرة أخرى: تريد قهوة؟"
   },
   {
    "start_sec": 76,
@@ -569,16 +658,20 @@
   {
    "start_sec": 80.6,
    "end_sec": 84.5,
-   "es": "Tu cabeza aprende rápido.",
-   "ar": "عقلك يتعلّم بسرعة.",
-   "tip_ar": "aprender = يتعلّم. rápido ظرف/حال."
+   "es": "Tu cabeza aprende rápido. Solo necesita práctica.",
+   "ar": "عقلك يتعلّم بسرعة. يحتاج فقط إلى تدريب."
   },
   {
    "start_sec": 84.5,
    "end_sec": 89.5,
-   "es": "¿Qué ves ahora mismo?",
-   "ar": "ماذا ترى الآن؟",
-   "tip_ar": "ver: yo veo، tú ves. ahora mismo = الآن تمامًا."
+   "es": "Ahora tú. ¿Qué ves ahora mismo?",
+   "ar": "الآن دورك. ماذا ترى الآن؟"
+  },
+  {
+   "start_sec": 89.5,
+   "end_sec": 94.5,
+   "es": "Escribe la palabra en español. Aquí, en los comentarios.",
+   "ar": "اكتب الكلمة بالإسبانية. هنا، في التعليقات."
   }
  ],
  "drills": [

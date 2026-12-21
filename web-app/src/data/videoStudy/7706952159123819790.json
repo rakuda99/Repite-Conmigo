@@ -147,9 +147,16 @@
   },
   {
    "start_sec": 95.5,
+   "end_sec": 102.6,
+   "es": "porque a veces me siento solo y a veces extraño a mis",
+   "ar": "لأنني أحيانًا أشعر بالوحدة وأحيانًا أفتقد",
+   "target_words": []
+  },
+  {
+   "start_sec": 102.6,
    "end_sec": 105.5,
-   "es": "porque a veces me siento solo y a veces extraño a mis compañeros de trabajo.",
-   "ar": "لأنني أحياناً أشعر بالوحدة وأحياناً أفتقد زملائي",
+   "es": "compañeros de trabajo.",
+   "ar": "زملائي في العمل.",
    "target_words": []
   },
   {
@@ -309,9 +316,15 @@
   },
   {
    "start_sec": 95.5,
+   "end_sec": 102.6,
+   "es": "porque a veces me siento solo y a veces extraño a mis",
+   "ar": "لأنني أحيانًا أشعر بالوحدة وأحيانًا أفتقد"
+  },
+  {
+   "start_sec": 102.6,
    "end_sec": 105.5,
-   "es": "porque a veces me siento solo y a veces extraño a mis compañeros de trabajo.",
-   "ar": "لأنني أحياناً أشعر بالوحدة وأحياناً أفتقد زملائي"
+   "es": "compañeros de trabajo.",
+   "ar": "زملائي في العمل."
   },
   {
    "start_sec": 105.5,

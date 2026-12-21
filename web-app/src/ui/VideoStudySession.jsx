@@ -2,7 +2,7 @@
    watch (video + synced Arabic caption) → vocabulary → sentences →
    drills → quiz (mcq + trap_fix + speaking) → score (needsReview < 75%). */
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { X, Check, RotateCcw, Sparkles, ListChecks, Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { X, Check, RotateCcw, Sparkles, ListChecks, Play, Pause, Volume2, VolumeX, Maximize } from 'lucide-react';
 import { PronounceButton } from './PronounceButton';
 import { recordVideoScore, NEEDS_REVIEW_BELOW } from '../logic/videoStudy';
 
@@ -85,6 +85,16 @@ export default function VideoStudySession({ video, onClose }) {
       if (videoRef.current) videoRef.current.muted = next;
       return next;
     });
+  }, []);
+
+  const toggleFullscreen = useCallback(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    try {
+      if (document.fullscreenElement) document.exitFullscreen?.();
+      else if (v.requestFullscreen) v.requestFullscreen();
+      else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+    } catch {}
   }, []);
 
   const drillPassed = useMemo(() => Object.values(drillState).filter((d) => d?.ok).length, [drillState]);
@@ -249,6 +259,9 @@ export default function VideoStudySession({ video, onClose }) {
               <button type="button" className="rc-btn rc-btn--soft rc-btn--sm" data-video-mute="true" aria-label={muted ? 'إلغاء الكتم' : 'كتم'} onClick={toggleMute}>
                 {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
               </button>
+              <button type="button" className="rc-btn rc-btn--soft rc-btn--sm" data-video-fullscreen="true" aria-label="تكبير الفيديو" onClick={toggleFullscreen}>
+                <Maximize size={15} />
+              </button>
             </div>
             {currentLine && (
               <div
@@ -256,7 +269,7 @@ export default function VideoStudySession({ video, onClose }) {
                 dir="rtl"
                 style={{
                   margin: '8px 0 0',
-                  height: 160,
+                  height: 178,
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -273,7 +286,7 @@ export default function VideoStudySession({ video, onClose }) {
                   dir="ltr"
                   style={{
                     fontWeight: 800,
-                    fontSize: '1.08rem',
+                    fontSize: '1.26rem',
                     lineHeight: 1.35,
                     display: '-webkit-box',
                     WebkitLineClamp: 3,
@@ -286,7 +299,7 @@ export default function VideoStudySession({ video, onClose }) {
                 <div
                   style={{
                     fontWeight: 800,
-                    fontSize: '1rem',
+                    fontSize: '1.14rem',
                     lineHeight: 1.45,
                     color: 'var(--brand-ink)',
                     display: '-webkit-box',
@@ -299,30 +312,6 @@ export default function VideoStudySession({ video, onClose }) {
                 </div>
               </div>
             )}
-            <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              {subs.map((s, i) => {
-                return (
-                  <button
-                    key={i}
-                    type="button"
-                    data-video-line={i}
-                    onClick={() => seek(s.start_sec)}
-                    style={{
-                      textAlign: 'right',
-                      border: '1px solid var(--line)',
-                      background: 'var(--surface)',
-                      borderRadius: 10,
-                      padding: '7px 10px',
-                      cursor: 'pointer',
-                      fontFamily: 'inherit',
-                    }}
-                  >
-                    <div dir="ltr" style={{ textAlign: 'left', fontSize: '0.94rem', fontWeight: 800 }}>{s.es}</div>
-                    <div style={{ fontSize: '0.86rem', fontWeight: 600, marginTop: 3 }}>{s.ar}</div>
-                  </button>
-                );
-              })}
-            </div>
             <button type="button" className="rc-btn rc-btn--primary rc-btn--block rc-btn--lg" data-video-goto="vocab" style={{ marginTop: 12 }} onClick={() => setPhase('vocab')}>
               التالي: المفردات
             </button>
@@ -543,6 +532,7 @@ export default function VideoStudySession({ video, onClose }) {
     </div>
   );
 }
+
 
 
 

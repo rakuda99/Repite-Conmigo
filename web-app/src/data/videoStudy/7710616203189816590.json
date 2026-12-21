@@ -28,13 +28,21 @@
   },
   {
    "start_sec": 15,
-   "end_sec": 27,
-   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno pequeño,",
-   "ar": "مم، هذا كبير لك، نعم، وأنت حبي، واحد صغير",
+   "end_sec": 24.9,
+   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor,",
+   "ar": "مم، هذا كبير لك، نعم، وأنت حبي.",
    "target_words": [
     "grande",
+    "amor"
+   ]
+  },
+  {
+   "start_sec": 24.9,
+   "end_sec": 27,
+   "es": "uno pequeño,",
+   "ar": "واحد صغير،",
+   "target_words": [
     "pequeño",
-    "amor",
     "uno"
    ]
   },
@@ -132,9 +140,15 @@
   },
   {
    "start_sec": 15,
+   "end_sec": 24.9,
+   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor,",
+   "ar": "مم، هذا كبير لك، نعم، وأنت حبي."
+  },
+  {
+   "start_sec": 24.9,
    "end_sec": 27,
-   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno pequeño,",
-   "ar": "مم، هذا كبير لك، نعم، وأنت حبي، واحد صغير"
+   "es": "uno pequeño,",
+   "ar": "واحد صغير،"
   },
   {
    "start_sec": 27,

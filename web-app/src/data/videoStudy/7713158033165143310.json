@@ -18,14 +18,21 @@
   },
   {
    "start_sec": 6.7,
-   "end_sec": 18.5,
-   "es": "30 minutos tengo calor puede abrir la ventana claro la música está muy",
-   "ar": "30 دقيقة، حرارة، افتح النافذة، الموسيقى عالية",
+   "end_sec": 17.1,
+   "es": "30 minutos tengo calor puede abrir la ventana claro la música",
+   "ar": "30 دقيقة أشعر بالحر، افتح النافذة، طبعًا الموسيقى",
    "target_words": [
     "ventana",
     "música",
     "claro"
    ]
+  },
+  {
+   "start_sec": 17.1,
+   "end_sec": 18.5,
+   "es": "está muy",
+   "ar": "إنها جدًا",
+   "target_words": []
   },
   {
    "start_sec": 18.5,
@@ -40,13 +47,20 @@
   },
   {
    "start_sec": 28.1,
-   "end_sec": 38.6,
-   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el cambio",
-   "ar": "لا أريد دفع أكثر، وصلنا 18 دولار، احتفظ بالباقي",
+   "end_sec": 37.6,
+   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el",
+   "ar": "لا أريد دفع أكثر، وصلنا 18 دولارًا، خذها.",
    "target_words": [
     "dólar",
     "claro"
    ]
+  },
+  {
+   "start_sec": 37.6,
+   "end_sec": 38.6,
+   "es": "cambio",
+   "ar": "تغيير",
+   "target_words": []
   },
   {
    "start_sec": 38.6,
@@ -125,9 +139,15 @@
   },
   {
    "start_sec": 6.7,
+   "end_sec": 17.1,
+   "es": "30 minutos tengo calor puede abrir la ventana claro la música",
+   "ar": "30 دقيقة أشعر بالحر، افتح النافذة، طبعًا الموسيقى"
+  },
+  {
+   "start_sec": 17.1,
    "end_sec": 18.5,
-   "es": "30 minutos tengo calor puede abrir la ventana claro la música está muy",
-   "ar": "30 دقيقة، حرارة، افتح النافذة، الموسيقى عالية"
+   "es": "está muy",
+   "ar": "إنها جدًا"
   },
   {
    "start_sec": 18.5,
@@ -137,9 +157,15 @@
   },
   {
    "start_sec": 28.1,
+   "end_sec": 37.6,
+   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el",
+   "ar": "لا أريد دفع أكثر، وصلنا 18 دولارًا، خذها."
+  },
+  {
+   "start_sec": 37.6,
    "end_sec": 38.6,
-   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el cambio",
-   "ar": "لا أريد دفع أكثر، وصلنا 18 دولار، احتفظ بالباقي"
+   "es": "cambio",
+   "ar": "تغيير"
   },
   {
    "start_sec": 38.6,

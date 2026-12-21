@@ -123,12 +123,19 @@
   },
   {
    "start_sec": 38.3,
-   "end_sec": 44.2,
-   "es": "Escuchas cada palabra, y un día entiendes, sin traducir, sin pensar.",
-   "ar": "تستمع لكل كلمة، وفي يوم ما تفهم دون ترجمة أو تفكير",
+   "end_sec": 43.2,
+   "es": "Escuchas cada palabra, y un día entiendes, sin traducir,",
+   "ar": "تستمع لكل كلمة وتفهم يوماً دون ترجمة",
    "target_words": [
     "escucha"
    ]
+  },
+  {
+   "start_sec": 43.2,
+   "end_sec": 44.2,
+   "es": "sin pensar.",
+   "ar": "دون التفكير",
+   "target_words": []
   },
   {
    "start_sec": 44.2,
@@ -448,9 +455,15 @@
   },
   {
    "start_sec": 38.3,
+   "end_sec": 43.2,
+   "es": "Escuchas cada palabra, y un día entiendes, sin traducir,",
+   "ar": "تستمع لكل كلمة وتفهم يوماً دون ترجمة"
+  },
+  {
+   "start_sec": 43.2,
    "end_sec": 44.2,
-   "es": "Escuchas cada palabra, y un día entiendes, sin traducir, sin pensar.",
-   "ar": "تستمع لكل كلمة، وفي يوم ما تفهم دون ترجمة أو تفكير"
+   "es": "sin pensar.",
+   "ar": "دون التفكير"
   },
   {
    "start_sec": 44.2,
