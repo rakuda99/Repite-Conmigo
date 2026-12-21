@@ -67,7 +67,7 @@ export default function MapSession({ map, onClose }) {
     position: 'fixed',
     inset: 0,
     zIndex: 320,
-    background: '#f7f5ef',
+    background: 'var(--bg)',
     overflowY: 'auto',
     padding: 14,
   };
@@ -326,5 +326,6 @@ export default function MapSession({ map, onClose }) {
     </div>
   );
 }
+
 
 

@@ -52,6 +52,8 @@ export default function VideoStudySession({ video, onClose }) {
   const [speakScore, setSpeakScore] = useState(null);
   const [finalScore, setFinalScore] = useState(null);
 
+  const portrait = Boolean(video.portrait);
+  const hideCaption = Boolean(video.hide_caption);
   const quiz = video.quiz || [];
   const item = quiz[qIdx];
   const subs = video.subtitles || [];
@@ -138,7 +140,9 @@ export default function VideoStudySession({ video, onClose }) {
     setPhase('quiz');
   };
 
-  const wrap = { position: 'fixed', inset: 0, zIndex: 320, background: '#f7f5ef', overflowY: 'auto', padding: '8px 8px 20px' };
+  const wrap = { position: 'fixed', inset: 0, zIndex: 320, background: 'var(--bg)', overflowY: 'auto', padding: '8px 8px 20px' };
+  const ctrlBtn = { minHeight: 38, padding: '0 11px', borderRadius: 12, border: '1px solid var(--line-2)', background: 'var(--surface-2)', color: 'var(--ink)' };
+
   const header = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
       <button
@@ -236,11 +240,11 @@ export default function VideoStudySession({ video, onClose }) {
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
                 onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-                style={{ width: 'calc(100% + 16px)', marginInline: -8, aspectRatio: '4 / 3', maxHeight: '52dvh', background: '#000', borderRadius: 10, objectFit: 'contain', display: 'block', cursor: 'pointer' }}
+                style={portrait ? { height: 'min(58dvh, 640px)', aspectRatio: '9 / 16', maxWidth: '100%', margin: '0 auto', background: '#000', borderRadius: 10, objectFit: 'contain', display: 'block', cursor: 'pointer' } : { width: 'calc(100% + 16px)', marginInline: -8, aspectRatio: '4 / 3', maxHeight: '52dvh', background: '#000', borderRadius: 10, objectFit: 'contain', display: 'block', cursor: 'pointer' }}
               />
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '8px 2px 0' }}>
-              <button type="button" className="rc-btn rc-btn--soft rc-btn--sm" data-video-play="true" aria-label={playing ? 'إيقاف' : 'تشغيل'} onClick={togglePlay}>
+              <button type="button" className="rc-btn" style={ctrlBtn} data-video-play="true" aria-label={playing ? 'إيقاف' : 'تشغيل'} onClick={togglePlay}>
                 {playing ? <Pause size={15} /> : <Play size={15} />}
               </button>
               <span className="rc-sub" dir="ltr" style={{ fontSize: '0.72rem', fontVariantNumeric: 'tabular-nums' }}>
@@ -256,14 +260,14 @@ export default function VideoStudySession({ video, onClose }) {
                 onChange={(e) => seek(Number(e.target.value))}
                 style={{ flex: 1, accentColor: 'var(--brand)', direction: 'ltr' }}
               />
-              <button type="button" className="rc-btn rc-btn--soft rc-btn--sm" data-video-mute="true" aria-label={muted ? 'إلغاء الكتم' : 'كتم'} onClick={toggleMute}>
+              <button type="button" className="rc-btn" style={ctrlBtn} data-video-mute="true" aria-label={muted ? 'إلغاء الكتم' : 'كتم'} onClick={toggleMute}>
                 {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
               </button>
-              <button type="button" className="rc-btn rc-btn--soft rc-btn--sm" data-video-fullscreen="true" aria-label="تكبير الفيديو" onClick={toggleFullscreen}>
+              <button type="button" className="rc-btn" style={ctrlBtn} data-video-fullscreen="true" aria-label="تكبير الفيديو" onClick={toggleFullscreen}>
                 <Maximize size={15} />
               </button>
             </div>
-            {currentLine && (
+            {currentLine && !hideCaption && (
               <div
                 data-video-caption="true"
                 dir="rtl"
@@ -532,6 +536,8 @@ export default function VideoStudySession({ video, onClose }) {
     </div>
   );
 }
+
+
 
 
 
