@@ -18,25 +18,42 @@
   },
   {
    "start_sec": 6.7,
-   "end_sec": 28.1,
-   "es": "30 minutos tengo calor puede abrir la ventana claro la música está muy alta claro vamos por la carretera sí cuesta 3 dólares más",
-   "ar": "30 دقيقة، أشعر بالحر، هل يمكنك فتح النافذة، طبعاً، الموسيقى عالية جداً، طبعاً، سنسلك الطريق، نعم، يكلف 3 دولارات إضافية",
+   "end_sec": 18.5,
+   "es": "30 minutos tengo calor puede abrir la ventana claro la música está muy",
+   "ar": "30 دقيقة، حرارة، افتح النافذة، الموسيقى عالية",
    "target_words": [
     "ventana",
-    "carretera",
-    "dólar",
     "música",
     "claro"
    ]
   },
   {
+   "start_sec": 18.5,
+   "end_sec": 28.1,
+   "es": "alta claro vamos por la carretera sí cuesta 3 dólares más",
+   "ar": "عالية، لنذهب على الطريق، نعم يكلف 3 دولارات أكثر",
+   "target_words": [
+    "carretera",
+    "dólar",
+    "claro"
+   ]
+  },
+  {
    "start_sec": 28.1,
-   "end_sec": 43.2,
-   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el cambio gracias que tenga un buen día",
-   "ar": "لا أريد الدفع أكثر، طبعاً، وصلنا إلى 18 دولاراً، احتفظ بالباقي، شكراً، أتمنى لك يوماً طيباً",
+   "end_sec": 38.6,
+   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el cambio",
+   "ar": "لا أريد دفع أكثر، وصلنا 18 دولار، احتفظ بالباقي",
    "target_words": [
     "dólar",
-    "claro",
+    "claro"
+   ]
+  },
+  {
+   "start_sec": 38.6,
+   "end_sec": 43.2,
+   "es": "gracias que tenga un buen día",
+   "ar": "شكراً، أتمنى لك يوماً طيباً",
+   "target_words": [
     "gracias"
    ]
   }
@@ -108,15 +125,27 @@
   },
   {
    "start_sec": 6.7,
+   "end_sec": 18.5,
+   "es": "30 minutos tengo calor puede abrir la ventana claro la música está muy",
+   "ar": "30 دقيقة، حرارة، افتح النافذة، الموسيقى عالية"
+  },
+  {
+   "start_sec": 18.5,
    "end_sec": 28.1,
-   "es": "30 minutos tengo calor puede abrir la ventana claro la música está muy alta claro vamos por la carretera sí cuesta 3 dólares más",
-   "ar": "30 دقيقة، أشعر بالحر، هل يمكنك فتح النافذة، طبعاً، الموسيقى عالية جداً، طبعاً، سنسلك الطريق، نعم، يكلف 3 دولارات إضافية"
+   "es": "alta claro vamos por la carretera sí cuesta 3 dólares más",
+   "ar": "عالية، لنذهب على الطريق، نعم يكلف 3 دولارات أكثر"
   },
   {
    "start_sec": 28.1,
+   "end_sec": 38.6,
+   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el cambio",
+   "ar": "لا أريد دفع أكثر، وصلنا 18 دولار، احتفظ بالباقي"
+  },
+  {
+   "start_sec": 38.6,
    "end_sec": 43.2,
-   "es": "no quiero pagar más claro llegamos 18 dólares quédese con el cambio gracias que tenga un buen día",
-   "ar": "لا أريد الدفع أكثر، طبعاً، وصلنا إلى 18 دولاراً، احتفظ بالباقي، شكراً، أتمنى لك يوماً طيباً"
+   "es": "gracias que tenga un buen día",
+   "ar": "شكراً، أتمنى لك يوماً طيباً"
   }
  ],
  "drills": [

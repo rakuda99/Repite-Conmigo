@@ -251,13 +251,56 @@ export default function VideoStudySession({ video, onClose }) {
               </button>
             </div>
             {currentLine && (
-              <div data-video-caption="true" dir="rtl" style={{ margin: '10px auto 0', maxWidth: 400, textAlign: 'center', background: 'var(--surface-2)', borderRadius: 12, padding: '10px 12px', fontWeight: 800 }}>
-                {currentLine.ar || currentLine.es}
+              <div
+                data-video-caption="true"
+                dir="rtl"
+                style={{
+                  margin: '8px 0 0',
+                  height: 160,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: 4,
+                  textAlign: 'center',
+                  background: 'var(--surface-2)',
+                  borderRadius: 12,
+                  padding: '8px 14px',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  dir="ltr"
+                  style={{
+                    fontWeight: 800,
+                    fontSize: '1.08rem',
+                    lineHeight: 1.35,
+                    display: '-webkit-box',
+                    WebkitLineClamp: 3,
+                    WebkitBoxOrient: 'vertical',
+                    overflow: 'hidden',
+                  }}
+                >
+                  {currentLine.es}
+                </div>
+                <div
+                  style={{
+                    fontWeight: 800,
+                    fontSize: '1rem',
+                    lineHeight: 1.45,
+                    color: 'var(--brand-ink)',
+                    display: '-webkit-box',
+                    WebkitLineClamp: 3,
+                    WebkitBoxOrient: 'vertical',
+                    overflow: 'hidden',
+                  }}
+                >
+                  {currentLine.ar}
+                </div>
               </div>
             )}
             <div style={{ marginTop: 12, display: 'flex', flexDirection: 'column', gap: 6 }}>
               {subs.map((s, i) => {
-                const active = currentLine === s;
                 return (
                   <button
                     key={i}
@@ -266,16 +309,16 @@ export default function VideoStudySession({ video, onClose }) {
                     onClick={() => seek(s.start_sec)}
                     style={{
                       textAlign: 'right',
-                      border: `1px solid ${active ? 'var(--brand)' : 'var(--line)'}`,
-                      background: active ? 'var(--brand-soft)' : 'var(--surface)',
+                      border: '1px solid var(--line)',
+                      background: 'var(--surface)',
                       borderRadius: 10,
                       padding: '7px 10px',
                       cursor: 'pointer',
                       fontFamily: 'inherit',
                     }}
                   >
-                    <div dir="ltr" style={{ textAlign: 'left', fontSize: '0.84rem', fontWeight: 800 }}>{s.es}</div>
-                    <div className="rc-sub" style={{ fontSize: '0.76rem' }}>{s.ar}</div>
+                    <div dir="ltr" style={{ textAlign: 'left', fontSize: '0.94rem', fontWeight: 800 }}>{s.es}</div>
+                    <div style={{ fontSize: '0.86rem', fontWeight: 600, marginTop: 3 }}>{s.ar}</div>
                   </button>
                 );
               })}
@@ -500,6 +543,8 @@ export default function VideoStudySession({ video, onClose }) {
     </div>
   );
 }
+
+
 
 
 

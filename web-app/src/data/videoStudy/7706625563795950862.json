@@ -162,13 +162,27 @@
   },
   {
    "start_sec": 57.3,
-   "end_sec": 65.3,
-   "es": "Pero guardo mi última palabra para mi hermano Nico. Tiene seis años. Cada noche respira fuerte y dice...",
-   "ar": "لكن أحتفظ بكلمتي الأخيرة لابني نيكو. عمره ست سنوات. كل ليلة يتنفس بقوة ويقول...",
+   "end_sec": 61.3,
+   "es": "Pero guardo mi última palabra para mi hermano Nico.",
+   "ar": "لكن أحتفظ بكلمتي الأخيرة لأخي نيكو.",
    "target_words": [
     "palabra",
     "Nico"
    ]
+  },
+  {
+   "start_sec": 61.3,
+   "end_sec": 62.6,
+   "es": "Tiene seis años.",
+   "ar": "هو عمره ست سنوات.",
+   "target_words": []
+  },
+  {
+   "start_sec": 62.6,
+   "end_sec": 65.3,
+   "es": "Cada noche respira fuerte y dice...",
+   "ar": "كل ليلة يتنفس بقوة ويقول...",
+   "target_words": []
   },
   {
    "start_sec": 65.3,
@@ -188,34 +202,113 @@
   },
   {
    "start_sec": 75.4,
-   "end_sec": 81.7,
-   "es": "El viernes llueve todo el día. Nico se duerme temprano. Yo todavía tengo una luz.",
-   "ar": "يوم الجمعة تمطر طوال اليوم. ينام نيكو مبكرًا. ما زلت لدي ضوء واحد.",
+   "end_sec": 77.8,
+   "es": "El viernes llueve todo el día.",
+   "ar": "يوم الجمعة تمطر طوال اليوم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 77.8,
+   "end_sec": 79.7,
+   "es": "Nico se duerme temprano.",
+   "ar": "نيكو ينام مبكراً.",
    "target_words": [
     "Nico"
    ]
   },
   {
+   "start_sec": 79.7,
+   "end_sec": 81.7,
+   "es": "Yo todavía tengo una luz.",
+   "ar": "ما زلت أملك ضوءاً.",
+   "target_words": []
+  },
+  {
    "start_sec": 81.7,
+   "end_sec": 87.8,
+   "es": "A las 11 miro por la ventana El r pasa por encima del puente El agua",
+   "ar": "الساعة 11 أنظر من النافذة، النهر يمر فوق الجسر، الماء",
+   "target_words": []
+  },
+  {
+   "start_sec": 87.8,
+   "end_sec": 93.8,
+   "es": "va a la calle principal Corro a la torre del reloj y toco la campana",
+   "ar": "يذهب إلى الشارع الرئيسي، أركض إلى برج الساعة وأضرب الجرس.",
+   "target_words": []
+  },
+  {
+   "start_sec": 93.8,
    "end_sec": 97.5,
-   "es": "A las 11 miro por la ventana El r pasa por encima del puente El agua va a la calle principal Corro a la torre del reloj y toco la campana Todos salen en pijama Pero los adultos ya",
-   "ar": "في الساعة الحادية عشرة أنظر من النافذة. يمر R فوق الجسر. الماء يذهب إلى الشارع الرئيسي. أركض إلى برج الساعة وأضرب الجرس. الجميع يخرجون بالبيجامة لكن البالغين",
+   "es": "Todos salen en pijama Pero los adultos ya",
+   "ar": "الجميع يخرجون بالبيجاما لكن البالغون بالفعل",
    "target_words": []
   },
   {
    "start_sec": 97.5,
-   "end_sec": 111.7,
-   "es": "no tienen palabras. El vecino levanta el puño. Mamá señala nuestra casa. Yo señalo el río. Y piensan, otra vez el chico pato. Las puertas se cierran. El agua llega a las escaleras.",
-   "ar": "لا يملكون كلمات. الجار يرفع قبضته. الأم تشير إلى منزلنا. أتشير إلى النهر. ويظنون، مرة أخرى صبي البط. الأبواب تغلق. الماء يصل إلى الدرج.",
+   "end_sec": 99.1,
+   "es": "no tienen palabras.",
+   "ar": "ليس لديهم كلمات.",
    "target_words": [
     "palabra"
    ]
   },
   {
+   "start_sec": 99.1,
+   "end_sec": 101.2,
+   "es": "El vecino levanta el puño.",
+   "ar": "الجار يرفع قبضته",
+   "target_words": []
+  },
+  {
+   "start_sec": 101.2,
+   "end_sec": 103.2,
+   "es": "Mamá señala nuestra casa.",
+   "ar": "الأم تشير إلى منزلنا",
+   "target_words": []
+  },
+  {
+   "start_sec": 103.2,
+   "end_sec": 104.6,
+   "es": "Yo señalo el río.",
+   "ar": "أنا أشير إلى النهر",
+   "target_words": []
+  },
+  {
+   "start_sec": 104.6,
+   "end_sec": 107.4,
+   "es": "Y piensan, otra vez el chico pato.",
+   "ar": "ويظنون مرة أخرى الفتى البطة",
+   "target_words": []
+  },
+  {
+   "start_sec": 107.4,
+   "end_sec": 109.3,
+   "es": "Las puertas se cierran.",
+   "ar": "الأبواب تغلق",
+   "target_words": []
+  },
+  {
+   "start_sec": 109.3,
+   "end_sec": 111.7,
+   "es": "El agua llega a las escaleras.",
+   "ar": "الماء يصل إلى السلالم",
+   "target_words": []
+  },
+  {
    "start_sec": 111.7,
+   "end_sec": 113.4,
+   "es": "Tengo una palabra,",
+   "ar": "لدي كلمة",
+   "target_words": [
+    "palabra"
+   ]
+  },
+  {
+   "start_sec": 113.4,
    "end_sec": 124.4,
-   "es": "Tengo una palabra, solo una Entonces pienso en Nico Muchas palabras y solo una luz Subo al lado de la campana y respiro muy muy fuerte",
-   "ar": "لدي كلمة واحدة فقط. ثم أفكر في نيكو. كلمات كثيرة وأضواء واحدة. أرتفع بجانب الجرس وأتنفس بقوة جدًا.",
+   "es": "solo una Entonces pienso en Nico Muchas palabras y solo una luz Subo al lado de la campana y respiro muy muy fuerte",
+   "ar": "فقط واحدة أفكر في نيكو كلمات كثيرة وضوء واحد أصعد بجانب الجرس وأتنفس بقوة",
    "target_words": [
     "palabra",
     "Nico"
@@ -244,29 +337,58 @@
   },
   {
    "start_sec": 134.3,
-   "end_sec": 146,
-   "es": "Se apaga una luz, solo una Todo el pueblo corre a la colina Mamá lleva a Nico, el vecino lleva a su gato Abajo, el agua cubre la calle",
-   "ar": "يطفئ ضوء واحد فقط. يركض كل القرى إلى التل. الأم تحمل نيكو، الجار يحمل قطته. أسفل، يغطي الماء الشارع.",
+   "end_sec": 135.8,
+   "es": "Se apaga una luz,",
+   "ar": "تنطفئ ضوء",
+   "target_words": []
+  },
+  {
+   "start_sec": 135.8,
+   "end_sec": 141.1,
+   "es": "solo una Todo el pueblo corre a la colina Mamá lleva a Nico,",
+   "ar": "فقط واحدة، يركض كل القرية إلى التل، الأم تحمل نيكو",
    "target_words": [
     "pueblo",
     "Nico"
    ]
   },
   {
+   "start_sec": 141.1,
+   "end_sec": 146,
+   "es": "el vecino lleva a su gato Abajo, el agua cubre la calle",
+   "ar": "الجار يحمل قطه إلى الأسفل، الماء يغطي الشارع",
+   "target_words": []
+  },
+  {
    "start_sec": 146,
-   "end_sec": 158.6,
-   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son diez palabras Son diez respiraciones La noche siguiente, Nico respira fuerte",
-   "ar": "أنظر إلى معصمي. ثلاثون كلمة وضوء واحد. الحد ليس عشرة كلمات. هو عشرة تنفسات. الليلة التالية، يتنفس نيكو بقوة.",
+   "end_sec": 156.8,
+   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son diez palabras Son diez respiraciones La noche siguiente,",
+   "ar": "أنظر إلى سوارى، ثلاثون كلمة وضوء واحد، الحد ليس عشر كلمات بل عشر أنفاس، الليلة التالية",
    "target_words": [
-    "palabra",
+    "palabra"
+   ]
+  },
+  {
+   "start_sec": 156.8,
+   "end_sec": 158.6,
+   "es": "Nico respira fuerte",
+   "ar": "نيكو يتنفس بقوة",
+   "target_words": [
     "Nico"
    ]
   },
   {
    "start_sec": 158.6,
+   "end_sec": 159.3,
+   "es": "Hermano,",
+   "ar": "أخي",
+   "target_words": []
+  },
+  {
+   "start_sec": 159.3,
    "end_sec": 169.3,
-   "es": "Hermano, hoy salvaste a todo el pueblo Y yo le cuento todo En una sola respiración Y mi tío por fin termina su chiste",
-   "ar": "أخي، اليوم أنقذت كل القرى. وأخبرته بكل شيء في نفس التنفس. وأخيرًا ينهي عمّي نكتته.",
+   "es": "hoy salvaste a todo el pueblo Y yo le cuento todo En una sola respiración Y mi tío por fin termina su chiste",
+   "ar": "أنقذت اليوم كل القرية، وأنا أحكي كل شيء في نفس النفس، وعمي أخيراً ينهى نكتته",
    "target_words": [
     "pueblo"
    ]
@@ -462,9 +584,21 @@
   },
   {
    "start_sec": 57.3,
+   "end_sec": 61.3,
+   "es": "Pero guardo mi última palabra para mi hermano Nico.",
+   "ar": "لكن أحتفظ بكلمتي الأخيرة لأخي نيكو."
+  },
+  {
+   "start_sec": 61.3,
+   "end_sec": 62.6,
+   "es": "Tiene seis años.",
+   "ar": "هو عمره ست سنوات."
+  },
+  {
+   "start_sec": 62.6,
    "end_sec": 65.3,
-   "es": "Pero guardo mi última palabra para mi hermano Nico. Tiene seis años. Cada noche respira fuerte y dice...",
-   "ar": "لكن أحتفظ بكلمتي الأخيرة لابني نيكو. عمره ست سنوات. كل ليلة يتنفس بقوة ويقول..."
+   "es": "Cada noche respira fuerte y dice...",
+   "ar": "كل ليلة يتنفس بقوة ويقول..."
   },
   {
    "start_sec": 65.3,
@@ -480,27 +614,93 @@
   },
   {
    "start_sec": 75.4,
+   "end_sec": 77.8,
+   "es": "El viernes llueve todo el día.",
+   "ar": "يوم الجمعة تمطر طوال اليوم."
+  },
+  {
+   "start_sec": 77.8,
+   "end_sec": 79.7,
+   "es": "Nico se duerme temprano.",
+   "ar": "نيكو ينام مبكراً."
+  },
+  {
+   "start_sec": 79.7,
    "end_sec": 81.7,
-   "es": "El viernes llueve todo el día. Nico se duerme temprano. Yo todavía tengo una luz.",
-   "ar": "يوم الجمعة تمطر طوال اليوم. ينام نيكو مبكرًا. ما زلت لدي ضوء واحد."
+   "es": "Yo todavía tengo una luz.",
+   "ar": "ما زلت أملك ضوءاً."
   },
   {
    "start_sec": 81.7,
+   "end_sec": 87.8,
+   "es": "A las 11 miro por la ventana El r pasa por encima del puente El agua",
+   "ar": "الساعة 11 أنظر من النافذة، النهر يمر فوق الجسر، الماء"
+  },
+  {
+   "start_sec": 87.8,
+   "end_sec": 93.8,
+   "es": "va a la calle principal Corro a la torre del reloj y toco la campana",
+   "ar": "يذهب إلى الشارع الرئيسي، أركض إلى برج الساعة وأضرب الجرس."
+  },
+  {
+   "start_sec": 93.8,
    "end_sec": 97.5,
-   "es": "A las 11 miro por la ventana El r pasa por encima del puente El agua va a la calle principal Corro a la torre del reloj y toco la campana Todos salen en pijama Pero los adultos ya",
-   "ar": "في الساعة الحادية عشرة أنظر من النافذة. يمر R فوق الجسر. الماء يذهب إلى الشارع الرئيسي. أركض إلى برج الساعة وأضرب الجرس. الجميع يخرجون بالبيجامة لكن البالغين"
+   "es": "Todos salen en pijama Pero los adultos ya",
+   "ar": "الجميع يخرجون بالبيجاما لكن البالغون بالفعل"
   },
   {
    "start_sec": 97.5,
+   "end_sec": 99.1,
+   "es": "no tienen palabras.",
+   "ar": "ليس لديهم كلمات."
+  },
+  {
+   "start_sec": 99.1,
+   "end_sec": 101.2,
+   "es": "El vecino levanta el puño.",
+   "ar": "الجار يرفع قبضته"
+  },
+  {
+   "start_sec": 101.2,
+   "end_sec": 103.2,
+   "es": "Mamá señala nuestra casa.",
+   "ar": "الأم تشير إلى منزلنا"
+  },
+  {
+   "start_sec": 103.2,
+   "end_sec": 104.6,
+   "es": "Yo señalo el río.",
+   "ar": "أنا أشير إلى النهر"
+  },
+  {
+   "start_sec": 104.6,
+   "end_sec": 107.4,
+   "es": "Y piensan, otra vez el chico pato.",
+   "ar": "ويظنون مرة أخرى الفتى البطة"
+  },
+  {
+   "start_sec": 107.4,
+   "end_sec": 109.3,
+   "es": "Las puertas se cierran.",
+   "ar": "الأبواب تغلق"
+  },
+  {
+   "start_sec": 109.3,
    "end_sec": 111.7,
-   "es": "no tienen palabras. El vecino levanta el puño. Mamá señala nuestra casa. Yo señalo el río. Y piensan, otra vez el chico pato. Las puertas se cierran. El agua llega a las escaleras.",
-   "ar": "لا يملكون كلمات. الجار يرفع قبضته. الأم تشير إلى منزلنا. أتشير إلى النهر. ويظنون، مرة أخرى صبي البط. الأبواب تغلق. الماء يصل إلى الدرج."
+   "es": "El agua llega a las escaleras.",
+   "ar": "الماء يصل إلى السلالم"
   },
   {
    "start_sec": 111.7,
+   "end_sec": 113.4,
+   "es": "Tengo una palabra,",
+   "ar": "لدي كلمة"
+  },
+  {
+   "start_sec": 113.4,
    "end_sec": 124.4,
-   "es": "Tengo una palabra, solo una Entonces pienso en Nico Muchas palabras y solo una luz Subo al lado de la campana y respiro muy muy fuerte",
-   "ar": "لدي كلمة واحدة فقط. ثم أفكر في نيكو. كلمات كثيرة وأضواء واحدة. أرتفع بجانب الجرس وأتنفس بقوة جدًا."
+   "es": "solo una Entonces pienso en Nico Muchas palabras y solo una luz Subo al lado de la campana y respiro muy muy fuerte",
+   "ar": "فقط واحدة أفكر في نيكو كلمات كثيرة وضوء واحد أصعد بجانب الجرس وأتنفس بقوة"
   },
   {
    "start_sec": 124.4,
@@ -522,21 +722,45 @@
   },
   {
    "start_sec": 134.3,
+   "end_sec": 135.8,
+   "es": "Se apaga una luz,",
+   "ar": "تنطفئ ضوء"
+  },
+  {
+   "start_sec": 135.8,
+   "end_sec": 141.1,
+   "es": "solo una Todo el pueblo corre a la colina Mamá lleva a Nico,",
+   "ar": "فقط واحدة، يركض كل القرية إلى التل، الأم تحمل نيكو"
+  },
+  {
+   "start_sec": 141.1,
    "end_sec": 146,
-   "es": "Se apaga una luz, solo una Todo el pueblo corre a la colina Mamá lleva a Nico, el vecino lleva a su gato Abajo, el agua cubre la calle",
-   "ar": "يطفئ ضوء واحد فقط. يركض كل القرى إلى التل. الأم تحمل نيكو، الجار يحمل قطته. أسفل، يغطي الماء الشارع."
+   "es": "el vecino lleva a su gato Abajo, el agua cubre la calle",
+   "ar": "الجار يحمل قطه إلى الأسفل، الماء يغطي الشارع"
   },
   {
    "start_sec": 146,
+   "end_sec": 156.8,
+   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son diez palabras Son diez respiraciones La noche siguiente,",
+   "ar": "أنظر إلى سوارى، ثلاثون كلمة وضوء واحد، الحد ليس عشر كلمات بل عشر أنفاس، الليلة التالية"
+  },
+  {
+   "start_sec": 156.8,
    "end_sec": 158.6,
-   "es": "Miro mi pulsera Treinta palabras y una luz El límite no son diez palabras Son diez respiraciones La noche siguiente, Nico respira fuerte",
-   "ar": "أنظر إلى معصمي. ثلاثون كلمة وضوء واحد. الحد ليس عشرة كلمات. هو عشرة تنفسات. الليلة التالية، يتنفس نيكو بقوة."
+   "es": "Nico respira fuerte",
+   "ar": "نيكو يتنفس بقوة"
   },
   {
    "start_sec": 158.6,
+   "end_sec": 159.3,
+   "es": "Hermano,",
+   "ar": "أخي"
+  },
+  {
+   "start_sec": 159.3,
    "end_sec": 169.3,
-   "es": "Hermano, hoy salvaste a todo el pueblo Y yo le cuento todo En una sola respiración Y mi tío por fin termina su chiste",
-   "ar": "أخي، اليوم أنقذت كل القرى. وأخبرته بكل شيء في نفس التنفس. وأخيرًا ينهي عمّي نكتته."
+   "es": "hoy salvaste a todo el pueblo Y yo le cuento todo En una sola respiración Y mi tío por fin termina su chiste",
+   "ar": "أنقذت اليوم كل القرية، وأنا أحكي كل شيء في نفس النفس، وعمي أخيراً ينهى نكتته"
   },
   {
    "start_sec": 169.3,

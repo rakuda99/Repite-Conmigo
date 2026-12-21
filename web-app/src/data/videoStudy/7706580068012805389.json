@@ -8,77 +8,292 @@
  "subtitles": [
   {
    "start_sec": 0.2,
-   "end_sec": 8.9,
-   "es": "Escucha español todos los días, sólo 15 minutos. Es el paso más importante. ¿Quieres hablar mejor?",
-   "ar": "استمع إلى الإسبانية كل يوم، فقط 15 دقيقة. هذا هو الخطوة الأكثر أهمية. هل تريد التحدث بشكل أفضل؟",
+   "end_sec": 4.6,
+   "es": "Escucha español todos los días, sólo 15 minutos.",
+   "ar": "استمع للإسبانية كل يوم، فقط 15 دقيقة",
    "target_words": [
     "escucha",
     "días",
-    "minutos",
+    "minutos"
+   ]
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 6.9,
+   "es": "Es el paso más importante.",
+   "ar": "إنه الخطوة الأهم",
+   "target_words": []
+  },
+  {
+   "start_sec": 6.9,
+   "end_sec": 8.9,
+   "es": "¿Quieres hablar mejor?",
+   "ar": "هل تريد التحدث بشكل أفضل",
+   "target_words": [
     "habla"
    ]
   },
   {
    "start_sec": 9.4,
-   "end_sec": 17.8,
-   "es": "Primero, escucha mucho. No sólo los lunes. No sólo antes del examen. Todos los días, un poquito.",
-   "ar": "أولاً، استمع كثيراً. ليس فقط أيام الاثنين. ليس فقط قبل الامتحان. كل يوم، قليلاً.",
+   "end_sec": 11.5,
+   "es": "Primero, escucha mucho.",
+   "ar": "أولاً، استمع كثيراً",
    "target_words": [
-    "escucha",
+    "escucha"
+   ]
+  },
+  {
+   "start_sec": 11.5,
+   "end_sec": 13.1,
+   "es": "No sólo los lunes.",
+   "ar": "ليس فقط يوم الاثنين",
+   "target_words": []
+  },
+  {
+   "start_sec": 13.1,
+   "end_sec": 15.4,
+   "es": "No sólo antes del examen.",
+   "ar": "ليس فقط قبل الامتحان",
+   "target_words": []
+  },
+  {
+   "start_sec": 15.4,
+   "end_sec": 17.8,
+   "es": "Todos los días, un poquito.",
+   "ar": "كل يوم، قليلًا",
+   "target_words": [
     "días"
    ]
   },
   {
    "start_sec": 18.8,
-   "end_sec": 35.4,
-   "es": "¿Por qué funciona? Mira a tus vecinos. Hablan muy, muy rápido. Para ti, es un solo sonido largo, y tú no entiendes nada. Tu libro habla lento y claro. La gente real no, pero si escuchas cada",
-   "ar": "لماذا ينجح؟ انظر إلى جيرانك. يتكلمون بسرعة هائلة، بالنسبة لك يبدو صوتًا واحدًا طويلاً ولا تفهم شيئًا. كتابك يتكلم ببطء ووضوح. الناس الحقيقيون لا يفعلون ذلك، لكن إذا استمعت كل",
+   "end_sec": 20.4,
+   "es": "¿Por qué funciona?",
+   "ar": "لماذا يعمل",
+   "target_words": []
+  },
+  {
+   "start_sec": 20.4,
+   "end_sec": 22.1,
+   "es": "Mira a tus vecinos.",
+   "ar": "انظر إلى جيرانك",
+   "target_words": []
+  },
+  {
+   "start_sec": 22.1,
+   "end_sec": 24.2,
+   "es": "Hablan muy, muy rápido.",
+   "ar": "يتكلمون سريعًا جدًا",
    "target_words": [
-    "escucha",
     "habla",
     "rápido"
+   ]
+  },
+  {
+   "start_sec": 24.2,
+   "end_sec": 29.3,
+   "es": "Para ti, es un solo sonido largo, y tú no entiendes nada.",
+   "ar": "بالنسبة لك، هو صوت واحد طويل، ولا تفهم شيئًا",
+   "target_words": []
+  },
+  {
+   "start_sec": 29.3,
+   "end_sec": 31.9,
+   "es": "Tu libro habla lento y claro.",
+   "ar": "كتابك يتحدث ببطء ووضوح",
+   "target_words": [
+    "habla"
+   ]
+  },
+  {
+   "start_sec": 31.9,
+   "end_sec": 35.4,
+   "es": "La gente real no, pero si escuchas cada",
+   "ar": "الناس الحقيقيون لا، لكن إذا استمعت كل",
+   "target_words": [
+    "escucha"
    ]
   },
   {
    "start_sec": 35.4,
-   "end_sec": 51.2,
-   "es": "día, tus oídos aprenden el ritmo. Escuchas cada palabra, y un día entiendes, sin traducir, sin pensar. Entonces, ¿qué escuchas? Canciones que te gustan, un podcast fácil, una serie con",
-   "ar": "يومًا، تتعلم أذناك الإيقاع. تستمع لكل كلمة، وفي يوم تفهم دون ترجمة أو تفكير. فماذا تسمع؟ أغاني تحبها، بودكاست سهل، مسلسل مع",
+   "end_sec": 38.3,
+   "es": "día, tus oídos aprenden el ritmo.",
+   "ar": "يوم، تتعلم أذناك الإيقاع",
+   "target_words": []
+  },
+  {
+   "start_sec": 38.3,
+   "end_sec": 44.2,
+   "es": "Escuchas cada palabra, y un día entiendes, sin traducir, sin pensar.",
+   "ar": "تستمع لكل كلمة، وفي يوم ما تفهم دون ترجمة أو تفكير",
    "target_words": [
     "escucha"
    ]
+  },
+  {
+   "start_sec": 44.2,
+   "end_sec": 46.3,
+   "es": "Entonces, ¿qué escuchas?",
+   "ar": "إذن، ماذا تسمع؟",
+   "target_words": [
+    "escucha"
+   ]
+  },
+  {
+   "start_sec": 46.3,
+   "end_sec": 51.2,
+   "es": "Canciones que te gustan, un podcast fácil, una serie con",
+   "ar": "أغاني تحبها، بودكاست سهل، مسلسل مع",
+   "target_words": []
   },
   {
    "start_sec": 51.2,
-   "end_sec": 68.5,
-   "es": "subtítulos. Si te gusta, escuchas más. Y si no entiendes todo, no pasa nada. Al principio nadie entiende todo. Hoy entiendes una palabra, mañana tres palabras. Eso es progreso, pequeño pero real.",
-   "ar": "ترجمات. إذا أعجبك، تستمع أكثر. وإذا لم تفهم كل شيء لا بأس. في البداية لا أحد يفهم كله. اليوم تفهم كلمة واحدة، غدًا ثلاث كلمات. هذا تقدم، صغير لكنه حقيقي.",
+   "end_sec": 52.2,
+   "es": "subtítulos.",
+   "ar": "ترجمة",
+   "target_words": []
+  },
+  {
+   "start_sec": 52.2,
+   "end_sec": 54.6,
+   "es": "Si te gusta, escuchas más.",
+   "ar": "إذا أعجبك، تستمع أكثر",
    "target_words": [
     "escucha"
    ]
   },
   {
+   "start_sec": 54.6,
+   "end_sec": 57.9,
+   "es": "Y si no entiendes todo, no pasa nada.",
+   "ar": "وإذا لم تفهم كل شيء، لا بأس",
+   "target_words": []
+  },
+  {
+   "start_sec": 57.9,
+   "end_sec": 60.9,
+   "es": "Al principio nadie entiende todo.",
+   "ar": "في البداية لا أحد يفهم كل شيء",
+   "target_words": []
+  },
+  {
+   "start_sec": 60.9,
+   "end_sec": 65.3,
+   "es": "Hoy entiendes una palabra, mañana tres palabras.",
+   "ar": "اليوم تفهم كلمة، غداً ثلاث كلمات.",
+   "target_words": []
+  },
+  {
+   "start_sec": 65.3,
+   "end_sec": 68.5,
+   "es": "Eso es progreso, pequeño pero real.",
+   "ar": "هذا تقدم، صغير لكنه حقيقي.",
+   "target_words": []
+  },
+  {
    "start_sec": 69.1,
-   "end_sec": 83.3,
-   "es": "Y cuando escuchas, cuando cocinas, cuando manejas al trabajo, cuando lavas los platos, cuando sales a caminar, cuando estás en el gimnasio. No necesitas más tiempo. Escucha mientras haces",
-   "ar": "وعندما تستمع، وأنت تطبخ، وتقود إلى العمل، وتغسل الصحون، وتخرج للمشي، وتكون في الصالة الرياضية. لا تحتاج وقتًا إضافيًا. استمع أثناء قيامك",
+   "end_sec": 73.8,
+   "es": "Y cuando escuchas, cuando cocinas, cuando manejas al trabajo,",
+   "ar": "وعندما تستمع، عندما تطبخ، عندما تقود إلى العمل،",
    "target_words": [
     "escucha",
-    "cocinas",
+    "cocinas"
+   ]
+  },
+  {
+   "start_sec": 73.8,
+   "end_sec": 77.6,
+   "es": "cuando lavas los platos, cuando sales a caminar,",
+   "ar": "عندما تغسل الصحون، عندما تخرج للمشي،",
+   "target_words": []
+  },
+  {
+   "start_sec": 77.6,
+   "end_sec": 79.7,
+   "es": "cuando estás en el gimnasio.",
+   "ar": "عندما تكون في الصالة.",
+   "target_words": [
     "gimnasio"
    ]
   },
   {
-   "start_sec": 83.3,
-   "end_sec": 99.8,
-   "es": "otras cosas. Solo necesitas el hábito. 15 minutos al día. Un mes después, escucha a tus vecinos otra vez. ¿Ves? Ahora entiendes. Y ellos hablan rápido como siempre. Tu español empieza en tus",
-   "ar": "بأشياء أخرى. كل ما تحتاجه هو العادة. 15 دقيقة يوميًا. بعد شهر، استمع لجيرانك مرة أخرى. أترى؟ الآن تفهم. وهم يتكلمون بسرعة كالمعتاد. إسبانيتك تبدأ في أذنك",
+   "start_sec": 79.7,
+   "end_sec": 81.6,
+   "es": "No necesitas más tiempo.",
+   "ar": "لا تحتاج وقتاً أكثر.",
+   "target_words": []
+  },
+  {
+   "start_sec": 81.6,
+   "end_sec": 83.3,
+   "es": "Escucha mientras haces",
+   "ar": "استمع أثناء عملك",
    "target_words": [
-    "escucha",
-    "minutos",
+    "escucha"
+   ]
+  },
+  {
+   "start_sec": 83.3,
+   "end_sec": 84.4,
+   "es": "otras cosas.",
+   "ar": "أشياء أخرى.",
+   "target_words": []
+  },
+  {
+   "start_sec": 84.4,
+   "end_sec": 86.6,
+   "es": "Solo necesitas el hábito.",
+   "ar": "كل ما تحتاجه هو العادة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 86.6,
+   "end_sec": 88.3,
+   "es": "15 minutos al día.",
+   "ar": "15 دقيقة يومياً.",
+   "target_words": [
+    "minutos"
+   ]
+  },
+  {
+   "start_sec": 88.3,
+   "end_sec": 92.5,
+   "es": "Un mes después, escucha a tus vecinos otra vez.",
+   "ar": "بعد شهر، استمع لجيرانك مرة أخرى.",
+   "target_words": [
+    "escucha"
+   ]
+  },
+  {
+   "start_sec": 92.5,
+   "end_sec": 92.9,
+   "es": "¿Ves?",
+   "ar": "أترى؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 92.9,
+   "end_sec": 94.4,
+   "es": "Ahora entiendes.",
+   "ar": "الآن تفهم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 94.4,
+   "end_sec": 97.5,
+   "es": "Y ellos hablan rápido como siempre.",
+   "ar": "وهم يتكلمون بسرعة كالمعتاد.",
+   "target_words": [
     "habla",
     "rápido"
    ]
+  },
+  {
+   "start_sec": 97.5,
+   "end_sec": 99.8,
+   "es": "Tu español empieza en tus",
+   "ar": "إسبانيتك تبدأ فيك",
+   "target_words": []
   },
   {
    "start_sec": 99.8,
@@ -149,45 +364,219 @@
  "sentences": [
   {
    "start_sec": 0.2,
+   "end_sec": 4.6,
+   "es": "Escucha español todos los días, sólo 15 minutos.",
+   "ar": "استمع للإسبانية كل يوم، فقط 15 دقيقة"
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 6.9,
+   "es": "Es el paso más importante.",
+   "ar": "إنه الخطوة الأهم"
+  },
+  {
+   "start_sec": 6.9,
    "end_sec": 8.9,
-   "es": "Escucha español todos los días, sólo 15 minutos. Es el paso más importante. ¿Quieres hablar mejor?",
-   "ar": "استمع إلى الإسبانية كل يوم، فقط 15 دقيقة. هذا هو الخطوة الأكثر أهمية. هل تريد التحدث بشكل أفضل؟"
+   "es": "¿Quieres hablar mejor?",
+   "ar": "هل تريد التحدث بشكل أفضل"
   },
   {
    "start_sec": 9.4,
+   "end_sec": 11.5,
+   "es": "Primero, escucha mucho.",
+   "ar": "أولاً، استمع كثيراً"
+  },
+  {
+   "start_sec": 11.5,
+   "end_sec": 13.1,
+   "es": "No sólo los lunes.",
+   "ar": "ليس فقط يوم الاثنين"
+  },
+  {
+   "start_sec": 13.1,
+   "end_sec": 15.4,
+   "es": "No sólo antes del examen.",
+   "ar": "ليس فقط قبل الامتحان"
+  },
+  {
+   "start_sec": 15.4,
    "end_sec": 17.8,
-   "es": "Primero, escucha mucho. No sólo los lunes. No sólo antes del examen. Todos los días, un poquito.",
-   "ar": "أولاً، استمع كثيراً. ليس فقط أيام الاثنين. ليس فقط قبل الامتحان. كل يوم، قليلاً."
+   "es": "Todos los días, un poquito.",
+   "ar": "كل يوم، قليلًا"
   },
   {
    "start_sec": 18.8,
+   "end_sec": 20.4,
+   "es": "¿Por qué funciona?",
+   "ar": "لماذا يعمل"
+  },
+  {
+   "start_sec": 20.4,
+   "end_sec": 22.1,
+   "es": "Mira a tus vecinos.",
+   "ar": "انظر إلى جيرانك"
+  },
+  {
+   "start_sec": 22.1,
+   "end_sec": 24.2,
+   "es": "Hablan muy, muy rápido.",
+   "ar": "يتكلمون سريعًا جدًا"
+  },
+  {
+   "start_sec": 24.2,
+   "end_sec": 29.3,
+   "es": "Para ti, es un solo sonido largo, y tú no entiendes nada.",
+   "ar": "بالنسبة لك، هو صوت واحد طويل، ولا تفهم شيئًا"
+  },
+  {
+   "start_sec": 29.3,
+   "end_sec": 31.9,
+   "es": "Tu libro habla lento y claro.",
+   "ar": "كتابك يتحدث ببطء ووضوح"
+  },
+  {
+   "start_sec": 31.9,
    "end_sec": 35.4,
-   "es": "¿Por qué funciona? Mira a tus vecinos. Hablan muy, muy rápido. Para ti, es un solo sonido largo, y tú no entiendes nada. Tu libro habla lento y claro. La gente real no, pero si escuchas cada",
-   "ar": "لماذا ينجح؟ انظر إلى جيرانك. يتكلمون بسرعة هائلة، بالنسبة لك يبدو صوتًا واحدًا طويلاً ولا تفهم شيئًا. كتابك يتكلم ببطء ووضوح. الناس الحقيقيون لا يفعلون ذلك، لكن إذا استمعت كل"
+   "es": "La gente real no, pero si escuchas cada",
+   "ar": "الناس الحقيقيون لا، لكن إذا استمعت كل"
   },
   {
    "start_sec": 35.4,
+   "end_sec": 38.3,
+   "es": "día, tus oídos aprenden el ritmo.",
+   "ar": "يوم، تتعلم أذناك الإيقاع"
+  },
+  {
+   "start_sec": 38.3,
+   "end_sec": 44.2,
+   "es": "Escuchas cada palabra, y un día entiendes, sin traducir, sin pensar.",
+   "ar": "تستمع لكل كلمة، وفي يوم ما تفهم دون ترجمة أو تفكير"
+  },
+  {
+   "start_sec": 44.2,
+   "end_sec": 46.3,
+   "es": "Entonces, ¿qué escuchas?",
+   "ar": "إذن، ماذا تسمع؟"
+  },
+  {
+   "start_sec": 46.3,
    "end_sec": 51.2,
-   "es": "día, tus oídos aprenden el ritmo. Escuchas cada palabra, y un día entiendes, sin traducir, sin pensar. Entonces, ¿qué escuchas? Canciones que te gustan, un podcast fácil, una serie con",
-   "ar": "يومًا، تتعلم أذناك الإيقاع. تستمع لكل كلمة، وفي يوم تفهم دون ترجمة أو تفكير. فماذا تسمع؟ أغاني تحبها، بودكاست سهل، مسلسل مع"
+   "es": "Canciones que te gustan, un podcast fácil, una serie con",
+   "ar": "أغاني تحبها، بودكاست سهل، مسلسل مع"
   },
   {
    "start_sec": 51.2,
+   "end_sec": 52.2,
+   "es": "subtítulos.",
+   "ar": "ترجمة"
+  },
+  {
+   "start_sec": 52.2,
+   "end_sec": 54.6,
+   "es": "Si te gusta, escuchas más.",
+   "ar": "إذا أعجبك، تستمع أكثر"
+  },
+  {
+   "start_sec": 54.6,
+   "end_sec": 57.9,
+   "es": "Y si no entiendes todo, no pasa nada.",
+   "ar": "وإذا لم تفهم كل شيء، لا بأس"
+  },
+  {
+   "start_sec": 57.9,
+   "end_sec": 60.9,
+   "es": "Al principio nadie entiende todo.",
+   "ar": "في البداية لا أحد يفهم كل شيء"
+  },
+  {
+   "start_sec": 60.9,
+   "end_sec": 65.3,
+   "es": "Hoy entiendes una palabra, mañana tres palabras.",
+   "ar": "اليوم تفهم كلمة، غداً ثلاث كلمات."
+  },
+  {
+   "start_sec": 65.3,
    "end_sec": 68.5,
-   "es": "subtítulos. Si te gusta, escuchas más. Y si no entiendes todo, no pasa nada. Al principio nadie entiende todo. Hoy entiendes una palabra, mañana tres palabras. Eso es progreso, pequeño pero real.",
-   "ar": "ترجمات. إذا أعجبك، تستمع أكثر. وإذا لم تفهم كل شيء لا بأس. في البداية لا أحد يفهم كله. اليوم تفهم كلمة واحدة، غدًا ثلاث كلمات. هذا تقدم، صغير لكنه حقيقي."
+   "es": "Eso es progreso, pequeño pero real.",
+   "ar": "هذا تقدم، صغير لكنه حقيقي."
   },
   {
    "start_sec": 69.1,
+   "end_sec": 73.8,
+   "es": "Y cuando escuchas, cuando cocinas, cuando manejas al trabajo,",
+   "ar": "وعندما تستمع، عندما تطبخ، عندما تقود إلى العمل،"
+  },
+  {
+   "start_sec": 73.8,
+   "end_sec": 77.6,
+   "es": "cuando lavas los platos, cuando sales a caminar,",
+   "ar": "عندما تغسل الصحون، عندما تخرج للمشي،"
+  },
+  {
+   "start_sec": 77.6,
+   "end_sec": 79.7,
+   "es": "cuando estás en el gimnasio.",
+   "ar": "عندما تكون في الصالة."
+  },
+  {
+   "start_sec": 79.7,
+   "end_sec": 81.6,
+   "es": "No necesitas más tiempo.",
+   "ar": "لا تحتاج وقتاً أكثر."
+  },
+  {
+   "start_sec": 81.6,
    "end_sec": 83.3,
-   "es": "Y cuando escuchas, cuando cocinas, cuando manejas al trabajo, cuando lavas los platos, cuando sales a caminar, cuando estás en el gimnasio. No necesitas más tiempo. Escucha mientras haces",
-   "ar": "وعندما تستمع، وأنت تطبخ، وتقود إلى العمل، وتغسل الصحون، وتخرج للمشي، وتكون في الصالة الرياضية. لا تحتاج وقتًا إضافيًا. استمع أثناء قيامك"
+   "es": "Escucha mientras haces",
+   "ar": "استمع أثناء عملك"
   },
   {
    "start_sec": 83.3,
+   "end_sec": 84.4,
+   "es": "otras cosas.",
+   "ar": "أشياء أخرى."
+  },
+  {
+   "start_sec": 84.4,
+   "end_sec": 86.6,
+   "es": "Solo necesitas el hábito.",
+   "ar": "كل ما تحتاجه هو العادة."
+  },
+  {
+   "start_sec": 86.6,
+   "end_sec": 88.3,
+   "es": "15 minutos al día.",
+   "ar": "15 دقيقة يومياً."
+  },
+  {
+   "start_sec": 88.3,
+   "end_sec": 92.5,
+   "es": "Un mes después, escucha a tus vecinos otra vez.",
+   "ar": "بعد شهر، استمع لجيرانك مرة أخرى."
+  },
+  {
+   "start_sec": 92.5,
+   "end_sec": 92.9,
+   "es": "¿Ves?",
+   "ar": "أترى؟"
+  },
+  {
+   "start_sec": 92.9,
+   "end_sec": 94.4,
+   "es": "Ahora entiendes.",
+   "ar": "الآن تفهم."
+  },
+  {
+   "start_sec": 94.4,
+   "end_sec": 97.5,
+   "es": "Y ellos hablan rápido como siempre.",
+   "ar": "وهم يتكلمون بسرعة كالمعتاد."
+  },
+  {
+   "start_sec": 97.5,
    "end_sec": 99.8,
-   "es": "otras cosas. Solo necesitas el hábito. 15 minutos al día. Un mes después, escucha a tus vecinos otra vez. ¿Ves? Ahora entiendes. Y ellos hablan rápido como siempre. Tu español empieza en tus",
-   "ar": "بأشياء أخرى. كل ما تحتاجه هو العادة. 15 دقيقة يوميًا. بعد شهر، استمع لجيرانك مرة أخرى. أترى؟ الآن تفهم. وهم يتكلمون بسرعة كالمعتاد. إسبانيتك تبدأ في أذنك"
+   "es": "Tu español empieza en tus",
+   "ar": "إسبانيتك تبدأ فيك"
   },
   {
    "start_sec": 99.8,

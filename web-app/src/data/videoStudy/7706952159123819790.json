@@ -8,9 +8,26 @@
  "subtitles": [
   {
    "start_sec": 0,
-   "end_sec": 25.5,
-   "es": "Hola y bienvenidos otra vez a mi podcast lento en español. Hoy quiero hablar de trabajar desde casa. Trabajar desde casa significa que no vas a la oficina, te quedas en casa,",
-   "ar": "مرحبًا وأهلاً بكم مرة أخرى في بودكاستي البطيء بالإسبانية. اليوم سأتحدث عن العمل من المنزل. العمل من المنزل يعني أنك لا تذهب إلى المكتب وتبقى في المنزل",
+   "end_sec": 8.6,
+   "es": "Hola y bienvenidos otra vez a mi podcast lento en español.",
+   "ar": "مرحباً بكم مرة أخرى في بودكاستي البطيء بالإسبانية",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.6,
+   "end_sec": 14.8,
+   "es": "Hoy quiero hablar de trabajar desde casa.",
+   "ar": "اليوم أريد أن أتحدث عن العمل من المنزل",
+   "target_words": [
+    "trabajar",
+    "casa"
+   ]
+  },
+  {
+   "start_sec": 14.8,
+   "end_sec": 22.8,
+   "es": "Trabajar desde casa significa que no vas a la oficina,",
+   "ar": "العمل من المنزل يعني أنك لا تذهب إلى المكتب",
    "target_words": [
     "trabajar",
     "casa",
@@ -18,23 +35,76 @@
    ]
   },
   {
+   "start_sec": 22.8,
+   "end_sec": 25.5,
+   "es": "te quedas en casa,",
+   "ar": "تبقى في المنزل",
+   "target_words": [
+    "casa"
+   ]
+  },
+  {
    "start_sec": 25.5,
-   "end_sec": 54.7,
-   "es": "te sientas en tu propia silla, usas tu propia computadora. A mucha gente le gusta trabajar desde casa. ¿Por qué? ¿Tú qué crees? Yo creo que es porque pueden usar pijama todo el día.",
-   "ar": "لماذا؟ ما رأيك؟ أعتقد أنه لأنهم يمكنهم ارتداء البجامة طوال اليوم.",
+   "end_sec": 35.1,
+   "es": "te sientas en tu propia silla, usas tu propia computadora.",
+   "ar": "تجلس على كرسيك الخاص وتستخدم حاسوبك الخاص",
+   "target_words": []
+  },
+  {
+   "start_sec": 35.1,
+   "end_sec": 42.2,
+   "es": "A mucha gente le gusta trabajar desde casa.",
+   "ar": "الكثير من الناس يحبون العمل من المنزل",
    "target_words": [
     "trabajar",
-    "casa",
+    "casa"
+   ]
+  },
+  {
+   "start_sec": 42.2,
+   "end_sec": 43.6,
+   "es": "¿Por qué?",
+   "ar": "لماذا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 43.6,
+   "end_sec": 46,
+   "es": "¿Tú qué crees?",
+   "ar": "ماذا تعتقد؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 46,
+   "end_sec": 54.7,
+   "es": "Yo creo que es porque pueden usar pijama todo el día.",
+   "ar": "أعتقد أن السبب هو أنهم يمكنهم ارتداء البيجاما طوال اليوم",
+   "target_words": [
     "pijama"
    ]
   },
   {
    "start_sec": 55.5,
-   "end_sec": 67.7,
-   "es": "¿También? Porque no hay tráfico y porque puedes estar con tu perro, con tu gato o con tu familia.",
-   "ar": "أليس كذلك؟ لأنه لا يوجد ازدحام ويمكنك البقاء مع كلبك أو قطك أو عائلتك",
+   "end_sec": 56.7,
+   "es": "¿También?",
+   "ar": "ايضا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 56.7,
+   "end_sec": 64,
+   "es": "Porque no hay tráfico y porque puedes estar con tu perro,",
+   "ar": "لأن لا زحمة ولأنك مع كلبك",
    "target_words": [
-    "perro",
+    "perro"
+   ]
+  },
+  {
+   "start_sec": 64,
+   "end_sec": 67.7,
+   "es": "con tu gato o con tu familia.",
+   "ar": "مع قطتك أو مع عائلتك",
+   "target_words": [
     "familia"
    ]
   },
@@ -67,13 +137,20 @@
   },
   {
    "start_sec": 89.5,
-   "end_sec": 105.5,
-   "es": "Pero trabajar desde casa no siempre es fácil, porque a veces me siento solo y a veces extraño a mis compañeros de trabajo.",
-   "ar": "لكن العمل من المنزل ليس دائمًا سهلًا، فأحيانًا أشعر بالوحدة وأفتقد زملائي في العمل",
+   "end_sec": 95.5,
+   "es": "Pero trabajar desde casa no siempre es fácil,",
+   "ar": "لكن العمل من المنزل ليس دائماً سهلاً",
    "target_words": [
     "trabajar",
     "casa"
    ]
+  },
+  {
+   "start_sec": 95.5,
+   "end_sec": 105.5,
+   "es": "porque a veces me siento solo y a veces extraño a mis compañeros de trabajo.",
+   "ar": "لأنني أحياناً أشعر بالوحدة وأحياناً أفتقد زملائي",
+   "target_words": []
   },
   {
    "start_sec": 105.5,
@@ -136,21 +213,75 @@
  "sentences": [
   {
    "start_sec": 0,
+   "end_sec": 8.6,
+   "es": "Hola y bienvenidos otra vez a mi podcast lento en español.",
+   "ar": "مرحباً بكم مرة أخرى في بودكاستي البطيء بالإسبانية"
+  },
+  {
+   "start_sec": 8.6,
+   "end_sec": 14.8,
+   "es": "Hoy quiero hablar de trabajar desde casa.",
+   "ar": "اليوم أريد أن أتحدث عن العمل من المنزل"
+  },
+  {
+   "start_sec": 14.8,
+   "end_sec": 22.8,
+   "es": "Trabajar desde casa significa que no vas a la oficina,",
+   "ar": "العمل من المنزل يعني أنك لا تذهب إلى المكتب"
+  },
+  {
+   "start_sec": 22.8,
    "end_sec": 25.5,
-   "es": "Hola y bienvenidos otra vez a mi podcast lento en español. Hoy quiero hablar de trabajar desde casa. Trabajar desde casa significa que no vas a la oficina, te quedas en casa,",
-   "ar": "مرحبًا وأهلاً بكم مرة أخرى في بودكاستي البطيء بالإسبانية. اليوم سأتحدث عن العمل من المنزل. العمل من المنزل يعني أنك لا تذهب إلى المكتب وتبقى في المنزل"
+   "es": "te quedas en casa,",
+   "ar": "تبقى في المنزل"
   },
   {
    "start_sec": 25.5,
+   "end_sec": 35.1,
+   "es": "te sientas en tu propia silla, usas tu propia computadora.",
+   "ar": "تجلس على كرسيك الخاص وتستخدم حاسوبك الخاص"
+  },
+  {
+   "start_sec": 35.1,
+   "end_sec": 42.2,
+   "es": "A mucha gente le gusta trabajar desde casa.",
+   "ar": "الكثير من الناس يحبون العمل من المنزل"
+  },
+  {
+   "start_sec": 42.2,
+   "end_sec": 43.6,
+   "es": "¿Por qué?",
+   "ar": "لماذا؟"
+  },
+  {
+   "start_sec": 43.6,
+   "end_sec": 46,
+   "es": "¿Tú qué crees?",
+   "ar": "ماذا تعتقد؟"
+  },
+  {
+   "start_sec": 46,
    "end_sec": 54.7,
-   "es": "te sientas en tu propia silla, usas tu propia computadora. A mucha gente le gusta trabajar desde casa. ¿Por qué? ¿Tú qué crees? Yo creo que es porque pueden usar pijama todo el día.",
-   "ar": "لماذا؟ ما رأيك؟ أعتقد أنه لأنهم يمكنهم ارتداء البجامة طوال اليوم."
+   "es": "Yo creo que es porque pueden usar pijama todo el día.",
+   "ar": "أعتقد أن السبب هو أنهم يمكنهم ارتداء البيجاما طوال اليوم"
   },
   {
    "start_sec": 55.5,
+   "end_sec": 56.7,
+   "es": "¿También?",
+   "ar": "ايضا؟"
+  },
+  {
+   "start_sec": 56.7,
+   "end_sec": 64,
+   "es": "Porque no hay tráfico y porque puedes estar con tu perro,",
+   "ar": "لأن لا زحمة ولأنك مع كلبك"
+  },
+  {
+   "start_sec": 64,
    "end_sec": 67.7,
-   "es": "¿También? Porque no hay tráfico y porque puedes estar con tu perro, con tu gato o con tu familia.",
-   "ar": "أليس كذلك؟ لأنه لا يوجد ازدحام ويمكنك البقاء مع كلبك أو قطك أو عائلتك"
+   "es": "con tu gato o con tu familia.",
+   "ar": "مع قطتك أو مع عائلتك"
   },
   {
    "start_sec": 69.4,
@@ -172,9 +303,15 @@
   },
   {
    "start_sec": 89.5,
+   "end_sec": 95.5,
+   "es": "Pero trabajar desde casa no siempre es fácil,",
+   "ar": "لكن العمل من المنزل ليس دائماً سهلاً"
+  },
+  {
+   "start_sec": 95.5,
    "end_sec": 105.5,
-   "es": "Pero trabajar desde casa no siempre es fácil, porque a veces me siento solo y a veces extraño a mis compañeros de trabajo.",
-   "ar": "لكن العمل من المنزل ليس دائمًا سهلًا، فأحيانًا أشعر بالوحدة وأفتقد زملائي في العمل"
+   "es": "porque a veces me siento solo y a veces extraño a mis compañeros de trabajo.",
+   "ar": "لأنني أحياناً أشعر بالوحدة وأحياناً أفتقد زملائي"
   },
   {
    "start_sec": 105.5,

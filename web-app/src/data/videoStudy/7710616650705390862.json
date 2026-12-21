@@ -8,16 +8,80 @@
  "subtitles": [
   {
    "start_sec": 0,
-   "end_sec": 18.8,
-   "es": "¡Ah! ¡Hola! Un taco, por favor. Con salsa? Pica? No, no p ica. Bueno, con salsa. Pica, pica mucho. Agua, Agua, por",
+   "end_sec": 0.7,
+   "es": "¡Ah!",
    "ar": "آه!",
+   "target_words": []
+  },
+  {
+   "start_sec": 0.7,
+   "end_sec": 1.8,
+   "es": "¡Hola!",
+   "ar": "مرحبا!",
    "target_words": [
-    "hola",
+    "hola"
+   ]
+  },
+  {
+   "start_sec": 1.8,
+   "end_sec": 5.1,
+   "es": "Un taco, por favor.",
+   "ar": "تاكو واحد، من فضلك",
+   "target_words": [
     "taco",
-    "salsa",
-    "pica",
-    "agua",
     "por favor"
+   ]
+  },
+  {
+   "start_sec": 5.1,
+   "end_sec": 6.9,
+   "es": "Con salsa?",
+   "ar": "مع صلصة؟",
+   "target_words": [
+    "salsa"
+   ]
+  },
+  {
+   "start_sec": 6.9,
+   "end_sec": 7.8,
+   "es": "Pica?",
+   "ar": "حار؟",
+   "target_words": [
+    "pica"
+   ]
+  },
+  {
+   "start_sec": 7.8,
+   "end_sec": 10.1,
+   "es": "No, no p ica.",
+   "ar": "لا، لا حار",
+   "target_words": []
+  },
+  {
+   "start_sec": 10.1,
+   "end_sec": 13.1,
+   "es": "Bueno, con salsa.",
+   "ar": "حسناً، مع صلصة",
+   "target_words": [
+    "salsa"
+   ]
+  },
+  {
+   "start_sec": 13.1,
+   "end_sec": 16.1,
+   "es": "Pica, pica mucho.",
+   "ar": "حار، حار كثير",
+   "target_words": [
+    "pica"
+   ]
+  },
+  {
+   "start_sec": 16.1,
+   "end_sec": 18.8,
+   "es": "Agua, Agua, por",
+   "ar": "ماء، ماء، من",
+   "target_words": [
+    "agua"
    ]
   },
   {
@@ -99,9 +163,57 @@
  "sentences": [
   {
    "start_sec": 0,
-   "end_sec": 18.8,
-   "es": "¡Ah! ¡Hola! Un taco, por favor. Con salsa? Pica? No, no p ica. Bueno, con salsa. Pica, pica mucho. Agua, Agua, por",
+   "end_sec": 0.7,
+   "es": "¡Ah!",
    "ar": "آه!"
+  },
+  {
+   "start_sec": 0.7,
+   "end_sec": 1.8,
+   "es": "¡Hola!",
+   "ar": "مرحبا!"
+  },
+  {
+   "start_sec": 1.8,
+   "end_sec": 5.1,
+   "es": "Un taco, por favor.",
+   "ar": "تاكو واحد، من فضلك"
+  },
+  {
+   "start_sec": 5.1,
+   "end_sec": 6.9,
+   "es": "Con salsa?",
+   "ar": "مع صلصة؟"
+  },
+  {
+   "start_sec": 6.9,
+   "end_sec": 7.8,
+   "es": "Pica?",
+   "ar": "حار؟"
+  },
+  {
+   "start_sec": 7.8,
+   "end_sec": 10.1,
+   "es": "No, no p ica.",
+   "ar": "لا، لا حار"
+  },
+  {
+   "start_sec": 10.1,
+   "end_sec": 13.1,
+   "es": "Bueno, con salsa.",
+   "ar": "حسناً، مع صلصة"
+  },
+  {
+   "start_sec": 13.1,
+   "end_sec": 16.1,
+   "es": "Pica, pica mucho.",
+   "ar": "حار، حار كثير"
+  },
+  {
+   "start_sec": 16.1,
+   "end_sec": 18.8,
+   "es": "Agua, Agua, por",
+   "ar": "ماء، ماء، من"
   },
   {
    "start_sec": 18.8,

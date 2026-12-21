@@ -8,25 +8,43 @@
  "subtitles": [
   {
    "start_sec": 0,
-   "end_sec": 15,
-   "es": "Yo primero, oye, hay una fila, y que eres muy pequeño, un helado grande, grande, sí, muy grande.",
-   "ar": "أنا أولاً اسمع هناك صف وأنت صغير جداً آيس كريم كبير كبير نعم كبير جداً",
+   "end_sec": 8.5,
+   "es": "Yo primero, oye, hay una fila, y que eres muy pequeño,",
+   "ar": "أنا أولاً، اسمع، هناك صف، وأنت صغير",
    "target_words": [
     "fila",
-    "helado",
-    "grande",
     "pequeño"
    ]
   },
   {
+   "start_sec": 8.5,
+   "end_sec": 15,
+   "es": "un helado grande, grande, sí, muy grande.",
+   "ar": "آيس كريم كبير، كبير، نعم، كبير جداً",
+   "target_words": [
+    "helado",
+    "grande"
+   ]
+  },
+  {
    "start_sec": 15,
-   "end_sec": 31,
-   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno pequeño, por favor, uno pequeño.",
-   "ar": "مم بالنسبة لك هذا كبير بالنسبة لك نعم وأنت حبي واحد صغير من فضلك واحد صغير",
+   "end_sec": 27,
+   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno pequeño,",
+   "ar": "مم، هذا كبير لك، نعم، وأنت حبي، واحد صغير",
    "target_words": [
     "grande",
     "pequeño",
     "amor",
+    "uno"
+   ]
+  },
+  {
+   "start_sec": 27,
+   "end_sec": 31,
+   "es": "por favor, uno pequeño.",
+   "ar": "من فضلك، واحد صغير",
+   "target_words": [
+    "pequeño",
     "uno",
     "por favor"
    ]
@@ -102,15 +120,27 @@
  "sentences": [
   {
    "start_sec": 0,
+   "end_sec": 8.5,
+   "es": "Yo primero, oye, hay una fila, y que eres muy pequeño,",
+   "ar": "أنا أولاً، اسمع، هناك صف، وأنت صغير"
+  },
+  {
+   "start_sec": 8.5,
    "end_sec": 15,
-   "es": "Yo primero, oye, hay una fila, y que eres muy pequeño, un helado grande, grande, sí, muy grande.",
-   "ar": "أنا أولاً اسمع هناك صف وأنت صغير جداً آيس كريم كبير كبير نعم كبير جداً"
+   "es": "un helado grande, grande, sí, muy grande.",
+   "ar": "آيس كريم كبير، كبير، نعم، كبير جداً"
   },
   {
    "start_sec": 15,
+   "end_sec": 27,
+   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno pequeño,",
+   "ar": "مم، هذا كبير لك، نعم، وأنت حبي، واحد صغير"
+  },
+  {
+   "start_sec": 27,
    "end_sec": 31,
-   "es": "Mmm, para ti, esto es grande para ti, sí, y tú mi amor, uno pequeño, por favor, uno pequeño.",
-   "ar": "مم بالنسبة لك هذا كبير بالنسبة لك نعم وأنت حبي واحد صغير من فضلك واحد صغير"
+   "es": "por favor, uno pequeño.",
+   "ar": "من فضلك، واحد صغير"
   },
   {
    "start_sec": 31,
