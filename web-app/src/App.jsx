@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { HashRouter, Routes, Route, NavLink, Outlet, Navigate, useLocation } from 'react-router-dom';
-import { Home, BookOpen, MessageSquare, Layers, Menu as MenuIcon } from 'lucide-react';
+import { Home, BookOpen, MessageSquare, Layers, Menu as MenuIcon, Film } from 'lucide-react';
 import './index.css';
 
 import { ToastProvider } from './ui/Toast';
@@ -38,6 +38,7 @@ const PageFallback = () => (
 
 const TABS = [
   { to: '/', icon: Home, label: 'الرئيسية', end: true },
+  { to: '/videos', icon: Film, label: 'الفيديو' },
   { to: '/words', icon: BookOpen, label: 'الكلمات' },
   { to: '/sentences', icon: MessageSquare, label: 'الجمل' },
   { to: '/stories', icon: Layers, label: 'القصص' },
