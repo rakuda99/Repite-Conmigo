@@ -182,6 +182,37 @@ export default function VideoStudySession({ video, onClose }) {
       <div className="rc-wrap" style={{ maxWidth: 480, margin: '0 auto' }}>
         {header}
 
+        {/* compact stage tabs (small): jump between الفيديو/المفردات/الجمل/تدريب/اختبار */}
+        <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 6 }} data-video-steps="true">
+          {STEPS.map(([k, label]) => {
+            const active = k === phase;
+            return (
+              <button
+                key={k}
+                type="button"
+                data-video-step={k}
+                onClick={() => {
+                  if (phase !== k) setPhase(k);
+                }}
+                style={{
+                  fontFamily: 'inherit',
+                  fontSize: '0.64rem',
+                  fontWeight: 700,
+                  padding: '3px 8px',
+                  borderRadius: 999,
+                  border: `1px solid ${active ? 'var(--brand)' : 'var(--line)'}`,
+                  background: active ? 'var(--brand-soft)' : 'var(--surface)',
+                  color: active ? 'var(--brand-ink)' : 'var(--ink-3)',
+                  cursor: 'pointer',
+                  lineHeight: 1.4,
+                }}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+
         {phase === 'watch' && (
           <div data-video-watch="true">
             <div>
