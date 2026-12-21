@@ -12,7 +12,7 @@
 | المسار | المحتوى |
 |---|---|
 | `src/data/videoStudy/<clip-id>.json` | درس كامل: `title_es/title_ar`, `local_path`, `duration_sec`, `subtitles[{start_sec,end_sec,es,ar,target_words}]`, `vocabulary[{word,gender,plural,ar,phonetic_ar,pos}]`, `sentences`, `drills[2]`, `quiz[4: mcq/trap_fix/speaking]` |
-| `public/assets/videos/tiktok/<clip-id>.mp4` | الفيديو مقصوص على منطقة الكرتون 720×≈406 (H.264/AAC) — 48.6 MB لكل الـ36 |
+| `public/assets/videos/tiktok/<clip-id>.mp4` | الفيديو مقصوص على **وسط منطقة الكرتون 4:3** (720×540، H.264/AAC) — 55.6 MB لكل الـ36 |
 | `src/logic/videoStudy.js` | التقدّم في `localStorage` (`repite_video_study_v1`): `lastScore`, `isCompleted`, `needsReview` تلقائيًا عند **< 75%** |
 | `tools/video-study/` | خط الإنتاج: `encode-study-videos.cjs` · `build-study.cjs` · `fill-missing.cjs` · `import-videos.cjs` |
 
@@ -60,4 +60,10 @@ cd web-app; npm run build; npx cap sync android
 - صندوق الترجمة أكبر (178px) بخط أكبر: الإسبانية 1.26rem ثم العربية 1.14rem.
 - زر تكبير الفيديو (ملء الشاشة) بجانب أزرار التشغيل.
 - قُسمت الأسطر الأطول من 62 حرفًا (606 أسطر، أقصاها 62 حرفًا).
+
+
+## تحديث 4:3 (2026-12-21)
+- قُصّت الفيديوهات إلى 4:3 (720×540) لتصبح أكبر في المشاهدة (×1.33 عن 16:9)؛ الحواف مقصوصة 12.5% يمينًا ويسارًا.
+- المشغّل يعرض 4:3 بعرض الشاشة (بدل 16:9) فيلتفّ الفراغ السفلي.
+- المشفّر يتجاهل الفيديوهات الجديدة غير المطابقة لتخطيط تطبيق الدراسة (أبعاد/نصوص) ويُكمل البقية دون توقّف عند فشل ملف.
 

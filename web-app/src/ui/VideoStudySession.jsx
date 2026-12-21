@@ -236,7 +236,7 @@ export default function VideoStudySession({ video, onClose }) {
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
                 onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-                style={{ width: 'calc(100% + 16px)', marginInline: -8, aspectRatio: '16 / 9', maxHeight: '52dvh', background: '#000', borderRadius: 10, objectFit: 'contain', display: 'block', cursor: 'pointer' }}
+                style={{ width: 'calc(100% + 16px)', marginInline: -8, aspectRatio: '4 / 3', maxHeight: '52dvh', background: '#000', borderRadius: 10, objectFit: 'contain', display: 'block', cursor: 'pointer' }}
               />
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '8px 2px 0' }}>
@@ -532,6 +532,7 @@ export default function VideoStudySession({ video, onClose }) {
     </div>
   );
 }
+
 
 
 
