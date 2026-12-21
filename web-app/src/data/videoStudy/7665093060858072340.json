@@ -1,0 +1,59 @@
+{
+ "id": "7665093060858072340",
+ "title_es": "Estoy loco.",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7665093060858072340.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥❤️ . . #تعلم_اللغات #الإسبانية🇪🇦 #كلمات_إسبانية #تع... [7665093060858072340].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Estoy loco.",
+   "ar": "أنا مجنون.",
+   "target_words": []
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "Estoy loco.",
+   "ar": "أنا مجنون.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Estoy loco.",
+   "ar": "أنا مجنون."
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "Estoy loco.",
+   "ar": "أنا مجنون."
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا مجنون.",
+   "answer": "Estoy loco.",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "Estoy loco.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

@@ -1,0 +1,315 @@
+{
+ "id": "7621629498714344724",
+ "title_es": "Problema con el pelo",
+ "title_ar": "مشاكل في الشعر",
+ "local_path": "assets/videos/clips/7621629498714344724.mp4",
+ "duration_sec": 31,
+ "source_file": "تعلم الإسبانية بطريقة ممتعة 😏🇪🇸 مع الرسوم المتحركة، كل شيء يصبح أسهل ... [7621629498714344724].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 0.5,
+   "es": "Luego yo.",
+   "ar": "بعدي أنا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 0.5,
+   "end_sec": 3.1,
+   "es": "No sabías ni llamar a las censoras y que ni hablar.",
+   "ar": "ما كنت تعرف حتى كيف تتصل بالمراقبات، ولا حتى تتكلم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 3.1,
+   "end_sec": 5,
+   "es": "Solo tengo que cortármelo un poco.",
+   "ar": "لا أحتاج إلا أن أقصه قليلاً.",
+   "target_words": [
+    "cortar"
+   ]
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "No te muevas.",
+   "ar": "لا تتحرك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.7,
+   "end_sec": 9.6,
+   "es": "No te muevas.",
+   "ar": "لا تتحرك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 9.6,
+   "end_sec": 11.3,
+   "es": "No me estoy moviendo, te muevas tú.",
+   "ar": "أنا لا أتحرك، أنت من يتحرك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 20.1,
+   "end_sec": 20.9,
+   "es": "Oh no.",
+   "ar": "آه لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 20.9,
+   "end_sec": 22.4,
+   "es": "Tranquilo, estoy bien.",
+   "ar": "هدوء، أنا بخير.",
+   "target_words": [
+    "tranquilo"
+   ]
+  },
+  {
+   "start_sec": 22.4,
+   "end_sec": 24,
+   "es": "No, no, no, no, mi pelo.",
+   "ar": "لا، لا، لا، شعري.",
+   "target_words": [
+    "pelo"
+   ]
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 25.5,
+   "es": "Mi pelo no está bien.",
+   "ar": "شعري ليس بخير.",
+   "target_words": [
+    "pelo"
+   ]
+  },
+  {
+   "start_sec": 25.5,
+   "end_sec": 27.5,
+   "es": "Esto es un desastre.",
+   "ar": "هذا فوضى.",
+   "target_words": [
+    "desastre"
+   ]
+  },
+  {
+   "start_sec": 27.5,
+   "end_sec": 29,
+   "es": "Tenemos que arreglarlo.",
+   "ar": "يجب أن نصلحه.",
+   "target_words": [
+    "arreglar"
+   ]
+  },
+  {
+   "start_sec": 29,
+   "end_sec": 29.8,
+   "es": "Ahora mismo.",
+   "ar": "الآن.",
+   "target_words": []
+  },
+  {
+   "start_sec": 29.8,
+   "end_sec": 31,
+   "es": "Vale, como.",
+   "ar": "حسناً، كيف.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "cortar",
+   "gender": "",
+   "plural": "",
+   "ar": "يقطع",
+   "phonetic_ar": "كُوتار",
+   "pos": "فعل"
+  },
+  {
+   "word": "desastre",
+   "gender": "m",
+   "plural": "desastres",
+   "ar": "كارثة",
+   "phonetic_ar": "كارثة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "arreglar",
+   "gender": "",
+   "plural": "",
+   "ar": "يصلح",
+   "phonetic_ar": "أرريغلار",
+   "pos": "فعل"
+  },
+  {
+   "word": "pelo",
+   "gender": "m",
+   "plural": "pelos",
+   "ar": "شعر",
+   "phonetic_ar": "بيلو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "tranquilo",
+   "gender": "",
+   "plural": "",
+   "ar": "هادئ",
+   "phonetic_ar": "ترانكويلو",
+   "pos": "صفة"
+  },
+  {
+   "word": "moverse",
+   "gender": "",
+   "plural": "",
+   "ar": "يتحرك",
+   "phonetic_ar": "موفيرسي",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 0.5,
+   "es": "Luego yo.",
+   "ar": "بعدي أنا."
+  },
+  {
+   "start_sec": 0.5,
+   "end_sec": 3.1,
+   "es": "No sabías ni llamar a las censoras y que ni hablar.",
+   "ar": "ما كنت تعرف حتى كيف تتصل بالمراقبات، ولا حتى تتكلم."
+  },
+  {
+   "start_sec": 3.1,
+   "end_sec": 5,
+   "es": "Solo tengo que cortármelo un poco.",
+   "ar": "لا أحتاج إلا أن أقصه قليلاً."
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "No te muevas.",
+   "ar": "لا تتحرك."
+  },
+  {
+   "start_sec": 8.7,
+   "end_sec": 9.6,
+   "es": "No te muevas.",
+   "ar": "لا تتحرك."
+  },
+  {
+   "start_sec": 9.6,
+   "end_sec": 11.3,
+   "es": "No me estoy moviendo, te muevas tú.",
+   "ar": "أنا لا أتحرك، أنت من يتحرك."
+  },
+  {
+   "start_sec": 20.1,
+   "end_sec": 20.9,
+   "es": "Oh no.",
+   "ar": "آه لا."
+  },
+  {
+   "start_sec": 20.9,
+   "end_sec": 22.4,
+   "es": "Tranquilo, estoy bien.",
+   "ar": "هدوء، أنا بخير."
+  },
+  {
+   "start_sec": 22.4,
+   "end_sec": 24,
+   "es": "No, no, no, no, mi pelo.",
+   "ar": "لا، لا، لا، شعري."
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 25.5,
+   "es": "Mi pelo no está bien.",
+   "ar": "شعري ليس بخير."
+  },
+  {
+   "start_sec": 25.5,
+   "end_sec": 27.5,
+   "es": "Esto es un desastre.",
+   "ar": "هذا فوضى."
+  },
+  {
+   "start_sec": 27.5,
+   "end_sec": 29,
+   "es": "Tenemos que arreglarlo.",
+   "ar": "يجب أن نصلحه."
+  },
+  {
+   "start_sec": 29,
+   "end_sec": 29.8,
+   "es": "Ahora mismo.",
+   "ar": "الآن."
+  },
+  {
+   "start_sec": 29.8,
+   "end_sec": 31,
+   "es": "Vale, como.",
+   "ar": "حسناً، كيف."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: No te ______.",
+   "sentence": "No te ______.",
+   "answer": "muevas",
+   "hint_ar": "فعل أمر من الفعل mover"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: هذا كارثة",
+   "answer": "Esto es un desastre",
+   "hint_ar": "استخدم كلمة 'desastre'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني كلمة 'desastre'؟",
+   "options": [
+    "نجاح",
+    "فشل كبير",
+    "حفل",
+    "قصة"
+   ],
+   "answer": "فشل كبير",
+   "explanation_ar": "كلمة 'desastre' تعني حدث سيء أو فشل كبير."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي هو الفعل الصحيح لتقليل طول الشعر؟",
+   "options": [
+    "cortar",
+    "cortaré",
+    "cortó",
+    "cortando"
+   ],
+   "answer": "cortar",
+   "explanation_ar": "الفعل الأساسي هو 'cortar' بمعنى قطع."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "No te muevas tú.",
+   "correct": "No te muevas.",
+   "explanation_ar": "ضمير 'tú' غير ضروري في الأمر."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe lo que pasó con tu pelo y cómo lo vas a arreglar.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق واستخدام المفردات."
+  }
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
+}

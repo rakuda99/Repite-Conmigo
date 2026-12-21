@@ -1,0 +1,98 @@
+{
+ "id": "7398412841725807878",
+ "title_es": "Hay que intentar lo constantemente.",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7398412841725807878.mp4",
+ "duration_sec": 20,
+ "source_file": "عليك المحاولة بإستمرار  . . . . . . #تعلم_الإسبانية #تعلم_لغة #دروس_إ... [7398412841725807878].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Hay que intentar lo constantemente.",
+   "ar": "يجب المحاولة باستمرار.",
+   "target_words": []
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 9,
+   "es": "Deca este levantas, deca este levantas, deca este levantas, deca este levantas, deca este levantas, deca este levantas,",
+   "ar": "ارفع هذا، ارفع هذا، ارفع هذا، ارفع هذا، ارفع هذا، ارفع هذا،",
+   "target_words": []
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 9,
+   "es": "deca este levantas.",
+   "ar": "ارفع هذا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 17.2,
+   "es": "Y cuanto más duro es el camino más aprendos, y cuanto más duro es el camino más maduras, y cuanto más duro es el camino más fuerte de acios, y",
+   "ar": "وكلما كان الطريق أصعب تعلمت أكثر، وكلما كان أصعب نضجت أكثر، وكلما كان أصعب أصبحت أقوى، و",
+   "target_words": []
+  },
+  {
+   "start_sec": 17.2,
+   "end_sec": 20,
+   "es": "cuanto más duro es el camino mejor eres.",
+   "ar": "كلما كان الطريق أصعب أصبحتِ أفضل.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Hay que intentar lo constantemente.",
+   "ar": "يجب المحاولة باستمرار."
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 9,
+   "es": "Deca este levantas, deca este levantas, deca este levantas, deca este levantas, deca este levantas, deca este levantas,",
+   "ar": "ارفع هذا، ارفع هذا، ارفع هذا، ارفع هذا، ارفع هذا، ارفع هذا،"
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 9,
+   "es": "deca este levantas.",
+   "ar": "ارفع هذا."
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 17.2,
+   "es": "Y cuanto más duro es el camino más aprendos, y cuanto más duro es el camino más maduras, y cuanto más duro es el camino más fuerte de acios, y",
+   "ar": "وكلما كان الطريق أصعب تعلمت أكثر، وكلما كان أصعب نضجت أكثر، وكلما كان أصعب أصبحت أقوى، و"
+  },
+  {
+   "start_sec": 17.2,
+   "end_sec": 20,
+   "es": "cuanto más duro es el camino mejor eres.",
+   "ar": "كلما كان الطريق أصعب أصبحتِ أفضل."
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: يجب المحاولة باستمرار.",
+   "answer": "Hay que intentar lo constantemente.",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "Hay que intentar lo constantemente.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

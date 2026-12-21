@@ -1,0 +1,184 @@
+{
+ "id": "7666594648223272213",
+ "title_es": "Respecto, Poder, Banana, Ya",
+ "title_ar": "كلمة، قوة، موزة، الآن",
+ "local_path": "assets/videos/clips/7666594648223272213.mp4",
+ "duration_sec": 7,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥❤️ . . . . #الإسبانية🇪🇦 #كلمات_إسبانية #الإسبانية🇪🇦... [7666594648223272213].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Respecto.",
+   "ar": "احتراماً",
+   "target_words": [
+    "respecto"
+   ]
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Poder.",
+   "ar": "قوة",
+   "target_words": [
+    "poder"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Banana.",
+   "ar": "موز",
+   "target_words": [
+    "banana"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "Banana.",
+   "ar": "موز",
+   "target_words": [
+    "banana"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Ya.",
+   "ar": "نعم",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "respecto",
+   "gender": "",
+   "plural": "",
+   "ar": "ريسبكتو",
+   "phonetic_ar": "ريسبكتو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "poder",
+   "gender": "m",
+   "plural": "poderes",
+   "ar": "قوة",
+   "phonetic_ar": "قوة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "banana",
+   "gender": "f",
+   "plural": "bananas",
+   "ar": "موزة",
+   "phonetic_ar": "موزة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "ya",
+   "gender": "",
+   "plural": "",
+   "ar": "الآن",
+   "phonetic_ar": "الآن",
+   "pos": "عبارة"
+  },
+  {
+   "word": "respecto a",
+   "gender": "",
+   "plural": "",
+   "ar": "فيما يتعلق بـ",
+   "phonetic_ar": "فيما يتعلق ب",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Respecto.",
+   "ar": "احتراماً"
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Poder.",
+   "ar": "قوة"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Banana.",
+   "ar": "موز"
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "Banana.",
+   "ar": "موز"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Ya.",
+   "ar": "نعم"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Respecto ______ Poder.",
+   "answer": "a",
+   "hint_ar": "حرف الجر المناسب"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: الآن",
+   "answer": "Ya",
+   "hint_ar": "كلمة تعني 'already'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'banana' بالإسبانية؟",
+   "options": [
+    "manzana",
+    "banana",
+    "pera"
+   ],
+   "answer": "banana",
+   "explanation_ar": "كلمة 'banana' هي نفسها في الإسبانية."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة تعبر عن القدرة أو الإمكانية؟",
+   "options": [
+    "respecto",
+    "poder",
+    "ya"
+   ],
+   "answer": "poder",
+   "explanation_ar": "كلمة 'poder' تعني القدرة."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Respecto poder banana ya.",
+   "correct": "Respecto a poder, banana ya.",
+   "explanation_ar": "يجب إضافة حرف الجر 'a' بعد 'respecto' وتنسيق الجملة."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: 'Respecto a poder, banana ya.'",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق الكلمات بوضوح."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

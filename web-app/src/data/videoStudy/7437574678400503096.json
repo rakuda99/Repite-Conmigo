@@ -1,0 +1,219 @@
+{
+ "id": "7437574678400503096",
+ "title_es": "¿Qué significa esto?",
+ "title_ar": "سؤال عن المعنى",
+ "local_path": "assets/videos/clips/7437574678400503096.mp4",
+ "duration_sec": 7,
+ "source_file": "تعلم الإسبانية 🇪🇸✨🔥✅ . . . .. . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_ا... [7437574678400503096].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟",
+   "target_words": [
+    "qué",
+    "refieres",
+    "¿A qué te refieres?"
+   ]
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟",
+   "target_words": [
+    "qué",
+    "refieres",
+    "¿A qué te refieres?"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟",
+   "target_words": [
+    "qué",
+    "refieres",
+    "¿A qué te refieres?"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟",
+   "target_words": [
+    "qué",
+    "refieres",
+    "¿A qué te refieres?"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "No, no, no, no, a qué te refieres.",
+   "ar": "لا، لا، لا، لا، ماذا تقصد؟",
+   "target_words": [
+    "qué",
+    "refieres",
+    "¿A qué te refieres?"
+   ]
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 6.6,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟",
+   "target_words": [
+    "qué",
+    "refieres",
+    "¿A qué te refieres?"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "qué",
+   "gender": "",
+   "plural": "",
+   "ar": "ما",
+   "phonetic_ar": "كي",
+   "pos": "اسم استفهام"
+  },
+  {
+   "word": "te",
+   "gender": "",
+   "plural": "",
+   "ar": "لك",
+   "phonetic_ar": "تي",
+   "pos": "ضمير"
+  },
+  {
+   "word": "refieres",
+   "gender": "",
+   "plural": "",
+   "ar": "تشير إلى",
+   "phonetic_ar": "ريفيرس",
+   "pos": "فعل"
+  },
+  {
+   "word": "no",
+   "gender": "",
+   "plural": "",
+   "ar": "لا",
+   "phonetic_ar": "نو",
+   "pos": "حرف نفي"
+  },
+  {
+   "word": "a",
+   "gender": "",
+   "plural": "",
+   "ar": "إلى",
+   "phonetic_ar": "آ",
+   "pos": "حرف جر"
+  },
+  {
+   "word": "¿A qué te refieres?",
+   "gender": "",
+   "plural": "",
+   "ar": "ما الذي تشير إليه؟",
+   "phonetic_ar": "آ كي تي ريفيرس",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟"
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟"
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "No, no, no, no, a qué te refieres.",
+   "ar": "لا، لا، لا، لا، ماذا تقصد؟"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 6.6,
+   "es": "¿A qué te refieres?",
+   "ar": "ماذا تقصد؟"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ¿A ___ te refieres?",
+   "sentence": "¿A ___ te refieres?",
+   "answer": "qué",
+   "hint_ar": "كلمة سؤال عن الشيء"
+  },
+  "type",
+  ":",
+  "translate",
+  "prompt_ar",
+  ":",
+  "ترجم إلى الإسبانية: لا",
+  "answer",
+  ":",
+  "no",
+  "hint_ar",
+  ":",
+  "كلمة نفي بسيطة"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «qué»؟",
+   "options": [
+    "ما",
+    "لك",
+    "تشير إلى"
+   ],
+   "answer": "ما",
+   "explanation_ar": "«qué» تعني «ما»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «te»؟",
+   "options": [
+    "لك",
+    "ما",
+    "تشير إلى"
+   ],
+   "answer": "لك",
+   "explanation_ar": "«te» تعني «لك»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "¿A qué te refieres?",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

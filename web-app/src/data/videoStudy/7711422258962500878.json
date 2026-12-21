@@ -298,5 +298,7 @@
    "min_score": 80,
    "explanation_ar": "Evalúa pronunciación y uso de vocabulario."
   }
- ]
+ ],
+ "category": "animals",
+ "category_ar": "حيوانات"
 }

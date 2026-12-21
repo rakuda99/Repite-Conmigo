@@ -1,0 +1,164 @@
+{
+ "id": "7661367758470466836",
+ "title_es": "Saludo y presentación",
+ "title_ar": "تحية وتعريف شخص",
+ "local_path": "assets/videos/clips/7661367758470466836.mp4",
+ "duration_sec": 7,
+ "source_file": "تعلم الإسبانية 🇪🇸 . . . . . #تعلم_اللغات #تعلم_اللغة_الإنجليزية #تعلم... [7661367758470466836].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Bueno, encantado de conocerte.",
+   "ar": "حسناً، سعيد بلقائك.",
+   "target_words": [
+    "Bueno",
+    "Encantado",
+    "conocerte",
+    "Encantado de conocerte"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "Bueno, encantado de conocerte.",
+   "ar": "حسناً، سعيد بلقائك.",
+   "target_words": [
+    "Bueno",
+    "Encantado",
+    "conocerte",
+    "Encantado de conocerte"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "Bueno, encantado de conocerte.",
+   "ar": "حسناً، سعيد بلقائك.",
+   "target_words": [
+    "Bueno",
+    "Encantado",
+    "conocerte",
+    "Encantado de conocerte"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Bueno",
+   "gender": "",
+   "plural": "",
+   "ar": "جيد",
+   "phonetic_ar": "جوي",
+   "pos": "صفة"
+  },
+  {
+   "word": "Encantado",
+   "gender": "",
+   "plural": "",
+   "ar": "مسرور",
+   "phonetic_ar": "مسور",
+   "pos": "صفة"
+  },
+  {
+   "word": "de",
+   "gender": "",
+   "plural": "",
+   "ar": "من",
+   "phonetic_ar": "من",
+   "pos": "حرف جر"
+  },
+  {
+   "word": "conocerte",
+   "gender": "",
+   "plural": "",
+   "ar": "لتعرفني",
+   "phonetic_ar": "لتعرفني",
+   "pos": "فعل"
+  },
+  {
+   "word": "Encantado de conocerte",
+   "gender": "",
+   "plural": "",
+   "ar": "سعيد بلقائك",
+   "phonetic_ar": "سعيد بلقائك",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Bueno, encantado de conocerte.",
+   "ar": "حسناً، سعيد بلقائك."
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "Bueno, encantado de conocerte.",
+   "ar": "حسناً، سعيد بلقائك."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "Bueno, encantado de conocerte.",
+   "ar": "حسناً، سعيد بلقائك."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ____ de conocerte.",
+   "sentence": "______ de conocerte.",
+   "answer": "Encantado",
+   "hint_ar": "كلمة تعبر عن السعادة"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: سعيد بلقائك",
+   "answer": "Encantado de conocerte",
+   "hint_ar": "استخدم العبارة الشائعة"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'Bueno'؟",
+   "options": [
+    "Bueno",
+    "Malo",
+    "Grande"
+   ],
+   "answer": "Bueno",
+   "explanation_ar": "كلمة 'Bueno' تعني جيد أو طيب."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي هو فعل؟",
+   "options": [
+    "Bueno",
+    "Encantado",
+    "Conocerte"
+   ],
+   "answer": "Conocerte",
+   "explanation_ar": "‘Conocerte’ هو فعل بمعنى 'أن تعرف شخصًا'."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Encantado de conocerte.",
+   "correct": "¡Encantado de conocerte!",
+   "explanation_ar": "يجب إضافة علامة التعجب في بداية الجملة."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "¡Encantado de conocerte!",
+   "min_score": 80,
+   "explanation_ar": "نطق الجملة بشكل واضح مع النبرة المناسبة."
+  }
+ ],
+ "category": "greetings",
+ "category_ar": "تحيات وتعريف"
+}

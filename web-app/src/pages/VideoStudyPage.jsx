@@ -14,6 +14,7 @@ export default function VideoStudyPage() {
   const navigate = useNavigate();
   const [progress, setProgress] = useState(() => getVideoStudyProgress());
   const [onlyReview, setOnlyReview] = useState(false);
+  const [category, setCategory] = useState('all');
   const [active, setActive] = useState(null);
 
   useEffect(() => {
@@ -25,7 +26,19 @@ export default function VideoStudyPage() {
   const videos = useMemo(() => allVideoLessons(), []);
   const reviewCount = videos.filter((v) => progress[v.id]?.needsReview).length;
   const done = videos.filter((v) => progress[v.id]?.isCompleted).length;
-  const shown = onlyReview ? videos.filter((v) => progress[v.id]?.needsReview) : videos;
+  const categories = useMemo(() => {
+    const m = new Map();
+    for (const v of videos) {
+      const id = v.category || 'other';
+      const e = m.get(id) || { id, ar: v.category_ar || 'أخرى', n: 0 };
+      e.n += 1;
+      m.set(id, e);
+    }
+    return [...m.values()];
+  }, [videos]);
+  const shown = videos.filter(
+    (v) => (!onlyReview || progress[v.id]?.needsReview) && (category === 'all' || (v.category || 'other') === category)
+  );
 
   return (
     <div className="rc-screen" style={{ paddingBottom: 90 }}>
@@ -61,6 +74,36 @@ export default function VideoStudyPage() {
           )}
         </div>
 
+        {categories.length > 1 && (
+          <div style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 4, marginBottom: 10 }} data-video-cats="true">
+            {[{ id: 'all', ar: 'الكل', n: videos.length }, ...categories].map((c) => {
+              const active = category === c.id;
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  data-video-cat={c.id}
+                  onClick={() => setCategory(c.id)}
+                  style={{
+                    flexShrink: 0,
+                    border: `1px solid ${active ? 'var(--brand)' : 'var(--line)'}`,
+                    background: active ? 'var(--brand-soft)' : 'var(--surface)',
+                    color: active ? 'var(--brand-ink)' : 'var(--ink-2)',
+                    borderRadius: 999,
+                    padding: '5px 11px',
+                    fontSize: '0.72rem',
+                    fontWeight: 700,
+                    fontFamily: 'inherit',
+                    cursor: 'pointer',
+                  }}
+                >
+                  {c.ar} ({c.n})
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {shown.map((v) => {
             const st = progress[v.id] || {};
@@ -81,6 +124,7 @@ export default function VideoStudyPage() {
                   <div className="rc-row__title">{v.title_ar}</div>
                   <div className="rc-row__sub" dir="ltr" style={{ textAlign: 'left' }}>{v.title_es}</div>
                   <div style={{ display: 'flex', gap: 6, marginTop: 4, alignItems: 'center', flexWrap: 'wrap' }}>
+                    <span className="rc-chip rc-chip--blue" style={{ fontSize: '0.66rem', padding: '2px 8px' }}>{v.category_ar || 'أخرى'}</span>
                     <span className="rc-chip" style={{ fontSize: '0.68rem', padding: '2px 8px' }}>{Math.round(v.duration_sec || 0)}ث</span>
                     <span className="rc-chip" style={{ fontSize: '0.68rem', padding: '2px 8px' }}>{v.vocabulary?.length || 0} كلمة</span>
                     <span className="rc-chip" style={{ fontSize: '0.68rem', padding: '2px 8px' }}>{(v.quiz?.length || 0) + (v.drills?.length || 0)} سؤال</span>

@@ -1,0 +1,153 @@
+{
+ "id": "7440155342798982456",
+ "title_es": "Manos, Japón y secasti",
+ "title_ar": "اليدين واليابان",
+ "local_path": "assets/videos/clips/7440155342798982456.mp4",
+ "duration_sec": 17,
+ "source_file": "تعلم الإسبانية 🇪🇸✨🔥✅ . . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاس... [7440155342798982456].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "de la base de las manos, ¿tás?",
+   "ar": "من قاعدة اليد، فهمت؟",
+   "target_words": [
+    "base",
+    "manos",
+    "tás"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 12,
+   "es": "con Japón de la secasti",
+   "ar": "مع اليابان من الجفاف",
+   "target_words": [
+    "con",
+    "Japón",
+    "secasti"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "base",
+   "gender": "f",
+   "plural": "bases",
+   "ar": "قاعدة",
+   "phonetic_ar": "قاعِدة",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "manos",
+   "gender": "f",
+   "plural": "manos",
+   "ar": "أيدي",
+   "phonetic_ar": "أيدي",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "tás",
+   "gender": "",
+   "plural": "",
+   "ar": "هل أنت؟ (عامية)",
+   "phonetic_ar": "تاس",
+   "pos": "فعل"
+  },
+  {
+   "word": "con",
+   "gender": "",
+   "plural": "",
+   "ar": "مع",
+   "phonetic_ar": "كون",
+   "pos": "عبارة"
+  },
+  {
+   "word": "Japón",
+   "gender": "m",
+   "plural": "Japoneses",
+   "ar": "اليابان",
+   "phonetic_ar": "يابان",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "secasti",
+   "gender": "",
+   "plural": "",
+   "ar": "سيسكاستي (اسم غير معروف)",
+   "phonetic_ar": "سِسْكاتِي",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "de la base de las manos, ¿tás?",
+   "ar": "من قاعدة اليد، فهمت؟"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 12,
+   "es": "con Japón de la secasti",
+   "ar": "مع اليابان من الجفاف"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ:",
+   "sentence": "de la base de las manos, ¿tás? ______ Japón de la secasti",
+   "answer": "con",
+   "hint_ar": "حرف جر يعني 'مع'"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: قاعدة اليدين",
+   "answer": "de la base de las manos",
+   "hint_ar": "ابدأ بـ 'de la'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «base»؟",
+   "options": [
+    "قاعدة",
+    "أيدي",
+    "هل أنت؟ (عامية)"
+   ],
+   "answer": "قاعدة",
+   "explanation_ar": "«base» تعني «قاعدة»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «manos»؟",
+   "options": [
+    "أيدي",
+    "قاعدة",
+    "هل أنت؟ (عامية)"
+   ],
+   "answer": "أيدي",
+   "explanation_ar": "«manos» تعني «أيدي»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "basa",
+   "correct": "base",
+   "explanation_ar": "الكتابة الصحيحة هي «base»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "de la base de las manos, ¿tás?",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

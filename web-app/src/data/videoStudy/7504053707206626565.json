@@ -1,0 +1,264 @@
+{
+ "id": "7504053707206626565",
+ "title_es": "Otra vez y risas",
+ "title_ar": "مرة أخرى وضحك",
+ "local_path": "assets/videos/clips/7504053707206626565.mp4",
+ "duration_sec": 11,
+ "source_file": "تعلم الإسبانية 🇪🇸 Learn spanish 🇪🇸 . . . . . . . ‏‎##الاسبانية #الإسب... [7504053707206626565].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Otra vez.",
+   "ar": "مرة أخرى.",
+   "target_words": [
+    "otra vez"
+   ]
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2.6,
+   "es": "¡Qué otra vez!",
+   "ar": "يا إلهي، مرة أخرى!",
+   "target_words": [
+    "otra vez",
+    "qué"
+   ]
+  },
+  {
+   "start_sec": 2.6,
+   "end_sec": 3.6,
+   "es": "Otra vez.",
+   "ar": "مرة أخرى.",
+   "target_words": [
+    "otra vez"
+   ]
+  },
+  {
+   "start_sec": 3.6,
+   "end_sec": 4.6,
+   "es": "¡Jajajajajaja!",
+   "ar": "هههههههههههه!",
+   "target_words": [
+    "jajaja"
+   ]
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 5.6,
+   "es": "¡Hajajajaja!",
+   "ar": "هاهاهاهاهاها!",
+   "target_words": [
+    "jajaja"
+   ]
+  },
+  {
+   "start_sec": 5.6,
+   "end_sec": 6.6,
+   "es": "Otra vez.",
+   "ar": "مرة أخرى.",
+   "target_words": [
+    "otra vez"
+   ]
+  },
+  {
+   "start_sec": 6.6,
+   "end_sec": 8.9,
+   "es": "Ve sando los cereales otra vez.",
+   "ar": "اذهب واشرب الحبوب مرة أخرى.",
+   "target_words": [
+    "otra vez",
+    "cereales"
+   ]
+  },
+  {
+   "start_sec": 8.9,
+   "end_sec": 9.9,
+   "es": "¡Hola!",
+   "ar": "مرحبا!",
+   "target_words": [
+    "hola"
+   ]
+  },
+  {
+   "start_sec": 9.9,
+   "end_sec": 11.3,
+   "es": "Soy yo otra vez.",
+   "ar": "أنا مرة أخرى.",
+   "target_words": [
+    "otra vez",
+    "soy"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "otra vez",
+   "gender": "",
+   "plural": "",
+   "ar": "أوترا فيث",
+   "phonetic_ar": "أوترا فيث",
+   "pos": "عبارة"
+  },
+  {
+   "word": "qué",
+   "gender": "",
+   "plural": "",
+   "ar": "كوي",
+   "phonetic_ar": "كوي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "jajaja",
+   "gender": "",
+   "plural": "",
+   "ar": "هاهاها",
+   "phonetic_ar": "هاهاها",
+   "pos": "عبارة"
+  },
+  {
+   "word": "hola",
+   "gender": "",
+   "plural": "",
+   "ar": "هولا",
+   "phonetic_ar": "هولا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "soy",
+   "gender": "",
+   "plural": "",
+   "ar": "سوي",
+   "phonetic_ar": "سوي",
+   "pos": "فعل"
+  },
+  {
+   "word": "yo",
+   "gender": "",
+   "plural": "",
+   "ar": "يو",
+   "phonetic_ar": "يو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "cereales",
+   "gender": "m",
+   "plural": "cereales",
+   "ar": "سيرياليس",
+   "phonetic_ar": "سيرياليس",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Otra vez.",
+   "ar": "مرة أخرى."
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2.6,
+   "es": "¡Qué otra vez!",
+   "ar": "يا إلهي، مرة أخرى!"
+  },
+  {
+   "start_sec": 2.6,
+   "end_sec": 3.6,
+   "es": "Otra vez.",
+   "ar": "مرة أخرى."
+  },
+  {
+   "start_sec": 3.6,
+   "end_sec": 4.6,
+   "es": "¡Jajajajajaja!",
+   "ar": "هههههههههههه!"
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 5.6,
+   "es": "¡Hajajajaja!",
+   "ar": "هاهاهاهاهاها!"
+  },
+  {
+   "start_sec": 5.6,
+   "end_sec": 6.6,
+   "es": "Otra vez.",
+   "ar": "مرة أخرى."
+  },
+  {
+   "start_sec": 6.6,
+   "end_sec": 8.9,
+   "es": "Ve sando los cereales otra vez.",
+   "ar": "اذهب واشرب الحبوب مرة أخرى."
+  },
+  {
+   "start_sec": 8.9,
+   "end_sec": 9.9,
+   "es": "¡Hola!",
+   "ar": "مرحبا!"
+  },
+  {
+   "start_sec": 9.9,
+   "end_sec": 11.3,
+   "es": "Soy yo otra vez.",
+   "ar": "أنا مرة أخرى."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Ve sando los ______ otra vez.",
+   "sentence": "Ve sando los ______ otra vez.",
+   "answer": "cereales",
+   "hint_ar": "كلمة تشير إلى الطعام الصباحي."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: مرة أخرى",
+   "answer": "otra vez",
+   "hint_ar": "استخدم العبارة التي سمعتها في الفيديو."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'hola'؟",
+   "options": [
+    "¡Adiós!",
+    "¡Hola!",
+    "¡Gracias!"
+   ],
+   "answer": "¡Hola!",
+   "explanation_ar": "تحية للقاء."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي جملة صحيحة؟",
+   "options": [
+    "Soy yo otra vez.",
+    "Yo soy otra vez.",
+    "Yo otra vez soy."
+   ],
+   "answer": "Soy yo otra vez.",
+   "explanation_ar": "ترتيب الفاعل والفعل صحيح."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Ve sando los cereales otra.",
+   "correct": "Ve sando los cereales otra vez.",
+   "explanation_ar": "يجب إضافة 'vez' لإكمال العبارة."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: ¡Hola! Soy yo otra vez.",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق الحروف بشكل واضح."
+  }
+ ],
+ "category": "greetings",
+ "category_ar": "تحيات وتعريف"
+}

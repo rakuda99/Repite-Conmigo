@@ -1,0 +1,157 @@
+{
+ "id": "7666957628593032469",
+ "title_es": "Fumar y comenzar",
+ "title_ar": "التدخين والبدء",
+ "local_path": "assets/videos/clips/7666957628593032469.mp4",
+ "duration_sec": 6,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥❤️ . #تعلم_الاسبانية_بسهولة #فيديوهات_قصيرة #كلمات_... [7666957628593032469].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.6,
+   "es": "Fumo. A ver.",
+   "ar": "أدخن. لنرَ.",
+   "target_words": [
+    "Fumo",
+    "ver"
+   ]
+  },
+  {
+   "start_sec": 2.6,
+   "end_sec": 4.6,
+   "es": "Let's go.",
+   "ar": "لنذهب.",
+   "target_words": [
+    "Let's go"
+   ]
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 5.4,
+   "es": "Hey.",
+   "ar": "يا هلا.",
+   "target_words": [
+    "Hey"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Fumo",
+   "gender": "",
+   "plural": "",
+   "ar": "فومو",
+   "phonetic_ar": "فُومو",
+   "pos": "فعل"
+  },
+  {
+   "word": "A",
+   "gender": "",
+   "plural": "",
+   "ar": "إلى",
+   "phonetic_ar": "آ",
+   "pos": "حرف جر"
+  },
+  {
+   "word": "ver",
+   "gender": "",
+   "plural": "",
+   "ar": "رؤية",
+   "phonetic_ar": "فير",
+   "pos": "فعل"
+  },
+  {
+   "word": "Let's go",
+   "gender": "",
+   "plural": "",
+   "ar": "هيا نذهب",
+   "phonetic_ar": "ليتس جو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "Hey",
+   "gender": "",
+   "plural": "",
+   "ar": "يا",
+   "phonetic_ar": "هاي",
+   "pos": "تعجب"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.6,
+   "es": "Fumo. A ver.",
+   "ar": "أدخن. لنرَ."
+  },
+  {
+   "start_sec": 2.6,
+   "end_sec": 4.6,
+   "es": "Let's go.",
+   "ar": "لنذهب."
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 5.4,
+   "es": "Hey.",
+   "ar": "يا هلا."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Fumo. A ver. ______. Hey.",
+   "sentence": "Fumo. A ver. ______. Hey.",
+   "answer": "Let's go",
+   "hint_ar": "الكلمة الإنجليزية التي تعني \"هيا نتحرك\""
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: Hey",
+   "answer": "¡Hola!",
+   "hint_ar": "تحية بسيطة"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني الفعل \"Fumo\"؟",
+   "options": [
+    "Yo fumo",
+    "Yo como",
+    "Yo duermo"
+   ],
+   "answer": "Yo fumo",
+   "explanation_ar": "\"Fumo\" هو الفعل الأول من الفعل \"fumar\" ويعني \"أنا أدخن\"."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ماذا تعني العبارة \"A ver\"؟",
+   "options": [
+    "Vamos a ver",
+    "No sé",
+    "¡Hola!"
+   ],
+   "answer": "Vamos a ver",
+   "explanation_ar": "\"A ver\" تُستعمل عندما تريد أن تقول \"دعنا نرى\" أو \"لنرى\"."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Yo fumo vamos",
+   "correct": "Yo fumo, vamos",
+   "explanation_ar": "يجب وضع فاصلة أو ربط بين الجملتين لتصبح صحيحة نحويًا."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: \"Fumo, a ver, let's go, hey\"",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق كل كلمة بوضوح، خاصة الكلمات الإنجليزية داخل الجملة."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

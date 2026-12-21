@@ -1,0 +1,142 @@
+{
+ "id": "7668813170294902037",
+ "title_es": "Bienvenida al video",
+ "title_ar": "ترحيب في الفيديو",
+ "local_path": "assets/videos/clips/7668813170294902037.mp4",
+ "duration_sec": 8,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️🔥 . . . #تعلم_الاسبانية_بسهولة #فيديوهات_قصيرة #ال... [7668813170294902037].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 7.6,
+   "es": "Bienvenidos, bienvenidos, bienvenidos, bienvenidos a la gran, bienvenidos a bienvenidos.",
+   "ar": "أهلاً وسهلاً، أهلاً وسهلاً، أهلاً وسهلاً، أهلاً وسهلاً بكم في الكبير، أهلاً وسهلاً بكم.",
+   "target_words": [
+    "bienvenidos",
+    "gran",
+    "bienvenidos a la gran",
+    "bienvenidos a bienvenidos"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "bienvenidos",
+   "gender": "m",
+   "plural": "bienvenidos",
+   "ar": "أهلاً وسهلاً",
+   "phonetic_ar": "أهلا وسهلا",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "gran",
+   "gender": "",
+   "plural": "",
+   "ar": "عظيم",
+   "phonetic_ar": "عظييم",
+   "pos": "صفة"
+  },
+  {
+   "word": "a",
+   "gender": "",
+   "plural": "",
+   "ar": "إلى",
+   "phonetic_ar": "إلى",
+   "pos": "عبارة"
+  },
+  {
+   "word": "la",
+   "gender": "",
+   "plural": "",
+   "ar": "ال",
+   "phonetic_ar": "ال",
+   "pos": "عبارة"
+  },
+  {
+   "word": "bienvenidos a la gran",
+   "gender": "",
+   "plural": "",
+   "ar": "أهلاً بكم إلى العظيمة",
+   "phonetic_ar": "أهلا بكم إلى العظيمة",
+   "pos": "عبارة"
+  },
+  {
+   "word": "bienvenidos a bienvenidos",
+   "gender": "",
+   "plural": "",
+   "ar": "أهلاً بكم إلى أهلاً بكم",
+   "phonetic_ar": "أهلا بكم إلى أهلا بكم",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 7.6,
+   "es": "Bienvenidos, bienvenidos, bienvenidos, bienvenidos a la gran, bienvenidos a bienvenidos.",
+   "ar": "أهلاً وسهلاً، أهلاً وسهلاً، أهلاً وسهلاً، أهلاً وسهلاً بكم في الكبير، أهلاً وسهلاً بكم."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Bienvenidos, bienvenidos, ______, bienvenidos a la gran",
+   "sentence": "Bienvenidos, bienvenidos, ______, bienvenidos a la gran",
+   "answer": "bienvenidos",
+   "hint_ar": "الكلمة المفقودة هي كلمة الترحيب"
+  },
+  "{type",
+  ":",
+  "translate",
+  "prompt_ar",
+  ":",
+  "ترجم إلى الإسبانية: أهلاً بكم",
+  "answer",
+  ":",
+  "Bienvenidos",
+  "hint_ar",
+  ":",
+  "استخدم كلمة الترحيب في الإسبانية"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «bienvenidos»؟",
+   "options": [
+    "أهلاً وسهلاً",
+    "عظيم",
+    "إلى"
+   ],
+   "answer": "أهلاً وسهلاً",
+   "explanation_ar": "«bienvenidos» تعني «أهلاً وسهلاً»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «gran»؟",
+   "options": [
+    "عظيم",
+    "أهلاً وسهلاً",
+    "إلى"
+   ],
+   "answer": "عظيم",
+   "explanation_ar": "«gran» تعني «عظيم»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "bienbenidos",
+   "correct": "bienvenidos",
+   "explanation_ar": "الكتابة الصحيحة هي «bienvenidos»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Bienvenidos, bienvenidos, bienvenidos, bienvenidos a la gran, bienvenidos a bienvenidos.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

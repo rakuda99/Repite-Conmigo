@@ -1,0 +1,187 @@
+{
+ "id": "7403442930259610886",
+ "title_es": "¡Ay! Famoso y chorizo",
+ "title_ar": "مقاطع مشهورة وإثارة",
+ "local_path": "assets/videos/clips/7403442930259610886.mp4",
+ "duration_sec": 9,
+ "source_file": "تعلم الإسبانية 🇪🇸 .. . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاسبانية ... [7403442930259610886].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.6,
+   "es": "¡Ay, eres famoso! ¡Ay, ay, como moriste, cuéntale!",
+   "ar": "يا إلهي، أنت مشهور! يا إلهي، كيف متّ؟ احكِ!",
+   "target_words": [
+    "famoso",
+    "moriste",
+    "cuéntale"
+   ]
+  },
+  {
+   "start_sec": 3.6,
+   "end_sec": 5.3,
+   "es": "Ay, ahora no quiero hablar.",
+   "ar": "آه، لا أريد التحدث الآن.",
+   "target_words": [
+    "hablar"
+   ]
+  },
+  {
+   "start_sec": 5.3,
+   "end_sec": 8.1,
+   "es": "¡Siao Go! ¡O comiendo chorizo!",
+   "ar": "صياو غو! أو يأكل السجق!",
+   "target_words": [
+    "chorizo",
+    "comiendo"
+   ]
+  },
+  {
+   "start_sec": 8.1,
+   "end_sec": 9,
+   "es": "¡Aaaaaah!",
+   "ar": "آآآآه!",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "famoso",
+   "gender": "",
+   "plural": "",
+   "ar": "مشهور",
+   "phonetic_ar": "مشهور",
+   "pos": "صفة"
+  },
+  {
+   "word": "moriste",
+   "gender": "",
+   "plural": "",
+   "ar": "مات",
+   "phonetic_ar": "مات",
+   "pos": "فعل"
+  },
+  {
+   "word": "cuéntale",
+   "gender": "",
+   "plural": "",
+   "ar": "أخبره",
+   "phonetic_ar": "أخبره",
+   "pos": "فعل"
+  },
+  {
+   "word": "hablar",
+   "gender": "",
+   "plural": "",
+   "ar": "يتكلم",
+   "phonetic_ar": "يتكلم",
+   "pos": "فعل"
+  },
+  {
+   "word": "chorizo",
+   "gender": "m",
+   "plural": "chorizos",
+   "ar": "تشوريزو",
+   "phonetic_ar": "تشوريزو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "comiendo",
+   "gender": "",
+   "plural": "",
+   "ar": "يأكل",
+   "phonetic_ar": "يأكل",
+   "pos": "فعل"
+  },
+  {
+   "word": "Ay",
+   "gender": "",
+   "plural": "",
+   "ar": "آي",
+   "phonetic_ar": "آي",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.6,
+   "es": "¡Ay, eres famoso! ¡Ay, ay, como moriste, cuéntale!",
+   "ar": "يا إلهي، أنت مشهور! يا إلهي، كيف متّ؟ احكِ!"
+  },
+  {
+   "start_sec": 3.6,
+   "end_sec": 5.3,
+   "es": "Ay, ahora no quiero hablar.",
+   "ar": "آه، لا أريد التحدث الآن."
+  },
+  {
+   "start_sec": 5.3,
+   "end_sec": 8.1,
+   "es": "¡Siao Go! ¡O comiendo chorizo!",
+   "ar": "صياو غو! أو يأكل السجق!"
+  },
+  {
+   "start_sec": 8.1,
+   "end_sec": 9,
+   "es": "¡Aaaaaah!",
+   "ar": "آآآآه!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ¡Ay, eres ______!",
+   "sentence": "¡Ay, eres ______!",
+   "answer": "famoso",
+   "hint_ar": "كلمة صفة تعني مشهور"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا لا أريد التحدث",
+   "answer": "no quiero hablar",
+   "hint_ar": "استخدم الفعل 'hablar'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «famoso»؟",
+   "options": [
+    "مشهور",
+    "مات",
+    "أخبره"
+   ],
+   "answer": "مشهور",
+   "explanation_ar": "«famoso» تعني «مشهور»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «moriste»؟",
+   "options": [
+    "مات",
+    "مشهور",
+    "أخبره"
+   ],
+   "answer": "مات",
+   "explanation_ar": "«moriste» تعني «مات»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "famosa",
+   "correct": "famoso",
+   "explanation_ar": "الكتابة الصحيحة هي «famoso»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "¡Ay, eres famoso! ¡Ay, ay, como moriste, cuéntale!",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

@@ -1,0 +1,136 @@
+{
+ "id": "7468408914418126085",
+ "title_es": "Pide permiso al papá",
+ "title_ar": "طلب السماح",
+ "local_path": "assets/videos/clips/7468408914418126085.mp4",
+ "duration_sec": 9,
+ "source_file": "تعلم ال إسبانية 🇪🇸✨❤️✅ . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاس... [7468408914418126085].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 8.6,
+   "es": "Por favor... por favor... por favor... por favor... por favor... papá por favor déjame hablar.",
+   "ar": "من فضلك... من فضلك... من فضلك... من فضلك... من فضلك... أبي من فضلك دعني أتحدث.",
+   "target_words": [
+    "por favor",
+    "papá",
+    "déjame",
+    "hablar",
+    "por"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "من فضلك",
+   "phonetic_ar": "من فاضلك",
+   "pos": "عبارة"
+  },
+  {
+   "word": "papá",
+   "gender": "m",
+   "plural": "papás",
+   "ar": "أب",
+   "phonetic_ar": "أب",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "déjame",
+   "gender": "",
+   "plural": "",
+   "ar": "دعني",
+   "phonetic_ar": "دَعْنِي",
+   "pos": "فعل"
+  },
+  {
+   "word": "hablar",
+   "gender": "",
+   "plural": "",
+   "ar": "يتكلم",
+   "phonetic_ar": "يِتْكَلَّم",
+   "pos": "فعل"
+  },
+  {
+   "word": "por",
+   "gender": "",
+   "plural": "",
+   "ar": "من",
+   "phonetic_ar": "من",
+   "pos": "حرف جر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 8.6,
+   "es": "Por favor... por favor... por favor... por favor... por favor... papá por favor déjame hablar.",
+   "ar": "من فضلك... من فضلك... من فضلك... من فضلك... من فضلك... أبي من فضلك دعني أتحدث."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "______ déjame hablar.",
+   "answer": "Papá",
+   "hint_ar": "الكلمة التي تقول من هو المتحدث"
+  },
+  "{type",
+  ":",
+  "translate",
+  "prompt_ar",
+  ":",
+  "ترجم إلى الإسبانية: من فضلك دعني أتكلم",
+  "answer",
+  ":",
+  "Por favor",
+  "déjame hablar",
+  "hint_ar",
+  ":",
+  "استخدم عبارة طلب"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «por favor»؟",
+   "options": [
+    "من فضلك",
+    "أب",
+    "دعني"
+   ],
+   "answer": "من فضلك",
+   "explanation_ar": "«por favor» تعني «من فضلك»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «papá»؟",
+   "options": [
+    "أب",
+    "من فضلك",
+    "دعني"
+   ],
+   "answer": "أب",
+   "explanation_ar": "«papá» تعني «أب»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "por fabor",
+   "correct": "por favor",
+   "explanation_ar": "الكتابة الصحيحة هي «por favor»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Por favor... por favor... por favor... por favor... por favor... papá por favor déjame hablar.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "politeness",
+ "category_ar": "مجاملات وتعامُل"
+}

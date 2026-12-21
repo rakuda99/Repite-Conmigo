@@ -1,0 +1,126 @@
+{
+ "id": "7665827623255248149",
+ "title_es": "Yo sé ahora",
+ "title_ar": "أنا أعرف الآن",
+ "local_path": "assets/videos/clips/7665827623255248149.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️🔥 . . . . . #الإسبانية🇪🇦 #كلمات_إسبانية #الاسبانية... [7665827623255248149].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Lo sé, lo sé, lo sé.",
+   "ar": "اعرف، اعرف، اعرف.",
+   "target_words": [
+    "lo sé"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "lo",
+   "gender": "",
+   "plural": "",
+   "ar": "لو",
+   "phonetic_ar": "لو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "sé",
+   "gender": "",
+   "plural": "",
+   "ar": "سي",
+   "phonetic_ar": "سي",
+   "pos": "فعل"
+  },
+  {
+   "word": "lo sé",
+   "gender": "",
+   "plural": "",
+   "ar": "لو سي",
+   "phonetic_ar": "لو سي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "sé (imperativo)",
+   "gender": "",
+   "plural": "",
+   "ar": "سي",
+   "phonetic_ar": "سي",
+   "pos": "فعل"
+  },
+  {
+   "word": "lo sé (repetición)",
+   "gender": "",
+   "plural": "",
+   "ar": "لو سي",
+   "phonetic_ar": "لو سي",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Lo sé, lo sé, lo sé.",
+   "ar": "اعرف، اعرف، اعرف."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Lo ___, lo sé.",
+   "answer": "sé",
+   "hint_ar": "الفعل بمعنى \"أعرف\""
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا أعرف",
+   "answer": "Yo sé",
+   "hint_ar": "استخدم الفعل \"sé\""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني \"sé\" في الجملة؟",
+   "options": [
+    "أنا أعرف",
+    "أنا أكون",
+    "أنا أذهب"
+   ],
+   "answer": "أنا أعرف",
+   "explanation_ar": "\"sé\" هو صيغة المتكلم من الفعل saber وتعني \"أعرف\"."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما هو دور \"lo\" في الجملة؟",
+   "options": [
+    "ضمير مفعول به",
+    "فعل",
+    "اسم"
+   ],
+   "answer": "ضمير مفعول به",
+   "explanation_ar": "\"lo\" هنا ضمير مفعول به يعود على شيء غير مذكور."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Lo sé lo sé lo sé",
+   "correct": "Lo sé, lo sé, lo sé",
+   "explanation_ar": "يجب وضع الفواصل بين التكرارات لتوضيح الإيقاع."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: Lo sé, lo sé, lo sé.",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق \"sé\" بوضوح مع التشديد على النبرة."
+  }
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
+}

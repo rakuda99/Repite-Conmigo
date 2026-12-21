@@ -1,0 +1,150 @@
+{
+ "id": "7623160333678546197",
+ "title_es": "Por cierto.",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7623160333678546197.mp4",
+ "duration_sec": 9,
+ "source_file": "كلمة اليوم بالإسبانية 🇪🇸： Por cierto تعني على فكرة ⧸ بالمناسبة ✨ استخ... [7623160333678546197].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "Me llamo Sam.",
+   "ar": "اسمي سام.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة."
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة."
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة."
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة."
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة."
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة."
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "Por cierto.",
+   "ar": "بالمناسبة."
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "Me llamo Sam.",
+   "ar": "اسمي سام."
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: اسمي سام.",
+   "answer": "Me llamo Sam.",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "Me llamo Sam.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

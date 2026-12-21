@@ -335,5 +335,7 @@
    "min_score": 80,
    "explanation_ar": "استخدم كلمات مثل 'cuarto', 'tranquilo', 'vista', 'llave' لتقييم النطق."
   }
- ]
+ ],
+ "category": "travel",
+ "category_ar": "سفر ومواصلات"
 }

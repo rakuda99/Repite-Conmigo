@@ -1,0 +1,120 @@
+{
+ "id": "7666594565494754580",
+ "title_es": "Frase simple",
+ "title_ar": "جملة بسيطة",
+ "local_path": "assets/videos/clips/7666594565494754580.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم الإسبانية 🔥🇪🇸❤️ . #الإسبانية🇪🇦 #كلمات_إسبانية #تعلم_اللغات #تعلم... [7666594565494754580].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Es da depriza. Es da depriza. Es da depriza.",
+   "ar": "يذهب بسرعة. يذهب بسرعة. يذهب بسرعة.",
+   "target_words": [
+    "depriza",
+    "es da",
+    "da depriza"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "es",
+   "gender": "",
+   "plural": "",
+   "ar": "إس",
+   "phonetic_ar": "إس",
+   "pos": "فعل"
+  },
+  {
+   "word": "da",
+   "gender": "",
+   "plural": "",
+   "ar": "دا",
+   "phonetic_ar": "دا",
+   "pos": "فعل"
+  },
+  {
+   "word": "depriza",
+   "gender": "f",
+   "plural": "deprizas",
+   "ar": "ديبريزا",
+   "phonetic_ar": "ديبريزا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "es da",
+   "gender": "",
+   "plural": "",
+   "ar": "إس دا",
+   "phonetic_ar": "إس دا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "da depriza",
+   "gender": "",
+   "plural": "",
+   "ar": "دا ديبريزا",
+   "phonetic_ar": "دا ديبريزا",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Es da depriza. Es da depriza. Es da depriza.",
+   "ar": "يذهب بسرعة. يذهب بسرعة. يذهب بسرعة."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: يذهب بسرعة. يذهب بسرعة. يذهب بسرعة.",
+   "sentence": "______ da depriza. Es da depriza. Es da depriza.",
+   "answer": "es",
+   "hint_ar": "تعني: إس"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: يذهب بسرعة. يذهب بسرعة. يذهب بسرعة.",
+   "answer": "Es da depriza. Es da depriza. Es da depriza.",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «es»؟",
+   "options": [
+    "إس",
+    "دا",
+    "ديبريزا"
+   ],
+   "answer": "إس",
+   "explanation_ar": "«es» تعني «إس»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «da»؟",
+   "options": [
+    "دا",
+    "إس",
+    "ديبريزا"
+   ],
+   "answer": "دا",
+   "explanation_ar": "«da» تعني «دا»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Es da depriza. Es da depriza. Es da depriza.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

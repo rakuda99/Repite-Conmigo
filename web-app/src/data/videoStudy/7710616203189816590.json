@@ -214,5 +214,7 @@
    "min_score": 80,
    "explanation_ar": "استخدم الصفتين من النص مثل 'grande' و'pequeño'."
   }
- ]
+ ],
+ "category": "politeness",
+ "category_ar": "مجاملات وتعامُل"
 }

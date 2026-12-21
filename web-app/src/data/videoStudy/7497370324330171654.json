@@ -1,0 +1,238 @@
+{
+ "id": "7497370324330171654",
+ "title_es": "Rápido y mentira",
+ "title_ar": "سرعة وكذب",
+ "local_path": "assets/videos/clips/7497370324330171654.mp4",
+ "duration_sec": 20,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥❤️ Learn spanish 🇪🇸🔥 . . . . . . ‎تعلم_اللغة_الاسبا... [7497370324330171654].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.2,
+   "es": "¡Eso es rápido! ¡Dio una mentira!",
+   "ar": "هذا سريع! كذب!",
+   "target_words": [
+    "rápido",
+    "mentira"
+   ]
+  },
+  {
+   "start_sec": 2.2,
+   "end_sec": 3.8,
+   "es": "Pues y... ¿qué digo?",
+   "ar": "طيب... أقول إيه؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 3.8,
+   "end_sec": 5,
+   "es": "Lo que sea, pero no puedo!",
+   "ar": "أي حاجة، بس مش قادر!",
+   "target_words": []
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 7.5,
+   "es": "¡Una locura como llevo ropa interior de chica!",
+   "ar": "جنون! أنا لابس ملابس داخلية بنات!",
+   "target_words": [
+    "ropa",
+    "chica",
+    "locura"
+   ]
+  },
+  {
+   "start_sec": 7.5,
+   "end_sec": 10.5,
+   "es": "¡Le llevo... le llevo ropa interior de chica!",
+   "ar": "أنا... أنا لابس ملابس داخلية بنات!",
+   "target_words": [
+    "ropa",
+    "chica"
+   ]
+  },
+  {
+   "start_sec": 13.3,
+   "end_sec": 15.3,
+   "es": "¡He... en serio!",
+   "ar": "أنا... بجد!",
+   "target_words": [
+    "serio"
+   ]
+  },
+  {
+   "start_sec": 15.3,
+   "end_sec": 17.2,
+   "es": "¡Por supuesto que no!",
+   "ar": "أكيد لأ!",
+   "target_words": []
+  },
+  {
+   "start_sec": 18.2,
+   "end_sec": 19.9,
+   "es": "Parece que es por supuesto que sí.",
+   "ar": "يبدو أنه أكيد إيه.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "rápido",
+   "gender": "",
+   "plural": "rápidos",
+   "ar": "rápido",
+   "phonetic_ar": "رابيدو",
+   "pos": "صفة"
+  },
+  {
+   "word": "mentira",
+   "gender": "f",
+   "plural": "mentiras",
+   "ar": "كذبة",
+   "phonetic_ar": "مينتيرا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "ropa",
+   "gender": "f",
+   "plural": "ropas",
+   "ar": "ملابس",
+   "phonetic_ar": "روبا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "chica",
+   "gender": "f",
+   "plural": "chicas",
+   "ar": "فتاة",
+   "phonetic_ar": "تشكا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "serio",
+   "gender": "",
+   "plural": "serios",
+   "ar": "جدي",
+   "phonetic_ar": "سيريو",
+   "pos": "صفة"
+  },
+  {
+   "word": "locura",
+   "gender": "f",
+   "plural": "locuras",
+   "ar": "جنون",
+   "phonetic_ar": "لوكورا",
+   "pos": "اسم مؤنث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.2,
+   "es": "¡Eso es rápido! ¡Dio una mentira!",
+   "ar": "هذا سريع! كذب!"
+  },
+  {
+   "start_sec": 2.2,
+   "end_sec": 3.8,
+   "es": "Pues y... ¿qué digo?",
+   "ar": "طيب... أقول إيه؟"
+  },
+  {
+   "start_sec": 3.8,
+   "end_sec": 5,
+   "es": "Lo que sea, pero no puedo!",
+   "ar": "أي حاجة، بس مش قادر!"
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 7.5,
+   "es": "¡Una locura como llevo ropa interior de chica!",
+   "ar": "جنون! أنا لابس ملابس داخلية بنات!"
+  },
+  {
+   "start_sec": 7.5,
+   "end_sec": 10.5,
+   "es": "¡Le llevo... le llevo ropa interior de chica!",
+   "ar": "أنا... أنا لابس ملابس داخلية بنات!"
+  },
+  {
+   "start_sec": 13.3,
+   "end_sec": 15.3,
+   "es": "¡He... en serio!",
+   "ar": "أنا... بجد!"
+  },
+  {
+   "start_sec": 15.3,
+   "end_sec": 17.2,
+   "es": "¡Por supuesto que no!",
+   "ar": "أكيد لأ!"
+  },
+  {
+   "start_sec": 18.2,
+   "end_sec": 19.9,
+   "es": "Parece que es por supuesto que sí.",
+   "ar": "يبدو أنه أكيد إيه."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ¡Eso es ______!",
+   "sentence": "¡Eso es ______!",
+   "answer": "rápido",
+   "hint_ar": "كلمة تعني سريع"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا ألبس ملابس داخلية فتاة",
+   "answer": "Llevo ropa interior de chica",
+   "hint_ar": "استخدم عبارة 'ropa interior de chica'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'mentira' بالإسبانية؟",
+   "options": [
+    "verdad",
+    "mentira",
+    "duda"
+   ],
+   "answer": "mentira",
+   "explanation_ar": "كلمة 'mentira' تعني 'lie'"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي صفة؟",
+   "options": [
+    "locura",
+    "serio",
+    "ropa"
+   ],
+   "answer": "serio",
+   "explanation_ar": "'serio' صفة تصف حالة أو سلوك"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "¡Eso es rápido! ¡Dio una mentira!",
+   "correct": "¡Eso es rápido! ¡Dijo una mentira!",
+   "explanation_ar": "الفعل الصحيح هو 'dijo' وليس 'dio'"
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Describe en español qué lleva la persona.",
+   "min_score": 80,
+   "explanation_ar": "استخدم المفردات من النص مثل 'ropa interior de chica'"
+  }
+ ],
+ "category": "clothes",
+ "category_ar": "ملابس وتسوق"
+}

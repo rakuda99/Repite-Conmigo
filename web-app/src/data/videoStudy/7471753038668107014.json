@@ -1,0 +1,241 @@
+{
+ "id": "7471753038668107014",
+ "title_es": "Seguir tus sueños",
+ "title_ar": "متابعة أحلامك",
+ "local_path": "assets/videos/clips/7471753038668107014.mp4",
+ "duration_sec": 29,
+ "source_file": "تعلم الإسبانية 🇪🇸✨🙏❤️ . . . ‎م_اللغة_الاسبانية #تعلم_اللغة_الاسبانية ... [7471753038668107014].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "No creo que sea una locura per seguir tus sueños.",
+   "ar": "لا أعتقد أن متابعة أحلامك جنون",
+   "target_words": [
+    "locura",
+    "sueño"
+   ]
+  },
+  {
+   "start_sec": 3.9,
+   "end_sec": 5.3,
+   "es": "La locura...",
+   "ar": "الجنون هو...",
+   "target_words": [
+    "locura"
+   ]
+  },
+  {
+   "start_sec": 6.8,
+   "end_sec": 9.1,
+   "es": "...desciute a la tumba sin vivir tus sueños.",
+   "ar": "...أن تموت دون أن تعيش أحلامك",
+   "target_words": [
+    "sueño"
+   ]
+  },
+  {
+   "start_sec": 9.1,
+   "end_sec": 14,
+   "es": "El cementerio está lleno de soñadores, de gente que quería, pero...",
+   "ar": "المقابر مليئة بالحالمين، بأشخاص أرادوا لكن...",
+   "target_words": [
+    "cementerio",
+    "gente"
+   ]
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 16,
+   "es": "...mira por vuestro sueño.",
+   "ar": "...انظروا إلى حلمكم",
+   "target_words": [
+    "sueño"
+   ]
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 18.8,
+   "es": "No importa que os digan que es una locura.",
+   "ar": "لا يهم إن قالوا لك إنه جنون",
+   "target_words": [
+    "locura"
+   ]
+  },
+  {
+   "start_sec": 18.8,
+   "end_sec": 20.8,
+   "es": "Si tú crees en ti...",
+   "ar": "إذا كنت تؤمن بنفسك...",
+   "target_words": []
+  },
+  {
+   "start_sec": 21.8,
+   "end_sec": 25.4,
+   "es": "...nada ni nadie, podrá detener.",
+   "ar": "...فلا شيء ولا أحد يستطيع إيقافك",
+   "target_words": [
+    "detener"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "locura",
+   "gender": "f",
+   "plural": "locuras",
+   "ar": "لوكورا",
+   "phonetic_ar": "لوكورا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "sueño",
+   "gender": "m",
+   "plural": "sueños",
+   "ar": "سويño",
+   "phonetic_ar": "سويْنيو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "cementerio",
+   "gender": "m",
+   "plural": "cementerios",
+   "ar": "سيمينتيريّو",
+   "phonetic_ar": "سيمينتيريّو",
+   "pos": "اسم مذكر"
+  },
+  {
+   "word": "gente",
+   "gender": "f",
+   "plural": "gentes",
+   "ar": "خنتة",
+   "phonetic_ar": "خنتة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "detener",
+   "gender": "",
+   "plural": "",
+   "ar": "ديتنير",
+   "phonetic_ar": "ديتنير",
+   "pos": "فعل"
+  },
+  {
+   "word": "creer",
+   "gender": "",
+   "plural": "",
+   "ar": "كريير",
+   "phonetic_ar": "كريير",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "No creo que sea una locura per seguir tus sueños.",
+   "ar": "لا أعتقد أن متابعة أحلامك جنون"
+  },
+  {
+   "start_sec": 3.9,
+   "end_sec": 5.3,
+   "es": "La locura...",
+   "ar": "الجنون هو..."
+  },
+  {
+   "start_sec": 6.8,
+   "end_sec": 9.1,
+   "es": "...desciute a la tumba sin vivir tus sueños.",
+   "ar": "...أن تموت دون أن تعيش أحلامك"
+  },
+  {
+   "start_sec": 9.1,
+   "end_sec": 14,
+   "es": "El cementerio está lleno de soñadores, de gente que quería, pero...",
+   "ar": "المقابر مليئة بالحالمين، بأشخاص أرادوا لكن..."
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 16,
+   "es": "...mira por vuestro sueño.",
+   "ar": "...انظروا إلى حلمكم"
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 18.8,
+   "es": "No importa que os digan que es una locura.",
+   "ar": "لا يهم إن قالوا لك إنه جنون"
+  },
+  {
+   "start_sec": 18.8,
+   "end_sec": 20.8,
+   "es": "Si tú crees en ti...",
+   "ar": "إذا كنت تؤمن بنفسك..."
+  },
+  {
+   "start_sec": 21.8,
+   "end_sec": 25.4,
+   "es": "...nada ni nadie, podrá detener.",
+   "ar": "...فلا شيء ولا أحد يستطيع إيقافك"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "No creo que sea una ______ para seguir tus sueños.",
+   "answer": "locura",
+   "hint_ar": "كلمة تعني الجنون"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: لا تدع أحدًا يوقفك",
+   "answer": "No dejes que nadie te detenga",
+   "hint_ar": "استخدم الفعل detener"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'locura' في السياق؟",
+   "options": [
+    "جنون",
+    "حلم",
+    "قوة",
+    "حب"
+   ],
+   "answer": "جنون",
+   "explanation_ar": "في النص تُستعمل للإشارة إلى فكرة غير عادية."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من العبارات صحيحة؟",
+   "options": [
+    "El cementerio está lleno de soñadores",
+    "El cementerio está vacío",
+    "Los sueños son imposibles",
+    "Nadie cree en sus sueños"
+   ],
+   "answer": "El cementerio está lleno de soñadores",
+   "explanation_ar": "النص يذكر أن المقبرة مليئة بالحالمين."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "No creo que sea una locura per seguir tus sueños.",
+   "correct": "No creo que sea una locura para seguir tus sueños.",
+   "explanation_ar": "الكلمة الصحيحة هي 'para' وليس 'per'."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe en español por qué es importante seguir tus sueños.",
+   "min_score": 80,
+   "explanation_ar": "استخدم المفردات من النص."
+  }
+ ],
+ "category": "feelings",
+ "category_ar": "مشاعر وقصص"
+}

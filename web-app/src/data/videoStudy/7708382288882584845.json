@@ -321,5 +321,7 @@
    "min_score": 80,
    "explanation_ar": "يجب أن يستخدم الطالب عبارات مثل 'Me duelen los pies' و 'huele mal'."
   }
- ]
+ ],
+ "category": "food",
+ "category_ar": "طعام ومشروب"
 }

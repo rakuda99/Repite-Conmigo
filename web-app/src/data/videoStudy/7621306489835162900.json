@@ -1,0 +1,169 @@
+{
+ "id": "7621306489835162900",
+ "title_es": "Cinco minutos para almorzar",
+ "title_ar": "دقائق للغداء",
+ "local_path": "assets/videos/clips/7621306489835162900.mp4",
+ "duration_sec": 11,
+ "source_file": "تعلم الإسبانية بطريقة ممتعة 😏🇪🇸 مع الرسوم المتحركة، كل شيء يصبح أسهل ... [7621306489835162900].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "5 minutos para almorzar ¿Qué tienes?",
+   "ar": "٥ دقائق للغداء، عندك إيش؟",
+   "target_words": [
+    "minuto",
+    "almorzar",
+    "tienes",
+    "qué"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "Madera ¿Y qué tienes?",
+   "ar": "خشب، وعندك إيش؟",
+   "target_words": [
+    "tienes",
+    "madera",
+    "qué"
+   ]
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 10,
+   "es": "Madera ¿Quieres cambiar?",
+   "ar": "خشب، تبغى تبدّل؟",
+   "target_words": [
+    "madera",
+    "cambiar"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "minuto",
+   "gender": "m",
+   "plural": "minutos",
+   "ar": "دقيقة",
+   "phonetic_ar": "دِقِيقَة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "almorzar",
+   "gender": "",
+   "plural": "",
+   "ar": "يتناول الغداء",
+   "phonetic_ar": "يِتْنَاوَل الغَداء",
+   "pos": "فعل"
+  },
+  {
+   "word": "tienes",
+   "gender": "",
+   "plural": "",
+   "ar": "لديك",
+   "phonetic_ar": "لَدَيْك",
+   "pos": "فعل"
+  },
+  {
+   "word": "madera",
+   "gender": "f",
+   "plural": "maderas",
+   "ar": "خشب",
+   "phonetic_ar": "خَشَب",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "cambiar",
+   "gender": "",
+   "plural": "",
+   "ar": "يبدل",
+   "phonetic_ar": "يِبْدِل",
+   "pos": "فعل"
+  },
+  {
+   "word": "qué",
+   "gender": "",
+   "plural": "",
+   "ar": "ماذا",
+   "phonetic_ar": "مَاذَا",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "5 minutos para almorzar ¿Qué tienes?",
+   "ar": "٥ دقائق للغداء، عندك إيش؟"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "Madera ¿Y qué tienes?",
+   "ar": "خشب، وعندك إيش؟"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 10,
+   "es": "Madera ¿Quieres cambiar?",
+   "ar": "خشب، تبغى تبدّل؟"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ماذا ___؟",
+   "sentence": "¿Qué ______?",
+   "answer": "tienes",
+   "hint_ar": "الفعل يعني 'have'."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: لديك الخشب",
+   "answer": "Tienes madera",
+   "hint_ar": "استخدم الفعل 'tener'."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'almorzar'؟",
+   "options": [
+    "to eat lunch",
+    "to sleep",
+    "to run"
+   ],
+   "answer": "to eat lunch",
+   "explanation_ar": "كلمة 'almorzar' تعني تناول الغداء."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي هو اسم مؤنث؟",
+   "options": [
+    "minuto",
+    "madera",
+    "cambiar"
+   ],
+   "answer": "madera",
+   "explanation_ar": "كلمة 'madera' مؤنث."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "¿Qué tienes madera?",
+   "correct": "¿Qué tienes? Madera",
+   "explanation_ar": "يجب وضع علامة استفهام وفصل الجمل."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en español: 'Tengo madera y quiero cambiar'",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق الكلمات بوضوح."
+  }
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
+}

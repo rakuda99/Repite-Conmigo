@@ -1,0 +1,164 @@
+{
+ "id": "7664325430945549589",
+ "title_es": "Frase de disculpa",
+ "title_ar": "عبارة اعتذار",
+ "local_path": "assets/videos/clips/7664325430945549589.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️ . . . . #تعلم_اللغات #الإسبانية🇪🇦 #كلمات_إسبانية ... [7664325430945549589].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.3,
+   "es": "Lo siento.",
+   "ar": "أنا آسف.",
+   "target_words": [
+    "siento",
+    "Lo siento",
+    "Lo siento.",
+    "siento."
+   ]
+  },
+  {
+   "start_sec": 1.3,
+   "end_sec": 2.7,
+   "es": "Lo siento.",
+   "ar": "أنا آسف.",
+   "target_words": [
+    "siento",
+    "Lo siento",
+    "Lo siento.",
+    "siento."
+   ]
+  },
+  {
+   "start_sec": 2.7,
+   "end_sec": 3.7,
+   "es": "Lo siento.",
+   "ar": "أنا آسف.",
+   "target_words": [
+    "siento",
+    "Lo siento",
+    "Lo siento.",
+    "siento."
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Lo",
+   "gender": "",
+   "plural": "",
+   "ar": "لو",
+   "phonetic_ar": "لو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "siento",
+   "gender": "",
+   "plural": "",
+   "ar": "سينتو",
+   "phonetic_ar": "سينتو",
+   "pos": "فعل"
+  },
+  {
+   "word": "Lo siento",
+   "gender": "",
+   "plural": "",
+   "ar": "لو سينتو",
+   "phonetic_ar": "لو سينتو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "Lo siento.",
+   "gender": "",
+   "plural": "",
+   "ar": "لو سينتو.",
+   "phonetic_ar": "لو سينتو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "siento.",
+   "gender": "",
+   "plural": "",
+   "ar": "سينتو.",
+   "phonetic_ar": "سينتو",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.3,
+   "es": "Lo siento.",
+   "ar": "أنا آسف."
+  },
+  {
+   "start_sec": 1.3,
+   "end_sec": 2.7,
+   "es": "Lo siento.",
+   "ar": "أنا آسف."
+  },
+  {
+   "start_sec": 2.7,
+   "end_sec": 3.7,
+   "es": "Lo siento.",
+   "ar": "أنا آسف."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Lo ______.",
+   "sentence": "Lo ______.",
+   "answer": "siento",
+   "hint_ar": "كلمة تعني الاعتذار"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا آسف",
+   "answer": "Lo siento",
+   "hint_ar": "استخدم العبارة التي سمعتها"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى \"Lo siento\"؟",
+   "options": [
+    "أنا آسف",
+    "أنا سعيد",
+    "أنا جائع"
+   ],
+   "answer": "أنا آسف",
+   "explanation_ar": "العبارة تُستخدم للاعتذار"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة في العبارة فعل؟",
+   "options": [
+    "Lo",
+    "siento",
+    ""
+   ],
+   "answer": "siento",
+   "explanation_ar": "siento هو فعل من sentir"
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Lo siento",
+   "correct": "Lo siento.",
+   "explanation_ar": "يجب إضافة نقطة في النهاية"
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: Lo siento",
+   "min_score": 80,
+   "explanation_ar": "تقييم النطق والدقة"
+  }
+ ],
+ "category": "politeness",
+ "category_ar": "مجاملات وتعامُل"
+}

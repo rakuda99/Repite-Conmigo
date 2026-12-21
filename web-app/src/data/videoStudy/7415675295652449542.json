@@ -1,0 +1,215 @@
+{
+ "id": "7415675295652449542",
+ "title_es": "Cansado y con ganas",
+ "title_ar": "التعب والرغبة",
+ "local_path": "assets/videos/clips/7415675295652449542.mp4",
+ "duration_sec": 18,
+ "source_file": "تعلم الإسبانية عن طريق أفلام الكرتون 🇪🇸 . . . . . . . . ‎تعلم_اللغة_ا... [7415675295652449542].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.9,
+   "es": "Estoy cansado y me duele la rolla.",
+   "ar": "متعب وجوعان",
+   "target_words": [
+    "cansado",
+    "rolla"
+   ]
+  },
+  {
+   "start_sec": 4.9,
+   "end_sec": 6.1,
+   "es": "Qué rolla.",
+   "ar": "جوعان",
+   "target_words": [
+    "rolla"
+   ]
+  },
+  {
+   "start_sec": 6.1,
+   "end_sec": 8.3,
+   "es": "Bueno, es el jodo.",
+   "ar": "طيب، هذا الجوع",
+   "target_words": [
+    "jodo"
+   ]
+  },
+  {
+   "start_sec": 8.3,
+   "end_sec": 11.4,
+   "es": "Además, tengo ganas de ir al servido.",
+   "ar": "علاوة على ذلك، أريد الذهاب إلى المرحاض",
+   "target_words": [
+    "servido",
+    "ganas"
+   ]
+  },
+  {
+   "start_sec": 11.4,
+   "end_sec": 14.2,
+   "es": "Hace nada te he preguntado si tenías ganas.",
+   "ar": "لقد سألتك للتو إذا كنت تريد",
+   "target_words": [
+    "ganas"
+   ]
+  },
+  {
+   "start_sec": 14.2,
+   "end_sec": 17.5,
+   "es": "Pero es que cuando tengo ganas es ahora.",
+   "ar": "لكن عندما أريد، أريد الآن",
+   "target_words": [
+    "ganas",
+    "ahora"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "cansado",
+   "gender": "",
+   "plural": "",
+   "ar": "متعب",
+   "phonetic_ar": "متعب",
+   "pos": "صفة"
+  },
+  {
+   "word": "rolla",
+   "gender": "f",
+   "plural": "rollas",
+   "ar": "لفافة سيجارة",
+   "phonetic_ar": "لفافة سيجارة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "jodo",
+   "gender": "m",
+   "plural": "jodos",
+   "ar": "مقلب",
+   "phonetic_ar": "مقلب",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "servido",
+   "gender": "m",
+   "plural": "servidos",
+   "ar": "مطعم",
+   "phonetic_ar": "مطعم",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "ganas",
+   "gender": "f",
+   "plural": "ganas",
+   "ar": "رغبة",
+   "phonetic_ar": "رغبة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "ahora",
+   "gender": "",
+   "plural": "",
+   "ar": "الآن",
+   "phonetic_ar": "الآن",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.9,
+   "es": "Estoy cansado y me duele la rolla.",
+   "ar": "متعب وجوعان"
+  },
+  {
+   "start_sec": 4.9,
+   "end_sec": 6.1,
+   "es": "Qué rolla.",
+   "ar": "جوعان"
+  },
+  {
+   "start_sec": 6.1,
+   "end_sec": 8.3,
+   "es": "Bueno, es el jodo.",
+   "ar": "طيب، هذا الجوع"
+  },
+  {
+   "start_sec": 8.3,
+   "end_sec": 11.4,
+   "es": "Además, tengo ganas de ir al servido.",
+   "ar": "علاوة على ذلك، أريد الذهاب إلى المرحاض"
+  },
+  {
+   "start_sec": 11.4,
+   "end_sec": 14.2,
+   "es": "Hace nada te he preguntado si tenías ganas.",
+   "ar": "لقد سألتك للتو إذا كنت تريد"
+  },
+  {
+   "start_sec": 14.2,
+   "end_sec": 17.5,
+   "es": "Pero es que cuando tengo ganas es ahora.",
+   "ar": "لكن عندما أريد، أريد الآن"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Estoy ______ y me duele la rolla.",
+   "sentence": "Estoy ______ y me duele la rolla.",
+   "answer": "cansado",
+   "hint_ar": "الكلمة تصف الشعور بالتعب"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: لدي رغبة للذهاب إلى المطعم.",
+   "answer": "Tengo ganas de ir al servido",
+   "hint_ar": "استخدم كلمة \"ganas\" وعبارة \"ir al servido\""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"cansado\"؟",
+   "options": [
+    "متعب",
+    "سعيد",
+    "جائع"
+   ],
+   "answer": "متعب",
+   "explanation_ar": "كلمة \"cansado\" تعني \"متعب\" في العربية"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة هي اسم مؤنث؟",
+   "options": [
+    "rolla",
+    "jodo",
+    "cansado"
+   ],
+   "answer": "rolla",
+   "explanation_ar": "\"rolla\" مؤنث لأنها تُقال مع \"la\" في الإسبانية"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Estoy cansada y me duele el rolla.",
+   "correct": "Estoy cansado y me duele la rolla.",
+   "explanation_ar": "الصفة والاسم يجب أن يتطابقا في الجنس: \"cansado\" (مذكر) مع \"la rolla\" (مؤنث)"
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Describe cómo te sientes cuando tienes ganas de comer.",
+   "min_score": 80,
+   "explanation_ar": "استخدم مفردات من النص مثل \"cansado\", \"ganas\", \"servido\" لتوضيح المشاعر"
+  }
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
+}

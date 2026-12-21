@@ -1,0 +1,132 @@
+{
+ "id": "7671018724694019348",
+ "title_es": "¿Quién eres tú?",
+ "title_ar": "من أنت؟",
+ "local_path": "assets/videos/clips/7671018724694019348.mp4",
+ "duration_sec": 3,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥 . . . #تعلم_الاسبانية_بسهولة #فيديوهات_قصيرة #الإس... [7671018724694019348].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.3,
+   "es": "¿Quién eres tú? ¿Quién eres tú? ¿Quién eres tú?",
+   "ar": "من أنت؟ من أنت؟ من أنت؟",
+   "target_words": [
+    "quién",
+    "eres",
+    "¿Quién eres?",
+    "¿Quién eres tú?"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "quién",
+   "gender": "",
+   "plural": "",
+   "ar": "كِيين",
+   "phonetic_ar": "ki-yen",
+   "pos": "عبارة"
+  },
+  {
+   "word": "eres",
+   "gender": "",
+   "plural": "",
+   "ar": "إريس",
+   "phonetic_ar": "e-res",
+   "pos": "فعل"
+  },
+  {
+   "word": "tú",
+   "gender": "",
+   "plural": "",
+   "ar": "تو",
+   "phonetic_ar": "tu",
+   "pos": "عبارة"
+  },
+  {
+   "word": "¿Quién eres?",
+   "gender": "",
+   "plural": "",
+   "ar": "كِيين إريس؟",
+   "phonetic_ar": "ki-yen e-res?",
+   "pos": "عبارة"
+  },
+  {
+   "word": "¿Quién eres tú?",
+   "gender": "",
+   "plural": "",
+   "ar": "كِيين إريس تو؟",
+   "phonetic_ar": "ki-yen e-res tu?",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.3,
+   "es": "¿Quién eres tú? ¿Quién eres tú? ¿Quién eres tú?",
+   "ar": "من أنت؟ من أنت؟ من أنت؟"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ¿Quién ___ tú?",
+   "sentence": "¿Quién ______ tú?",
+   "answer": "eres",
+   "hint_ar": "الفعل المناسب"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: من أنت؟",
+   "answer": "¿Quién eres tú?",
+   "hint_ar": "استخدم الضمير 'tú'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الضمير في الجملة '¿Quién eres tú?'؟",
+   "options": [
+    "quién",
+    "eres",
+    "tú"
+   ],
+   "answer": "tú",
+   "explanation_ar": "'tú' هو الضمير المخاطب"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة هي فعل؟",
+   "options": [
+    "quién",
+    "eres",
+    "tú"
+   ],
+   "answer": "eres",
+   "explanation_ar": "'eres' هو فعل من الفعل 'ser'"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "¿Quien eres tú?",
+   "correct": "¿Quién eres tú?",
+   "explanation_ar": "يجب وضع علامة الشدة على الحرف í في كلمة 'quién'"
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: ¿Quién eres tú?",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق كلمة 'quién' بشكل صحيح"
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

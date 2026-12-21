@@ -1,0 +1,216 @@
+{
+ "id": "7422225723085163781",
+ "title_es": "Llamada breve a mamá",
+ "title_ar": "مكالمة سريعة",
+ "local_path": "assets/videos/clips/7422225723085163781.mp4",
+ "duration_sec": 32,
+ "source_file": "تعلم الإسبانية 🇪🇸✨❤️ . . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاس... [7422225723085163781].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Hola mamá, perdona, quería llamarte pero...",
+   "ar": "مرحباً يا أمي، سامحيني، أردت الاتصال بك لكن...",
+   "target_words": [
+    "mamá"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 8,
+   "es": "Solo quería felicitarte por robar la pirámite.",
+   "ar": "أردت فقط أن أهنئك على سرقة الهرم.",
+   "target_words": [
+    "felicitar"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 14,
+   "es": "¿Has sido un villano que tiene éxito de verdad?",
+   "ar": "هل أصبحت شريراً ناجحاً حقاً؟",
+   "target_words": [
+    "villano",
+    "éxito"
+   ]
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 22,
+   "es": "Para que lo sepas mamá, voy a hacer una cosa que es muy muy gorda y muy importante.",
+   "ar": "للتوضيح يا أمي، سأفعل شيئاً كبيراً جداً ومهماً جداً.",
+   "target_words": [
+    "mamá"
+   ]
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 25,
+   "es": "Cuando entieres, vas a sentirte muy orgullosa.",
+   "ar": "عندما تفهمين، ستشعرين بالفخر الشديد.",
+   "target_words": [
+    "orgullosa"
+   ]
+  },
+  {
+   "start_sec": 25,
+   "end_sec": 31,
+   "es": "Pues buena suerte, bueno te dejo.",
+   "ar": "حظاً موفقاً، حسناً سأتركك.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "mamá",
+   "gender": "f",
+   "plural": "mamás",
+   "ar": "ماما",
+   "phonetic_ar": "ماما",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "perdonar",
+   "gender": "",
+   "plural": "",
+   "ar": "يعتذر",
+   "phonetic_ar": "يعتذر",
+   "pos": "فعل"
+  },
+  {
+   "word": "querer",
+   "gender": "",
+   "plural": "",
+   "ar": "يريد",
+   "phonetic_ar": "يريد",
+   "pos": "فعل"
+  },
+  {
+   "word": "felicitar",
+   "gender": "",
+   "plural": "",
+   "ar": "يهنئ",
+   "phonetic_ar": "يهنئ",
+   "pos": "فعل"
+  },
+  {
+   "word": "villano",
+   "gender": "m",
+   "plural": "villanos",
+   "ar": "شرير",
+   "phonetic_ar": "شرير",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "éxito",
+   "gender": "m",
+   "plural": "éxitos",
+   "ar": "نجاح",
+   "phonetic_ar": "نجاح",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "orgullosa",
+   "gender": "f",
+   "plural": "orgullosas",
+   "ar": "فخورة",
+   "phonetic_ar": "فخورة",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Hola mamá, perdona, quería llamarte pero...",
+   "ar": "مرحباً يا أمي، سامحيني، أردت الاتصال بك لكن..."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 8,
+   "es": "Solo quería felicitarte por robar la pirámite.",
+   "ar": "أردت فقط أن أهنئك على سرقة الهرم."
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 14,
+   "es": "¿Has sido un villano que tiene éxito de verdad?",
+   "ar": "هل أصبحت شريراً ناجحاً حقاً؟"
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 22,
+   "es": "Para que lo sepas mamá, voy a hacer una cosa que es muy muy gorda y muy importante.",
+   "ar": "للتوضيح يا أمي، سأفعل شيئاً كبيراً جداً ومهماً جداً."
+  },
+  {
+   "start_sec": 22,
+   "end_sec": 25,
+   "es": "Cuando entieres, vas a sentirte muy orgullosa.",
+   "ar": "عندما تفهمين، ستشعرين بالفخر الشديد."
+  },
+  {
+   "start_sec": 25,
+   "end_sec": 31,
+   "es": "Pues buena suerte, bueno te dejo.",
+   "ar": "حظاً موفقاً، حسناً سأتركك."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Hola ___, perdona, quería llamarte...",
+   "answer": "mamá",
+   "hint_ar": "الكلمة التي تخاطبها المتحدثة"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: هل كنت شريراً حقق نجاحاً حقيقياً؟",
+   "answer": "¿Has sido un villano que tiene éxito de verdad?",
+   "hint_ar": "استخدم الجملة نفسها من النص"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"felicitarte\"؟",
+   "options": [
+    "to congratulate you",
+    "to forgive you",
+    "to call you"
+   ],
+   "answer": "to congratulate you",
+   "explanation_ar": "الفعل \"felicitar\" يعني \"يهنئ\"، وبالتالي \"felicitarte\" يعني \"أهنئك\"."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الجنس النحوي لكلمة \"villano\"؟",
+   "options": [
+    "masculine",
+    "feminine",
+    "neuter"
+   ],
+   "answer": "masculine",
+   "explanation_ar": "كلمة \"villano\" هي اسم مذكر في الإسبانية."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "أنا سيدة villano",
+   "correct": "أنا سيدة villana",
+   "explanation_ar": "الاسم \"villano\" مذكر، وعند وصف سيدة يجب تحويله إلى الصيغة المؤنثة \"villana\"."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Cuando entres, vas a sentirte muy orgullosa.",
+   "min_score": 80,
+   "explanation_ar": "يُطلب من المتعلم نطق الجملة بوضوح مع التركيز على النطق الصحيح للـ \"r\" و \"ll\"."
+  }
+ ],
+ "category": "politeness",
+ "category_ar": "مجاملات وتعامُل"
+}

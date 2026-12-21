@@ -1,0 +1,272 @@
+{
+ "id": "7469111759471742214",
+ "title_es": "Diálogo en la boda",
+ "title_ar": "اللقطة: حوار في الحفل",
+ "local_path": "assets/videos/clips/7469111759471742214.mp4",
+ "duration_sec": 25,
+ "source_file": "تعلم الإسبانية 🇪🇸✨❤️🙏 . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاسب... [7469111759471742214].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Papaito! Esa hora de nuestro baile!",
+   "ar": "يا بابا! الساعة التي اتفقنا عليها للرقص!",
+   "target_words": [
+    "baile"
+   ]
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 9,
+   "es": "Ah, tenque habíamos quedado. Nada de congelar a nadie. Mi b oda.",
+   "ar": "آه، هذا ما اتفقنا عليه. لا تجميد لأحد. زفافي.",
+   "target_words": [
+    "congelar"
+   ]
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 12,
+   "es": "Api tiene que hacerlo. Te sorito.",
+   "ar": "علي أن يفعلها. سأفاجئك.",
+   "target_words": []
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 13,
+   "es": "¡Cójela!",
+   "ar": "أمسكها!",
+   "target_words": []
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 14,
+   "es": "No, no, no.",
+   "ar": "لا، لا، لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 18,
+   "es": "¡Espera! Por favor! Esa es la conejita que me salvó la vida , ¿eh?",
+   "ar": "انتظر! من فضلك! هذه الأرنب التي أنقذت حياتي، أليس كذلك؟",
+   "target_words": [
+    "conejita",
+    "vida",
+    "por favor"
+   ]
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 19,
+   "es": "Esta conejita.",
+   "ar": "هذه الأرنب.",
+   "target_words": [
+    "conejita"
+   ]
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 21,
+   "es": "Sí. Hola.",
+   "ar": "نعم. مرحباً.",
+   "target_words": [
+    "hola"
+   ]
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 24,
+   "es": "Hola. Bonito vestido.",
+   "ar": "مرحباً. فستان جميل.",
+   "target_words": [
+    "vestido",
+    "hola"
+   ]
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 25,
+   "es": "Oh, gracias.",
+   "ar": "آه، شكراً.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "baile",
+   "gender": "m",
+   "plural": "bailes",
+   "ar": "رقصة",
+   "phonetic_ar": "ba-í-le",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "congelar",
+   "gender": "",
+   "plural": "",
+   "ar": "تجميد",
+   "phonetic_ar": "kon-ʒe-lar",
+   "pos": "فعل"
+  },
+  {
+   "word": "conejita",
+   "gender": "f",
+   "plural": "conejitas",
+   "ar": "أرنب صغير",
+   "phonetic_ar": "ko-ne-خi-ta",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "vida",
+   "gender": "f",
+   "plural": "vidas",
+   "ar": "حياة",
+   "phonetic_ar": "vi-ða",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "vestido",
+   "gender": "m",
+   "plural": "vestidos",
+   "ar": "فستان",
+   "phonetic_ar": "be-sti-do",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "hola",
+   "gender": "",
+   "plural": "",
+   "ar": "مرحبا",
+   "phonetic_ar": "o-la",
+   "pos": "عبارة"
+  },
+  {
+   "word": "por favor",
+   "gender": "",
+   "plural": "",
+   "ar": "من فضلك",
+   "phonetic_ar": "por fa-vor",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Papaito! Esa hora de nuestro baile!",
+   "ar": "يا بابا! الساعة التي اتفقنا عليها للرقص!"
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 9,
+   "es": "Ah, tenque habíamos quedado. Nada de congelar a nadie. Mi b oda.",
+   "ar": "آه، هذا ما اتفقنا عليه. لا تجميد لأحد. زفافي."
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 12,
+   "es": "Api tiene que hacerlo. Te sorito.",
+   "ar": "علي أن يفعلها. سأفاجئك."
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 13,
+   "es": "¡Cójela!",
+   "ar": "أمسكها!"
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 14,
+   "es": "No, no, no.",
+   "ar": "لا، لا، لا."
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 18,
+   "es": "¡Espera! Por favor! Esa es la conejita que me salvó la vida , ¿eh?",
+   "ar": "انتظر! من فضلك! هذه الأرنب التي أنقذت حياتي، أليس كذلك؟"
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 19,
+   "es": "Esta conejita.",
+   "ar": "هذه الأرنب."
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 21,
+   "es": "Sí. Hola.",
+   "ar": "نعم. مرحباً."
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 24,
+   "es": "Hola. Bonito vestido.",
+   "ar": "مرحباً. فستان جميل."
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 25,
+   "es": "Oh, gracias.",
+   "ar": "آه، شكراً."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: …",
+   "sentence": "¡Espera! Por favor! Esa es la ______ que me salvó la vida",
+   "answer": "conejita",
+   "hint_ar": "حيوان صغير"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: مرحبا، فستان جميل",
+   "answer": "Hola, bonito vestido",
+   "hint_ar": "تحية مع إطراء"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «baile»؟",
+   "options": [
+    "رقصة",
+    "تجميد",
+    "أرنب صغير"
+   ],
+   "answer": "رقصة",
+   "explanation_ar": "«baile» تعني «رقصة»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «congelar»؟",
+   "options": [
+    "تجميد",
+    "رقصة",
+    "أرنب صغير"
+   ],
+   "answer": "تجميد",
+   "explanation_ar": "«congelar» تعني «تجميد»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "baila",
+   "correct": "baile",
+   "explanation_ar": "الكتابة الصحيحة هي «baile»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Papaito! Esa hora de nuestro baile!",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "politeness",
+ "category_ar": "مجاملات وتعامُل"
+}

@@ -1,0 +1,164 @@
+{
+ "id": "7622428996281584917",
+ "title_es": "Sueldo y empresas",
+ "title_ar": "الراتب والشركات",
+ "local_path": "assets/videos/clips/7622428996281584917.mp4",
+ "duration_sec": 11,
+ "source_file": "تعلم الإسبانية بطريقة ممتعة 😏🇪🇸 مع الرسوم المتحركة، كل شيء يصبح أسهل ... [7622428996281584917].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.3,
+   "es": "¡Grefé! Suome el sueldo. ¿Por qué hay cuatro empresas det rás de mí eh?",
+   "ar": "غريفي! اطلع على الراتب. ليش في أربع شركات وراي؟",
+   "target_words": [
+    "sueldo",
+    "empresa"
+   ]
+  },
+  {
+   "start_sec": 4.3,
+   "end_sec": 6.3,
+   "es": "Ah sí, ¿cuál es?",
+   "ar": "آه نعم، وش هي؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 6.3,
+   "end_sec": 9.8,
+   "es": "El agua, la luz, el gas y el telévole.",
+   "ar": "الماء، الكهرباء، الغاز، والتلفون.",
+   "target_words": [
+    "agua",
+    "luz",
+    "gas"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "sueldo",
+   "gender": "m",
+   "plural": "sueldos",
+   "ar": "راتب",
+   "phonetic_ar": "رَاتِب",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "empresa",
+   "gender": "f",
+   "plural": "empresas",
+   "ar": "شركة",
+   "phonetic_ar": "شَرِكَة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "agua",
+   "gender": "f",
+   "plural": "aguas",
+   "ar": "ماء",
+   "phonetic_ar": "مَاء",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "luz",
+   "gender": "f",
+   "plural": "luces",
+   "ar": "ضوء",
+   "phonetic_ar": "ضَوْء",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "gas",
+   "gender": "m",
+   "plural": "gases",
+   "ar": "غاز",
+   "phonetic_ar": "غَاز",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "teléfono",
+   "gender": "m",
+   "plural": "teléfonos",
+   "ar": "هاتف",
+   "phonetic_ar": "هَاتِف",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.3,
+   "es": "¡Grefé! Suome el sueldo. ¿Por qué hay cuatro empresas det rás de mí eh?",
+   "ar": "غريفي! اطلع على الراتب. ليش في أربع شركات وراي؟"
+  },
+  {
+   "start_sec": 4.3,
+   "end_sec": 6.3,
+   "es": "Ah sí, ¿cuál es?",
+   "ar": "آه نعم، وش هي؟"
+  },
+  {
+   "start_sec": 6.3,
+   "end_sec": 9.8,
+   "es": "El agua, la luz, el gas y el telévole.",
+   "ar": "الماء، الكهرباء، الغاز، والتلفون."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "El agua, la luz, el gas y el ______.",
+   "answer": "teléfono",
+   "hint_ar": "آخر شيء في القائمة"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ما هو راتبك؟",
+   "answer": "¿Cuál es el sueldo?",
+   "hint_ar": "استخدم كلمة sueldo"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "¿Cuántas empresas hay detrás del hablante?",
+   "options": [
+    "tres",
+    "cuatro",
+    "cinco"
+   ],
+   "answer": "cuatro",
+   "explanation_ar": "ذكر المتحدث أن هناك أربع شركات خلفه."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "¿Qué elemento NO se menciona en la lista?",
+   "options": [
+    "agua",
+    "luz",
+    "electricidad"
+   ],
+   "answer": "electricidad",
+   "explanation_ar": "الملف يذكر الماء والضوء والغاز والهاتف فقط."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El agua, la luz, el gas y el telévole.",
+   "correct": "El agua, la luz, el gas y el teléfono.",
+   "explanation_ar": "الكلمة الأخيرة مكتوبة خطأً، يجب أن تكون teléfono."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe en español tu factura de servicios usando al menos tres palabras del vocabulario.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق واستخدام المفردات."
+  }
+ ],
+ "category": "food",
+ "category_ar": "طعام ومشروب"
+}

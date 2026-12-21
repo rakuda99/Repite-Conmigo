@@ -1,0 +1,112 @@
+{
+ "id": "7673621431850142996",
+ "title_es": "Ejemplo ilustrativo",
+ "title_ar": "مثال توضيحي",
+ "local_path": "assets/videos/clips/7673621431850142996.mp4",
+ "duration_sec": 6,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️💛 . #تعلم_اللغة_الإسبانية_للمبتدئين #تعلم_اللغات #... [7673621431850142996].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 6.1,
+   "es": "por ejemplo por ejemplo por ejemplo por ejemplo por ejemplo por ejemplo por ejemplo",
+   "ar": "على سبيل المثال على سبيل المثال على سبيل المثال على سبيل المثال على سبيل المثال على سبيل المثال على سبيل المثال",
+   "target_words": [
+    "por",
+    "ejemplo",
+    "por ejemplo"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "por",
+   "gender": "",
+   "plural": "",
+   "ar": "بور",
+   "phonetic_ar": "بور",
+   "pos": "حرف جر"
+  },
+  {
+   "word": "ejemplo",
+   "gender": "m",
+   "plural": "ejemplos",
+   "ar": "مثال",
+   "phonetic_ar": "إخبلمو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "por ejemplo",
+   "gender": "",
+   "plural": "",
+   "ar": "مثال توضيحي",
+   "phonetic_ar": "بور إخبلمو",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 6.1,
+   "es": "por ejemplo por ejemplo por ejemplo por ejemplo por ejemplo por ejemplo por ejemplo",
+   "ar": "على سبيل المثال على سبيل المثال على سبيل المثال على سبيل المثال على سبيل المثال على سبيل المثال على سبيل المثال"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Por ejemplo, ______ .",
+   "answer": "por ejemplo",
+   "hint_ar": "استخدم العبارة الموجودة في المقطع"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: مثال",
+   "answer": "ejemplo",
+   "hint_ar": "الكلمة موجودة في المقطع"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني التعبير \"por ejemplo\"؟",
+   "options": [
+    "للتعبير عن السبب",
+    "لإعطاء مثال",
+    "للتعبير عن النفي"
+   ],
+   "answer": "لإعطاء مثال",
+   "explanation_ar": "\"por ejemplo\" تُستعمل لتقديم مثال يوضح الفكرة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي هو ترجمة صحيحة لـ \"ejemplo\"؟",
+   "options": [
+    "example",
+    "ejemplo",
+    "ejemplo"
+   ],
+   "answer": "example",
+   "explanation_ar": "الكلمة الإسبانية \"ejemplo\" تعني \"example\" بالإنجليزية."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Por ejemplo es una palabra.",
+   "correct": "Por ejemplo es una expresión.",
+   "explanation_ar": "\"por ejemplo\" ليست كلمة منفردة بل عبارة تُستعمل لتقديم مثال."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di la frase \"por ejemplo\" con claridad.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق والوضوح؛ يجب أن تُنطق العبارة بطلاقة."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

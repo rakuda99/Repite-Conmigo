@@ -1,0 +1,309 @@
+{
+ "id": "7493301853493529861",
+ "title_es": "Talento y número siete",
+ "title_ar": "الموهبة والقراءة",
+ "local_path": "assets/videos/clips/7493301853493529861.mp4",
+ "duration_sec": 30,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️ Learn spanish 🇪🇸 . . . . ‎تعلم_اللغة_الاسبانية #ت... [7493301853493529861].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Hola, ¿cuál es tu talento?",
+   "ar": "مرحباً، ما موهبتك؟",
+   "target_words": [
+    "talento"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 5,
+   "es": "Cuedo leer menes.",
+   "ar": "أستطيع قراءة المزيد.",
+   "target_words": [
+    "leer"
+   ]
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 7,
+   "es": "Ah, no puedes.",
+   "ar": "آه، لا تستطيع.",
+   "target_words": []
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 10,
+   "es": "Si, puede.",
+   "ar": "نعم، يستطيع.",
+   "target_words": []
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 12,
+   "es": "Esto es un número 7.",
+   "ar": "هذا الرقم 7.",
+   "target_words": [
+    "número"
+   ]
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 15,
+   "es": "Claro que es un número 7.",
+   "ar": "بالطبع إنه الرقم 7.",
+   "target_words": [
+    "número"
+   ]
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17,
+   "es": "¡Se tiene!",
+   "ar": "حصلنا عليه!",
+   "target_words": []
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 18,
+   "es": "¡Mora!",
+   "ar": "مورا!",
+   "target_words": [
+    "mora"
+   ]
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 19,
+   "es": "Mora.",
+   "ar": "مورا.",
+   "target_words": [
+    "mora"
+   ]
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 21,
+   "es": "Y lo por otra salada en el cielo.",
+   "ar": "وبالطبع سلطانية أخرى في السماء.",
+   "target_words": [
+    "cielo"
+   ]
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 24,
+   "es": "¡Me reí, Mito!",
+   "ar": "ضحكت، ميتو!",
+   "target_words": []
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 27,
+   "es": "¡Puede a peces!",
+   "ar": "يستطيع صيد الأسماك!",
+   "target_words": []
+  },
+  {
+   "start_sec": 27,
+   "end_sec": 29,
+   "es": "¡Aaaaaah!",
+   "ar": "آآآآه!",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "talento",
+   "gender": "m",
+   "plural": "talentos",
+   "ar": "موهبة",
+   "phonetic_ar": "موهبة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "leer",
+   "gender": "",
+   "plural": "",
+   "ar": "قراءة",
+   "phonetic_ar": "قراءة",
+   "pos": "فعل"
+  },
+  {
+   "word": "número",
+   "gender": "m",
+   "plural": "números",
+   "ar": "رقم",
+   "phonetic_ar": "رقم",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "cielo",
+   "gender": "m",
+   "plural": "cielos",
+   "ar": "سماء",
+   "phonetic_ar": "سما",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "pez",
+   "gender": "m",
+   "plural": "peces",
+   "ar": "سمكة",
+   "phonetic_ar": "سمكة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "mora",
+   "gender": "f",
+   "plural": "moras",
+   "ar": "توت",
+   "phonetic_ar": "توت",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "reír",
+   "gender": "",
+   "plural": "",
+   "ar": "ضحك",
+   "phonetic_ar": "ضحك",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "Hola, ¿cuál es tu talento?",
+   "ar": "مرحباً، ما موهبتك؟"
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 5,
+   "es": "Cuedo leer menes.",
+   "ar": "أستطيع قراءة المزيد."
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 7,
+   "es": "Ah, no puedes.",
+   "ar": "آه، لا تستطيع."
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 10,
+   "es": "Si, puede.",
+   "ar": "نعم، يستطيع."
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 12,
+   "es": "Esto es un número 7.",
+   "ar": "هذا الرقم 7."
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 15,
+   "es": "Claro que es un número 7.",
+   "ar": "بالطبع إنه الرقم 7."
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 17,
+   "es": "¡Se tiene!",
+   "ar": "حصلنا عليه!"
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 18,
+   "es": "¡Mora!",
+   "ar": "مورا!"
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 19,
+   "es": "Mora.",
+   "ar": "مورا."
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 21,
+   "es": "Y lo por otra salada en el cielo.",
+   "ar": "وبالطبع سلطانية أخرى في السماء."
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 24,
+   "es": "¡Me reí, Mito!",
+   "ar": "ضحكت، ميتو!"
+  },
+  {
+   "start_sec": 24,
+   "end_sec": 27,
+   "es": "¡Puede a peces!",
+   "ar": "يستطيع صيد الأسماك!"
+  },
+  {
+   "start_sec": 27,
+   "end_sec": 29,
+   "es": "¡Aaaaaah!",
+   "ar": "آآآآه!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Hola, ¿cuál es tu ______?",
+   "sentence": "Hola, ¿cuál es tu ______?",
+   "answer": "talento",
+   "hint_ar": "كلمة تشير إلى القدرة أو المهارة"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا أقرأ",
+   "answer": "Yo leo",
+   "hint_ar": "استخدم الفعل في الحاضر"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الرقم المذكور في الحوار؟",
+   "options": [
+    "cinco",
+    "siete",
+    "nueve"
+   ],
+   "answer": "siete",
+   "explanation_ar": "الرقم المذكور هو siete (سبعة)."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة تعني 'السماء' بالإسبانية؟",
+   "options": [
+    "cielo",
+    "tierra",
+    "mar"
+   ],
+   "answer": "cielo",
+   "explanation_ar": "cielo تعني السماء."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Cuedo leer menes.",
+   "correct": "Yo puedo leer",
+   "explanation_ar": "الصيغة الصحيحة هي Yo puedo leer."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en español: \"¿Cuál es tu talento?\"",
+   "min_score": 80,
+   "explanation_ar": "يجب أن ينطق المتعلم الجملة بشكل واضح وصحيح."
+  }
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
+}

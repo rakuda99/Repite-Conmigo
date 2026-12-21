@@ -1,0 +1,208 @@
+{
+ "id": "7465067037161721094",
+ "title_es": "Casa hermosa y diseñada",
+ "title_ar": "منزل جميل ومصمم",
+ "local_path": "assets/videos/clips/7465067037161721094.mp4",
+ "duration_sec": 19,
+ "source_file": "تعلم الإسبانية  🇪🇸 . . . . . ‏‎##الاسبانية #الإسبانية #الاسبانية_مع_ا... [7465067037161721094].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "¡Modre! ¿Quién sería capaz de vivir en eso?",
+   "ar": "يا إلهي! من يستطيع العيش في هذا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 3.7,
+   "end_sec": 6.3,
+   "es": "Eso es mi casa.",
+   "ar": "هذا بيتي.",
+   "target_words": [
+    "casa"
+   ]
+  },
+  {
+   "start_sec": 6.3,
+   "end_sec": 10.1,
+   "es": "¡Oh! ¡Y es preciosa, eh! ¡Qué maravilla!",
+   "ar": "يا إلهي! إنه جميل جداً! يا للروعة!",
+   "target_words": [
+    "preciosa",
+    "maravilla"
+   ]
+  },
+  {
+   "start_sec": 10.1,
+   "end_sec": 14.6,
+   "es": "¡Es un genio decorando! ¡Es increíble lo que has hecho con tampoco presupuesto!",
+   "ar": "إنها عبقرية في الديكور! لا يُصدق ما فعلتِه بدون ميزانية!",
+   "target_words": [
+    "genio",
+    "increíble",
+    "presupuesto"
+   ]
+  },
+  {
+   "start_sec": 14.6,
+   "end_sec": 18.6,
+   "es": "¡Oh! Me encanta el pedrusco. ¡Es un pedrusco de diseño!",
+   "ar": "يا إلهي! أعشق هذا الصخر! إنه صخر مصمم!",
+   "target_words": [
+    "diseño"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "casa",
+   "gender": "f",
+   "plural": "casas",
+   "ar": "كاسا",
+   "phonetic_ar": "كاسا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "preciosa",
+   "gender": "",
+   "plural": "",
+   "ar": "بريثوزا",
+   "phonetic_ar": "بريثوزا",
+   "pos": "صفة"
+  },
+  {
+   "word": "maravilla",
+   "gender": "f",
+   "plural": "maravillas",
+   "ar": "مارافييا",
+   "phonetic_ar": "مارافييا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "genio",
+   "gender": "m",
+   "plural": "genios",
+   "ar": "خينيّو",
+   "phonetic_ar": "خينيّو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "increíble",
+   "gender": "",
+   "plural": "",
+   "ar": "إنكريبل",
+   "phonetic_ar": "إنكريبل",
+   "pos": "صفة"
+  },
+  {
+   "word": "presupuesto",
+   "gender": "m",
+   "plural": "presupuestos",
+   "ar": "بريسوبستو",
+   "phonetic_ar": "بريسوبستو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "diseño",
+   "gender": "m",
+   "plural": "diseños",
+   "ar": "ديزينيو",
+   "phonetic_ar": "ديزينيو",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "¡Modre! ¿Quién sería capaz de vivir en eso?",
+   "ar": "يا إلهي! من يستطيع العيش في هذا؟"
+  },
+  {
+   "start_sec": 3.7,
+   "end_sec": 6.3,
+   "es": "Eso es mi casa.",
+   "ar": "هذا بيتي."
+  },
+  {
+   "start_sec": 6.3,
+   "end_sec": 10.1,
+   "es": "¡Oh! ¡Y es preciosa, eh! ¡Qué maravilla!",
+   "ar": "يا إلهي! إنه جميل جداً! يا للروعة!"
+  },
+  {
+   "start_sec": 10.1,
+   "end_sec": 14.6,
+   "es": "¡Es un genio decorando! ¡Es increíble lo que has hecho con tampoco presupuesto!",
+   "ar": "إنها عبقرية في الديكور! لا يُصدق ما فعلتِه بدون ميزانية!"
+  },
+  {
+   "start_sec": 14.6,
+   "end_sec": 18.6,
+   "es": "¡Oh! Me encanta el pedrusco. ¡Es un pedrusco de diseño!",
+   "ar": "يا إلهي! أعشق هذا الصخر! إنه صخر مصمم!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ¡Modre! ¿Quién sería capaz de vivir en ...?",
+   "sentence": "¡Modre! ¿Quién sería capaz de vivir en ______?",
+   "answer": "eso",
+   "hint_ar": "الإشارة إلى المكان"
+  },
+  "type",
+  ":",
+  "translate",
+  "prompt_ar",
+  ":",
+  "ترجم إلى الإسبانية: إنه حجر تصميم جميل",
+  "answer",
+  ":",
+  "¡Es un pedrusco de diseño!",
+  "hint_ar",
+  ":",
+  "استخدم الجملة الأصلية"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «casa»؟",
+   "options": [
+    "كاسا",
+    "بريثوزا",
+    "مارافييا"
+   ],
+   "answer": "كاسا",
+   "explanation_ar": "«casa» تعني «كاسا»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «preciosa»؟",
+   "options": [
+    "بريثوزا",
+    "كاسا",
+    "مارافييا"
+   ],
+   "answer": "بريثوزا",
+   "explanation_ar": "«preciosa» تعني «بريثوزا»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "caso",
+   "correct": "casa",
+   "explanation_ar": "الكتابة الصحيحة هي «casa»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "¡Modre! ¿Quién sería capaz de vivir en eso?",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "home",
+ "category_ar": "منزل وعائلة"
+}

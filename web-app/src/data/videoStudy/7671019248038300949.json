@@ -1,0 +1,132 @@
+{
+ "id": "7671019248038300949",
+ "title_es": "Cómo ya treves",
+ "title_ar": "كيف تتحدث الآن",
+ "local_path": "assets/videos/clips/7671019248038300949.mp4",
+ "duration_sec": 5,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥 . . . #تعلم_اللغة_الإسبانية_للمبتدئين #تعلم_اللغات... [7671019248038300949].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.7,
+   "es": "como ya treves como ya treves como ya treves",
+   "ar": "كما تريڤس كما تريڤس كما تريڤس",
+   "target_words": [
+    "como",
+    "treves",
+    "como ya",
+    "ya treves"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "como",
+   "gender": "",
+   "plural": "",
+   "ar": "كومو",
+   "phonetic_ar": "كومو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "ya",
+   "gender": "",
+   "plural": "",
+   "ar": "يا",
+   "phonetic_ar": "يا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "treves",
+   "gender": "",
+   "plural": "",
+   "ar": "تريفيس",
+   "phonetic_ar": "تريفيس",
+   "pos": "فعل"
+  },
+  {
+   "word": "como ya",
+   "gender": "",
+   "plural": "",
+   "ar": "كومو يا",
+   "phonetic_ar": "كومو يا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "ya treves",
+   "gender": "",
+   "plural": "",
+   "ar": "يا تريفيس",
+   "phonetic_ar": "يا تريفيس",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.7,
+   "es": "como ya treves como ya treves como ya treves",
+   "ar": "كما تريڤس كما تريڤس كما تريڤس"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "como ya ______",
+   "answer": "treves",
+   "hint_ar": "الكلمة الأخيرة في الجملة"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: كما سبق لك",
+   "answer": "como ya treves",
+   "hint_ar": "استخدم نفس التركيب"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا تعني كلمة \"ya\" في الجملة؟",
+   "options": [
+    "الآن",
+    "سابقاً",
+    "مستقبلاً"
+   ],
+   "answer": "سابقاً",
+   "explanation_ar": "كلمة \"ya\" تعني \"already\" أي سبقاً"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي هو الفعل في الجملة؟",
+   "options": [
+    "como",
+    "ya",
+    "treves"
+   ],
+   "answer": "treves",
+   "explanation_ar": "\"treves\" هو الفعل الذي يصف الفعل"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "como ya treves",
+   "correct": "¡Como ya treves!",
+   "explanation_ar": "يجب إضافة علامة التعجب في بداية الجملة"
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: como ya treves",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق كل كلمة بوضوح"
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

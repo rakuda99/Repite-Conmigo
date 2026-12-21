@@ -1,0 +1,59 @@
+{
+ "id": "7621629343814389013",
+ "title_es": "Gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, long,",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7621629343814389013.mp4",
+ "duration_sec": 10,
+ "source_file": "كلمة اليوم بالإسبانية 🇪🇸： Gracias تعني شكراً ✨ استخدمها لتصبح أكثر ود... [7621629343814389013].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 9.2,
+   "es": "Gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, long,",
+   "ar": "شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، طويل،",
+   "target_words": []
+  },
+  {
+   "start_sec": 9.2,
+   "end_sec": 10.2,
+   "es": "gracias a ti",
+   "ar": "شكراً لك",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 9.2,
+   "es": "Gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, long,",
+   "ar": "شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، شكراً، طويل،"
+  },
+  {
+   "start_sec": 9.2,
+   "end_sec": 10.2,
+   "es": "gracias a ti",
+   "ar": "شكراً لك"
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: شكراً لك",
+   "answer": "gracias a ti",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "Gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, gracias, long,",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "politeness",
+ "category_ar": "مجاملات وتعامُل"
+}

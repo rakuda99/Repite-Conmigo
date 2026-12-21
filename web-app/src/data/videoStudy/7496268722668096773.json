@@ -1,0 +1,227 @@
+{
+ "id": "7496268722668096773",
+ "title_es": "Saludos rápidos en clase",
+ "title_ar": "تحية سريعة في الصف",
+ "local_path": "assets/videos/clips/7496268722668096773.mp4",
+ "duration_sec": 11,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥❤️ . . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاس... [7496268722668096773].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¿Qué pasa, profe?",
+   "ar": "وش يا أستاذ؟",
+   "target_words": [
+    "profe",
+    "qué pasa"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "¿Qué pasa?",
+   "ar": "وش؟",
+   "target_words": [
+    "qué pasa"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "¡He he he!",
+   "ar": "ها ها ها!",
+   "target_words": []
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "¿Qué pasa, hermanito?",
+   "ar": "وش يا أخي الصغير؟",
+   "target_words": [
+    "hermanito",
+    "qué pasa"
+   ]
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "¿Qué pasa, colega?",
+   "ar": "وش يا صديقي؟",
+   "target_words": [
+    "colega",
+    "qué pasa"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "¿Qué pasa, Pairón?",
+   "ar": "وش يا بايرون؟",
+   "target_words": [
+    "Pairón",
+    "qué pasa"
+   ]
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 11,
+   "es": "¡Paba, qué pasa, cambio!",
+   "ar": "با، وش، تبديل!",
+   "target_words": [
+    "cambio",
+    "qué pasa"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "profe",
+   "gender": "m",
+   "plural": "profs",
+   "ar": "معلم",
+   "phonetic_ar": "معلم",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "hermanito",
+   "gender": "m",
+   "plural": "hermanitos",
+   "ar": "أخ صغير",
+   "phonetic_ar": "أخ صغیر",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "colega",
+   "gender": "m",
+   "plural": "colegas",
+   "ar": "زميل",
+   "phonetic_ar": "زمیل",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "Pairón",
+   "gender": "m",
+   "plural": "Pairones",
+   "ar": "بيرون",
+   "phonetic_ar": "بيرون",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "cambio",
+   "gender": "m",
+   "plural": "cambios",
+   "ar": "تغيير",
+   "phonetic_ar": "تغییر",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "qué pasa",
+   "gender": "",
+   "plural": "",
+   "ar": "ما الأمر",
+   "phonetic_ar": "ما الأمر",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¿Qué pasa, profe?",
+   "ar": "وش يا أستاذ؟"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "¿Qué pasa?",
+   "ar": "وش؟"
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "¡He he he!",
+   "ar": "ها ها ها!"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "¿Qué pasa, hermanito?",
+   "ar": "وش يا أخي الصغير؟"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "¿Qué pasa, colega?",
+   "ar": "وش يا صديقي؟"
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "¿Qué pasa, Pairón?",
+   "ar": "وش يا بايرون؟"
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 11,
+   "es": "¡Paba, qué pasa, cambio!",
+   "ar": "با، وش، تبديل!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ما الكلمة التي تُنادى بها المعلم؟",
+   "sentence": "¿Qué pasa, ______?",
+   "answer": "profe",
+   "hint_ar": "كلمة تُستخدم للمعلم"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ما الأمر؟",
+   "answer": "¿Qué pasa?",
+   "hint_ar": "استخدام شائع للتحية"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «profe»؟",
+   "options": [
+    "معلم",
+    "أخ صغير",
+    "زميل"
+   ],
+   "answer": "معلم",
+   "explanation_ar": "«profe» تعني «معلم»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «hermanito»؟",
+   "options": [
+    "أخ صغير",
+    "معلم",
+    "زميل"
+   ],
+   "answer": "أخ صغير",
+   "explanation_ar": "«hermanito» تعني «أخ صغير»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "profa",
+   "correct": "profe",
+   "explanation_ar": "الكتابة الصحيحة هي «profe»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "¿Qué pasa, profe?",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "greetings",
+ "category_ar": "تحيات وتعريف"
+}

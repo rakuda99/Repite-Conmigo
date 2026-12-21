@@ -1,0 +1,172 @@
+{
+ "id": "7469889464932879621",
+ "title_es": "Cómo preguntar el nombre",
+ "title_ar": "كيف تسأل عن الاسم",
+ "local_path": "assets/videos/clips/7469889464932879621.mp4",
+ "duration_sec": 14,
+ "source_file": "تعلم اللغة الإسبانية 🇪🇸✨❤️🙏 . . . . . . ‎تعلم_اللغة_الاسبانية #تعلم_ا... [7469889464932879621].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "como te llamas tú?",
+   "ar": "ما اسمك؟",
+   "target_words": [
+    "¿Cómo te llamas?",
+    "llamas"
+   ]
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 7,
+   "es": "tú me lo te llamas ah, sám tú, fregona, como te llamas ah, prísit como te llamas?",
+   "ar": "ما اسمك؟ آه، سام، أنتِ، الفوط، ما اسمك؟ آه، سبريج، ما اسمك؟",
+   "target_words": [
+    "¿Cómo te llamas?",
+    "fregona",
+    "llamas"
+   ]
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 13.8,
+   "es": "ah, sprig como te llamas tielo soy yo, yo, guáne",
+   "ar": "آه، سبريج، ما اسمك؟ تييلو، أنا، أنا، غوانيه",
+   "target_words": [
+    "¿Cómo te llamas?",
+    "soy",
+    "llamas"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "¿Cómo te llamas?",
+   "gender": "",
+   "plural": "",
+   "ar": "كوم تي ياماس",
+   "phonetic_ar": "كوم تي ياماس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "tú",
+   "gender": "",
+   "plural": "",
+   "ar": "تو",
+   "phonetic_ar": "تو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "soy",
+   "gender": "",
+   "plural": "",
+   "ar": "سوي",
+   "phonetic_ar": "سوي",
+   "pos": "فعل"
+  },
+  {
+   "word": "yo",
+   "gender": "",
+   "plural": "",
+   "ar": "يو",
+   "phonetic_ar": "يو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "fregona",
+   "gender": "f",
+   "plural": "fregonas",
+   "ar": "فريغونا",
+   "phonetic_ar": "فريغونا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "llamas",
+   "gender": "",
+   "plural": "",
+   "ar": "ياماس",
+   "phonetic_ar": "ياماس",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "como te llamas tú?",
+   "ar": "ما اسمك؟"
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 7,
+   "es": "tú me lo te llamas ah, sám tú, fregona, como te llamas ah, prísit como te llamas?",
+   "ar": "ما اسمك؟ آه، سام، أنتِ، الفوط، ما اسمك؟ آه، سبريج، ما اسمك؟"
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 13.8,
+   "es": "ah, sprig como te llamas tielo soy yo, yo, guáne",
+   "ar": "آه، سبريج، ما اسمك؟ تييلو، أنا، أنا، غوانيه"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ______ te llamas؟",
+   "sentence": "______ te llamas?",
+   "answer": "¿Cómo",
+   "hint_ar": "كلمة سؤال عن الاسم"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ما اسمك؟",
+   "answer": "¿Cómo te llamas?",
+   "hint_ar": "استخدم العبارة الموجودة في النص"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"fregona\"؟",
+   "options": [
+    "ممسحة",
+    "قلم",
+    "قطة"
+   ],
+   "answer": "ممسحة",
+   "explanation_ar": "\"fregona\" تعني أداة تنظيف الأرض"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي من الكلمات تعني \"أنا\"؟",
+   "options": [
+    "tú",
+    "yo",
+    "él"
+   ],
+   "answer": "yo",
+   "explanation_ar": "\"yo\" هو الضمير المتكلم المفرد"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Tú me lo te llamas",
+   "correct": "Tú te llamas",
+   "explanation_ar": "الضمير يتكرر، الصيغة الصحيحة هي \"Tú te llamas\""
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "¿Cómo te llamas?",
+   "min_score": 80,
+   "explanation_ar": "نطق العبارة بدقة وحاول أن تكون واضحاً"
+  }
+ ],
+ "category": "animals",
+ "category_ar": "حيوانات"
+}

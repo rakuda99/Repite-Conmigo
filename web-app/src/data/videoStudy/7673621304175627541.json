@@ -1,0 +1,130 @@
+{
+ "id": "7673621304175627541",
+ "title_es": "Bromeo y sorpresa",
+ "title_ar": "مقاطع تمزح وإستفهام",
+ "local_path": "assets/videos/clips/7673621304175627541.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️💛 . #تعلم_اللغة_الإسبانية_للمبتدئين #تعلم_اللغات #... [7673621304175627541].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "Me estás vacilando.",
+   "ar": "بتسخر مني.",
+   "target_words": [
+    "estás",
+    "vacilando"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "me",
+   "gender": "",
+   "plural": "",
+   "ar": "لي",
+   "phonetic_ar": "لي",
+   "pos": "ضمير"
+  },
+  {
+   "word": "estás",
+   "gender": "",
+   "plural": "",
+   "ar": "أنتَ/أنتِ الآن",
+   "phonetic_ar": "أنت الآن",
+   "pos": "فعل"
+  },
+  {
+   "word": "vacilando",
+   "gender": "",
+   "plural": "",
+   "ar": "يمزح",
+   "phonetic_ar": "يمزح",
+   "pos": "فعل"
+  },
+  {
+   "word": "vacilar",
+   "gender": "",
+   "plural": "",
+   "ar": "يمزح/يسخر",
+   "phonetic_ar": "يمزح",
+   "pos": "فعل"
+  },
+  {
+   "word": "te",
+   "gender": "",
+   "plural": "",
+   "ar": "لك",
+   "phonetic_ar": "لك",
+   "pos": "ضمير"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "Me estás vacilando.",
+   "ar": "بتسخر مني."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Me ___ vacilando.",
+   "sentence": "Me ______ vacilando.",
+   "answer": "estás",
+   "hint_ar": "الفعل هو estar في الزمن الحاضر"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنت تمزح معي",
+   "answer": "Me estás vacilando",
+   "hint_ar": "استخدم الفعل estar + gerundio"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"vacilando\"؟",
+   "options": [
+    "يمزح",
+    "يأكل",
+    "ينام"
+   ],
+   "answer": "يمزح",
+   "explanation_ar": "\"vacilando\" تعني يمازح أو يسخر"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي من الجمل صحيحة؟",
+   "options": [
+    "Me estás vacilando.",
+    "Me estoy vacilando.",
+    "Me vacilando estás."
+   ],
+   "answer": "Me estás vacilando.",
+   "explanation_ar": "الصيغة الصحيحة هي الفاعل + estar + gerundio"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Me estas vacilando.",
+   "correct": "Me estás vacilando.",
+   "explanation_ar": "يجب وضع علامة الشدة على \"estás\""
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: Me estás vacilando.",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق \"estás\" مع الشدة"
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

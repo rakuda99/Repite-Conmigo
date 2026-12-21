@@ -1,0 +1,46 @@
+{
+ "id": "7622428503056600341",
+ "title_es": "de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7622428503056600341.mp4",
+ "duration_sec": 10,
+ "source_file": "كلمة اليوم بالإسبانية 🇪🇸： De acuerdo تعني موافق ⧸ اتفقنا ✨ استخدمها ل... [7622428503056600341].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 9.5,
+   "es": "de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo",
+   "ar": "موافق موافق موافق موافق موافق موافق موافق موافق موافق",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 9.5,
+   "es": "de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo",
+   "ar": "موافق موافق موافق موافق موافق موافق موافق موافق موافق"
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: موافق موافق موافق موافق موافق موافق موافق موافق موافق",
+   "answer": "de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo de acuerdo",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

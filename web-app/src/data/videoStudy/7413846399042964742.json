@@ -1,0 +1,72 @@
+{
+ "id": "7413846399042964742",
+ "title_es": "¿Por qué hablas español también?",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7413846399042964742.mp4",
+ "duration_sec": 15,
+ "source_file": "نايف أكرد يتحدث الإسبانية 🇪🇸🇲🇦🔥😱 . . . . #marrakechmedina #tangerine ... [7413846399042964742].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "¿Por qué hablas español también?",
+   "ar": "ليش تتكلم إسباني كمان؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 5,
+   "es": "Porque me encanta el idioma.",
+   "ar": "لأني بحب اللغة.",
+   "target_words": []
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 15,
+   "es": "Quería hablar español porque desde este chiquito quería jugar en la Liga ojalá empezó el sabado. Me gusta el español.",
+   "ar": "كنت أبي أتكلم إسباني لأن من صغري أبي ألعب بالدوري، آمل تبدأ السبت. بحب الإسبانية.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3,
+   "es": "¿Por qué hablas español también?",
+   "ar": "ليش تتكلم إسباني كمان؟"
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 5,
+   "es": "Porque me encanta el idioma.",
+   "ar": "لأني بحب اللغة."
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 15,
+   "es": "Quería hablar español porque desde este chiquito quería jugar en la Liga ojalá empezó el sabado. Me gusta el español.",
+   "ar": "كنت أبي أتكلم إسباني لأن من صغري أبي ألعب بالدوري، آمل تبدأ السبت. بحب الإسبانية."
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ليش تتكلم إسباني كمان؟",
+   "answer": "¿Por qué hablas español también?",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "¿Por qué hablas español también?",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

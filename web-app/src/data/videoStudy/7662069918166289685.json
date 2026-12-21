@@ -1,0 +1,127 @@
+{
+ "id": "7662069918166289685",
+ "title_es": "Naloce",
+ "title_ar": "نالويس",
+ "local_path": "assets/videos/clips/7662069918166289685.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم الإسبانية 🇪🇸 . . . . . . . #تعلم_اللغات #تعلم_الاسبانية_بسهولة #... [7662069918166289685].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "\"Naloce\" \"Naloce\"",
+   "ar": "نالوس",
+   "target_words": [
+    "Naloce"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Naloce",
+   "gender": "m",
+   "plural": "Naloce",
+   "ar": "نالويس",
+   "phonetic_ar": "نا-لو-سِ",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "nombre",
+   "gender": "m",
+   "plural": "nombres",
+   "ar": "اسم",
+   "phonetic_ar": "أِسْم",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "persona",
+   "gender": "f",
+   "plural": "personas",
+   "ar": "شخص",
+   "phonetic_ar": "شَخْص",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "saludo",
+   "gender": "m",
+   "plural": "saludos",
+   "ar": "تحية",
+   "phonetic_ar": "تَحِيَة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "amigo",
+   "gender": "m",
+   "plural": "amigos",
+   "ar": "صديق",
+   "phonetic_ar": "صَدِيق",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "\"Naloce\" \"Naloce\"",
+   "ar": "نالوس"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ______ هو اسم شخص.",
+   "sentence": "______ هو اسم شخص.",
+   "answer": "Naloce",
+   "hint_ar": "الكلمة التي سُمعت في المقطع."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: اسم الشخص هو نالويس.",
+   "answer": "El nombre de la persona es Naloce.",
+   "hint_ar": "استخدم كلمة \"nombre\"."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"Naloce\" في المقطع؟",
+   "options": [
+    "اسم شخص",
+    "تحية",
+    "مدينة",
+    "طعام"
+   ],
+   "answer": "اسم شخص",
+   "explanation_ar": "الكلمة تُستعمل كاسم علم لشخص."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي هو مرادف لكلمة \"saludo\"؟",
+   "options": [
+    "hola",
+    "adiós",
+    "gracias",
+    "por favor"
+   ],
+   "answer": "hola",
+   "explanation_ar": "\"hola\" هي كلمة تحية مشابهة لـ \"saludo\"."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Naloce es una ciudad.",
+   "correct": "Naloce es un nombre.",
+   "explanation_ar": "الكلمة \"Naloce\" تُستعمل كاسم شخص، ليست مدينة."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en español: \"Mi amigo se llama Naloce\".",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق الاسم بشكل صحيح واستخدام الفعل \"llamar\"."
+  }
+ ],
+ "category": "greetings",
+ "category_ar": "تحيات وتعريف"
+}

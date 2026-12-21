@@ -291,5 +291,7 @@
    "min_score": 80,
    "explanation_ar": "يجب أن يذكر الطالب الملابس والطقس"
   }
- ]
+ ],
+ "category": "weather",
+ "category_ar": "طقس وطبيعة"
 }

@@ -1,0 +1,176 @@
+{
+ "id": "7660972914765761813",
+ "title_es": "Pregunta corta aquí",
+ "title_ar": "حوار قصير سؤال",
+ "local_path": "assets/videos/clips/7660972914765761813.mp4",
+ "duration_sec": 22,
+ "source_file": "تعلم الإسبانية 🇪🇸 Learn Spanish 🇪🇸 . . . . . . . #تعلم_اللغات  #تعلم_... [7660972914765761813].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "¿Te causaría conmigo?",
+   "ar": "هل ستسبب لي مشكلة؟",
+   "target_words": [
+    "causaría",
+    "conmigo"
+   ]
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9,
+   "es": "No.",
+   "ar": "لا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 15,
+   "es": "La creo.",
+   "ar": "أصدقها.",
+   "target_words": [
+    "La creo"
+   ]
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 18,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "causaría",
+   "gender": "",
+   "plural": "",
+   "ar": "كوساريا",
+   "phonetic_ar": "كوساريا",
+   "pos": "فعل"
+  },
+  {
+   "word": "conmigo",
+   "gender": "",
+   "plural": "",
+   "ar": "كونميغو",
+   "phonetic_ar": "كونميغو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "No",
+   "gender": "",
+   "plural": "",
+   "ar": "نو",
+   "phonetic_ar": "نو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "Sí",
+   "gender": "",
+   "plural": "",
+   "ar": "سي",
+   "phonetic_ar": "سي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "La creo",
+   "gender": "",
+   "plural": "",
+   "ar": "لا كريو",
+   "phonetic_ar": "لا كريو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "te",
+   "gender": "",
+   "plural": "",
+   "ar": "تي",
+   "phonetic_ar": "تي",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "¿Te causaría conmigo?",
+   "ar": "هل ستسبب لي مشكلة؟"
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9,
+   "es": "No.",
+   "ar": "لا."
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 15,
+   "es": "La creo.",
+   "ar": "أصدقها."
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 18,
+   "es": "Sí.",
+   "ar": "نعم."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "¿Te ______ conmigo?",
+   "answer": "causaría",
+   "hint_ar": "الفعل المستقبل الشرطي"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: نعم",
+   "answer": "Sí",
+   "hint_ar": "استخدم كلمة الموافقة"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «causaría»؟",
+   "options": [
+    "كوساريا",
+    "كونميغو",
+    "نو"
+   ],
+   "answer": "كوساريا",
+   "explanation_ar": "«causaría» تعني «كوساريا»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «conmigo»؟",
+   "options": [
+    "كونميغو",
+    "كوساريا",
+    "نو"
+   ],
+   "answer": "كونميغو",
+   "explanation_ar": "«conmigo» تعني «كونميغو»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "causarío",
+   "correct": "causaría",
+   "explanation_ar": "الكتابة الصحيحة هي «causaría»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "¿Te causaría conmigo?",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

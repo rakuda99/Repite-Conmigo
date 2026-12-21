@@ -1,0 +1,46 @@
+{
+ "id": "7620935809973194005",
+ "title_es": "Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez, señora Grunion",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7620935809973194005.mp4",
+ "duration_sec": 8,
+ "source_file": "كلمة اليوم بالإسبانية 🇪🇸： Tal vez تعني ربما ✨ استخدمها لتصبح أكثر طبي... [7620935809973194005].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 8.1,
+   "es": "Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez, señora Grunion",
+   "ar": "ربما ربما ربما ربما ربما ربما ربما ربما ربما يا سيدة غريون",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 8.1,
+   "es": "Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez, señora Grunion",
+   "ar": "ربما ربما ربما ربما ربما ربما ربما ربما ربما يا سيدة غريون"
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ربما ربما ربما ربما ربما ربما ربما ربما ربما يا سيدة غريون",
+   "answer": "Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez, señora Grunion",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez Tal vez, señora Grunion",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

@@ -1,0 +1,345 @@
+{
+ "id": "7421615146121841925",
+ "title_es": "Conversación sobre el perro",
+ "title_ar": "محادثة عن الكلب",
+ "local_path": "assets/videos/clips/7421615146121841925.mp4",
+ "duration_sec": 33,
+ "source_file": "تعلم الإسبانية 🇪🇸✨❤️🔥 . . . . . . ‎بسهولة# ‎#تعلم_اللغة_الاسبانية بسه... [7421615146121841925].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.4,
+   "es": "Me gusta los perros.",
+   "ar": "أحب الكلاب",
+   "target_words": [
+    "perro",
+    "gusta"
+   ]
+  },
+  {
+   "start_sec": 1.4,
+   "end_sec": 3.4,
+   "es": "Tenemos a su perro.",
+   "ar": "لدينا كلبك",
+   "target_words": [
+    "perro"
+   ]
+  },
+  {
+   "start_sec": 3.9,
+   "end_sec": 4.6,
+   "es": "Sientate.",
+   "ar": "اجلس",
+   "target_words": [
+    "siéntate"
+   ]
+  },
+  {
+   "start_sec": 5.6,
+   "end_sec": 7.2,
+   "es": "Está bien entrenado.",
+   "ar": "مدرب جيد",
+   "target_words": []
+  },
+  {
+   "start_sec": 7.9,
+   "end_sec": 8.7,
+   "es": "Padita.",
+   "ar": "بطيئة",
+   "target_words": []
+  },
+  {
+   "start_sec": 9.4,
+   "end_sec": 10.1,
+   "es": "Aha.",
+   "ar": "آه",
+   "target_words": []
+  },
+  {
+   "start_sec": 10.8,
+   "end_sec": 11.5,
+   "es": "Habla.",
+   "ar": "تحدث",
+   "target_words": [
+    "habla"
+   ]
+  },
+  {
+   "start_sec": 11.6,
+   "end_sec": 12.2,
+   "es": "Hola.",
+   "ar": "مرحبا",
+   "target_words": []
+  },
+  {
+   "start_sec": 14.3,
+   "end_sec": 17.2,
+   "es": "Este perro acaba de decirnos ahora.",
+   "ar": "هذا الكلب قال لنا للتو",
+   "target_words": [
+    "perro"
+   ]
+  },
+  {
+   "start_sec": 17.4,
+   "end_sec": 18.2,
+   "es": "Oh, sí.",
+   "ar": "أوه، نعم",
+   "target_words": []
+  },
+  {
+   "start_sec": 19.7,
+   "end_sec": 21,
+   "es": "Me llamo Do.",
+   "ar": "اسمي دو",
+   "target_words": [
+    "amo"
+   ]
+  },
+  {
+   "start_sec": 21.3,
+   "end_sec": 24.6,
+   "es": "Acabo de conocerte y ya te quiero.",
+   "ar": "تعرفت عليك للتو وأحببتك",
+   "target_words": []
+  },
+  {
+   "start_sec": 25.6,
+   "end_sec": 27.5,
+   "es": "No, un niño me hizo este coñal.",
+   "ar": "لا، طفل صنع لي هذا",
+   "target_words": [
+    "niño"
+   ]
+  },
+  {
+   "start_sec": 27.8,
+   "end_sec": 29.7,
+   "es": "Mi amo es bueno y listo.",
+   "ar": "سيدي طيب وذكي",
+   "target_words": [
+    "amo",
+    "bueno"
+   ]
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32.9,
+   "es": "Y me hizo este callar para que pudiera hablar.",
+   "ar": "وصنع لي هذا لأتحدث",
+   "target_words": [
+    "habla"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "perro",
+   "gender": "m",
+   "plural": "perros",
+   "ar": "كلب",
+   "phonetic_ar": "كِلْب",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "gusta",
+   "gender": "",
+   "plural": "",
+   "ar": "يُعجب",
+   "phonetic_ar": "يُعْجَب",
+   "pos": "فعل"
+  },
+  {
+   "word": "siéntate",
+   "gender": "",
+   "plural": "",
+   "ar": "اجلس",
+   "phonetic_ar": "اِجْلِس",
+   "pos": "فعل"
+  },
+  {
+   "word": "habla",
+   "gender": "",
+   "plural": "",
+   "ar": "تحدّث",
+   "phonetic_ar": "تَحَدَّث",
+   "pos": "فعل"
+  },
+  {
+   "word": "amo",
+   "gender": "m",
+   "plural": "amos",
+   "ar": "سيد",
+   "phonetic_ar": "سَيِّد",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "bueno",
+   "gender": "",
+   "plural": "",
+   "ar": "جيد",
+   "phonetic_ar": "جَيِّد",
+   "pos": "صفة"
+  },
+  {
+   "word": "niño",
+   "gender": "m",
+   "plural": "niños",
+   "ar": "طفل",
+   "phonetic_ar": "طِفْل",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.4,
+   "es": "Me gusta los perros.",
+   "ar": "أحب الكلاب"
+  },
+  {
+   "start_sec": 1.4,
+   "end_sec": 3.4,
+   "es": "Tenemos a su perro.",
+   "ar": "لدينا كلبك"
+  },
+  {
+   "start_sec": 3.9,
+   "end_sec": 4.6,
+   "es": "Sientate.",
+   "ar": "اجلس"
+  },
+  {
+   "start_sec": 5.6,
+   "end_sec": 7.2,
+   "es": "Está bien entrenado.",
+   "ar": "مدرب جيد"
+  },
+  {
+   "start_sec": 7.9,
+   "end_sec": 8.7,
+   "es": "Padita.",
+   "ar": "بطيئة"
+  },
+  {
+   "start_sec": 9.4,
+   "end_sec": 10.1,
+   "es": "Aha.",
+   "ar": "آه"
+  },
+  {
+   "start_sec": 10.8,
+   "end_sec": 11.5,
+   "es": "Habla.",
+   "ar": "تحدث"
+  },
+  {
+   "start_sec": 11.6,
+   "end_sec": 12.2,
+   "es": "Hola.",
+   "ar": "مرحبا"
+  },
+  {
+   "start_sec": 14.3,
+   "end_sec": 17.2,
+   "es": "Este perro acaba de decirnos ahora.",
+   "ar": "هذا الكلب قال لنا للتو"
+  },
+  {
+   "start_sec": 17.4,
+   "end_sec": 18.2,
+   "es": "Oh, sí.",
+   "ar": "أوه، نعم"
+  },
+  {
+   "start_sec": 19.7,
+   "end_sec": 21,
+   "es": "Me llamo Do.",
+   "ar": "اسمي دو"
+  },
+  {
+   "start_sec": 21.3,
+   "end_sec": 24.6,
+   "es": "Acabo de conocerte y ya te quiero.",
+   "ar": "تعرفت عليك للتو وأحببتك"
+  },
+  {
+   "start_sec": 25.6,
+   "end_sec": 27.5,
+   "es": "No, un niño me hizo este coñal.",
+   "ar": "لا، طفل صنع لي هذا"
+  },
+  {
+   "start_sec": 27.8,
+   "end_sec": 29.7,
+   "es": "Mi amo es bueno y listo.",
+   "ar": "سيدي طيب وذكي"
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32.9,
+   "es": "Y me hizo este callar para que pudiera hablar.",
+   "ar": "وصنع لي هذا لأتحدث"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Me gusta ______.",
+   "answer": "los perros",
+   "hint_ar": "كلمة جمع للكلب"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا أحب الكلاب",
+   "answer": "Me gustan los perros",
+   "hint_ar": "استخدم الفعل gustar"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الفعل المستخدم للتعبير عن الإعجاب بشيء؟",
+   "options": [
+    "gustar",
+    "hablar",
+    "sentarse"
+   ],
+   "answer": "gustar",
+   "explanation_ar": "الفعل gustar يعني الإعجاب"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "كيف تقول 'اجلس' بالأسبانية؟",
+   "options": [
+    "siéntate",
+    "habla",
+    "gusta"
+   ],
+   "answer": "siéntate",
+   "explanation_ar": "siéntate هو أمر الجلوس"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Me gusta los perros.",
+   "correct": "Me gustan los perros.",
+   "explanation_ar": "مع الفعل gustar يجب تطابق الفعل مع الجمع"
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: 'Me gustan los perros y el gato'",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق الكلمات بوضوح"
+  }
+ ],
+ "category": "animals",
+ "category_ar": "حيوانات"
+}

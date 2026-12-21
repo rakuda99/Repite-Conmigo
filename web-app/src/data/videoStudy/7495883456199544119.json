@@ -1,0 +1,249 @@
+{
+ "id": "7495883456199544119",
+ "title_es": "Buscar al hijo",
+ "title_ar": "البحث عن الطفل",
+ "local_path": "assets/videos/clips/7495883456199544119.mp4",
+ "duration_sec": 34,
+ "source_file": "تعلم اللغة الإسبانية  🇪🇸🔥❤️ . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة... [7495883456199544119].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Soy Lishan. Estoy buscando a mi hijo.",
+   "ar": "أنا ليشان. أبحث عن ابني.",
+   "target_words": [
+    "hijo"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9.5,
+   "es": "Perdiste a tu hijo?",
+   "ar": "هل فقدت ابنك؟",
+   "target_words": [
+    "hijo"
+   ]
+  },
+  {
+   "start_sec": 9.5,
+   "end_sec": 13,
+   "es": "Sí. Hacen ya muchos años.",
+   "ar": "نعم. مضى على ذلك سنوات طويلة.",
+   "target_words": [
+    "años"
+   ]
+  },
+  {
+   "start_sec": 13.5,
+   "end_sec": 15,
+   "es": "Yo perdí a mi padre.",
+   "ar": "أنا فقدت أبي.",
+   "target_words": [
+    "padre"
+   ]
+  },
+  {
+   "start_sec": 15.5,
+   "end_sec": 17,
+   "es": "¿Cómo lo siento?",
+   "ar": "كيف أشعر بذلك؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 17.5,
+   "end_sec": 18.5,
+   "es": "Gracias.",
+   "ar": "شكرًا.",
+   "target_words": []
+  },
+  {
+   "start_sec": 21.5,
+   "end_sec": 24,
+   "es": "Bueno, que tengas suerte.",
+   "ar": "حسناً، أتمنى لك التوفيق.",
+   "target_words": [
+    "suerte"
+   ]
+  },
+  {
+   "start_sec": 24.5,
+   "end_sec": 27.5,
+   "es": "Y tú, ¿que encuentres a tu hijo?",
+   "ar": "وأنتِ، أتمنى أن تجدي ابنك.",
+   "target_words": [
+    "hijo"
+   ]
+  },
+  {
+   "start_sec": 28.5,
+   "end_sec": 31.5,
+   "es": "Y yo espero que encuentre su padre.",
+   "ar": "وأنا أتمنى أن يجد والده.",
+   "target_words": [
+    "padre"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "hijo",
+   "gender": "m",
+   "plural": "hijos",
+   "ar": "ابن",
+   "phonetic_ar": "ابن",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "padre",
+   "gender": "m",
+   "plural": "padres",
+   "ar": "أب",
+   "phonetic_ar": "أب",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "buscar",
+   "gender": "",
+   "plural": "",
+   "ar": "يبحث",
+   "phonetic_ar": "يبحث",
+   "pos": "فعل"
+  },
+  {
+   "word": "perder",
+   "gender": "",
+   "plural": "",
+   "ar": "يفقد",
+   "phonetic_ar": "يفقد",
+   "pos": "فعل"
+  },
+  {
+   "word": "años",
+   "gender": "m",
+   "plural": "años",
+   "ar": "سنوات",
+   "phonetic_ar": "سنوات",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "suerte",
+   "gender": "f",
+   "plural": "suerte",
+   "ar": "حظ",
+   "phonetic_ar": "حظ",
+   "pos": "اسم مؤنّث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "Soy Lishan. Estoy buscando a mi hijo.",
+   "ar": "أنا ليشان. أبحث عن ابني."
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9.5,
+   "es": "Perdiste a tu hijo?",
+   "ar": "هل فقدت ابنك؟"
+  },
+  {
+   "start_sec": 9.5,
+   "end_sec": 13,
+   "es": "Sí. Hacen ya muchos años.",
+   "ar": "نعم. مضى على ذلك سنوات طويلة."
+  },
+  {
+   "start_sec": 13.5,
+   "end_sec": 15,
+   "es": "Yo perdí a mi padre.",
+   "ar": "أنا فقدت أبي."
+  },
+  {
+   "start_sec": 15.5,
+   "end_sec": 17,
+   "es": "¿Cómo lo siento?",
+   "ar": "كيف أشعر بذلك؟"
+  },
+  {
+   "start_sec": 17.5,
+   "end_sec": 18.5,
+   "es": "Gracias.",
+   "ar": "شكرًا."
+  },
+  {
+   "start_sec": 21.5,
+   "end_sec": 24,
+   "es": "Bueno, que tengas suerte.",
+   "ar": "حسناً، أتمنى لك التوفيق."
+  },
+  {
+   "start_sec": 24.5,
+   "end_sec": 27.5,
+   "es": "Y tú, ¿que encuentres a tu hijo?",
+   "ar": "وأنتِ، أتمنى أن تجدي ابنك."
+  },
+  {
+   "start_sec": 28.5,
+   "end_sec": 31.5,
+   "es": "Y yo espero que encuentre su padre.",
+   "ar": "وأنا أتمنى أن يجد والده."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Estoy ______ a mi hijo.",
+   "sentence": "Estoy ______ a mi hijo.",
+   "answer": "buscando",
+   "hint_ar": "الفعل المستمر للبحث"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ابني",
+   "answer": "mi hijo",
+   "hint_ar": "استخدم كلمة إسبانية للابن"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'padre' بالإسبانية؟",
+   "options": [
+    "hijo",
+    "padre",
+    "suerte"
+   ],
+   "answer": "padre",
+   "explanation_ar": "كلمة 'padre' تعني الأب."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي جملة صحيحة؟",
+   "options": [
+    "Yo perdí a mi padre.",
+    "Yo perdí mi padre.",
+    "Yo perdí el padre."
+   ],
+   "answer": "Yo perdí a mi padre.",
+   "explanation_ar": "مع الفعل perder يتبع حرف الجر a عند الإشارة إلى شخص."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Yo espero que encuentre su padre.",
+   "correct": "Yo espero que encuentre a su padre.",
+   "explanation_ar": "يجب إضافة حرف الجر a قبل المفعول به."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: 'Y tú, ¿qué encuentres a tu hijo?'",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق الكلمات بشكل صحيح."
+  }
+ ],
+ "category": "home",
+ "category_ar": "منزل وعائلة"
+}

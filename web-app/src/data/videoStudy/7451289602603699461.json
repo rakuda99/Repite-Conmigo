@@ -1,0 +1,245 @@
+{
+ "id": "7451289602603699461",
+ "title_es": "La felicidad interior",
+ "title_ar": "السعادة داخلنا",
+ "local_path": "assets/videos/clips/7451289602603699461.mp4",
+ "duration_sec": 25,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥✨✅ . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاسبا... [7451289602603699461].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Gracias.",
+   "ar": "شكرًا.",
+   "target_words": [
+    "gracias"
+   ]
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 4,
+   "es": "No. Gracias a ti.",
+   "ar": "لا، شكراً لك.",
+   "target_words": [
+    "gracias"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "¿Por qué?",
+   "ar": "لماذا؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 9,
+   "es": "Por enseñarme a ser... feliz.",
+   "ar": "لأنك علّمتني كيف أكون... سعيداً.",
+   "target_words": [
+    "feliz",
+    "ser"
+   ]
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 12,
+   "es": "¿En serio? Por fin eres feliz?",
+   "ar": "جدّاً؟ أخيراً أصبحتَ سعيداً؟",
+   "target_words": [
+    "feliz",
+    "ser",
+    "en serio"
+   ]
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 13,
+   "es": "Ahora?",
+   "ar": "الآن؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 19,
+   "es": "Sí, yo diría que sí. La felicidad está dentro de todos nosotros, ¿no?",
+   "ar": "نعم، أظن ذلك. السعادة داخل كل واحد منا، أليس كذلك؟",
+   "target_words": [
+    "felicidad",
+    "todos"
+   ]
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 22,
+   "es": "A veces necesitas que alguien te ayude a encontrarla.",
+   "ar": "أحياناً تحتاج إلى من يساعدك على إيجادها.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "gracias",
+   "gender": "",
+   "plural": "",
+   "ar": "غراسياس",
+   "phonetic_ar": "غرا-سي-اس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "feliz",
+   "gender": "",
+   "plural": "",
+   "ar": "فيلس",
+   "phonetic_ar": "في-ليس",
+   "pos": "صفة"
+  },
+  {
+   "word": "felicidad",
+   "gender": "f",
+   "plural": "felicidades",
+   "ar": "فيلسيداد",
+   "phonetic_ar": "في-لس-ي-داد",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "ayuda",
+   "gender": "f",
+   "plural": "ayudas",
+   "ar": "أيوادا",
+   "phonetic_ar": "آي-وا-دا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "todos",
+   "gender": "",
+   "plural": "",
+   "ar": "تودوس",
+   "phonetic_ar": "تو-دوس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "ser",
+   "gender": "",
+   "plural": "",
+   "ar": "سير",
+   "phonetic_ar": "سير",
+   "pos": "فعل"
+  },
+  {
+   "word": "en serio",
+   "gender": "",
+   "plural": "",
+   "ar": "إن سيريو",
+   "phonetic_ar": "إن سي-ريو",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Gracias.",
+   "ar": "شكرًا."
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 4,
+   "es": "No. Gracias a ti.",
+   "ar": "لا، شكراً لك."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "¿Por qué?",
+   "ar": "لماذا؟"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 9,
+   "es": "Por enseñarme a ser... feliz.",
+   "ar": "لأنك علّمتني كيف أكون... سعيداً."
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 12,
+   "es": "¿En serio? Por fin eres feliz?",
+   "ar": "جدّاً؟ أخيراً أصبحتَ سعيداً؟"
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 13,
+   "es": "Ahora?",
+   "ar": "الآن؟"
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 19,
+   "es": "Sí, yo diría que sí. La felicidad está dentro de todos nosotros, ¿no?",
+   "ar": "نعم، أظن ذلك. السعادة داخل كل واحد منا، أليس كذلك؟"
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 22,
+   "es": "A veces necesitas que alguien te ayude a encontrarla.",
+   "ar": "أحياناً تحتاج إلى من يساعدك على إيجادها."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "La felicidad está dentro de ... nosotros",
+   "answer": "todos",
+   "hint_ar": "كلمة تشير إلى الجميع"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا سعيد",
+   "answer": "Estoy feliz",
+   "hint_ar": "استخدم كلمة 'feliz'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'felicidad'؟",
+   "options": [
+    "tristeza",
+    "alegría",
+    "miedo"
+   ],
+   "answer": "alegría",
+   "explanation_ar": "كلمة 'felicidad' تعني الشعور بالسرور"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي فعل في الجملة؟",
+   "options": [
+    "ser",
+    "feliz",
+    "todos"
+   ],
+   "answer": "ser",
+   "explanation_ar": "الفعل هو 'ser' يعني يكون"
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "La felicidad está dentro de todo nosotros.",
+   "correct": "La felicidad está dentro de todos nosotros.",
+   "explanation_ar": "الضمير يجب أن يكون جمع 'todos'"
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe qué te hace feliz en una frase.",
+   "min_score": 80,
+   "explanation_ar": "استخدم كلمة 'feliz' و'felicidad'"
+  }
+ ],
+ "category": "politeness",
+ "category_ar": "مجاملات وتعامُل"
+}

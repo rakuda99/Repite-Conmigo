@@ -1,0 +1,182 @@
+{
+ "id": "7669929458538679573",
+ "title_es": "¡Oh, poizo!",
+ "title_ar": "أوه بويزو",
+ "local_path": "assets/videos/clips/7669929458538679573.mp4",
+ "duration_sec": 7,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥 . . . #تعلم_الاسبانية_بسهولة #فيديوهات_قصيرة #الإس... [7669929458538679573].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Oh, poizo.",
+   "ar": "أوه، سمّ.",
+   "target_words": [
+    "poizo",
+    "¡Oh!",
+    "¡Poizo!",
+    "¡Oh, poizo!"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "Oh, poizo.",
+   "ar": "أوه، سمّ.",
+   "target_words": [
+    "poizo",
+    "¡Oh!",
+    "¡Poizo!",
+    "¡Oh, poizo!"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "Oh, poizo.",
+   "ar": "أوه، سمّ.",
+   "target_words": [
+    "poizo",
+    "¡Oh!",
+    "¡Poizo!",
+    "¡Oh, poizo!"
+   ]
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 6.6,
+   "es": "Oh, poizo.",
+   "ar": "أوه، سمّ.",
+   "target_words": [
+    "poizo",
+    "¡Oh!",
+    "¡Poizo!",
+    "¡Oh, poizo!"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Oh",
+   "gender": "",
+   "plural": "",
+   "ar": "أوه",
+   "phonetic_ar": "أوه",
+   "pos": "عبارة"
+  },
+  {
+   "word": "poizo",
+   "gender": "m",
+   "plural": "poizos",
+   "ar": "بويزو",
+   "phonetic_ar": "بويزو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "¡Oh!",
+   "gender": "",
+   "plural": "",
+   "ar": "أوه!",
+   "phonetic_ar": "أوه!",
+   "pos": "عبارة"
+  },
+  {
+   "word": "¡Poizo!",
+   "gender": "",
+   "plural": "",
+   "ar": "بويزو!",
+   "phonetic_ar": "بويزو!",
+   "pos": "عبارة"
+  },
+  {
+   "word": "¡Oh, poizo!",
+   "gender": "",
+   "plural": "",
+   "ar": "أوه، بويزو!",
+   "phonetic_ar": "أوه، بويزو!",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Oh, poizo.",
+   "ar": "أوه، سمّ."
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "Oh, poizo.",
+   "ar": "أوه، سمّ."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "Oh, poizo.",
+   "ar": "أوه، سمّ."
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 6.6,
+   "es": "Oh, poizo.",
+   "ar": "أوه، سمّ."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Oh, ______.",
+   "sentence": "Oh, ______.",
+   "answer": "poizo",
+   "hint_ar": "الكلمة التي تلي Oh هي اسم."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أُه، بويزو.",
+   "answer": "¡Oh, poizo!",
+   "hint_ar": "استخدم نفس الصيغة."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «Oh»؟",
+   "options": [
+    "أوه",
+    "بويزو",
+    "أوه!"
+   ],
+   "answer": "أوه",
+   "explanation_ar": "«Oh» تعني «أوه»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «poizo»؟",
+   "options": [
+    "بويزو",
+    "أوه",
+    "أوه!"
+   ],
+   "answer": "بويزو",
+   "explanation_ar": "«poizo» تعني «بويزو»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "O",
+   "correct": "Oh",
+   "explanation_ar": "الكتابة الصحيحة هي «Oh»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Oh, poizo.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

@@ -1,0 +1,151 @@
+{
+ "id": "7465814272619187462",
+ "title_es": "Eres perfecta tal cual",
+ "title_ar": "أنتِ مميزة كما أنتِ",
+ "local_path": "assets/videos/clips/7465814272619187462.mp4",
+ "duration_sec": 14,
+ "source_file": "تعلم اللغة الإسبانية 🇪🇸✨❤️🙏 . . . . . . . . . ‎تعلم_اللغة_الاسبانية #... [7465814272619187462].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 14.4,
+   "es": "eres perfecta tal cual eres eres igual especial que cualquier otro en esta familia",
+   "ar": "أنتِ مثالية كما أنتِ، ومثل أي شخص آخر في هذه العائلة، أنتِ مميزة بنفس القدر.",
+   "target_words": [
+    "perfecta",
+    "tal",
+    "cual",
+    "igual",
+    "especial",
+    "cualquier",
+    "familia"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "perfecta",
+   "gender": "",
+   "plural": "",
+   "ar": "مثالية",
+   "phonetic_ar": "مِثاليّة",
+   "pos": "صفة"
+  },
+  {
+   "word": "tal",
+   "gender": "",
+   "plural": "",
+   "ar": "هكذا",
+   "phonetic_ar": "هَكذَا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "cual",
+   "gender": "",
+   "plural": "",
+   "ar": "كما",
+   "phonetic_ar": "كَمَا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "igual",
+   "gender": "",
+   "plural": "",
+   "ar": "متساوٍ",
+   "phonetic_ar": "مِتساوٍ",
+   "pos": "صفة"
+  },
+  {
+   "word": "especial",
+   "gender": "",
+   "plural": "",
+   "ar": "مميز",
+   "phonetic_ar": "مُمَيَّز",
+   "pos": "صفة"
+  },
+  {
+   "word": "cualquier",
+   "gender": "",
+   "plural": "",
+   "ar": "أيّ",
+   "phonetic_ar": "أَيّ",
+   "pos": "صفة"
+  },
+  {
+   "word": "familia",
+   "gender": "f",
+   "plural": "familias",
+   "ar": "عائلة",
+   "phonetic_ar": "عائِلَة",
+   "pos": "اسم مؤنّث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 14.4,
+   "es": "eres perfecta tal cual eres eres igual especial que cualquier otro en esta familia",
+   "ar": "أنتِ مثالية كما أنتِ، ومثل أي شخص آخر في هذه العائلة، أنتِ مميزة بنفس القدر."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Eres ______ tal cual eres",
+   "answer": "perfecta",
+   "hint_ar": "الكلمة تصف شخصًا"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنت مميزة كما أنت",
+   "answer": "Eres especial tal cual eres",
+   "hint_ar": "استخدم كلمة 'especial'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"familia\" بالإسبانية؟",
+   "options": [
+    "familia",
+    "casa",
+    "amigo"
+   ],
+   "answer": "familia",
+   "explanation_ar": "كلمة \"familia\" تعني الأسرة"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة تعني \"perfecta\" بالعربية؟",
+   "options": [
+    "مثالي",
+    "ممتاز",
+    "كامل"
+   ],
+   "answer": "مثالي",
+   "explanation_ar": "كلمة \"perfecta\" تعني \"مثالي\""
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Eres perfecta tal cual eres eres igual especial que cualquier otro en esta familia.",
+   "correct": "Eres perfecta tal cual eres, eres igual de especial que cualquier otro en esta familia.",
+   "explanation_ar": "تم حذف التكرار وإضافة \"de\" لتصحيح العبارة"
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: \"Eres perfecta tal cual eres\"",
+   "min_score": 80,
+   "explanation_ar": "تأكد من النطق الصحيح لكل كلمة"
+  }
+ ],
+ "category": "home",
+ "category_ar": "منزل وعائلة"
+}

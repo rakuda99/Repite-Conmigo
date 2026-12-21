@@ -1,0 +1,132 @@
+{
+ "id": "7668812543036509461",
+ "title_es": "¿Qué te pasa?",
+ "title_ar": "ما هو خطبك",
+ "local_path": "assets/videos/clips/7668812543036509461.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥❤️ . . #تعلم_الاسبانية_بسهولة #فيديوهات_قصيرة #الإس... [7668812543036509461].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "que te pasa que te pasa",
+   "ar": "ليش هيك؟ ليش هيك؟",
+   "target_words": [
+    "qué",
+    "pasa",
+    "¿qué te pasa?",
+    "pasa?"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "qué",
+   "gender": "",
+   "plural": "",
+   "ar": "كي",
+   "phonetic_ar": "كي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "te",
+   "gender": "",
+   "plural": "",
+   "ar": "تي",
+   "phonetic_ar": "تي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "pasa",
+   "gender": "",
+   "plural": "",
+   "ar": "باسا",
+   "phonetic_ar": "باسا",
+   "pos": "فعل"
+  },
+  {
+   "word": "¿qué te pasa?",
+   "gender": "",
+   "plural": "",
+   "ar": "كي تي باسا",
+   "phonetic_ar": "كي تي باسا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "pasa?",
+   "gender": "",
+   "plural": "",
+   "ar": "باسا؟",
+   "phonetic_ar": "باسا؟",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "que te pasa que te pasa",
+   "ar": "ليش هيك؟ ليش هيك؟"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ____ te pasa",
+   "sentence": "____ te pasa",
+   "answer": "qué",
+   "hint_ar": "كلمة استفهامية"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ما هو خطبك؟",
+   "answer": "¿qué te pasa?",
+   "hint_ar": "استخدم السؤال نفسه"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"pasa\" في الجملة؟",
+   "options": [
+    "يأكل",
+    "يحدث",
+    "يسأل"
+   ],
+   "answer": "يحدث",
+   "explanation_ar": "في السؤال \"¿qué te pasa?\" تعني \"ما الذي يحدث لك\""
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي هو الشكل الصحيح للسؤال؟",
+   "options": [
+    "Que te pasa",
+    "¿Qué te pasa?",
+    "Qué te pasa"
+   ],
+   "answer": "¿Qué te pasa?",
+   "explanation_ar": "يجب وضع علامة استفهام بدايةً وحرف كبير على \"Qué\""
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Que te pasa",
+   "correct": "¿Qué te pasa?",
+   "explanation_ar": "تحتاج إلى علامة استفهام افتتاحية وحرف كبير على \"Qué\""
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: ¿Qué te pasa?",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق الحروف بشكل واضح واستخدام النبرة الاستفهامية"
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

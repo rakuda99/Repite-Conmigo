@@ -1,0 +1,123 @@
+{
+ "id": "7668055380085280020",
+ "title_es": "Tal vez, tal vez",
+ "title_ar": "ربما، ربما، ربما",
+ "local_path": "assets/videos/clips/7668055380085280020.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️ . . . . #تعلم_الاسبانية_بسهولة #فيديوهات_قصيرة #ت... [7668055380085280020].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.6,
+   "es": "Talves, talves, talves, talves...",
+   "ar": "تالفيس، تالفيس، تالفيس، تالفيس...",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "tal vez",
+   "gender": "",
+   "plural": "",
+   "ar": "تال فيس",
+   "phonetic_ar": "تال فيس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "quizás",
+   "gender": "",
+   "plural": "",
+   "ar": "كويزاس",
+   "phonetic_ar": "كوي-زاس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "posiblemente",
+   "gender": "",
+   "plural": "",
+   "ar": "بوسيبليمنتِ",
+   "phonetic_ar": "بوسي-بلي-منتِ",
+   "pos": "عبارة"
+  },
+  {
+   "word": "no sé",
+   "gender": "",
+   "plural": "",
+   "ar": "نو سي",
+   "phonetic_ar": "نو سي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "pero",
+   "gender": "",
+   "plural": "",
+   "ar": "بيرو",
+   "phonetic_ar": "بيرو",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.6,
+   "es": "Talves, talves, talves, talves...",
+   "ar": "تالفيس، تالفيس، تالفيس، تالفيس..."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Tal ____ ...",
+   "answer": "vez",
+   "hint_ar": "كلمة تعني ربما"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ربما",
+   "answer": "tal vez",
+   "hint_ar": "استخدم العبارة الشائعة"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى \"tal vez\"؟",
+   "options": [
+    "ربما",
+    "بالطبع",
+    "أبداً"
+   ],
+   "answer": "ربما",
+   "explanation_ar": "\"tal vez\" تعني ربما."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي ليس مرادفاً لـ \"tal vez\"؟",
+   "options": [
+    "quizás",
+    "posiblemente",
+    "siempre"
+   ],
+   "answer": "siempre",
+   "explanation_ar": "\"siempre\" تعني دائماً، ليست مرادفاً."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Talves, talves, talves, talves...",
+   "correct": "Tal vez, tal vez, tal vez, tal vez...",
+   "explanation_ar": "الصيغة الصحيحة هي \"tal vez\" مع مسافة بين الكلمتين."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: \"Tal vez mañana iremos al parque.\"",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق \"tal vez\" بوضوح."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

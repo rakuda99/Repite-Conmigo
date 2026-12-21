@@ -1,0 +1,164 @@
+{
+ "id": "7674006268301839637",
+ "title_es": "¡Oh, un quebrero nada!",
+ "title_ar": "أوه مكسر لا شيء",
+ "local_path": "assets/videos/clips/7674006268301839637.mp4",
+ "duration_sec": 6,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️💛 . . #تعلم_اللغة_الإسبانية_للمبتدئين #تعلم_اللغات... [7674006268301839637].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Oh, un quebrero nada!",
+   "ar": "أوه، مجرد كسر بسيط!",
+   "target_words": [
+    "¡Oh!",
+    "quebrero",
+    "nada",
+    "¡Oh, un quebrero nada!"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "¡Oh, un quebrero nada!",
+   "ar": "أوه، مجرد كسر بسيط!",
+   "target_words": [
+    "¡Oh!",
+    "quebrero",
+    "nada",
+    "¡Oh, un quebrero nada!"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5.5,
+   "es": "¡Oh, un quebrero nada!",
+   "ar": "أوه، مجرد كسر بسيط!",
+   "target_words": [
+    "¡Oh!",
+    "quebrero",
+    "nada",
+    "¡Oh, un quebrero nada!"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "¡Oh!",
+   "gender": "",
+   "plural": "",
+   "ar": "أوه",
+   "phonetic_ar": "أوه",
+   "pos": "عبارة"
+  },
+  {
+   "word": "un",
+   "gender": "",
+   "plural": "",
+   "ar": "واحد",
+   "phonetic_ar": "أون",
+   "pos": "عبارة"
+  },
+  {
+   "word": "quebrero",
+   "gender": "m",
+   "plural": "quebreros",
+   "ar": "مكسر",
+   "phonetic_ar": "كيبريرو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "nada",
+   "gender": "",
+   "plural": "",
+   "ar": "لا شيء",
+   "phonetic_ar": "نادا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "¡Oh, un quebrero nada!",
+   "gender": "",
+   "plural": "",
+   "ar": "أوه، مكسر لا شيء!",
+   "phonetic_ar": "أوه، كيبريرو نادا!",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Oh, un quebrero nada!",
+   "ar": "أوه، مجرد كسر بسيط!"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "¡Oh, un quebrero nada!",
+   "ar": "أوه، مجرد كسر بسيط!"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5.5,
+   "es": "¡Oh, un quebrero nada!",
+   "ar": "أوه، مجرد كسر بسيط!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ¡Oh, __ quebrero nada!",
+   "sentence": "¡Oh, ______ quebrero nada!",
+   "answer": "un",
+   "hint_ar": "أداة نكرة"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: لا شيء",
+   "answer": "nada",
+   "hint_ar": "كلمة سلبية"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو جنس كلمة \"quebrero\"؟",
+   "options": [
+    "مذكر",
+    "مؤنث",
+    "محايد"
+   ],
+   "answer": "مذكر",
+   "explanation_ar": "كلمة \"quebrero\" اسم مذكر."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة تعني \"nothing\"؟",
+   "options": [
+    "un",
+    "quebrero",
+    "nada"
+   ],
+   "answer": "nada",
+   "explanation_ar": "\"nada\" تعني لا شيء."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "¡Oh, un quebrero nada!",
+   "correct": "¡Oh, un quebrero, nada!",
+   "explanation_ar": "يجب وضع فاصلة بعد \"quebrero\" لتوضيح المعنى."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: ¡Oh, un quebrero nada!",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق الكلمات بوضوح."
+  }
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
+}

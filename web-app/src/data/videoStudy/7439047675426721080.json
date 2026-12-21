@@ -1,0 +1,164 @@
+{
+ "id": "7439047675426721080",
+ "title_es": "Partes del cuerpo básicas",
+ "title_ar": "أجزاء الجسم الأساسية",
+ "local_path": "assets/videos/clips/7439047675426721080.mp4",
+ "duration_sec": 24,
+ "source_file": "تعلم الإسبانية 🇪🇸✨🔥✅ . . . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_ال... [7439047675426721080].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 23.1,
+   "es": "el ojo el ojo la lengua la lengua la nariz la nariz la ore ja la oreja el bigote el bigote el pelo el pelo la boca la boca el corazón",
+   "ar": "العين العين اللسان اللسان الأنف الأنف الأذن الأذن الشارب الشارب الشعر الشعر الفم الفم القلب",
+   "target_words": [
+    "ojo",
+    "lengua",
+    "nariz",
+    "oreja",
+    "bigote",
+    "pelo",
+    "boca"
+   ]
+  },
+  {
+   "start_sec": 23.1,
+   "end_sec": 24,
+   "es": "el corazón",
+   "ar": "القلب",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "ojo",
+   "gender": "m",
+   "plural": "ojos",
+   "ar": "العين",
+   "phonetic_ar": "al-‘ayn",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "lengua",
+   "gender": "f",
+   "plural": "lenguas",
+   "ar": "اللسان",
+   "phonetic_ar": "al-lisan",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "nariz",
+   "gender": "f",
+   "plural": "narices",
+   "ar": "الأنف",
+   "phonetic_ar": "al-anf",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "oreja",
+   "gender": "f",
+   "plural": "orejas",
+   "ar": "الأذن",
+   "phonetic_ar": "al-udhun",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "bigote",
+   "gender": "m",
+   "plural": "bigotes",
+   "ar": "الشارب",
+   "phonetic_ar": "ash-sharib",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "pelo",
+   "gender": "m",
+   "plural": "pelos",
+   "ar": "الشعر",
+   "phonetic_ar": "ash-sha‘r",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "boca",
+   "gender": "f",
+   "plural": "bocas",
+   "ar": "الفم",
+   "phonetic_ar": "al-fam",
+   "pos": "اسم مؤنّث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 23.1,
+   "es": "el ojo el ojo la lengua la lengua la nariz la nariz la ore ja la oreja el bigote el bigote el pelo el pelo la boca la boca el corazón",
+   "ar": "العين العين اللسان اللسان الأنف الأنف الأذن الأذن الشارب الشارب الشعر الشعر الفم الفم القلب"
+  },
+  {
+   "start_sec": 23.1,
+   "end_sec": 24,
+   "es": "el corazón",
+   "ar": "القلب"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Tengo una ______ en la cara.",
+   "sentence": "Tengo una ______ en la cara.",
+   "answer": "bigote",
+   "hint_ar": "استخدم كلمة من القائمة"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أريد أن أُظهر عيني.",
+   "answer": "Quiero mostrar mis ojos.",
+   "hint_ar": "استخدم كلمة \"ojos\""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "أي من الكلمات التالية مؤنث؟",
+   "options": [
+    "ojo",
+    "bigote",
+    "lengua"
+   ],
+   "answer": "lengua",
+   "explanation_ar": "كلمة \"lengua\" مؤنث لأنها تُعرّف بـ \"la\" في الإسبانية"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "ما هي ترجمة \"la nariz\" إلى الإسبانية؟",
+   "options": [
+    "el ojo",
+    "la nariz",
+    "el corazón"
+   ],
+   "answer": "la nariz",
+   "explanation_ar": "الترجمة الصحيحة هي \"la nariz\""
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El ojo es una oreja.",
+   "correct": "El ojo no es una oreja.",
+   "explanation_ar": "العين ليست أذنًا؛ الجملة تحتاج إلى نفي لتصحيح الخطأ"
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Describe los partes del cuerpo que aparecen en el clip.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق واستخدام المفردات المذكورة في النص"
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

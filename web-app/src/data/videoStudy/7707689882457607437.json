@@ -313,5 +313,7 @@
    "min_score": 80,
    "explanation_ar": "يجب أن يذكر الطالب الكلمات الرئيسية مثل 'vestido', 'talla', 'rojo', 'prueba'."
   }
- ]
+ ],
+ "category": "clothes",
+ "category_ar": "ملابس وتسوق"
 }

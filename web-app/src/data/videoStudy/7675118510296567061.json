@@ -1,0 +1,219 @@
+{
+ "id": "7675118510296567061",
+ "title_es": "Despedidas y nombres",
+ "title_ar": "وداعًا وأسماء",
+ "local_path": "assets/videos/clips/7675118510296567061.mp4",
+ "duration_sec": 8,
+ "source_file": "تعلم الإسبانية 🇪🇸 . . . #تعلم_الاسبانية #تعلم_اللغات #الإسبانية🇪🇦 #تع... [7675118510296567061].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Adiós!",
+   "ar": "وداعاً!",
+   "target_words": [
+    "Adiós"
+   ]
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Adiós!",
+   "ar": "وداعاً!",
+   "target_words": [
+    "Adiós"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Adiós, maa!",
+   "ar": "وداعاً يا أمي!",
+   "target_words": [
+    "Adiós"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "Adiós, amigo!",
+   "ar": "وداعاً يا صديقي!",
+   "target_words": [
+    "Adiós",
+    "amigo"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Adiós, chica!",
+   "ar": "وداعاً يا فتاة!",
+   "target_words": [
+    "Adiós",
+    "chica"
+   ]
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "Adiós, cariñito!",
+   "ar": "وداعاً يا حبيبتي!",
+   "target_words": [
+    "Adiós",
+    "cariñito"
+   ]
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "Adiós, daño!",
+   "ar": "وداعاً يا أذى!",
+   "target_words": [
+    "Adiós",
+    "daño"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Adiós",
+   "gender": "",
+   "plural": "",
+   "ar": "مع السلامة",
+   "phonetic_ar": "مع السّلامة",
+   "pos": "عبارة"
+  },
+  {
+   "word": "amigo",
+   "gender": "m",
+   "plural": "amigos",
+   "ar": "صديق",
+   "phonetic_ar": "صَدِيق",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "chica",
+   "gender": "f",
+   "plural": "chicas",
+   "ar": "فتاة",
+   "phonetic_ar": "فَتَاة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "cariñito",
+   "gender": "m",
+   "plural": "cariñitos",
+   "ar": "حبيب صغير",
+   "phonetic_ar": "حَبِيب صَغِير",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "daño",
+   "gender": "m",
+   "plural": "daños",
+   "ar": "ضرر",
+   "phonetic_ar": "ضَرَر",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Adiós!",
+   "ar": "وداعاً!"
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Adiós!",
+   "ar": "وداعاً!"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Adiós, maa!",
+   "ar": "وداعاً يا أمي!"
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "Adiós, amigo!",
+   "ar": "وداعاً يا صديقي!"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Adiós, chica!",
+   "ar": "وداعاً يا فتاة!"
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "Adiós, cariñito!",
+   "ar": "وداعاً يا حبيبتي!"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "Adiós, daño!",
+   "ar": "وداعاً يا أذى!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Adiós, ______!",
+   "answer": "amigo",
+   "hint_ar": "كلمة تعني صديق"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: وداعًا يا صديقتي",
+   "answer": "¡Adiós, chica!",
+   "hint_ar": "استخدم كلمة 'chica'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'cariñito'؟",
+   "options": [
+    "حبيب صغير",
+    "صديق",
+    "ضرر"
+   ],
+   "answer": "حبيب صغير",
+   "explanation_ar": "كلمة 'cariñito' تعني حبيب أو عزيز بطريقة محببة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي ليس تحية مناسبة في هذا المقطع؟",
+   "options": [
+    "¡Adiós!",
+    "¡Hola!",
+    "¡Adiós, amigo!"
+   ],
+   "answer": "¡Hola!",
+   "explanation_ar": "المقطع يحتوي فقط على تحيات وداع."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Adiós, daño!",
+   "correct": "¡Adiós, daño!",
+   "explanation_ar": "يجب وضع علامة التعجب في بداية الجملة."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pronuncia la frase completa: ¡Adiós, cariñito!",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق كلمة 'cariñito' بوضوح."
+  }
+ ],
+ "category": "food",
+ "category_ar": "طعام ومشروب"
+}

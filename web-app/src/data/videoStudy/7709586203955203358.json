@@ -281,5 +281,7 @@
    "min_score": 80,
    "explanation_ar": "يجب أن تستخدم كلمة 'más' كما في النص."
   }
- ]
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
 }

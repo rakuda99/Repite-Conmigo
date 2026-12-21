@@ -1,0 +1,180 @@
+{
+ "id": "7501819173480287494",
+ "title_es": "No pensamos rendirnos",
+ "title_ar": "لا نستسلم أبداً",
+ "local_path": "assets/videos/clips/7501819173480287494.mp4",
+ "duration_sec": 16,
+ "source_file": "Learn spanish 🇪🇸 . . . . . . . . . ‏‎##الاسبانية #الإسبانية #الاسباني... [7501819173480287494].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 7,
+   "es": "No, no pensamos rendirnos. Somos cariñosos, leales. Somos la mejor mascota del mundo. Somos pernos.",
+   "ar": "لا، لن نستسلم. نحن ودودون وأوفياء. نحن أفضل حيوان أليف في العالم. نحن كلاب.",
+   "target_words": [
+    "cariñoso",
+    "leal",
+    "mascota"
+   ]
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9,
+   "es": "-Gata. -Valcon.",
+   "ar": "- قطة. - قط.",
+   "target_words": []
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 14,
+   "es": "Pues enhorabuena, ¿por qué hoy seréis perrosos? ¿Usted o no ?",
+   "ar": "تهانينا، لماذا ستكونون كلاباً اليوم؟ هل أنت أم لا؟",
+   "target_words": [
+    "perro"
+   ]
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 15,
+   "es": "Me conté.",
+   "ar": "أخبرت نفسي.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "pensar",
+   "gender": "",
+   "plural": "",
+   "ar": "يفكر",
+   "phonetic_ar": "يفكّر",
+   "pos": "فعل"
+  },
+  {
+   "word": "rendirse",
+   "gender": "",
+   "plural": "",
+   "ar": "يستسلم",
+   "phonetic_ar": "يستسلم",
+   "pos": "فعل"
+  },
+  {
+   "word": "cariñoso",
+   "gender": "",
+   "plural": "",
+   "ar": "حنون",
+   "phonetic_ar": "هَنون",
+   "pos": "صفة"
+  },
+  {
+   "word": "leal",
+   "gender": "",
+   "plural": "",
+   "ar": "مخلص",
+   "phonetic_ar": "مخلِص",
+   "pos": "صفة"
+  },
+  {
+   "word": "mascota",
+   "gender": "f",
+   "plural": "mascotas",
+   "ar": "حيوان أليف",
+   "phonetic_ar": "هويان أليف",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "perro",
+   "gender": "m",
+   "plural": "perros",
+   "ar": "كلب",
+   "phonetic_ar": "كِلْب",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "gato",
+   "gender": "m",
+   "plural": "gatos",
+   "ar": "قط",
+   "phonetic_ar": "قِط",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 7,
+   "es": "No, no pensamos rendirnos. Somos cariñosos, leales. Somos la mejor mascota del mundo. Somos pernos.",
+   "ar": "لا، لن نستسلم. نحن ودودون وأوفياء. نحن أفضل حيوان أليف في العالم. نحن كلاب."
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9,
+   "es": "-Gata. -Valcon.",
+   "ar": "- قطة. - قط."
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 14,
+   "es": "Pues enhorabuena, ¿por qué hoy seréis perrosos? ¿Usted o no ?",
+   "ar": "تهانينا، لماذا ستكونون كلاباً اليوم؟ هل أنت أم لا؟"
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 15,
+   "es": "Me conté.",
+   "ar": "أخبرت نفسي."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "No, no ______ rendirnos.",
+   "answer": "pensamos",
+   "hint_ar": "الفعل الذي يعني 'نعتقد'"
+  },
+  "{\"type\":\"translate\",\"prompt_ar\":\"ترجم إلى الإسبانية: أنا أحب كلب\",\"answer\":\"Yo amo a un perro\",\"hint_ar\":\"استخدم الفعل 'amar'\"}"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة 'cariñoso'؟",
+   "options": [
+    "قاسي",
+    "حنون",
+    "سريع",
+    "قوي"
+   ],
+   "answer": "حنون",
+   "explanation_ar": "cariñoso تعني شخص طيب وحنون."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي ليس صفة؟",
+   "options": [
+    "leal",
+    "perro",
+    "cariñoso"
+   ],
+   "answer": "perro",
+   "explanation_ar": "perro هو اسم."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Somos pernos.",
+   "correct": "Somos perros.",
+   "explanation_ar": "الكلمة الصحيحة هي 'perros' تعني كلاب."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en español: 'أنا أحب القطط'",
+   "min_score": 80,
+   "explanation_ar": "يجب نطق الكلمات بدقة."
+  }
+ ],
+ "category": "animals",
+ "category_ar": "حيوانات"
+}

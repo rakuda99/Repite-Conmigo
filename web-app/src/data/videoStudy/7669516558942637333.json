@@ -1,0 +1,146 @@
+{
+ "id": "7669516558942637333",
+ "title_es": "Palabra de robo rápido",
+ "title_ar": "كلمة سرقة سريعة",
+ "local_path": "assets/videos/clips/7669516558942637333.mp4",
+ "duration_sec": 3,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️🔥 . #تعلم_الاسبانية_بسهولة #فيديوهات_قصيرة #الإسبا... [7669516558942637333].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Rapina.",
+   "ar": "سرقة.",
+   "target_words": [
+    "rapina"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 2.6,
+   "es": "Rapina.",
+   "ar": "سرقة.",
+   "target_words": [
+    "rapina"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "rapina",
+   "gender": "f",
+   "plural": "rapinas",
+   "ar": "سرقة",
+   "phonetic_ar": "سرقة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "rapinador",
+   "gender": "m",
+   "plural": "rapinadores",
+   "ar": "سارق",
+   "phonetic_ar": "سارق",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "robo",
+   "gender": "m",
+   "plural": "robos",
+   "ar": "سرقة",
+   "phonetic_ar": "سرقة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "ladrón",
+   "gender": "m",
+   "plural": "ladrones",
+   "ar": "لص",
+   "phonetic_ar": "لص",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "atraco",
+   "gender": "m",
+   "plural": "atracos",
+   "ar": "سطو",
+   "phonetic_ar": "سطو",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Rapina.",
+   "ar": "سرقة."
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 2.6,
+   "es": "Rapina.",
+   "ar": "سرقة."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: La ______ es un delito.",
+   "sentence": "La ______ es un delito.",
+   "answer": "rapina",
+   "hint_ar": "كلمة مؤنثة تعني السرقة"
+  },
+  "{type",
+  ":",
+  "translate",
+  "prompt_ar",
+  ":",
+  "ترجم إلى الإسبانية: سرقة",
+  "answer",
+  ":",
+  "rapina",
+  "hint_ar",
+  ":",
+  "الكلمة المستخدمة في النص"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «rapina»؟",
+   "options": [
+    "سرقة",
+    "سارق",
+    "سرقة"
+   ],
+   "answer": "سرقة",
+   "explanation_ar": "«rapina» تعني «سرقة»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «rapinador»؟",
+   "options": [
+    "سارق",
+    "سرقة",
+    "سرقة"
+   ],
+   "answer": "سارق",
+   "explanation_ar": "«rapinador» تعني «سارق»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "rapino",
+   "correct": "rapina",
+   "explanation_ar": "الكتابة الصحيحة هي «rapina»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Rapina.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

@@ -1,0 +1,169 @@
+{
+ "id": "7454620886721711365",
+ "title_es": "Descripciones de la familia",
+ "title_ar": "عائلة وصف الصفات",
+ "local_path": "assets/videos/clips/7454620886721711365.mp4",
+ "duration_sec": 22,
+ "source_file": "تعلم اللغة الإسبانية 🇪🇸🔥✅🇪🇸 . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة... [7454620886721711365].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 8,
+   "es": "Yo soy muy simpático Yo soy simpática y un poco tímida Mi hermano Jorge es un poco travieso",
+   "ar": "أنا ودود جداً، أنا ودودة ومُحبطة قليلاً، أخي خورخي مُشاغب قليلاً",
+   "target_words": [
+    "simpático",
+    "tímida",
+    "travieso"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 18,
+   "es": "Mi padre es muy serio Mi abuelo es muy alegre Mi mamá es cariñoza Simpática y alegre Mi abuela es un poco tacaña",
+   "ar": "أبي جاد جداً، جدي مرح جداً، أمي حنونة، ودودة ومرحة، جدتي بخيلة قليلاً",
+   "target_words": [
+    "serio",
+    "alegre",
+    "tacaña"
+   ]
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 20,
+   "es": "Mi padre es muy juroñón",
+   "ar": "أبي مُتسلط جداً",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "simpático",
+   "gender": "",
+   "plural": "simpáticos",
+   "ar": "سِمْبَاتِيكو",
+   "phonetic_ar": "سِم-با-تي-كو",
+   "pos": "صفة"
+  },
+  {
+   "word": "tímida",
+   "gender": "",
+   "plural": "tímidas",
+   "ar": "تِيمِدَا",
+   "phonetic_ar": "تي-مي-دا",
+   "pos": "صفة"
+  },
+  {
+   "word": "travieso",
+   "gender": "",
+   "plural": "traviesos",
+   "ar": "تْرَافِيِسُو",
+   "phonetic_ar": "ترا-في-سو",
+   "pos": "صفة"
+  },
+  {
+   "word": "serio",
+   "gender": "",
+   "plural": "serios",
+   "ar": "سِيرِيُو",
+   "phonetic_ar": "سي-ري-و",
+   "pos": "صفة"
+  },
+  {
+   "word": "alegre",
+   "gender": "",
+   "plural": "alegres",
+   "ar": "أَلِغْرِيه",
+   "phonetic_ar": "أل-غري-ه",
+   "pos": "صفة"
+  },
+  {
+   "word": "tacaña",
+   "gender": "",
+   "plural": "tacañas",
+   "ar": "تَاكَانْيا",
+   "phonetic_ar": "تا-كان-يا",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 8,
+   "es": "Yo soy muy simpático Yo soy simpática y un poco tímida Mi hermano Jorge es un poco travieso",
+   "ar": "أنا ودود جداً، أنا ودودة ومُحبطة قليلاً، أخي خورخي مُشاغب قليلاً"
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 18,
+   "es": "Mi padre es muy serio Mi abuelo es muy alegre Mi mamá es cariñoza Simpática y alegre Mi abuela es un poco tacaña",
+   "ar": "أبي جاد جداً، جدي مرح جداً، أمي حنونة، ودودة ومرحة، جدتي بخيلة قليلاً"
+  },
+  {
+   "start_sec": 18,
+   "end_sec": 20,
+   "es": "Mi padre es muy juroñón",
+   "ar": "أبي مُتسلط جداً"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "Mi padre es muy ______",
+   "answer": "serio",
+   "hint_ar": "صفة تصف شخص جاد"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا شخص ودود",
+   "answer": "Yo soy muy simpático",
+   "hint_ar": "استخدم الصفة الموجودة في النص"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هي صفة الأخ الأكبر في النص؟",
+   "options": [
+    "travieso",
+    "serio",
+    "tacaña"
+   ],
+   "answer": "travieso",
+   "explanation_ar": "النص يقول: \"Mi hermano Jorge es un poco travieso\""
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "من هي التي توصف بأنها تacaña؟",
+   "options": [
+    "أمي",
+    "أبي",
+    "جدتي"
+   ],
+   "answer": "جدتي",
+   "explanation_ar": "النص يذكر: \"Mi abuela es un poco tacaña\""
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Mi mamá es cariñoza",
+   "correct": "Mi mamá es cariñosa",
+   "explanation_ar": "الكلمة الصحيحة هي \"cariñosa\" وليس \"cariñoza\""
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Describe a tu familia usando al menos tres adjetivos del clip.",
+   "min_score": 80,
+   "explanation_ar": "يجب ذكر ثلاثة صفات على الأقل من النص مثل \"simpático\", \"serio\", \"alegre\""
+  }
+ ],
+ "category": "home",
+ "category_ar": "منزل وعائلة"
+}

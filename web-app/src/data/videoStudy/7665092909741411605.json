@@ -1,0 +1,221 @@
+{
+ "id": "7665092909741411605",
+ "title_es": "Frases de amor",
+ "title_ar": "عبارة حب بسيطة",
+ "local_path": "assets/videos/clips/7665092909741411605.mp4",
+ "duration_sec": 8,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥❤️ . . . . . #تعلم_اللغات #الإسبانية🇪🇦 #كلمات_إسبان... [7665092909741411605].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Te quiero.",
+   "ar": "أحبك",
+   "target_words": [
+    "quiero"
+   ]
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Te quiero, mamá.",
+   "ar": "أحبك يا أمي",
+   "target_words": [
+    "quiero",
+    "mamá"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Te quiero más.",
+   "ar": "أحبك أكثر",
+   "target_words": [
+    "quiero",
+    "más"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 5,
+   "es": "Te quiero bra...",
+   "ar": "أحبك يا برا...",
+   "target_words": [
+    "quiero"
+   ]
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "Te quiero, papa.",
+   "ar": "أحبك يا أبي",
+   "target_words": [
+    "quiero",
+    "papá"
+   ]
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "Te quiero, mamá.",
+   "ar": "أحبك يا أمي",
+   "target_words": [
+    "quiero",
+    "mamá"
+   ]
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "Te quiero, venís.",
+   "ar": "أحبك، تعال",
+   "target_words": [
+    "quiero",
+    "venís"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "te",
+   "gender": "",
+   "plural": "",
+   "ar": "أنتَ/أنتِ (ضمير مفعول به)",
+   "phonetic_ar": "تي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "quiero",
+   "gender": "",
+   "plural": "",
+   "ar": "أريد",
+   "phonetic_ar": "كييرو",
+   "pos": "فعل"
+  },
+  {
+   "word": "mamá",
+   "gender": "f",
+   "plural": "mamás",
+   "ar": "أم",
+   "phonetic_ar": "ماما",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "papá",
+   "gender": "m",
+   "plural": "papás",
+   "ar": "أب",
+   "phonetic_ar": "بابا",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "más",
+   "gender": "",
+   "plural": "",
+   "ar": "أكثر",
+   "phonetic_ar": "ماس",
+   "pos": "عبارة"
+  },
+  {
+   "word": "venís",
+   "gender": "",
+   "plural": "",
+   "ar": "تأتي (أنتم)",
+   "phonetic_ar": "فينيز",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "Te quiero.",
+   "ar": "أحبك"
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Te quiero, mamá.",
+   "ar": "أحبك يا أمي"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Te quiero más.",
+   "ar": "أحبك أكثر"
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 5,
+   "es": "Te quiero bra...",
+   "ar": "أحبك يا برا..."
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "Te quiero, papa.",
+   "ar": "أحبك يا أبي"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 7,
+   "es": "Te quiero, mamá.",
+   "ar": "أحبك يا أمي"
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "Te quiero, venís.",
+   "ar": "أحبك، تعال"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Te ______, mamá.",
+   "sentence": "Te ______, mamá.",
+   "answer": "quiero",
+   "hint_ar": "الفعل الذي يعبر عن الحب"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أحبك يا أمي",
+   "answer": "Te quiero, mamá",
+   "hint_ar": "استخدم الضمير 'te' والفعل 'quiero'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «te»؟",
+   "options": [
+    "أنتَ/أنتِ (ضمير مفعول به)",
+    "أريد",
+    "أم"
+   ],
+   "answer": "أنتَ/أنتِ (ضمير مفعول به)",
+   "explanation_ar": "«te» تعني «أنتَ/أنتِ (ضمير مفعول به)»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «quiero»؟",
+   "options": [
+    "أريد",
+    "أنتَ/أنتِ (ضمير مفعول به)",
+    "أم"
+   ],
+   "answer": "أريد",
+   "explanation_ar": "«quiero» تعني «أريد»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Te quiero, mamá.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "feelings",
+ "category_ar": "مشاعر وقصص"
+}

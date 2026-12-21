@@ -1,0 +1,87 @@
+{
+ "id": "7675117933642698005",
+ "title_es": "¡Fuego! ¡Cuidado!",
+ "title_ar": "نار، حريق، إنذار",
+ "local_path": "assets/videos/clips/7675117933642698005.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم الإسبانية 🇪🇸 . #تعلم_اللغة_الإسبانية_للمبتدئين #تعلم_اللغات #الإ... [7675117933642698005].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "¡Fuega! ¡Fuega! ¡Fuega!",
+   "ar": "احرق! احرق! احرق!",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "fuego",
+   "gender": "m",
+   "plural": "fuegos",
+   "ar": "فويغو",
+   "phonetic_ar": "فويغو",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "¡Fuega! ¡Fuega! ¡Fuega!",
+   "ar": "احرق! احرق! احرق!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ بكلمة من الفيديو معناها «فويغو»",
+   "sentence": "______",
+   "answer": "fuego",
+   "hint_ar": ""
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: احرق! احرق! احرق!",
+   "answer": "¡Fuega! ¡Fuega! ¡Fuega!",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «fuego»؟",
+   "options": [
+    "فويغو"
+   ],
+   "answer": "فويغو",
+   "explanation_ar": "«fuego» تعني «فويغو»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «fuego»؟",
+   "options": [
+    "فويغو"
+   ],
+   "answer": "فويغو",
+   "explanation_ar": "«fuego» تعني «فويغو»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "fuega",
+   "correct": "fuego",
+   "explanation_ar": "الكتابة الصحيحة هي «fuego»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "¡Fuega! ¡Fuega! ¡Fuega!",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

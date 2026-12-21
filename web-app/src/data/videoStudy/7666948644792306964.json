@@ -1,0 +1,128 @@
+{
+ "id": "7666948644792306964",
+ "title_es": "Palabra misteriosa extraña",
+ "title_ar": "كلمة غامضة جداً",
+ "local_path": "assets/videos/clips/7666948644792306964.mp4",
+ "duration_sec": 5,
+ "source_file": "تعلم الإسبانية 🇪🇸 #الإسبانية🇪🇦 #كلمات_إسبانية #الإسبانية_أونلاين #تعل... [7666948644792306964].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.5,
+   "es": "Escultamihan. Escultamihan. Escultamihan.",
+   "ar": "نحتوها. نحتوها. نحتوها.",
+   "target_words": [
+    "Escultamihan",
+    "Escultamihan",
+    "Escultamihan",
+    "Escultamihan",
+    "Escultamihan"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Escultamihan",
+   "gender": "m",
+   "plural": "Escultamihanes",
+   "ar": "إسكولتاميهان",
+   "phonetic_ar": "إس-كول-تا-مي-هان",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "Escultamihan",
+   "gender": "f",
+   "plural": "Escultamihanas",
+   "ar": "إسكولتاميهان",
+   "phonetic_ar": "إس-كول-تا-مي-هان",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "Escultamihan",
+   "gender": "",
+   "plural": "",
+   "ar": "إسكولتاميهان",
+   "phonetic_ar": "إس-كول-تا-مي-هان",
+   "pos": "فعل"
+  },
+  {
+   "word": "Escultamihan",
+   "gender": "",
+   "plural": "",
+   "ar": "إسكولتاميهان",
+   "phonetic_ar": "إس-كول-تا-مي-هان",
+   "pos": "صفة"
+  },
+  {
+   "word": "Escultamihan",
+   "gender": "",
+   "plural": "",
+   "ar": "إسكولتاميهان",
+   "phonetic_ar": "إس-كول-تا-مي-هان",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.5,
+   "es": "Escultamihan. Escultamihan. Escultamihan.",
+   "ar": "نحتوها. نحتوها. نحتوها."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: إسكولتاميهان هو ...",
+   "sentence": "Escultamihan es ______.",
+   "answer": "Escultamihan",
+   "hint_ar": "الكلمة نفسها"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: إسكولتاميهان",
+   "answer": "Escultamihan",
+   "hint_ar": "نفس الكلمة"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «Escultamihan»؟",
+   "options": [
+    "إسكولتاميهان",
+    "إسكولتاميهان",
+    "إسكولتاميهان"
+   ],
+   "answer": "إسكولتاميهان",
+   "explanation_ar": "«Escultamihan» تعني «إسكولتاميهان»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «Escultamihan»؟",
+   "options": [
+    "إسكولتاميهان"
+   ],
+   "answer": "إسكولتاميهان",
+   "explanation_ar": "«Escultamihan» تعني «إسكولتاميهان»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "Escultamian",
+   "correct": "Escultamihan",
+   "explanation_ar": "الكتابة الصحيحة هي «Escultamihan»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Escultamihan. Escultamihan. Escultamihan.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "home",
+ "category_ar": "منزل وعائلة"
+}

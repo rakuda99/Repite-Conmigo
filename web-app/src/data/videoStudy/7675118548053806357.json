@@ -1,0 +1,135 @@
+{
+ "id": "7675118548053806357",
+ "title_es": "¡Vamos contigo ahora!",
+ "title_ar": "هيا معي الآن",
+ "local_path": "assets/videos/clips/7675118548053806357.mp4",
+ "duration_sec": 5,
+ "source_file": "TikTok video #7675118548053806357 [7675118548053806357].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.8,
+   "es": "¡Nencommigo! ¡Nencommigo! ¡Nencommigo!",
+   "ar": "معاً! معاً! معاً!",
+   "target_words": [
+    "¡Nencommigo!",
+    "Nencommigo",
+    "migo"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "¡Nencommigo!",
+   "gender": "",
+   "plural": "",
+   "ar": "عبارة تحفيزية غير مألوفة",
+   "phonetic_ar": "نِنكوميغو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "Nencommigo",
+   "gender": "",
+   "plural": "",
+   "ar": "عبارة بدون علامات تعجب",
+   "phonetic_ar": "نِنكوميغو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "¡",
+   "gender": "",
+   "plural": "",
+   "ar": "علامة تعجب",
+   "phonetic_ar": "علامة تعجب",
+   "pos": "عبارة"
+  },
+  {
+   "word": "!",
+   "gender": "",
+   "plural": "",
+   "ar": "علامة تعجب (نهاية الجملة)",
+   "phonetic_ar": "علامة تعجب",
+   "pos": "عبارة"
+  },
+  {
+   "word": "con",
+   "gender": "",
+   "plural": "",
+   "ar": "مع",
+   "phonetic_ar": "كون",
+   "pos": "حرف جر"
+  },
+  {
+   "word": "migo",
+   "gender": "",
+   "plural": "",
+   "ar": "معي (عامية)",
+   "phonetic_ar": "ميغو",
+   "pos": "ضمير"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.8,
+   "es": "¡Nencommigo! ¡Nencommigo! ¡Nencommigo!",
+   "ar": "معاً! معاً! معاً!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: معاً! معاً! معاً!",
+   "sentence": "¡______! ¡Nencommigo! ¡Nencommigo!",
+   "answer": "Nencommigo",
+   "hint_ar": "تعني: عبارة بدون علامات تعجب"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: معاً! معاً! معاً!",
+   "answer": "¡Nencommigo! ¡Nencommigo! ¡Nencommigo!",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «¡Nencommigo!»؟",
+   "options": [
+    "عبارة تحفيزية غير مألوفة",
+    "عبارة بدون علامات تعجب",
+    "علامة تعجب"
+   ],
+   "answer": "عبارة تحفيزية غير مألوفة",
+   "explanation_ar": "«¡Nencommigo!» تعني «عبارة تحفيزية غير مألوفة»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «Nencommigo»؟",
+   "options": [
+    "عبارة بدون علامات تعجب",
+    "عبارة تحفيزية غير مألوفة",
+    "علامة تعجب"
+   ],
+   "answer": "عبارة بدون علامات تعجب",
+   "explanation_ar": "«Nencommigo» تعني «عبارة بدون علامات تعجب»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "¡Nencommigoa",
+   "correct": "¡Nencommigo!",
+   "explanation_ar": "الكتابة الصحيحة هي «¡Nencommigo!»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "¡Nencommigo! ¡Nencommigo! ¡Nencommigo!",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
+}

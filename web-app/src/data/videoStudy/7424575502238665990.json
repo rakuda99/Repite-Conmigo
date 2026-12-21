@@ -1,0 +1,195 @@
+{
+ "id": "7424575502238665990",
+ "title_es": "Diálogo familiar breve",
+ "title_ar": "محادثة عائلية قصيرة",
+ "local_path": "assets/videos/clips/7424575502238665990.mp4",
+ "duration_sec": 15,
+ "source_file": "تعلم الإسبانية 🇪🇸✨🔥✅  . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاسب... [7424575502238665990].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "No, repite lo que diga.",
+   "ar": "لا، كرر ما أقوله.",
+   "target_words": [
+    "repite"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 6,
+   "es": "Mamá, sé que a veces no nos entendemos.",
+   "ar": "ماما، أعلم أننا أحياناً لا نفهم بعضنا.",
+   "target_words": [
+    "mamá",
+    "a veces"
+   ]
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "Pero tiene razón.",
+   "ar": "لكنها محقة.",
+   "target_words": [
+    "razón"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 11,
+   "es": "No puedo ser sincero contigo.",
+   "ar": "لا أستطيع أن أكون صادقاً معك.",
+   "target_words": [
+    "sincero"
+   ]
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 15,
+   "es": "Porque parece que haga lo que haga, nunca lo aprueba.",
+   "ar": "لأنه يبدو أن ما أفعله، لا يرضيها أبداً.",
+   "target_words": [
+    "nunca"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "mamá",
+   "gender": "f",
+   "plural": "mamás",
+   "ar": "أم",
+   "phonetic_ar": "أم",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "razón",
+   "gender": "f",
+   "plural": "razones",
+   "ar": "سبب",
+   "phonetic_ar": "سَبَب",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "sincero",
+   "gender": "",
+   "plural": "",
+   "ar": "صادق",
+   "phonetic_ar": "صادِق",
+   "pos": "صفة"
+  },
+  {
+   "word": "repite",
+   "gender": "",
+   "plural": "",
+   "ar": "يكرر",
+   "phonetic_ar": "يكرِر",
+   "pos": "فعل"
+  },
+  {
+   "word": "a veces",
+   "gender": "",
+   "plural": "",
+   "ar": "أحيانًا",
+   "phonetic_ar": "أحياناً",
+   "pos": "عبارة"
+  },
+  {
+   "word": "nunca",
+   "gender": "",
+   "plural": "",
+   "ar": "أبدًا",
+   "phonetic_ar": "أبدًا",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "No, repite lo que diga.",
+   "ar": "لا، كرر ما أقوله."
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 6,
+   "es": "Mamá, sé que a veces no nos entendemos.",
+   "ar": "ماما، أعلم أننا أحياناً لا نفهم بعضنا."
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "Pero tiene razón.",
+   "ar": "لكنها محقة."
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 11,
+   "es": "No puedo ser sincero contigo.",
+   "ar": "لا أستطيع أن أكون صادقاً معك."
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 15,
+   "es": "Porque parece que haga lo que haga, nunca lo aprueba.",
+   "ar": "لأنه يبدو أن ما أفعله، لا يرضيها أبداً."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Porque parece que ______ lo que haga, nunca lo aprueba.",
+   "sentence": "Porque parece que ______ lo que haga, nunca lo aprueba.",
+   "answer": "haga",
+   "hint_ar": "الفعل في الجملة"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا لا أستطيع أن أكون صادقًا معك",
+   "answer": "No puedo ser sincero contigo.",
+   "hint_ar": "استخدم الفعل المناسب"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"razón\" بالإسبانية؟",
+   "options": [
+    "razón",
+    "casa",
+    "perro"
+   ],
+   "answer": "razón",
+   "explanation_ar": "كلمة \"razón\" تعني السبب أو العلة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من الكلمات التالية صفة؟",
+   "options": [
+    "mamá",
+    "sincero",
+    "repite"
+   ],
+   "answer": "sincero",
+   "explanation_ar": "\"sincero\" تصف صفة صادقة."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Porque parece que hago lo que haga, nunca lo aprueba.",
+   "correct": "Porque parece que haga lo que haga, nunca lo aprueba.",
+   "explanation_ar": "الفعل يجب أن يكون بصيغة subjuntivo \"haga\" وليس \"hago\"."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Graba una frase diciendo por qué nunca aprueban tus ideas.",
+   "min_score": 80,
+   "explanation_ar": "قيّم النطق والوضوح؛ يجب أن تكون الجملة مفهومة وتستخدم المفردات من النص."
+  }
+ ],
+ "category": "home",
+ "category_ar": "منزل وعائلة"
+}

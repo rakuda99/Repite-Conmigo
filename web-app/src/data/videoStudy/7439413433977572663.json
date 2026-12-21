@@ -1,0 +1,59 @@
+{
+ "id": "7439413433977572663",
+ "title_es": "mil gracias de verdad, sin vosotros nada de todo esto había sido posible y lo digo de corazón",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7439413433977572663.mp4",
+ "duration_sec": 35,
+ "source_file": "وداعا رافييل نادال 🇪🇸✨🔥❤️ . . . . . #rafanadal #rafanadalacademy #raf... [7439413433977572663].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.6,
+   "es": "mil gracias de verdad, sin vosotros nada de todo esto había sido posible y lo digo de corazón",
+   "ar": "شكراً جزيلاً من القلب، بدونكم لما كان أي من هذا ممكناً",
+   "target_words": []
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32,
+   "es": "y que no es un poco de la vida.",
+   "ar": "وهذا ليس جزءاً قليلاً من الحياة",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4.6,
+   "es": "mil gracias de verdad, sin vosotros nada de todo esto había sido posible y lo digo de corazón",
+   "ar": "شكراً جزيلاً من القلب، بدونكم لما كان أي من هذا ممكناً"
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 32,
+   "es": "y que no es un poco de la vida.",
+   "ar": "وهذا ليس جزءاً قليلاً من الحياة"
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: وهذا ليس جزءاً قليلاً من الحياة",
+   "answer": "y que no es un poco de la vida.",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "y que no es un poco de la vida.",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "politeness",
+ "category_ar": "مجاملات وتعامُل"
+}

@@ -1,0 +1,137 @@
+{
+ "id": "7623160352817057045",
+ "title_es": "¿Qué les dice un serillo novela?",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7623160352817057045.mp4",
+ "duration_sec": 23,
+ "source_file": "من أجلك أفقد رأسي… وعادي 😂🔥 For you, I’d lose my head… And I’m okay w... [7623160352817057045].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.7,
+   "es": "¿Qué les dice un serillo novela?",
+   "ar": "ماذا يقول اليعسوب للرواية؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 2.7,
+   "end_sec": 6.6,
+   "es": "¿Qué le dice un serillo no a una bela?",
+   "ar": "ماذا يقول اليعسوب لا للبلوط؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 11.1,
+   "es": "Pues le dice...",
+   "ar": "يقول لها...",
+   "target_words": []
+  },
+  {
+   "start_sec": 11.1,
+   "end_sec": 12.9,
+   "es": "Si no, encendemos no gastamos, ¿no?",
+   "ar": "إلا نشعل ولا نستهلك، أليس كذلك؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 12.9,
+   "end_sec": 13.9,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 14.7,
+   "end_sec": 15.7,
+   "es": "¿Qué le dice?",
+   "ar": "ماذا يقول لها؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 15.7,
+   "end_sec": 18.8,
+   "es": "Ay, por ti pierdo la cabeza.",
+   "ar": "يا إلهي، من أجلك أفقد عقلي.",
+   "target_words": []
+  },
+  {
+   "start_sec": 18.8,
+   "end_sec": 19.8,
+   "es": "¡Ah!",
+   "ar": "آه!",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.7,
+   "es": "¿Qué les dice un serillo novela?",
+   "ar": "ماذا يقول اليعسوب للرواية؟"
+  },
+  {
+   "start_sec": 2.7,
+   "end_sec": 6.6,
+   "es": "¿Qué le dice un serillo no a una bela?",
+   "ar": "ماذا يقول اليعسوب لا للبلوط؟"
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 11.1,
+   "es": "Pues le dice...",
+   "ar": "يقول لها..."
+  },
+  {
+   "start_sec": 11.1,
+   "end_sec": 12.9,
+   "es": "Si no, encendemos no gastamos, ¿no?",
+   "ar": "إلا نشعل ولا نستهلك، أليس كذلك؟"
+  },
+  {
+   "start_sec": 12.9,
+   "end_sec": 13.9,
+   "es": "Sí.",
+   "ar": "نعم."
+  },
+  {
+   "start_sec": 14.7,
+   "end_sec": 15.7,
+   "es": "¿Qué le dice?",
+   "ar": "ماذا يقول لها؟"
+  },
+  {
+   "start_sec": 15.7,
+   "end_sec": 18.8,
+   "es": "Ay, por ti pierdo la cabeza.",
+   "ar": "يا إلهي، من أجلك أفقد عقلي."
+  },
+  {
+   "start_sec": 18.8,
+   "end_sec": 19.8,
+   "es": "¡Ah!",
+   "ar": "آه!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: إلا نشعل ولا نستهلك، أليس كذلك؟",
+   "answer": "Si no, encendemos no gastamos, ¿no?",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "¿Qué les dice un serillo novela?",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

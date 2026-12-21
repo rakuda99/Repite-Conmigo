@@ -1,0 +1,232 @@
+{
+ "id": "7423484311963176197",
+ "title_es": "¿De dónde eres?",
+ "title_ar": "من أين أنتم",
+ "local_path": "assets/videos/clips/7423484311963176197.mp4",
+ "duration_sec": 23,
+ "source_file": "تعلم الإسبانية 🇪🇸✨🔥✅ . . . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_ال... [7423484311963176197].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.5,
+   "es": "¿De dónde salís vosotros?",
+   "ar": "من أين جئتم؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 1.5,
+   "end_sec": 3.7,
+   "es": "No vamos a contarte en nuestro secreto.",
+   "ar": "لن نخبرك بسرنا.",
+   "target_words": [
+    "secreto"
+   ]
+  },
+  {
+   "start_sec": 3.7,
+   "end_sec": 8.2,
+   "es": "Por favor, mi familia iba a enviarme un lugar horrible.",
+   "ar": "رجاءً، عائلتي أرسلتني إلى مكان فظيع.",
+   "target_words": [
+    "familia"
+   ]
+  },
+  {
+   "start_sec": 8.2,
+   "end_sec": 10.9,
+   "es": "Lejos de todo lo que me gusta.",
+   "ar": "بعيداً عن كل ما أحبه.",
+   "target_words": []
+  },
+  {
+   "start_sec": 10.9,
+   "end_sec": 15.9,
+   "es": "Pero si ganamos esta carrera, pues, podríamos ser libres.",
+   "ar": "لكن إذا فزنا بهذه السباق، يمكننا أن نكون أحراراً.",
+   "target_words": [
+    "carrera",
+    "libre"
+   ]
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 19.8,
+   "es": "Mi vida es guay, sólo le he hecho un cable.",
+   "ar": "حياتي رائعة، لقد صنعت سلكاً فقط.",
+   "target_words": [
+    "vida"
+   ]
+  },
+  {
+   "start_sec": 19.8,
+   "end_sec": 23.2,
+   "es": "No me solo, otro oportunidad.",
+   "ar": "لا تتركني، فرصة أخرى.",
+   "target_words": [
+    "oportunidad"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "salir",
+   "gender": "",
+   "plural": "",
+   "ar": "الخروج",
+   "phonetic_ar": "ال-سخار",
+   "pos": "فعل"
+  },
+  {
+   "word": "secreto",
+   "gender": "m",
+   "plural": "secretos",
+   "ar": "سر",
+   "phonetic_ar": "سِرّتو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "familia",
+   "gender": "f",
+   "plural": "familias",
+   "ar": "عائلة",
+   "phonetic_ar": "عائِلَة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "carrera",
+   "gender": "f",
+   "plural": "carreras",
+   "ar": "سباق",
+   "phonetic_ar": "سِبَاق",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "libre",
+   "gender": "",
+   "plural": "",
+   "ar": "حر",
+   "phonetic_ar": "هَر",
+   "pos": "صفة"
+  },
+  {
+   "word": "vida",
+   "gender": "f",
+   "plural": "vidas",
+   "ar": "حياة",
+   "phonetic_ar": "حَيَاة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "oportunidad",
+   "gender": "f",
+   "plural": "oportunidades",
+   "ar": "فرصة",
+   "phonetic_ar": "فُرْصَة",
+   "pos": "اسم مؤنّث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1.5,
+   "es": "¿De dónde salís vosotros?",
+   "ar": "من أين جئتم؟"
+  },
+  {
+   "start_sec": 1.5,
+   "end_sec": 3.7,
+   "es": "No vamos a contarte en nuestro secreto.",
+   "ar": "لن نخبرك بسرنا."
+  },
+  {
+   "start_sec": 3.7,
+   "end_sec": 8.2,
+   "es": "Por favor, mi familia iba a enviarme un lugar horrible.",
+   "ar": "رجاءً، عائلتي أرسلتني إلى مكان فظيع."
+  },
+  {
+   "start_sec": 8.2,
+   "end_sec": 10.9,
+   "es": "Lejos de todo lo que me gusta.",
+   "ar": "بعيداً عن كل ما أحبه."
+  },
+  {
+   "start_sec": 10.9,
+   "end_sec": 15.9,
+   "es": "Pero si ganamos esta carrera, pues, podríamos ser libres.",
+   "ar": "لكن إذا فزنا بهذه السباق، يمكننا أن نكون أحراراً."
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 19.8,
+   "es": "Mi vida es guay, sólo le he hecho un cable.",
+   "ar": "حياتي رائعة، لقد صنعت سلكاً فقط."
+  },
+  {
+   "start_sec": 19.8,
+   "end_sec": 23.2,
+   "es": "No me solo, otro oportunidad.",
+   "ar": "لا تتركني، فرصة أخرى."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "De dónde ______ vosotros?",
+   "answer": "salís",
+   "hint_ar": "الفعل للثاني جمع"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: عائلتي",
+   "answer": "mi familia",
+   "hint_ar": "ضمير الملكية"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"carrera\" في النص؟",
+   "options": [
+    "سباق",
+    "وظيفة",
+    "طريق"
+   ],
+   "answer": "سباق",
+   "explanation_ar": "في السياق يتحدث عن الفوز في سباق"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي صفة؟",
+   "options": [
+    "libre",
+    "cable",
+    "familia"
+   ],
+   "answer": "libre",
+   "explanation_ar": "\"libre\" تصف حالة الحرية"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "No me solo, otro oportunidad.",
+   "correct": "No me solo, otra oportunidad.",
+   "explanation_ar": "\"oportunidad\" مؤنث لذا يجب أن تكون \"otra\""
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Describe tu vida en una frase usando la palabra \"libre\".",
+   "min_score": 80,
+   "explanation_ar": "استخدم كلمة \"libre\" لتعبير عن الحرية في حياتك"
+  }
+ ],
+ "category": "home",
+ "category_ar": "منزل وعائلة"
+}

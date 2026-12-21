@@ -1,0 +1,160 @@
+{
+ "id": "7673621095685098772",
+ "title_es": "Frase corta útil",
+ "title_ar": "عبارة سريعة مفيدة",
+ "local_path": "assets/videos/clips/7673621095685098772.mp4",
+ "duration_sec": 6,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️💛 . #تعلم_اللغة_الإسبانية_للمبتدئين #تعلم_اللغات #... [7673621095685098772].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "No merece la pena.",
+   "ar": "ما يستحق.",
+   "target_words": [
+    "pena",
+    "merece la pena"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "No merece la pena.",
+   "ar": "ما يستحق.",
+   "target_words": [
+    "pena",
+    "merece la pena"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "No merece la pena.",
+   "ar": "ما يستحق.",
+   "target_words": [
+    "pena",
+    "merece la pena"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "no",
+   "gender": "",
+   "plural": "",
+   "ar": "ليس",
+   "phonetic_ar": "نُو",
+   "pos": "ظرف"
+  },
+  {
+   "word": "merecer",
+   "gender": "",
+   "plural": "",
+   "ar": "يستحق",
+   "phonetic_ar": "مِرِسِر",
+   "pos": "فعل"
+  },
+  {
+   "word": "la",
+   "gender": "",
+   "plural": "",
+   "ar": "ال (مؤنث)",
+   "phonetic_ar": "لا",
+   "pos": "أداة تعريف"
+  },
+  {
+   "word": "pena",
+   "gender": "f",
+   "plural": "penas",
+   "ar": "عناء",
+   "phonetic_ar": "بينا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "merece la pena",
+   "gender": "",
+   "plural": "",
+   "ar": "يستحق العناء",
+   "phonetic_ar": "مِرِسِ لا بِيْنا",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "No merece la pena.",
+   "ar": "ما يستحق."
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "No merece la pena.",
+   "ar": "ما يستحق."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 6,
+   "es": "No merece la pena.",
+   "ar": "ما يستحق."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "No ______ la pena.",
+   "answer": "merece",
+   "hint_ar": "الفعل المناسب هو \"merece\""
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: لا يستحق العناء",
+   "answer": "No merece la pena.",
+   "hint_ar": "استخدم الفعل \"merecer\""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني التعبير \"merece la pena\"؟",
+   "options": [
+    "Vale la pena",
+    "No vale nada",
+    "Es imposible",
+    "No merece la pena"
+   ],
+   "answer": "Vale la pena",
+   "explanation_ar": "يعني أن الشيء يستحق الجهد أو العناء."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي كلمة هي اسم مؤنث في الجملة؟",
+   "options": [
+    "no",
+    "merece",
+    "pena",
+    "la"
+   ],
+   "answer": "pena",
+   "explanation_ar": "كلمة \"pena\" هي اسم مؤنث."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "No mereces la pena.",
+   "correct": "No merece la pena.",
+   "explanation_ar": "الفعل يجب أن يكون بصيغة المفرد لأنه يطابق الفاعل الضمير المستتر."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Pronuncia la frase completa: \"No merece la pena\" con entonación correcta.",
+   "min_score": 80,
+   "explanation_ar": "تقييم النطق والضغط على الكلمات."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

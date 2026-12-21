@@ -1,0 +1,354 @@
+{
+ "id": "7440155027060034872",
+ "title_es": "¿Te gusta ir al cole?",
+ "title_ar": "المدرسة والذهاب",
+ "local_path": "assets/videos/clips/7440155027060034872.mp4",
+ "duration_sec": 35,
+ "source_file": "تعلم الإسبانية 🇪🇸✨🔥✅ . . . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_ال... [7440155027060034872].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "¿Te gusta ir al cole?",
+   "ar": "هل تحب الذهاب إلى المدرسة؟",
+   "target_words": [
+    "cole"
+   ]
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 6,
+   "es": "¿Qué no te gusta al cole?",
+   "ar": "ما الذي لا يعجبك في المدرسة؟",
+   "target_words": [
+    "cole"
+   ]
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "No, muy poco.",
+   "ar": "لا، قليلاً جداً.",
+   "target_words": [
+    "poco"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "¿Vas a la escuela George?",
+   "ar": "هل تذهب إلى مدرسة جورج؟",
+   "target_words": [
+    "escuela"
+   ]
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 10,
+   "es": "Sí.",
+   "ar": "نعم.",
+   "target_words": []
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 12,
+   "es": "¿Te gusta la escuela?",
+   "ar": "هل تحب المدرسة؟",
+   "target_words": [
+    "escuela"
+   ]
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 14,
+   "es": "Un poquito.",
+   "ar": "قليلاً.",
+   "target_words": []
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 15,
+   "es": "Ay!",
+   "ar": "آه!",
+   "target_words": []
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16,
+   "es": "Un poquito.",
+   "ar": "قليلاً.",
+   "target_words": []
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 19,
+   "es": "No, me gusta mucho.",
+   "ar": "لا، أحبها كثيراً.",
+   "target_words": [
+    "mucho"
+   ]
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 21,
+   "es": "Me gusta mucho.",
+   "ar": "أحبها كثيراً.",
+   "target_words": [
+    "mucho"
+   ]
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 26,
+   "es": "Pues la máquina dice que no te gusta nada.",
+   "ar": "لكن الجهاز يقول أنك لا تحب شيئاً.",
+   "target_words": [
+    "nada"
+   ]
+  },
+  {
+   "start_sec": 26,
+   "end_sec": 28,
+   "es": "No me gusta nada.",
+   "ar": "لا أحب شيئاً.",
+   "target_words": [
+    "nada"
+   ]
+  },
+  {
+   "start_sec": 28,
+   "end_sec": 30,
+   "es": "¿Te gusta ir al cole?",
+   "ar": "هل تحب الذهاب إلى المدرسة؟",
+   "target_words": [
+    "cole"
+   ]
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 35,
+   "es": "No tanto.",
+   "ar": "ليس كثيراً.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "cole",
+   "gender": "m",
+   "plural": "coles",
+   "ar": "مدرسة ابتدائية",
+   "phonetic_ar": "كولي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "escuela",
+   "gender": "f",
+   "plural": "escuelas",
+   "ar": "مدرسة",
+   "phonetic_ar": "إسكويلا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "gustar",
+   "gender": "",
+   "plural": "",
+   "ar": "يُعجب",
+   "phonetic_ar": "غوستار",
+   "pos": "فعل"
+  },
+  {
+   "word": "poco",
+   "gender": "",
+   "plural": "",
+   "ar": "قليل",
+   "phonetic_ar": "بوكو",
+   "pos": "صفة"
+  },
+  {
+   "word": "mucho",
+   "gender": "",
+   "plural": "",
+   "ar": "كثير",
+   "phonetic_ar": "موتشو",
+   "pos": "صفة"
+  },
+  {
+   "word": "nada",
+   "gender": "",
+   "plural": "",
+   "ar": "لا شيء",
+   "phonetic_ar": "نادا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "ir",
+   "gender": "",
+   "plural": "",
+   "ar": "يذهب",
+   "phonetic_ar": "إر",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 1,
+   "es": "¿Te gusta ir al cole?",
+   "ar": "هل تحب الذهاب إلى المدرسة؟"
+  },
+  {
+   "start_sec": 1,
+   "end_sec": 2,
+   "es": "Sí.",
+   "ar": "نعم."
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 6,
+   "es": "¿Qué no te gusta al cole?",
+   "ar": "ما الذي لا يعجبك في المدرسة؟"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "No, muy poco.",
+   "ar": "لا، قليلاً جداً."
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 9,
+   "es": "¿Vas a la escuela George?",
+   "ar": "هل تذهب إلى مدرسة جورج؟"
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 10,
+   "es": "Sí.",
+   "ar": "نعم."
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 12,
+   "es": "¿Te gusta la escuela?",
+   "ar": "هل تحب المدرسة؟"
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 14,
+   "es": "Un poquito.",
+   "ar": "قليلاً."
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 15,
+   "es": "Ay!",
+   "ar": "آه!"
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16,
+   "es": "Un poquito.",
+   "ar": "قليلاً."
+  },
+  {
+   "start_sec": 16,
+   "end_sec": 19,
+   "es": "No, me gusta mucho.",
+   "ar": "لا، أحبها كثيراً."
+  },
+  {
+   "start_sec": 19,
+   "end_sec": 21,
+   "es": "Me gusta mucho.",
+   "ar": "أحبها كثيراً."
+  },
+  {
+   "start_sec": 21,
+   "end_sec": 26,
+   "es": "Pues la máquina dice que no te gusta nada.",
+   "ar": "لكن الجهاز يقول أنك لا تحب شيئاً."
+  },
+  {
+   "start_sec": 26,
+   "end_sec": 28,
+   "es": "No me gusta nada.",
+   "ar": "لا أحب شيئاً."
+  },
+  {
+   "start_sec": 28,
+   "end_sec": 30,
+   "es": "¿Te gusta ir al cole?",
+   "ar": "هل تحب الذهاب إلى المدرسة؟"
+  },
+  {
+   "start_sec": 30,
+   "end_sec": 35,
+   "es": "No tanto.",
+   "ar": "ليس كثيراً."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ¿Te gusta ___ al cole?",
+   "sentence": "¿Te gusta ______ al cole?",
+   "answer": "ir",
+   "hint_ar": "الفعل الذي يعني الذهاب"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: لا أحب شيئًا",
+   "answer": "No me gusta nada",
+   "hint_ar": "استخدم الفعل 'gustar' مع 'nada'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني 'poco'؟",
+   "options": [
+    "قليل",
+    "كثير",
+    "لا شيء"
+   ],
+   "answer": "قليل",
+   "explanation_ar": "كلمة 'poco' تعني كمية قليلة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي جملة صحيحة؟",
+   "options": [
+    "Me gusta mucho la escuela",
+    "Me gusta mucho el escuela",
+    "Me gusta mucho escuela"
+   ],
+   "answer": "Me gusta mucho la escuela",
+   "explanation_ar": "الاسم 'escuela' مؤنث لذا لا تحتاج أداة تعريف 'el'."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "No me gusta nada nada.",
+   "correct": "No me gusta nada.",
+   "explanation_ar": "كلمة 'nada' تُستعمل مرة واحدة للنفي."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe si te gusta ir al cole y por qué.",
+   "min_score": 80,
+   "explanation_ar": "قيّم النطق واستخدام الفعل 'gustar' والسبب."
+  }
+ ],
+ "category": "work",
+ "category_ar": "عمل ودراسة"
+}

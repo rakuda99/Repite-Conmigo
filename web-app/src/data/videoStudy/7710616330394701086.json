@@ -349,5 +349,7 @@
    "min_score": 80,
    "explanation_ar": "يجب ذكر كلمات مثل 'luna', 'luz', 'dormido' وغيرها."
   }
- ]
+ ],
+ "category": "routine",
+ "category_ar": "روتين يومي"
 }

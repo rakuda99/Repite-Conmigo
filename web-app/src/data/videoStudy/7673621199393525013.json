@@ -1,0 +1,146 @@
+{
+ "id": "7673621199393525013",
+ "title_es": "Nada pasa aquí",
+ "title_ar": "لا شيء يحدث",
+ "local_path": "assets/videos/clips/7673621199393525013.mp4",
+ "duration_sec": 8,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️💛 . #تعلم_اللغة_الإسبانية_للمبتدئين #تعلم_اللغات #... [7673621199393525013].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 7.8,
+   "es": "no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no",
+   "ar": "لا بأس لا بأس لا بأس لا بأس لا بأس لا بأس لا بأس لا بأس لا بأس لا",
+   "target_words": [
+    "pasa",
+    "nada",
+    "no pasa nada"
+   ]
+  },
+  {
+   "start_sec": 7.8,
+   "end_sec": 7.8,
+   "es": "pasa nada",
+   "ar": "بأس",
+   "target_words": [
+    "pasa",
+    "nada"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "no",
+   "gender": "",
+   "plural": "",
+   "ar": "نو",
+   "phonetic_ar": "نو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "pasa",
+   "gender": "",
+   "plural": "",
+   "ar": "باسا",
+   "phonetic_ar": "باسا",
+   "pos": "فعل"
+  },
+  {
+   "word": "nada",
+   "gender": "f",
+   "plural": "",
+   "ar": "نادا",
+   "phonetic_ar": "نادا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "pasar",
+   "gender": "",
+   "plural": "",
+   "ar": "باسار",
+   "phonetic_ar": "باسار",
+   "pos": "فعل"
+  },
+  {
+   "word": "no pasa nada",
+   "gender": "",
+   "plural": "",
+   "ar": "نو باسا نادا",
+   "phonetic_ar": "نو باسا نادا",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 7.8,
+   "es": "no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no pasa nada no",
+   "ar": "لا بأس لا بأس لا بأس لا بأس لا بأس لا بأس لا بأس لا بأس لا بأس لا"
+  },
+  {
+   "start_sec": 7.8,
+   "end_sec": 7.8,
+   "es": "pasa nada",
+   "ar": "بأس"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "no ______ nada",
+   "answer": "pasa",
+   "hint_ar": "اختر الفعل المناسب"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: لا شيء يحدث",
+   "answer": "no pasa nada",
+   "hint_ar": "استخدم العبارة الشائعة"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"pasa\" في الجملة؟",
+   "options": [
+    "يحدث",
+    "يمشي",
+    "يأكل"
+   ],
+   "answer": "يحدث",
+   "explanation_ar": "في هذا السياق \"pasa\" تعني يحدث"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما هو أداة النفي في الجملة؟",
+   "options": [
+    "no",
+    "pasa",
+    "nada"
+   ],
+   "answer": "no",
+   "explanation_ar": "كلمة \"no\" هي أداة النفي"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "no pasa nada?",
+   "correct": "no pasa nada",
+   "explanation_ar": "الجملة لا تحتاج علامة سؤال"
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: 'No pasa nada'",
+   "min_score": 80,
+   "explanation_ar": "تأكد من النطق الصحيح للـ \"pasa\" و \"nada\""
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

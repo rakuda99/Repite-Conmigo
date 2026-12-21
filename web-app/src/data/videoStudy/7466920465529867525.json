@@ -1,0 +1,231 @@
+{
+ "id": "7466920465529867525",
+ "title_es": "Disculpa y ropa",
+ "title_ar": "عذرًا وملابس غير مناسبة",
+ "local_path": "assets/videos/clips/7466920465529867525.mp4",
+ "duration_sec": 12,
+ "source_file": "تعلم الإسبانية 🇪🇸✨ . . . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاس... [7466920465529867525].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Ey, lo siento!",
+   "ar": "عذرًا!",
+   "target_words": [
+    "lo siento"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Lo siento.",
+   "ar": "أنا آسف.",
+   "target_words": [
+    "lo siento"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "Lo siento.",
+   "ar": "أنا آسف.",
+   "target_words": [
+    "lo siento"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Lo siento.",
+   "ar": "أنا آسف.",
+   "target_words": [
+    "lo siento"
+   ]
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 7,
+   "es": "Esa no es mi ropa.",
+   "ar": "هذه ليست ملابسي.",
+   "target_words": [
+    "ropa",
+    "esa"
+   ]
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "Lo siento.",
+   "ar": "أنا آسف.",
+   "target_words": [
+    "lo siento"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 10,
+   "es": "Sí, lo siento.",
+   "ar": "نعم، آسف.",
+   "target_words": [
+    "lo siento"
+   ]
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 11.9,
+   "es": "Yo no quiero meterme en vuestros asuntos.",
+   "ar": "لا أريد التدخّل في شؤونكم.",
+   "target_words": [
+    "asunto"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "lo siento",
+   "gender": "",
+   "plural": "",
+   "ar": "آسف",
+   "phonetic_ar": "لو سيينتو",
+   "pos": "عبارة"
+  },
+  {
+   "word": "ropa",
+   "gender": "f",
+   "plural": "ropas",
+   "ar": "ملابس",
+   "phonetic_ar": "روبا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "esa",
+   "gender": "",
+   "plural": "",
+   "ar": "هذه",
+   "phonetic_ar": "إسا",
+   "pos": "عبارة"
+  },
+  {
+   "word": "asunto",
+   "gender": "m",
+   "plural": "asuntos",
+   "ar": "مسألة",
+   "phonetic_ar": "أسونتو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "querer",
+   "gender": "",
+   "plural": "",
+   "ar": "أريد",
+   "phonetic_ar": "كييري",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Ey, lo siento!",
+   "ar": "عذرًا!"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 3,
+   "es": "Lo siento.",
+   "ar": "أنا آسف."
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "Lo siento.",
+   "ar": "أنا آسف."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "Lo siento.",
+   "ar": "أنا آسف."
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 7,
+   "es": "Esa no es mi ropa.",
+   "ar": "هذه ليست ملابسي."
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "Lo siento.",
+   "ar": "أنا آسف."
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 10,
+   "es": "Sí, lo siento.",
+   "ar": "نعم، آسف."
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 11.9,
+   "es": "Yo no quiero meterme en vuestros asuntos.",
+   "ar": "لا أريد التدخّل في شؤونكم."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ...",
+   "sentence": "______ no es mi ropa.",
+   "answer": "Esa",
+   "hint_ar": "استخدم الضمير المناسب"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنا لا أريد التدخل في شؤونكم.",
+   "answer": "Yo no quiero meterme en vuestros asuntos.",
+   "hint_ar": "استخدم الفعل المناسب"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني 'lo siento'؟",
+   "options": [
+    "Lo siento",
+    "Gracias",
+    "Por favor"
+   ],
+   "answer": "Lo siento",
+   "explanation_ar": "عبارة تعبر عن الاعتذار"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما هو جنس كلمة 'ropa'؟",
+   "options": [
+    "مذكر",
+    "مؤنث",
+    "محايد"
+   ],
+   "answer": "مؤنث",
+   "explanation_ar": "كلمة ropa مؤنثة"
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Yo no quiero meter en vuestros asuntos.",
+   "correct": "Yo no quiero meterme en vuestros asuntos.",
+   "explanation_ar": "الفعل يحتاج إلى الضمير الانعكاسي"
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: 'Lo siento, esa no es mi ropa'",
+   "min_score": 80,
+   "explanation_ar": "تدرب على النطق الصحيح للعبارة"
+  }
+ ],
+ "category": "clothes",
+ "category_ar": "ملابس وتسوق"
+}

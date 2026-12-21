@@ -1,0 +1,242 @@
+{
+ "id": "7620584599290121492",
+ "title_es": "Necesitas un abrazo",
+ "title_ar": "عناق وراحة",
+ "local_path": "assets/videos/clips/7620584599290121492.mp4",
+ "duration_sec": 22,
+ "source_file": "تعلم الإسبانية من الكرتون 😏🇪🇸 أفضل من الدروس المملة 😴❌ جمل حقيقية = إ... [7620584599290121492].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "Parece sinfadado. Necesitas un abrazo.",
+   "ar": "يبدو أنك حزين. تحتاج إلى عناق.",
+   "target_words": [
+    "abrazo",
+    "necesitas"
+   ]
+  },
+  {
+   "start_sec": 5.4,
+   "end_sec": 7.6,
+   "es": "No, Cuen. No necesito una brazos.",
+   "ar": "لا، كوين. لا أحتاج إلى ذراعين.",
+   "target_words": [
+    "brazos"
+   ]
+  },
+  {
+   "start_sec": 7.6,
+   "end_sec": 8.9,
+   "es": "Solo... ¡Uau!",
+   "ar": "فقط... واو!",
+   "target_words": []
+  },
+  {
+   "start_sec": 8.9,
+   "end_sec": 11.1,
+   "es": "-Y unizo nada de abrastos. -¡Dres de racistas!",
+   "ar": "-ولا أريد أي عناق. -أنت عنصري!",
+   "target_words": []
+  },
+  {
+   "start_sec": 11.1,
+   "end_sec": 13,
+   "es": "Te sentirás mucho mejor.",
+   "ar": "ستشعر بتحسن كبير.",
+   "target_words": [
+    "sentirás",
+    "mejor"
+   ]
+  },
+  {
+   "start_sec": 17.2,
+   "end_sec": 18.4,
+   "es": "¿Puedes soltarme ya?",
+   "ar": "هل يمكنك تركي الآن؟",
+   "target_words": [
+    "soltar"
+   ]
+  },
+  {
+   "start_sec": 18.4,
+   "end_sec": 20.3,
+   "es": "-¿Te sientes mejor? -No.",
+   "ar": "-هل تشعر بتحسن؟ -لا.",
+   "target_words": [
+    "mejor"
+   ]
+  },
+  {
+   "start_sec": 20.3,
+   "end_sec": 22.2,
+   "es": "Espero que te agasecto.",
+   "ar": "أتمنى أن تتعافى.",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "abrazo",
+   "gender": "m",
+   "plural": "abrazos",
+   "ar": "عِناق",
+   "phonetic_ar": "ʿiʿnaaq",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "brazos",
+   "gender": "m",
+   "plural": "brazos",
+   "ar": "ذراعان",
+   "phonetic_ar": "ðiraʿān",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "necesitas",
+   "gender": "",
+   "plural": "",
+   "ar": "تحتاج",
+   "phonetic_ar": "taḥtāj",
+   "pos": "فعل"
+  },
+  {
+   "word": "sentirás",
+   "gender": "",
+   "plural": "",
+   "ar": "ستشعر",
+   "phonetic_ar": "satashʿur",
+   "pos": "فعل"
+  },
+  {
+   "word": "mejor",
+   "gender": "",
+   "plural": "",
+   "ar": "أفضل",
+   "phonetic_ar": "ʾafḍal",
+   "pos": "صفة"
+  },
+  {
+   "word": "soltar",
+   "gender": "",
+   "plural": "",
+   "ar": "يترك",
+   "phonetic_ar": "yatruk",
+   "pos": "فعل"
+  },
+  {
+   "word": "esperar",
+   "gender": "",
+   "plural": "",
+   "ar": "ينتظر",
+   "phonetic_ar": "yantaẓir",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.7,
+   "es": "Parece sinfadado. Necesitas un abrazo.",
+   "ar": "يبدو أنك حزين. تحتاج إلى عناق."
+  },
+  {
+   "start_sec": 5.4,
+   "end_sec": 7.6,
+   "es": "No, Cuen. No necesito una brazos.",
+   "ar": "لا، كوين. لا أحتاج إلى ذراعين."
+  },
+  {
+   "start_sec": 7.6,
+   "end_sec": 8.9,
+   "es": "Solo... ¡Uau!",
+   "ar": "فقط... واو!"
+  },
+  {
+   "start_sec": 8.9,
+   "end_sec": 11.1,
+   "es": "-Y unizo nada de abrastos. -¡Dres de racistas!",
+   "ar": "-ولا أريد أي عناق. -أنت عنصري!"
+  },
+  {
+   "start_sec": 11.1,
+   "end_sec": 13,
+   "es": "Te sentirás mucho mejor.",
+   "ar": "ستشعر بتحسن كبير."
+  },
+  {
+   "start_sec": 17.2,
+   "end_sec": 18.4,
+   "es": "¿Puedes soltarme ya?",
+   "ar": "هل يمكنك تركي الآن؟"
+  },
+  {
+   "start_sec": 18.4,
+   "end_sec": 20.3,
+   "es": "-¿Te sientes mejor? -No.",
+   "ar": "-هل تشعر بتحسن؟ -لا."
+  },
+  {
+   "start_sec": 20.3,
+   "end_sec": 22.2,
+   "es": "Espero que te agasecto.",
+   "ar": "أتمنى أن تتعافى."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Necesitas un ______.",
+   "sentence": "Necesitas un ______.",
+   "answer": "abrazo",
+   "hint_ar": "شيء يُعطيه أحدهم عندما يشعر بالحنان"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: ستشعر بتحسن كبير",
+   "answer": "Te sentirás mucho mejor.",
+   "hint_ar": "استخدم الفعل sentir مع المستقبل"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الكلمة المناسبة لإكمال الجملة: Necesitas un ______.",
+   "options": [
+    "abrazo",
+    "casa",
+    "libro"
+   ],
+   "answer": "abrazo",
+   "explanation_ar": "الكلمة الصحيحة هي \"abrazo\" لأنها تعني العناق."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني \"mejor\" في الجملة \"Te sentirás mucho mejor\"؟",
+   "options": [
+    "أسوأ",
+    "أفضل",
+    "متوسط"
+   ],
+   "answer": "أفضل",
+   "explanation_ar": "\"mejor\" تعني \"أفضل\" وتصف حالة تحسن."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "No necesito una brazos.",
+   "correct": "No necesito unos brazos.",
+   "explanation_ar": "الكلمة \"brazos\" جمع مذكر، لذا يجب أن تكون \"unos\" وليس \"una\"."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: Te sentirás mucho mejor.",
+   "min_score": 80,
+   "explanation_ar": "تأكد من نطق الحروف بشكل واضح، خاصةً الحرف \"r\" في \"sentirás\"."
+  }
+ ],
+ "category": "health",
+ "category_ar": "صحة وجسم"
+}

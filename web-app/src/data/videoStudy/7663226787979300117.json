@@ -1,0 +1,148 @@
+{
+ "id": "7663226787979300117",
+ "title_es": "¡Haki! ¡Haki! ¡Haki!",
+ "title_ar": "هكي! هكي! هكي!",
+ "local_path": "assets/videos/clips/7663226787979300117.mp4",
+ "duration_sec": 3,
+ "source_file": "تعلم اللغة الإسبانية 🇪🇸🔥❤️ . . . . . #تعلم_اللغات #الإسبانية🇪🇦 #الإسب... [7663226787979300117].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Haki! Haki!",
+   "ar": "هاكي! هاكي!",
+   "target_words": [
+    "haki",
+    "haki",
+    "haki",
+    "haki",
+    "¡haki!"
+   ]
+  },
+  {
+   "start_sec": 2.3,
+   "end_sec": 3.2,
+   "es": "Haki!",
+   "ar": "هاكي!",
+   "target_words": [
+    "haki",
+    "haki",
+    "haki",
+    "haki",
+    "¡haki!"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "haki",
+   "gender": "m",
+   "plural": "hakis",
+   "ar": "هكي",
+   "phonetic_ar": "هكي",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "haki",
+   "gender": "",
+   "plural": "",
+   "ar": "هكي (فعل)",
+   "phonetic_ar": "هكي",
+   "pos": "فعل"
+  },
+  {
+   "word": "haki",
+   "gender": "",
+   "plural": "",
+   "ar": "هكي (صفة)",
+   "phonetic_ar": "هكي",
+   "pos": "صفة"
+  },
+  {
+   "word": "haki",
+   "gender": "",
+   "plural": "",
+   "ar": "هكي (عبارة)",
+   "phonetic_ar": "هكي",
+   "pos": "عبارة"
+  },
+  {
+   "word": "¡haki!",
+   "gender": "",
+   "plural": "",
+   "ar": "هكي! (تعجب)",
+   "phonetic_ar": "هكي!",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Haki! Haki!",
+   "ar": "هاكي! هاكي!"
+  },
+  {
+   "start_sec": 2.3,
+   "end_sec": 3.2,
+   "es": "Haki!",
+   "ar": "هاكي!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Haki! ______!",
+   "sentence": "Haki! ______!",
+   "answer": "Haki",
+   "hint_ar": "الكلمة نفسها تتكرر"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: هكي!",
+   "answer": "¡Haki!",
+   "hint_ar": "استخدم علامة التعجب"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"Haki\" في هذا المقطع؟",
+   "options": [
+    "¡Vamos!",
+    "¡Mira!",
+    "¡Haki!"
+   ],
+   "answer": "¡Haki!",
+   "explanation_ar": "الكلمة تُستعمل كتعجب ولا تحمل معنى محدد."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما هو جنس اسم \"haki\" إذا اعتبرناه اسماً؟",
+   "options": [
+    "مذكر",
+    "مؤنث",
+    "محايد"
+   ],
+   "answer": "مذكر",
+   "explanation_ar": "تم تعيينه كاسم مذكر في القاموس."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Haki es una palabra.",
+   "correct": "¡Haki! es una interjección.",
+   "explanation_ar": "الكلمة هي تعجب، لذا نضيف علامة التعجب ونوضح أنها interjección."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di la palabra \"Haki\" tres veces con energía.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق والنبرة؛ يجب أن تكون واضحة ومفعمة بالحيوية."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

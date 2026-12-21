@@ -1,0 +1,59 @@
+{
+ "id": "7662069885513633045",
+ "title_es": "Buenos días! Buenos días! Buenos días! Buenos días! Buenos días!",
+ "title_ar": "فيديو بالإسبانية",
+ "local_path": "assets/videos/clips/7662069885513633045.mp4",
+ "duration_sec": 8,
+ "source_file": "كلمة اليوم بالإسبانية 🇪🇸： Buenos días تعني صباح الخير ☀️ استخدمها لتح... [7662069885513633045].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 6,
+   "es": "Buenos días! Buenos días! Buenos días! Buenos días! Buenos días!",
+   "ar": "صباح الخير! صباح الخير! صباح الخير! صباح الخير! صباح الخير!",
+   "target_words": []
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "Buenos días! Buenos días! Nueva Yoga!",
+   "ar": "صباح الخير! صباح الخير! يوغا جديدة!",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 6,
+   "es": "Buenos días! Buenos días! Buenos días! Buenos días! Buenos días!",
+   "ar": "صباح الخير! صباح الخير! صباح الخير! صباح الخير! صباح الخير!"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "Buenos días! Buenos días! Nueva Yoga!",
+   "ar": "صباح الخير! صباح الخير! يوغا جديدة!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: صباح الخير! صباح الخير! يوغا جديدة!",
+   "answer": "Buenos días! Buenos días! Nueva Yoga!",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "speaking",
+   "prompt_es": "Buenos días! Buenos días! Nueva Yoga!",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "greetings",
+ "category_ar": "تحيات وتعريف"
+}

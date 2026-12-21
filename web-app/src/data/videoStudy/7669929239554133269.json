@@ -1,0 +1,128 @@
+{
+ "id": "7669929239554133269",
+ "title_es": "Tipos de alimentos comunes",
+ "title_ar": "أنواع الطعام الشائعة",
+ "local_path": "assets/videos/clips/7669929239554133269.mp4",
+ "duration_sec": 7,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥 .  .  #تعلم_الاسبانية_بسهولة #فيديوهات_قصيرة #الإس... [7669929239554133269].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 6.3,
+   "es": "La carne El pescado El polio La carne de cerdo",
+   "ar": "اللحم، السمك، الدجاج، لحم الخنزير",
+   "target_words": [
+    "carne",
+    "pescado",
+    "cerdo",
+    "carne de cerdo"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "carne",
+   "gender": "f",
+   "plural": "carnes",
+   "ar": "لحم",
+   "phonetic_ar": "لَحْم",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "pescado",
+   "gender": "m",
+   "plural": "pescados",
+   "ar": "سمك",
+   "phonetic_ar": "سَمَك",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "pollo",
+   "gender": "m",
+   "plural": "pollos",
+   "ar": "دجاج",
+   "phonetic_ar": "دَجَاج",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "cerdo",
+   "gender": "m",
+   "plural": "cerdos",
+   "ar": "خنزير",
+   "phonetic_ar": "خَنْزِير",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "carne de cerdo",
+   "gender": "",
+   "plural": "",
+   "ar": "لحم الخنزير",
+   "phonetic_ar": "لَحْم الخَنْزِير",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 6.3,
+   "es": "La carne El pescado El polio La carne de cerdo",
+   "ar": "اللحم، السمك، الدجاج، لحم الخنزير"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: أريد أن أتناول ___ اليوم.",
+   "sentence": "Quiero comer ___ hoy.",
+   "answer": "el pescado",
+   "hint_ar": "اختر أحد الأطعمة المذكورة في المقطع."
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: السمك",
+   "answer": "el pescado",
+   "hint_ar": "كلمة \"السمك\" في الإسبانية هي \"el pescado\"."
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو الطعام الذي يأتي من الخنزير؟",
+   "options": [
+    "la carne",
+    "el pescado",
+    "la carne de cerdo"
+   ],
+   "answer": "la carne de cerdo",
+   "explanation_ar": "\"la carne de cerdo\" تعني لحم الخنزير."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من الكلمات التالية اسم مذكر؟",
+   "options": [
+    "carne",
+    "pescado",
+    "cerdo"
+   ],
+   "answer": "pescado",
+   "explanation_ar": "\"pescado\" هو اسم مذكر يعني السمك."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "El carne es roja.",
+   "correct": "La carne es roja.",
+   "explanation_ar": "الكلمة \"carne\" مؤنثة، لذا يجب أن تكون \"La carne\"."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Describe tu comida favorita usando al menos dos palabras del vocabulario.",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق واستخدام المفردات مثل \"carne\", \"pescado\" أو \"pollo\"."
+  }
+ ],
+ "category": "food",
+ "category_ar": "طعام ومشروب"
+}

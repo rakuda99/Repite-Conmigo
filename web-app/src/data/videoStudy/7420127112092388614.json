@@ -1,0 +1,210 @@
+{
+ "id": "7420127112092388614",
+ "title_es": "Escena en la calle",
+ "title_ar": "مشهد في الشارع",
+ "local_path": "assets/videos/clips/7420127112092388614.mp4",
+ "duration_sec": 25,
+ "source_file": "تعلم الإسبانية 🇪🇸✨❤️ . . . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_ال... [7420127112092388614].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "No me eres ahora, pero estoy viendo la chica más guapa que he visto en mi vida.",
+   "ar": "لستِ لي الآن، لكنني أرى أجمل فتاة رأيتها في حياتي.",
+   "target_words": [
+    "guapa",
+    "vida"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "¿Dónde?",
+   "ar": "أين؟",
+   "target_words": []
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "A tu izquierda, pero hazlo con disimulo.",
+   "ar": "عن يسارك، لكن افعلها بخفة.",
+   "target_words": [
+    "izquierda",
+    "disimulo"
+   ]
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 11,
+   "es": "Seguro que está arta de que la gente la mide.",
+   "ar": "متأكدة أنها سئمت من قياس الناس لها.",
+   "target_words": [
+    "gente"
+   ]
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 13,
+   "es": "Un poco más.",
+   "ar": "قليلاً أكثر.",
+   "target_words": [
+    "un poco más"
+   ]
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16,
+   "es": "Un poco más.",
+   "ar": "قليلاً أكثر.",
+   "target_words": [
+    "un poco más"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "guapa",
+   "gender": "",
+   "plural": "",
+   "ar": "جميلة",
+   "phonetic_ar": "جميلة",
+   "pos": "صفة"
+  },
+  {
+   "word": "vida",
+   "gender": "f",
+   "plural": "vidas",
+   "ar": "حياة",
+   "phonetic_ar": "حياة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "izquierda",
+   "gender": "f",
+   "plural": "izquierdas",
+   "ar": "يسار",
+   "phonetic_ar": "يسار",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "disimulo",
+   "gender": "m",
+   "plural": "disimulos",
+   "ar": "تستر",
+   "phonetic_ar": "تستر",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "gente",
+   "gender": "f",
+   "plural": "gentes",
+   "ar": "ناس",
+   "phonetic_ar": "ناس",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "un poco más",
+   "gender": "",
+   "plural": "",
+   "ar": "قليلًا أكثر",
+   "phonetic_ar": "قليلًا أكثر",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 4,
+   "es": "No me eres ahora, pero estoy viendo la chica más guapa que he visto en mi vida.",
+   "ar": "لستِ لي الآن، لكنني أرى أجمل فتاة رأيتها في حياتي."
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 5,
+   "es": "¿Dónde?",
+   "ar": "أين؟"
+  },
+  {
+   "start_sec": 6,
+   "end_sec": 8,
+   "es": "A tu izquierda, pero hazlo con disimulo.",
+   "ar": "عن يسارك، لكن افعلها بخفة."
+  },
+  {
+   "start_sec": 8,
+   "end_sec": 11,
+   "es": "Seguro que está arta de que la gente la mide.",
+   "ar": "متأكدة أنها سئمت من قياس الناس لها."
+  },
+  {
+   "start_sec": 12,
+   "end_sec": 13,
+   "es": "Un poco más.",
+   "ar": "قليلاً أكثر."
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16,
+   "es": "Un poco más.",
+   "ar": "قليلاً أكثر."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Estoy viendo la chica más ______ que he visto en mi vida.",
+   "sentence": "Estoy viendo la chica más ______ que he visto en mi vida.",
+   "answer": "guapa",
+   "hint_ar": "استخدم صفة تعني 'جميلة'"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: الفتاة الأكثر جمالاً التي رأيتها في حياتي",
+   "answer": "la chica más guapa que he visto en mi vida",
+   "hint_ar": "ابدأ بـ 'la chica'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا يعني كلمة 'disimulo' في الجملة؟",
+   "options": [
+    "سرّية",
+    "إخفاء",
+    "صوت عالي",
+    "سرعة"
+   ],
+   "answer": "إخفاء",
+   "explanation_ar": "'disimulo' تعني الفعل 'إخفاء' أو 'التستر'"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أين تقع الفتاة حسب الجملة؟",
+   "options": [
+    "على اليمين",
+    "على اليسار",
+    "أمامك",
+    "خلفك"
+   ],
+   "answer": "على اليسار",
+   "explanation_ar": "الجملة تقول 'A tu izquierda' أي على اليسار"
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Estoy viendo la chica más guapo que he visto en mi vida.",
+   "correct": "Estoy viendo la chica más guapa que he visto en mi vida.",
+   "explanation_ar": "'guapo' مذكر، لكن الفتاة مؤنثة لذا يجب أن تكون 'guapa'"
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: 'Un poco más, por favor'",
+   "min_score": 80,
+   "explanation_ar": "يُقَيَّم النطق والوضوح؛ احرص على نطق الحروف بشكل صحيح"
+  }
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
+}

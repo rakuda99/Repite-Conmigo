@@ -1,0 +1,166 @@
+{
+ "id": "7424575819772644614",
+ "title_es": "Lo más importante",
+ "title_ar": "أهم شيء في الحياة",
+ "local_path": "assets/videos/clips/7424575819772644614.mp4",
+ "duration_sec": 24,
+ "source_file": "تعلم الإسبانية 🇪🇸✨🔥✅ . . . . ‎تعلم_اللغة_الاسبانية #تعلم_اللغة_الاسبا... [7424575819772644614].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 10.4,
+   "es": "Lo más importante lo sabéis solo vosotros y que es más importante lo que cada cocina aquí dentro, aquí dentro, aquí dentro, esto es vu",
+   "ar": "الأهم تعرفونه أنتم فقط، وهو أهم من كل مطبخ هنا، هنا، هنا، هذا هو",
+   "target_words": [
+    "cocina"
+   ]
+  },
+  {
+   "start_sec": 10.4,
+   "end_sec": 16.1,
+   "es": "estra vida, son vuestros sueños, si estáis seguros de algo, hacélo, si creéis en algo y está",
+   "ar": "حياتكم، أحلامكم، إذا كنتم متأكدين من شيء، فافعلوه، إذا كنتم تؤمنون بشيء",
+   "target_words": [
+    "vida",
+    "sueño",
+    "seguro"
+   ]
+  },
+  {
+   "start_sec": 16.1,
+   "end_sec": 23.6,
+   "es": "por ello, que no os coman el tarro, tenéis sólo una vida y es corta y por donde queráis, ser felices.",
+   "ar": "فلا تدعوا أحداً يضحك عليكم، عندكم حياة واحدة فقط وهي قصيرة، فكونوا سعداء حيثما شئتم.",
+   "target_words": [
+    "vida",
+    "tarro"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "cocina",
+   "gender": "f",
+   "plural": "cocinas",
+   "ar": "مطبخ",
+   "phonetic_ar": "مطبخ",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "vida",
+   "gender": "f",
+   "plural": "vidas",
+   "ar": "حياة",
+   "phonetic_ar": "حياة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "sueño",
+   "gender": "m",
+   "plural": "sueños",
+   "ar": "حلم",
+   "phonetic_ar": "حلم",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "tarro",
+   "gender": "m",
+   "plural": "tarros",
+   "ar": "جرّة",
+   "phonetic_ar": "جرّة",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "feliz",
+   "gender": "",
+   "plural": "",
+   "ar": "سعيد",
+   "phonetic_ar": "سعيد",
+   "pos": "صفة"
+  },
+  {
+   "word": "seguro",
+   "gender": "",
+   "plural": "",
+   "ar": "آمن",
+   "phonetic_ar": "آمن",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 10.4,
+   "es": "Lo más importante lo sabéis solo vosotros y que es más importante lo que cada cocina aquí dentro, aquí dentro, aquí dentro, esto es vu",
+   "ar": "الأهم تعرفونه أنتم فقط، وهو أهم من كل مطبخ هنا، هنا، هنا، هذا هو"
+  },
+  {
+   "start_sec": 10.4,
+   "end_sec": 16.1,
+   "es": "estra vida, son vuestros sueños, si estáis seguros de algo, hacélo, si creéis en algo y está",
+   "ar": "حياتكم، أحلامكم، إذا كنتم متأكدين من شيء، فافعلوه، إذا كنتم تؤمنون بشيء"
+  },
+  {
+   "start_sec": 16.1,
+   "end_sec": 23.6,
+   "es": "por ello, que no os coman el tarro, tenéis sólo una vida y es corta y por donde queráis, ser felices.",
+   "ar": "فلا تدعوا أحداً يضحك عليكم، عندكم حياة واحدة فقط وهي قصيرة، فكونوا سعداء حيثما شئتم."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: الأهم تعرفونه أنتم فقط، وهو أهم من كل مطبخ هنا، هنا، هنا، هذا هو",
+   "sentence": "Lo más importante lo sabéis solo vosotros y que es más importante lo que cada ______ aquí dentro, aquí dentro, aquí dentro, esto es vu",
+   "answer": "cocina",
+   "hint_ar": "تعني: مطبخ"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: حياتكم، أحلامكم، إذا كنتم متأكدين من شيء، فافعلوه، إذا كنتم تؤمنون بشيء",
+   "answer": "estra vida, son vuestros sueños, si estáis seguros de algo, hacélo, si creéis en algo y está",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «cocina»؟",
+   "options": [
+    "مطبخ",
+    "حياة",
+    "حلم"
+   ],
+   "answer": "مطبخ",
+   "explanation_ar": "«cocina» تعني «مطبخ»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «vida»؟",
+   "options": [
+    "حياة",
+    "مطبخ",
+    "حلم"
+   ],
+   "answer": "حياة",
+   "explanation_ar": "«vida» تعني «حياة»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "cocino",
+   "correct": "cocina",
+   "explanation_ar": "الكتابة الصحيحة هي «cocina»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Lo más importante lo sabéis solo vosotros y que es más importante lo que cada cocina aquí dentro, aquí dentro, aquí dentro, esto es vu",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "feelings",
+ "category_ar": "مشاعر وقصص"
+}

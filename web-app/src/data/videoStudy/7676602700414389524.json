@@ -1,0 +1,243 @@
+{
+ "id": "7676602700414389524",
+ "title_es": "Abrir la puerta",
+ "title_ar": "افتح الباب",
+ "local_path": "assets/videos/clips/7676602700414389524.mp4",
+ "duration_sec": 24,
+ "source_file": "تعلم الإسبانية 🇪🇸💛❤️ . . #تعلم_الاسبانية #تعلم_اللغات #الإسبانية🇪🇦 #ت... [7676602700414389524].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Abril la puerta!",
+   "ar": "افتح الباب!",
+   "target_words": [
+    "puerta"
+   ]
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "¡La contraseña!",
+   "ar": "الرمز السري!",
+   "target_words": [
+    "contraseña"
+   ]
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "¡Qué? ¡Esa no es!",
+   "ar": "ماذا؟ هذا ليس صحيحاً!",
+   "target_words": []
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "¡Abril la puerta!",
+   "ar": "افتح الباب!",
+   "target_words": [
+    "puerta"
+   ]
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 10,
+   "es": "¡La contraseña!",
+   "ar": "الرمز السري!",
+   "target_words": [
+    "contraseña"
+   ]
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 12,
+   "es": "¡Teneis tres segundos!",
+   "ar": "لديكم ثلاث ثوانٍ!",
+   "target_words": [
+    "tenéis",
+    "tres",
+    "segundos"
+   ]
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 13,
+   "es": "Uno...",
+   "ar": "واحد...",
+   "target_words": []
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16,
+   "es": "...2...",
+   "ar": "...اثنان...",
+   "target_words": []
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 18,
+   "es": "...3...",
+   "ar": "...ثلاثة...",
+   "target_words": []
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "puerta",
+   "gender": "f",
+   "plural": "puertas",
+   "ar": "بوِرْتا",
+   "phonetic_ar": "بوِرْتا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "contraseña",
+   "gender": "f",
+   "plural": "contraseñas",
+   "ar": "كونتراسينا",
+   "phonetic_ar": "كونتراسينا",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "abrir",
+   "gender": "",
+   "plural": "",
+   "ar": "أبرير",
+   "phonetic_ar": "أبرير",
+   "pos": "فعل"
+  },
+  {
+   "word": "tenéis",
+   "gender": "",
+   "plural": "",
+   "ar": "تينايس",
+   "phonetic_ar": "تينايس",
+   "pos": "فعل"
+  },
+  {
+   "word": "tres",
+   "gender": "",
+   "plural": "",
+   "ar": "تريس",
+   "phonetic_ar": "تريس",
+   "pos": "عدد"
+  },
+  {
+   "word": "segundos",
+   "gender": "m",
+   "plural": "segundos",
+   "ar": "سِغوندوس",
+   "phonetic_ar": "سِغوندوس",
+   "pos": "اسم مذكّر"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "¡Abril la puerta!",
+   "ar": "افتح الباب!"
+  },
+  {
+   "start_sec": 3,
+   "end_sec": 4,
+   "es": "¡La contraseña!",
+   "ar": "الرمز السري!"
+  },
+  {
+   "start_sec": 5,
+   "end_sec": 6,
+   "es": "¡Qué? ¡Esa no es!",
+   "ar": "ماذا؟ هذا ليس صحيحاً!"
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 8,
+   "es": "¡Abril la puerta!",
+   "ar": "افتح الباب!"
+  },
+  {
+   "start_sec": 9,
+   "end_sec": 10,
+   "es": "¡La contraseña!",
+   "ar": "الرمز السري!"
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 12,
+   "es": "¡Teneis tres segundos!",
+   "ar": "لديكم ثلاث ثوانٍ!"
+  },
+  {
+   "start_sec": 13,
+   "end_sec": 13,
+   "es": "Uno...",
+   "ar": "واحد..."
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16,
+   "es": "...2...",
+   "ar": "...اثنان..."
+  },
+  {
+   "start_sec": 17,
+   "end_sec": 18,
+   "es": "...3...",
+   "ar": "...ثلاثة..."
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ______ la puerta!",
+   "sentence": "______ la puerta!",
+   "answer": "Abrir",
+   "hint_ar": "الفعل يعني فتح"
+  },
+  "{\"type\":\"translate\",\"prompt_ar\":\"ترجم إلى الإسبانية: ثلاثة ثوانٍ\",\"answer\":\"tres segundos\",\"hint_ar\":\"استخدم العدد والاسم\"}"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو معنى كلمة 'contraseña'؟",
+   "options": [
+    "كلمة سر",
+    "باب",
+    "ثلاثة",
+    "وقت"
+   ],
+   "answer": "كلمة سر",
+   "explanation_ar": "كلمة 'contraseña' تعني كلمة سر"
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي جملة صحيحة؟",
+   "options": [
+    "¡Abrir la puerta!",
+    "¡Abrir el puerta!",
+    "¡Abrir la puertas!"
+   ],
+   "answer": "¡Abrir la puerta!",
+   "explanation_ar": "الاسم 'puerta' مؤنث ومفرد، لذا 'la puerta'"
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "¡Abrir la puertas!",
+   "correct": "¡Abrir la puerta!",
+   "explanation_ar": "الكلمة مؤنث ومفرد، لذا لا تُضاف 's'"
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "¡Abrir la puerta!",
+   "min_score": 80,
+   "explanation_ar": "النطق الصحيح للعبارة"
+  }
+ ],
+ "category": "home",
+ "category_ar": "منزل وعائلة"
+}

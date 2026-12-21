@@ -1,0 +1,132 @@
+{
+ "id": "7676602456536599829",
+ "title_es": "Expresión rápida en español",
+ "title_ar": "تعبير سريع للمتحدث",
+ "local_path": "assets/videos/clips/7676602456536599829.mp4",
+ "duration_sec": 5,
+ "source_file": "تعلم الإسبانية 🇪🇸💛 . . . #تعلم_الاسبانية #تعلم_اللغات #الإسبانية🇪🇦 #ت... [7676602456536599829].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 5.2,
+   "es": "¡Tenés asíton! ¡Tenés asíton! ¡Tenés asíton!",
+   "ar": "عندك أسيتون! عندك أسيتون! عندك أسيتون!",
+   "target_words": [
+    "tenés",
+    "así",
+    "asíton",
+    "¡Tenés asíton!"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "tenés",
+   "gender": "",
+   "plural": "",
+   "ar": "تينس",
+   "phonetic_ar": "تينس",
+   "pos": "فعل"
+  },
+  {
+   "word": "así",
+   "gender": "",
+   "plural": "",
+   "ar": "آسي",
+   "phonetic_ar": "آسي",
+   "pos": "ظرف"
+  },
+  {
+   "word": "asíton",
+   "gender": "m",
+   "plural": "asítones",
+   "ar": "آسيتون",
+   "phonetic_ar": "آسيتون",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "¡Tenés asíton!",
+   "gender": "",
+   "plural": "",
+   "ar": "¡تينس آسيتون!",
+   "phonetic_ar": "تينس آسيتون",
+   "pos": "عبارة"
+  },
+  {
+   "word": "¡",
+   "gender": "",
+   "plural": "",
+   "ar": "علامة تعجب",
+   "phonetic_ar": "علامة تعجب",
+   "pos": "عبارة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 5.2,
+   "es": "¡Tenés asíton! ¡Tenés asíton! ¡Tenés asíton!",
+   "ar": "عندك أسيتون! عندك أسيتون! عندك أسيتون!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Tenés ______",
+   "sentence": "Tenés ______",
+   "answer": "asíton",
+   "hint_ar": "الكلمة التي تكررت في الجملة"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: أنت تملك شيئًا",
+   "answer": "Tenés asíton",
+   "hint_ar": "استخدم الفعل Tenés والكلمة كما هي"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"asíton\" في الجملة؟",
+   "options": [
+    "شيء غير معروف",
+    "قوة",
+    "سرعة"
+   ],
+   "answer": "شيء غير معروف",
+   "explanation_ar": "الكلمة غير مألوفة وتُستعمل كإشارة لشيء غير معروف"
+  },
+  "",
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي هو الفعل في الجملة؟",
+   "options": [
+    "Tenés",
+    "asíton",
+    "¡"
+   ],
+   "answer": "Tenés",
+   "explanation_ar": "Tenés هو الفعل (أنت تملك)"
+  },
+  "",
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Tenés asíton.",
+   "correct": "¡Tenés asíton!",
+   "explanation_ar": "يجب وضع علامة التعجب في البداية والنهاية"
+  },
+  "",
+  {
+   "type": "speaking",
+   "prompt_es": "¡Tenés asíton!",
+   "min_score": 80,
+   "explanation_ar": "قُم بنطق الجملة بوضوح واحرص على النبرة الصحيحة"
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

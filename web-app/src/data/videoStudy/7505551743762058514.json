@@ -1,0 +1,244 @@
+{
+ "id": "7505551743762058514",
+ "title_es": "Número de tarjeta",
+ "title_ar": "رقم البطاقة",
+ "local_path": "assets/videos/clips/7505551743762058514.mp4",
+ "duration_sec": 17,
+ "source_file": "تعلم الإسبانية 🇪🇸 . . . . . . . . ‏‎##الاسبانية #الإسبانية #الاسبانية... [7505551743762058514].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Necesito un número de tarjeta.",
+   "ar": "أحتاج رقم البطاقة",
+   "target_words": [
+    "número",
+    "tarjeta"
+   ]
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "Perdone, ¿qué es un número de tarjeta?",
+   "ar": "عفواً، ما هو رقم البطاقة؟",
+   "target_words": [
+    "número",
+    "tarjeta"
+   ]
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 7,
+   "es": "La tarjeta de crédito, el número.",
+   "ar": "بطاقة الائتمان، الرقم",
+   "target_words": [
+    "número",
+    "tarjeta",
+    "tarjeta de crédito"
+   ]
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9,
+   "es": "Número, ya... 7.",
+   "ar": "الرقم، نعم... 7",
+   "target_words": [
+    "número"
+   ]
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 11,
+   "es": "Disculpe.",
+   "ar": "عذراً",
+   "target_words": [
+    "disculpe"
+   ]
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 14,
+   "es": "Lo siento, no, tiene razones, edículo, o a ver.",
+   "ar": "آسف، لا، لديك أسباب، أو دعنا نرى",
+   "target_words": [
+    "lo siento"
+   ]
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 15,
+   "es": "11.",
+   "ar": "11",
+   "target_words": []
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16.8,
+   "es": "No es correcto ese número.",
+   "ar": "هذا الرقم غير صحيح",
+   "target_words": [
+    "número",
+    "correcto"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "número",
+   "gender": "m",
+   "plural": "números",
+   "ar": "رقم",
+   "phonetic_ar": "رقم",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "tarjeta",
+   "gender": "f",
+   "plural": "tarjetas",
+   "ar": "بطاقة",
+   "phonetic_ar": "بطاقة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "tarjeta de crédito",
+   "gender": "f",
+   "plural": "tarjetas de crédito",
+   "ar": "بطاقة ائتمان",
+   "phonetic_ar": "بطاقة إئتمان",
+   "pos": "عبارة"
+  },
+  {
+   "word": "disculpe",
+   "gender": "",
+   "plural": "",
+   "ar": "عذرًا",
+   "phonetic_ar": "عذرًا",
+   "pos": "فعل"
+  },
+  {
+   "word": "lo siento",
+   "gender": "",
+   "plural": "",
+   "ar": "آسف",
+   "phonetic_ar": "آسف",
+   "pos": "عبارة"
+  },
+  {
+   "word": "correcto",
+   "gender": "",
+   "plural": "",
+   "ar": "صحيح",
+   "phonetic_ar": "صحيح",
+   "pos": "صفة"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2,
+   "es": "Necesito un número de tarjeta.",
+   "ar": "أحتاج رقم البطاقة"
+  },
+  {
+   "start_sec": 2,
+   "end_sec": 4,
+   "es": "Perdone, ¿qué es un número de tarjeta?",
+   "ar": "عفواً، ما هو رقم البطاقة؟"
+  },
+  {
+   "start_sec": 4,
+   "end_sec": 7,
+   "es": "La tarjeta de crédito, el número.",
+   "ar": "بطاقة الائتمان، الرقم"
+  },
+  {
+   "start_sec": 7,
+   "end_sec": 9,
+   "es": "Número, ya... 7.",
+   "ar": "الرقم، نعم... 7"
+  },
+  {
+   "start_sec": 10,
+   "end_sec": 11,
+   "es": "Disculpe.",
+   "ar": "عذراً"
+  },
+  {
+   "start_sec": 11,
+   "end_sec": 14,
+   "es": "Lo siento, no, tiene razones, edículo, o a ver.",
+   "ar": "آسف، لا، لديك أسباب، أو دعنا نرى"
+  },
+  {
+   "start_sec": 14,
+   "end_sec": 15,
+   "es": "11.",
+   "ar": "11"
+  },
+  {
+   "start_sec": 15,
+   "end_sec": 16.8,
+   "es": "No es correcto ese número.",
+   "ar": "هذا الرقم غير صحيح"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Necesito un ______ de tarjeta.",
+   "sentence": "Necesito un ______ de tarjeta.",
+   "answer": "número",
+   "hint_ar": "كلمة تعني الرقم"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: رقم البطاقة",
+   "answer": "número de tarjeta",
+   "hint_ar": "استخدم كلمة 'número'"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما هو معنى كلمة 'tarjeta' بالإسبانية؟",
+   "options": [
+    "número",
+    "carta",
+    "tarjeta",
+    "libro"
+   ],
+   "answer": "tarjeta",
+   "explanation_ar": "كلمة 'tarjeta' تعني بطاقة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "أي من التالي ليس رقمًا صحيحًا في الحوار؟",
+   "options": [
+    "7",
+    "11",
+    "13",
+    "Número"
+   ],
+   "answer": "13",
+   "explanation_ar": "الرقم 13 لم يذكر في الحوار."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Lo siento, no, tiene razones, edículo, o a ver.",
+   "correct": "Lo siento, no tiene razón, es incorrecto, a ver.",
+   "explanation_ar": "تم تصحيح الأخطاء النحوية في الجملة."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en español: 'El número de tarjeta es incorrecto'",
+   "min_score": 80,
+   "explanation_ar": "نطق الجملة بدقة لتصل إلى الدرجة المطلوبة."
+  }
+ ],
+ "category": "politeness",
+ "category_ar": "مجاملات وتعامُل"
+}

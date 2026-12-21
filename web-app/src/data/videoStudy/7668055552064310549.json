@@ -1,0 +1,127 @@
+{
+ "id": "7668055552064310549",
+ "title_es": "Las cuatro estaciones del año",
+ "title_ar": "موسم السنة الأربعة",
+ "local_path": "assets/videos/clips/7668055552064310549.mp4",
+ "duration_sec": 9,
+ "source_file": "تعلم الإسبانية 🇪🇸❤️ . . . #تعلم_الاسبانية_بسهولة #فيديوهات_قصيرة #الإ... [7668055552064310549].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 8,
+   "es": "verano o toño primavera invierno",
+   "ar": "صيف أو خريف ربيع شتاء",
+   "target_words": [
+    "verano",
+    "primavera",
+    "invierno"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "verano",
+   "gender": "m",
+   "plural": "veranos",
+   "ar": "فيرانو",
+   "phonetic_ar": "فيرانو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "otoño",
+   "gender": "m",
+   "plural": "otoños",
+   "ar": "أوتñو",
+   "phonetic_ar": "أوتñو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "primavera",
+   "gender": "f",
+   "plural": "primaveras",
+   "ar": "بريماڤيرا",
+   "phonetic_ar": "بريماڤيرا",
+   "pos": "اسم مؤنث"
+  },
+  {
+   "word": "invierno",
+   "gender": "m",
+   "plural": "inviernos",
+   "ar": "إنڤيرنو",
+   "phonetic_ar": "إنڤيرنو",
+   "pos": "اسم مذكّر"
+  },
+  {
+   "word": "estación",
+   "gender": "f",
+   "plural": "estaciones",
+   "ar": "إستاسيون",
+   "phonetic_ar": "إستاسيون",
+   "pos": "اسم مؤنث"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 8,
+   "es": "verano o toño primavera invierno",
+   "ar": "صيف أو خريف ربيع شتاء"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: صيف أو خريف ربيع شتاء",
+   "sentence": "______ o toño primavera invierno",
+   "answer": "verano",
+   "hint_ar": "تعني: فيرانو"
+  },
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: صيف أو خريف ربيع شتاء",
+   "answer": "verano o toño primavera invierno",
+   "hint_ar": ""
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «verano»؟",
+   "options": [
+    "فيرانو",
+    "أوتñو",
+    "بريماڤيرا"
+   ],
+   "answer": "فيرانو",
+   "explanation_ar": "«verano» تعني «فيرانو»."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى «otoño»؟",
+   "options": [
+    "أوتñو",
+    "فيرانو",
+    "بريماڤيرا"
+   ],
+   "answer": "أوتñو",
+   "explanation_ar": "«otoño» تعني «أوتñو»."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الكلمة",
+   "error": "berano",
+   "correct": "verano",
+   "explanation_ar": "الكتابة الصحيحة هي «verano»."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "verano o toño primavera invierno",
+   "min_score": 80,
+   "explanation_ar": "انطق العبارة بوضوح."
+  }
+ ],
+ "category": "weather",
+ "category_ar": "طقس وطبيعة"
+}

@@ -1,0 +1,155 @@
+{
+ "id": "7671414787057716500",
+ "title_es": "Despedida breve",
+ "title_ar": "وداعًا سريعًا",
+ "local_path": "assets/videos/clips/7671414787057716500.mp4",
+ "duration_sec": 8,
+ "source_file": "تعلم الإسبانية 🇪🇸🔥❤️ . . . . #تعلم_اللغة_الإسبانية_للمبتدئين #تعلم_ال... [7671414787057716500].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.5,
+   "es": "¡Hasta luego! *risas* ¡Hasta luego! *risas* ¡Hasta luego!",
+   "ar": "إلى اللقاء! *ضحك* إلى اللقاء! *ضحك* إلى اللقاء!",
+   "target_words": [
+    "hasta",
+    "luego",
+    "¡Hasta luego!",
+    "risas"
+   ]
+  },
+  {
+   "start_sec": 2.5,
+   "end_sec": 3.6,
+   "es": "¡Hasta luego!",
+   "ar": "إلى اللقاء!",
+   "target_words": [
+    "hasta",
+    "luego",
+    "¡Hasta luego!"
+   ]
+  },
+  {
+   "start_sec": 3.6,
+   "end_sec": 4.6,
+   "es": "¡Hasta luego! *risas* ¡Hasta luego!",
+   "ar": "إلى اللقاء! *ضحك* إلى اللقاء!",
+   "target_words": [
+    "hasta",
+    "luego",
+    "¡Hasta luego!",
+    "risas"
+   ]
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 8,
+   "es": "¡Hasta luego! *risas* ¡Hasta luego! *risas* ¡Hasta luego! *risas*",
+   "ar": "إلى اللقاء! *ضحك* إلى اللقاء! *ضحك* إلى اللقاء! *ضحك*",
+   "target_words": [
+    "hasta",
+    "luego",
+    "¡Hasta luego!",
+    "risas"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "hasta",
+   "gender": "",
+   "plural": "",
+   "ar": "هستا",
+   "phonetic_ar": "هستا",
+   "pos": "حرف جر"
+  },
+  {
+   "word": "luego",
+   "gender": "",
+   "plural": "",
+   "ar": "لوغو",
+   "phonetic_ar": "لوغو",
+   "pos": "ظرف زمان"
+  },
+  {
+   "word": "¡Hasta luego!",
+   "gender": "",
+   "plural": "",
+   "ar": "¡هستا لوغو!",
+   "phonetic_ar": "¡هستا لوغو!",
+   "pos": "عبارة"
+  },
+  {
+   "word": "risas",
+   "gender": "f",
+   "plural": "risas",
+   "ar": "ريساس",
+   "phonetic_ar": "ريساس",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "¡",
+   "gender": "",
+   "plural": "",
+   "ar": "علامة تعجب",
+   "phonetic_ar": "علامة تعجب",
+   "pos": "رمز"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 2.5,
+   "es": "¡Hasta luego! *risas* ¡Hasta luego! *risas* ¡Hasta luego!",
+   "ar": "إلى اللقاء! *ضحك* إلى اللقاء! *ضحك* إلى اللقاء!"
+  },
+  {
+   "start_sec": 2.5,
+   "end_sec": 3.6,
+   "es": "¡Hasta luego!",
+   "ar": "إلى اللقاء!"
+  },
+  {
+   "start_sec": 3.6,
+   "end_sec": 4.6,
+   "es": "¡Hasta luego! *risas* ¡Hasta luego!",
+   "ar": "إلى اللقاء! *ضحك* إلى اللقاء!"
+  },
+  {
+   "start_sec": 4.6,
+   "end_sec": 8,
+   "es": "¡Hasta luego! *risas* ¡Hasta luego! *risas* ¡Hasta luego! *risas*",
+   "ar": "إلى اللقاء! *ضحك* إلى اللقاء! *ضحك* إلى اللقاء! *ضحك*"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: ¡Hasta ______!",
+   "sentence": "¡Hasta ______!",
+   "answer": "luego",
+   "hint_ar": "الكلمة التي تعني 'بعد ذلك'"
+  },
+  "{\"type\":\"translate\",\"prompt_ar\":\"ترجم إلى الإسبانية: مع السلامة\",\"answer\":\"¡Hasta luego!\",\"hint_ar\":\"استخدم العبارة الشائعة للوداع\"}"
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ما معنى كلمة \"hasta\" في الجملة؟",
+   "options": [
+    "إلى",
+    "من",
+    "مع"
+   ],
+   "answer": "إلى",
+   "explanation_ar": "\"hasta\" تعني \"إلى\" في السياق الزمني"
+  },
+  "{\"type\":\"mcq\",\"question_ar\":\"ما هو نوع كلمة \"luego\"؟\",\"options\":[\"اسم\",\"\"ظرف\",\"\"فعل\"],\"answer\":\"ظرف\",\"explanation_ar\":\"\"luego\" تُستعمل كظرف للوقت\"}",
+  "{\"type\":\"trap_fix\",\"question_ar\":\"صحّح الجملة\",\"error\":\"¡Hasta luego\",\"correct\":\"¡Hasta luego!\",\"explanation_ar\":\"يجب إغلاق علامة التعجب في النهاية\"}",
+  "{\"type\":\"speaking\",\"prompt_es\":\"Di '¡Hasta luego!' con entonación adecuada.\",\"min_score\":80,\"explanation_ar\":\"تأكد من نطق الحروف بوضوح وإعطاء النبرة الودية\"}"
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

@@ -306,5 +306,7 @@
    "min_score": 80,
    "explanation_ar": "النطق الصحيح للفظ 'pizza' مهم."
   }
- ]
+ ],
+ "category": "food",
+ "category_ar": "طعام ومشروب"
 }

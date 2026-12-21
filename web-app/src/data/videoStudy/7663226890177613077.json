@@ -1,0 +1,127 @@
+{
+ "id": "7663226890177613077",
+ "title_es": "¡Polfys broma!",
+ "title_ar": "نكتة بولفيس",
+ "local_path": "assets/videos/clips/7663226890177613077.mp4",
+ "duration_sec": 4,
+ "source_file": "تعلم اللغة الإسبانية 🇪🇸🔥❤️ . . . . . #تعلم_اللغات #الإسبانية🇪🇦 #الإسب... [7663226890177613077].mp4",
+ "portrait": true,
+ "hide_caption": true,
+ "subtitles": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.8,
+   "es": "¡Polfys broma!",
+   "ar": "مزحة بولفي!",
+   "target_words": [
+    "Polfys",
+    "broma"
+   ]
+  }
+ ],
+ "vocabulary": [
+  {
+   "word": "Polfys",
+   "gender": "",
+   "plural": "",
+   "ar": "بولفيس",
+   "phonetic_ar": "بول-فيس",
+   "pos": "اسم علم"
+  },
+  {
+   "word": "broma",
+   "gender": "f",
+   "plural": "bromas",
+   "ar": "نكتة",
+   "phonetic_ar": "نكتة",
+   "pos": "اسم مؤنّث"
+  },
+  {
+   "word": "bromear",
+   "gender": "",
+   "plural": "",
+   "ar": "يمزح",
+   "phonetic_ar": "يمزح",
+   "pos": "فعل"
+  },
+  {
+   "word": "gracioso",
+   "gender": "m",
+   "plural": "graciosos",
+   "ar": "مضحك",
+   "phonetic_ar": "مضحك",
+   "pos": "صفة"
+  },
+  {
+   "word": "reír",
+   "gender": "",
+   "plural": "",
+   "ar": "يضحك",
+   "phonetic_ar": "يضحك",
+   "pos": "فعل"
+  }
+ ],
+ "sentences": [
+  {
+   "start_sec": 0,
+   "end_sec": 3.8,
+   "es": "¡Polfys broma!",
+   "ar": "مزحة بولفي!"
+  }
+ ],
+ "drills": [
+  {
+   "type": "fill_blank",
+   "prompt_ar": "أكمل الفراغ: Polfys ______!",
+   "sentence": "Polfys ______!",
+   "answer": "broma",
+   "hint_ar": "كلمة تعني نكتة"
+  },
+  "",
+  {
+   "type": "translate",
+   "prompt_ar": "ترجم إلى الإسبانية: نكتة",
+   "answer": "broma",
+   "hint_ar": "كلمة واحدة"
+  }
+ ],
+ "quiz": [
+  {
+   "type": "mcq",
+   "question_ar": "ماذا تعني كلمة \"broma\"؟",
+   "options": [
+    "حزن",
+    "نكتة",
+    "قصة"
+   ],
+   "answer": "نكتة",
+   "explanation_ar": "\"broma\" تعني نكتة أو مزحة."
+  },
+  {
+   "type": "mcq",
+   "question_ar": "من هو \"Polfys\" في الجملة؟",
+   "options": [
+    "اسم شخص",
+    "اسم مكان",
+    "فعل"
+   ],
+   "answer": "اسم شخص",
+   "explanation_ar": "Polfys هو اسم علم لشخص."
+  },
+  {
+   "type": "trap_fix",
+   "question_ar": "صحّح الجملة",
+   "error": "Polfys broma",
+   "correct": "¡Polfys broma!",
+   "explanation_ar": "يجب إضافة علامات التعجب في بداية ونهاية الجملة."
+  },
+  {
+   "type": "speaking",
+   "prompt_es": "Di en voz alta: ¡Polfys broma!",
+   "min_score": 80,
+   "explanation_ar": "تقييم النطق الصحيح للعبارة مع التركيز على النبرة والإيقاع."
+  }
+ ],
+ "category": "other",
+ "category_ar": "حوارات متنوعة"
+}

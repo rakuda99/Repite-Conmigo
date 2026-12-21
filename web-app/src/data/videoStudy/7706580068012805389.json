@@ -649,5 +649,7 @@
    "min_score": 80,
    "explanation_ar": "يتم تقييم النطق واستخدام المفردات."
   }
- ]
+ ],
+ "category": "time",
+ "category_ar": "وقت وأرقام"
 }
