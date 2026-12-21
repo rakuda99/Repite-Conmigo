@@ -1,7 +1,8 @@
 /**
- * encode-study-videos.cjs — copies the TikTok clips into the app as 540x960
- * H.264/AAC files (resumable; skips files already present).
- *   node web-app/tools/video-study/encode-study-videos.cjs
+ * encode-study-videos.cjs — copies the TikTok clips into the app as landscape
+ * 720px-wide H.264/AAC files cropped to the cartoon strip (the important part of
+ * the source screen recording). Resumable: skips files already present.
+ *   node web-app/tools/video-study/encode-study-videos.cjs [--force]
  */
 const fs = require('fs');
 const path = require('path');
@@ -10,6 +11,8 @@ const { execFileSync } = require('child_process');
 const SRC_DIR = 'D:/DTikTok_Learning';
 const OUT_DIR = path.resolve(__dirname, '..', '..', 'public/assets/videos/tiktok');
 const FFMPEG = 'D:/tools/ffmpeg/ffmpeg-master-latest-win64-gpl/bin/ffmpeg.exe';
+const FFPROBE = 'D:/tools/ffmpeg/ffmpeg-master-latest-win64-gpl/bin/ffprobe.exe';
+const FORCE = process.argv.includes('--force');
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const files = fs.readdirSync(SRC_DIR).filter((f) => f.endsWith('.mp4')).sort();
@@ -18,12 +21,15 @@ for (const f of files) {
   const id = (f.match(/\[(\d+)\]/) || [])[1];
   if (!id) continue;
   const out = path.join(OUT_DIR, `${id}.mp4`);
-  if (fs.existsSync(out)) { done += 1; continue; }
-  execFileSync(FFMPEG, ['-y', '-i', path.join(SRC_DIR, f),
-    '-vf', 'scale=540:960:force_original_aspect_ratio=decrease,pad=540:960:(ow-iw)/2:(oh-ih)/2',
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '31', '-r', '24',
+  if (fs.existsSync(out) && !FORCE) { done += 1; continue; }
+  const src = path.join(SRC_DIR, f);
+  const w = Number(execFileSync(FFPROBE, ['-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of', 'csv=p=0:nk=1', src], { encoding: 'utf8' }).trim()) || 1080;
+  const crop = w >= 1000 ? 'crop=1080:610:0:135' : 'crop=720:410:0:83';
+  execFileSync(FFMPEG, ['-y', '-i', src,
+    '-vf', `${crop},scale=720:-2:flags=lanczos`,
+    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '27', '-r', '24',
     '-c:a', 'aac', '-b:a', '48k', '-ac', '1', '-movflags', '+faststart', out], { stdio: 'ignore' });
   done += 1;
   console.log(`[${done}/${files.length}] ${id} ${(fs.statSync(out).size / 1048576).toFixed(2)} MB`);
 }
-console.log('encoded:', files.length);
+console.log('encoded:', files.length, '→', (fs.readdirSync(OUT_DIR).filter((x) => x.endsWith('.mp4')).reduce((n, x) => n + fs.statSync(path.join(OUT_DIR, x)).size, 0) / 1048576).toFixed(1), 'MB');

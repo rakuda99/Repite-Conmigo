@@ -12,7 +12,7 @@
 | المسار | المحتوى |
 |---|---|
 | `src/data/videoStudy/<clip-id>.json` | درس كامل: `title_es/title_ar`, `local_path`, `duration_sec`, `subtitles[{start_sec,end_sec,es,ar,target_words}]`, `vocabulary[{word,gender,plural,ar,phonetic_ar,pos}]`, `sentences`, `drills[2]`, `quiz[4: mcq/trap_fix/speaking]` |
-| `public/assets/videos/tiktok/<clip-id>.mp4` | الفيديو مضغوط 540×960 (H.264/AAC) — 41 MB لكل الـ36 |
+| `public/assets/videos/tiktok/<clip-id>.mp4` | الفيديو مقصوص على منطقة الكرتون 720×≈406 (H.264/AAC) — 48.6 MB لكل الـ36 |
 | `src/logic/videoStudy.js` | التقدّم في `localStorage` (`repite_video_study_v1`): `lastScore`, `isCompleted`, `needsReview` تلقائيًا عند **< 75%** |
 | `tools/video-study/` | خط الإنتاج: `encode-study-videos.cjs` · `build-study.cjs` · `fill-missing.cjs` · `import-videos.cjs` |
 
@@ -37,3 +37,10 @@ cd web-app; npm run build; npx cap sync android
 - الفيديوهات الأصلية فيها ترجمة إسبانية/إنجليزية محروقة؛ التطبيق يعرض فوقها **الترجمة العربية فقط** لكل سطر.
 - التقدّم و«يحتاج مراجعة» مستقلان عن الخرائط البصرية (مفاتيح تخزين منفصلة).
 - اختبار التحقق: `scratch/ui-review/video-study-test.cjs` — 11/11.
+
+## تحديث العرض (2026-12-21)
+- الفيديوهات تُقصّ على منطقة الكرتون (720×≈406) وتُعرض **بعرض الشاشة كاملًا** (16:9) — المحتوى أكبر بكثير.
+- رأس الجلسة اختُصر إلى سطر صغير (عنوان + المرحلة/المدة + زر الإغلاق) وأُزيلت شرائح الخطوات.
+- أزرار تشغيل/إيقاف، شريط تقدّم، ووقت أسفل الفيديو (بدل عناصر التحكم الأصلية التي كانت تغطي الترجمة).
+- الاختبار: ideo-study-test 11/11.
+

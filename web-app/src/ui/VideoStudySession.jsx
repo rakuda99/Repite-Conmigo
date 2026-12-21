@@ -2,7 +2,7 @@
    watch (video + synced Arabic caption) → vocabulary → sentences →
    drills → quiz (mcq + trap_fix + speaking) → score (needsReview < 75%). */
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { X, Check, RotateCcw, Sparkles, ListChecks } from 'lucide-react';
+import { X, Check, RotateCcw, Sparkles, ListChecks, Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { PronounceButton } from './PronounceButton';
 import { recordVideoScore, NEEDS_REVIEW_BELOW } from '../logic/videoStudy';
 
@@ -21,6 +21,11 @@ const norm = (s) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+const fmtTime = (s) => {
+  const sec = Math.max(0, Math.floor(Number(s) || 0));
+  return `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+};
+
 const STEPS = [
   ['watch', 'الفيديو'],
   ['vocab', 'المفردات'],
@@ -33,6 +38,8 @@ export default function VideoStudySession({ video, onClose }) {
   const [phase, setPhase] = useState('watch');
   const [time, setTime] = useState(0);
   const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
 
   /* drills */
   const [drillState, setDrillState] = useState({});
@@ -63,6 +70,21 @@ export default function VideoStudySession({ video, onClose }) {
         v.play().catch(() => {});
       } catch {}
     }
+  }, []);
+
+  const togglePlay = useCallback(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  }, []);
+
+  const toggleMute = useCallback(() => {
+    setMuted((m) => {
+      const next = !m;
+      if (videoRef.current) videoRef.current.muted = next;
+      return next;
+    });
   }, []);
 
   const drillPassed = useMemo(() => Object.values(drillState).filter((d) => d?.ok).length, [drillState]);
@@ -106,26 +128,23 @@ export default function VideoStudySession({ video, onClose }) {
     setPhase('quiz');
   };
 
-  const wrap = { position: 'fixed', inset: 0, zIndex: 320, background: '#f7f5ef', overflowY: 'auto', padding: 14 };
+  const wrap = { position: 'fixed', inset: 0, zIndex: 320, background: '#f7f5ef', overflowY: 'auto', padding: '8px 8px 20px' };
   const header = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
       <button
         type="button"
         data-video-close="true"
         aria-label="إغلاق"
         onClick={onClose}
-        style={{ width: 40, height: 40, borderRadius: 12, border: 0, background: 'var(--surface-2)', display: 'grid', placeItems: 'center', cursor: 'pointer' }}
+        style={{ width: 30, height: 30, borderRadius: 9, border: 0, background: 'var(--surface-2)', display: 'grid', placeItems: 'center', cursor: 'pointer', flexShrink: 0 }}
       >
-        <X size={18} />
+        <X size={15} />
       </button>
-      <div style={{ flex: 1, minWidth: 0 }}>
-        <div className="rc-sub" style={{ fontSize: '0.72rem' }}>
-          {STEPS.find(([k]) => k === phase)?.[1] || (phase === 'result' ? 'النتيجة' : '')} · {Math.round(video.duration_sec || 0)}ث
-        </div>
-        <div style={{ fontWeight: 800 }}>{video.title_ar}</div>
-        <div className="rc-sub" dir="ltr" style={{ textAlign: 'left', fontSize: '0.76rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-          {video.title_es}
-        </div>
+      <div style={{ flex: 1, minWidth: 0, fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-3)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        {video.title_ar}
+      </div>
+      <div className="rc-sub" style={{ fontSize: '0.66rem', whiteSpace: 'nowrap', flexShrink: 0 }}>
+        {STEPS.find(([k]) => k === phase)?.[1] || (phase === 'result' ? 'النتيجة' : '')} · {Math.round(video.duration_sec || 0)}ث
       </div>
     </div>
   );
@@ -162,35 +181,43 @@ export default function VideoStudySession({ video, onClose }) {
     <div style={wrap} data-video-session="true" data-video-phase={phase}>
       <div className="rc-wrap" style={{ maxWidth: 480, margin: '0 auto' }}>
         {header}
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 10 }} data-video-steps="true">
-          {STEPS.map(([k, label], i) => {
-            const active = k === phase;
-            const done = STEPS.findIndex(([x]) => x === phase) > i;
-            return (
-              <span
-                key={k}
-                className="rc-chip"
-                style={{ fontSize: '0.68rem', padding: '3px 9px', opacity: active ? 1 : done ? 0.85 : 0.5, background: active ? 'var(--brand-soft)' : undefined }}
-              >
-                {label}
-              </span>
-            );
-          })}
-        </div>
 
         {phase === 'watch' && (
           <div data-video-watch="true">
-            <div style={{ textAlign: 'center' }}>
+            <div>
               <video
                 ref={videoRef}
                 src={assetUrl(video.local_path)}
-                controls
                 playsInline
-                muted
+                muted={muted}
                 preload="metadata"
+                onClick={togglePlay}
+                onPlay={() => setPlaying(true)}
+                onPause={() => setPlaying(false)}
                 onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-                style={{ width: '100%', maxWidth: 360, aspectRatio: '9 / 16', maxHeight: '56dvh', background: '#000', borderRadius: 16, objectFit: 'contain' }}
+                style={{ width: 'calc(100% + 16px)', marginInline: -8, aspectRatio: '16 / 9', maxHeight: '52dvh', background: '#000', borderRadius: 10, objectFit: 'contain', display: 'block', cursor: 'pointer' }}
               />
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, margin: '8px 2px 0' }}>
+              <button type="button" className="rc-btn rc-btn--soft rc-btn--sm" data-video-play="true" aria-label={playing ? 'إيقاف' : 'تشغيل'} onClick={togglePlay}>
+                {playing ? <Pause size={15} /> : <Play size={15} />}
+              </button>
+              <span className="rc-sub" dir="ltr" style={{ fontSize: '0.72rem', fontVariantNumeric: 'tabular-nums' }}>
+                {fmtTime(time)} / {fmtTime(video.duration_sec || 0)}
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={Math.max(1, Math.round(video.duration_sec || 1))}
+                step={1}
+                value={Math.round(time)}
+                aria-label="موضع الفيديو"
+                onChange={(e) => seek(Number(e.target.value))}
+                style={{ flex: 1, accentColor: 'var(--brand)', direction: 'ltr' }}
+              />
+              <button type="button" className="rc-btn rc-btn--soft rc-btn--sm" data-video-mute="true" aria-label={muted ? 'إلغاء الكتم' : 'كتم'} onClick={toggleMute}>
+                {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+              </button>
             </div>
             {currentLine && (
               <div data-video-caption="true" dir="rtl" style={{ margin: '10px auto 0', maxWidth: 400, textAlign: 'center', background: 'var(--surface-2)', borderRadius: 12, padding: '10px 12px', fontWeight: 800 }}>
@@ -442,5 +469,8 @@ export default function VideoStudySession({ video, onClose }) {
     </div>
   );
 }
+
+
+
 
 
