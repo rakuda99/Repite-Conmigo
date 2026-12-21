@@ -38,6 +38,7 @@ import { reviewByClip } from '../data/reviews';
 import { unhideAllTemporarilyHidden } from '../logic/storage';
 import { WordDuplicatesModal } from '../components/WordDuplicatesModal';
 import { getStoredSpeechRate, playTTS, getSpanishVoices, previewVoice } from '../logic/speech';
+import { getVideoAfterLesson, setVideoAfterLesson } from '../logic/videoStudy';
 import { DEFAULT_GROQ_KEY } from '../logic/pronunciationEvaluator';
 import {
   getThemePref,
@@ -102,6 +103,7 @@ export const SettingsPage = () => {
   const [bgTint, setBgTintState] = useState(() => getBgTint());
   const [fontScale, setFontScaleState] = useState(() => getFontScale());
   const [showReviewPreview, setShowReviewPreview] = useState(false);
+  const [videoAfter, setVideoAfterMode] = useState(() => getVideoAfterLesson());
   const [speechRate, setSpeechRate] = useState(() => getStoredSpeechRate());
   const [goal, setGoalState] = useState(() => getGoal());
   const [autoplay, setAutoplay] = useState(() => {
@@ -497,6 +499,33 @@ export const SettingsPage = () => {
                   </button>
                 );
               })}
+            </div>
+          </div>
+        </Group>
+        {/* ---------------- video ---------------- */}
+        <Group title="الفيديو">
+          <div className="rc-row" style={{ cursor: 'default', alignItems: 'flex-start' }}>
+            <div className="rc-row__main">
+              <div className="rc-row__title">فيديو بعد الدرس</div>
+              <div className="rc-row__sub">الفيديو المرتبط بالدرس يظهر بعد شاشة النتيجة</div>
+              <div style={{ display: 'flex', gap: 6, marginTop: 8, flexWrap: 'wrap' }}>
+                {[['auto', 'تلقائي'], ['button', 'زر فقط'], ['off', 'إغلاق']].map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    data-video-after={id}
+                    aria-pressed={videoAfter === id}
+                    className={`rc-chip${videoAfter === id ? ' rc-chip--blue' : ''}`}
+                    style={{ border: 0, cursor: 'pointer', padding: '6px 12px', fontWeight: 700 }}
+                    onClick={() => {
+                      setVideoAfterLesson(id);
+                      setVideoAfterMode(id);
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </Group>

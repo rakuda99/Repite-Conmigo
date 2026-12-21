@@ -13,7 +13,9 @@ import { emojiFor } from '../data/wordEmoji';
 import Mascot from '../ui/Mascot';
 import MatchBoard from '../ui/MatchBoard';
 import ReviewVideo from '../ui/ReviewVideo';
+import VideoStudySession from '../ui/VideoStudySession';
 import { reviewByClip, reviewFor } from '../data/reviews';
+import { lessonVideoFor, getVideoAfterLesson } from '../logic/videoStudy';
 import { saveWordToDeck, saveSentenceToDeck } from '../logic/storage';
 
 /* test-only: ?auto=1 restores the old auto-advance for the automated suites */
@@ -84,6 +86,10 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
   const exercises = review?.exercises?.length ? review.exercises : built.exercises;
   const lessonVideo = unit?.lessons?.[lessonIndex]?.video;
   const reviewClip = (lessonVideo ? reviewByClip(lessonVideo) : null) || reviewFor(unit?.id, lessonIndex);
+  const linkedVideo = review ? null : lessonVideoFor(unit?.id, lessonIndex);
+  const [showLessonVideo, setShowLessonVideo] = useState(false);
+  const afterMode = getVideoAfterLesson();
+  const autoVideoOpened = useRef(false);
 
   const sessionLabel = review
     ? 'مراجعة الأخطاء'
@@ -95,6 +101,14 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
 
   const [cursor, setCursor] = useState(0);
   const [phase, setPhase] = useState('intro'); // intro | learn | run | result
+
+  /* the linked video lesson can open by itself after the result (setting: auto) */
+  useEffect(() => {
+    if (phase === 'result' && linkedVideo && afterMode === 'auto' && !autoVideoOpened.current) {
+      autoVideoOpened.current = true;
+      setShowLessonVideo(true);
+    }
+  }, [phase, linkedVideo, afterMode]);
   const [learnIdx, setLearnIdx] = useState(0);
   const [showLearnExamples, setShowLearnExamples] = useState(false);
   const [learnExamples, setLearnExamples] = useState([]);
@@ -712,6 +726,9 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
     const stars = starsFor(accuracy);
     return (
       <div className="rc-screen">
+        {showLessonVideo && linkedVideo && (
+          <VideoStudySession video={linkedVideo} onClose={() => setShowLessonVideo(false)} />
+        )}
         {showReviewVideo && reviewClip && (
           <ReviewVideo
             review={reviewClip}
@@ -828,6 +845,19 @@ export const LessonPage = ({ unit, lessonIndex, units = [], onExit, onNext }) =>
                 onClick={() => setShowReviewVideo(true)}
               >
                 <Play size={15} /> مراجعة مرئية · {reviewClip.video_config.duration_sec}ث
+              </button>
+            )}
+
+            {/* linked video lesson: the matching clip from دروس الفيديو */}
+            {linkedVideo && afterMode !== 'off' && !review && (
+              <button
+                type="button"
+                data-lesson-video-btn="true"
+                className="rc-btn rc-btn--soft rc-btn--block"
+                style={{ marginBottom: 8 }}
+                onClick={() => setShowLessonVideo(true)}
+              >
+                <Play size={15} /> فيديو الدرس · {linkedVideo.title_ar}
               </button>
             )}
 

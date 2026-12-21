@@ -1,6 +1,7 @@
 /* Video-lesson progress in localStorage.
    Same contract as the maps: lastScore, isCompleted, needsReview < 75%. */
 import VIDEOS from '../data/videoStudy';
+import LINKS from '../data/videoStudyLinks.json';
 
 const KEY = 'repite_video_study_v1';
 const EVENT = 'repite_video_study_updated';
@@ -54,4 +55,27 @@ export function videoStudyStats() {
   const done = VIDEOS.filter((v) => p[v.id]?.isCompleted).length;
   const review = VIDEOS.filter((v) => p[v.id]?.needsReview).length;
   return { total, done, review };
+}
+
+/** Which video lesson follows a curriculum unit (links ranked per lesson index). */
+const AFTER_KEY = 'repite_video_after_lesson_v1';
+export function lessonVideoFor(unitId, lessonIndex) {
+  const bare = String(unitId || '').replace(/^plan_/, '');
+  const arr = LINKS[bare] || [];
+  if (!arr.length) return null;
+  const idx = Math.max(0, Number(lessonIndex) || 0);
+  return VIDEOS.find((v) => v.id === (arr[idx] || arr[0])) || null;
+}
+export function getVideoAfterLesson() {
+  try {
+    const v = localStorage.getItem(AFTER_KEY);
+    return v === 'auto' || v === 'off' || v === 'button' ? v : 'button';
+  } catch {
+    return 'button';
+  }
+}
+export function setVideoAfterLesson(mode) {
+  try {
+    localStorage.setItem(AFTER_KEY, mode);
+  } catch {}
 }
