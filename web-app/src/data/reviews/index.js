@@ -78,12 +78,38 @@ const BY_CLIP = {
 /** lesson.video -> review object */
 export const reviewByClip = (clipId) => BY_CLIP[String(clipId || '')] || null;
 
-/** legacy unit:lesson mapping kept for the original lessons */
+/** unit -> its visual-review clip (the «مراجعة مرئية» button) */
+const UNIT_REVIEWS = {
+  greetings: review_greetings,
+  politeness: review_politeness,
+  articles: review_articles,
+  numbers: review_numbers,
+  verbs: review_verbs,
+  adjectives: review_adjectives,
+  prepositions: review_prepositions,
+  plans: review_plans,
+  time: review_time,
+  questions: review_questions,
+  animals: review_animals,
+  directions: review_directions,
+  weather: review_weather,
+  clothes: review_clothes,
+  health: review_health,
+  work: review_work,
+  travel: review_travel,
+  home: review_home,
+  family: review_family,
+  routine: review_routine,
+  cafe: review_cafe,
+  places: review_places,
+};
+
+/** unit:lesson -> review object (regular lessons) */
 export const reviewFor = (unitId, lessonIndex) => {
   const bare = String(unitId || '').replace(/^plan_/, '');
   const idx = Number(lessonIndex);
   if (!bare || !Number.isFinite(idx)) return null;
-  return null;
+  return UNIT_REVIEWS[bare] || null;
 };
 
 export default BY_CLIP;

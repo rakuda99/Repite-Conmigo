@@ -34,7 +34,6 @@ function highlight(text, words) {
 export default function ReviewVideo({ review, onClose, onNext }) {
   const cfg = review?.video_config || {};
   const duration = Number(cfg.duration_sec) || 30;
-  const burned = Boolean(cfg.burned_subtitles);
   const videoUrl = assetUrl(cfg.local_path);
   const poster = review?.poster ? assetUrl(review.poster) : assetUrl(cfg.local_path || '').replace(/\.mp4$/i, '_poster.png');
 
@@ -197,7 +196,7 @@ export default function ReviewVideo({ review, onClose, onNext }) {
         overflowY: 'auto',
       }}
     >
-      <div style={{ width: '100%', maxWidth: 480, padding: 14, display: 'flex', flexDirection: 'column', gap: 10, background: '#0a1210' }}>
+      <div style={{ width: '100%', maxWidth: 480, padding: '8px 8px 14px', display: 'flex', flexDirection: 'column', gap: 8, background: '#0a1210' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', direction: 'rtl' }}>{review.title_ar}</div>
@@ -226,17 +225,16 @@ export default function ReviewVideo({ review, onClose, onNext }) {
           </button>
         </div>
 
-        {/* stage */}
+                {/* stage */}
         <div
           data-review-stage="true"
           style={{
             position: 'relative',
             flex: '0 0 auto',
-            height: 'min(56dvh, 620px)',
-            aspectRatio: '9 / 16',
-            maxWidth: '100%',
-            margin: '0 auto',
-            borderRadius: 18,
+            width: 'calc(100% + 16px)',
+            marginInline: -8,
+            aspectRatio: '16 / 9',
+            borderRadius: 10,
             overflow: 'hidden',
             background: '#0b1512',
           }}
@@ -280,117 +278,98 @@ export default function ReviewVideo({ review, onClose, onNext }) {
               </div>
             </div>
           )}
+        </div>
 
-          {/* caption */}
-          {active && (
-            <div
-              style={{
-                position: 'absolute',
-                insetInline: 10,
-                bottom: 12,
-                textAlign: 'center',
-                pointerEvents: 'none',
-              }}
-            >
-              {burned ? (
-                /* a real clip with its own burned-in Spanish/English captions only
-                   needs the Arabic line from us */
-                <div
-                  data-review-caption="true"
-                  data-review-active-id={active.id}
-                  dir="rtl"
-                  style={{
-                    display: 'inline-block',
-                    padding: '8px 14px',
-                    borderRadius: 12,
-                    background: 'rgba(5, 10, 9, 0.78)',
-                    color: '#fff',
-                    fontWeight: 800,
-                    fontSize: '1rem',
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {active.ar}
-                </div>
-              ) : (
-                <>
-                  <div
-                    data-review-caption="true"
-                    data-review-active-id={active.id}
-                    dir="ltr"
-                    style={{
-                      display: 'inline-block',
-                      padding: '8px 12px',
-                      borderRadius: 12,
-                      background: 'rgba(5, 10, 9, 0.72)',
-                      color: '#fff',
-                      fontWeight: 800,
-                      fontSize: '1rem',
-                      lineHeight: 1.5,
-                    }}
-                  >
-                    {highlight(active.es, active.target_words).map((part, i) =>
-                      (active.target_words || []).some((w) => w.toLowerCase() === String(part).toLowerCase()) ? (
-                        <span key={i} data-target-word="true" style={{ color: '#ffd766' }}>
-                          {part}
-                        </span>
-                      ) : (
-                        <React.Fragment key={i}>{part}</React.Fragment>
-                      )
-                    )}
-                  </div>
-                  <div
-                    className="rc-sub"
-                    style={{
-                      marginTop: 6,
-                      color: 'rgba(255,255,255,0.9)',
-                      fontSize: '0.86rem',
-                      textShadow: '0 1px 6px rgba(0,0,0,0.6)',
-                    }}
-                  >
-                    {active.ar}
-                  </div>
-                  <div style={{ marginTop: 2, fontSize: '0.68rem', color: 'rgba(255,255,255,0.65)' }}>
-                    {active.speaker}
-                  </div>
-                </>
+        {ended ? (
+          <div
+            data-review-bridge="true"
+            style={{
+              background: 'rgba(6, 12, 10, 0.86)',
+              borderRadius: 14,
+              padding: 16,
+              textAlign: 'center',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 10,
+            }}
+          >
+            <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff' }}>انتهت المراجعة</div>
+            <div className="rc-sub" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.85)', lineHeight: 1.7 }}>
+              {review.next_lesson_bridge_ar}
+            </div>
+            <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
+              <button type="button" className="rc-btn rc-btn--ghost rc-btn--sm" onClick={() => seek(0)}>
+                <RotateCcw size={14} /> أعِد من البداية
+              </button>
+              {onNext && (
+                <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" data-review-next="true" onClick={onNext}>
+                  الدرس التالي
+                </button>
               )}
             </div>
-          )}
-
-          {ended && (
+          </div>
+        ) : active ? (
+          <div
+            data-review-caption="true"
+            data-review-active-id={active.id}
+            dir="rtl"
+            style={{
+              minHeight: 92,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 4,
+              textAlign: 'center',
+              background: 'rgba(255,255,255,0.08)',
+              borderRadius: 12,
+              padding: '8px 10px',
+              overflow: 'hidden',
+            }}
+          >
             <div
-              data-review-bridge="true"
+              dir="ltr"
               style={{
-                position: 'absolute',
-                inset: 0,
-                background: 'rgba(6, 12, 10, 0.82)',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 12,
-                padding: 22,
-                textAlign: 'center',
+                fontWeight: 800,
+                fontSize: '1.06rem',
+                lineHeight: 1.35,
+                color: '#fff',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
               }}
             >
-              <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff' }}>انتهت المراجعة</div>
-              <div className="rc-sub" style={{ fontSize: '0.82rem', color: 'rgba(255,255,255,0.85)', lineHeight: 1.7 }}>
-                {review.next_lesson_bridge_ar}
-              </div>
-              <div style={{ display: 'flex', gap: 8, marginTop: 4 }}>
-                <button type="button" className="rc-btn rc-btn--ghost rc-btn--sm" onClick={() => seek(0)}>
-                  <RotateCcw size={14} /> أعِد من البداية
-                </button>
-                {onNext && (
-                  <button type="button" className="rc-btn rc-btn--primary rc-btn--sm" data-review-next="true" onClick={onNext}>
-                    الدرس التالي
-                  </button>
-                )}
-              </div>
+              {highlight(active.es, active.target_words).map((part, i) =>
+                (active.target_words || []).some((w) => w.toLowerCase() === String(part).toLowerCase()) ? (
+                  <span key={i} data-target-word="true" style={{ color: '#ffd766' }}>
+                    {part}
+                  </span>
+                ) : (
+                  <React.Fragment key={i}>{part}</React.Fragment>
+                )
+              )}
             </div>
-          )}
-        </div>
+            <div
+              style={{
+                fontWeight: 800,
+                fontSize: '0.96rem',
+                lineHeight: 1.45,
+                color: '#bff3e2',
+                display: '-webkit-box',
+                WebkitLineClamp: 2,
+                WebkitBoxOrient: 'vertical',
+                overflow: 'hidden',
+              }}
+            >
+              {active.ar}
+            </div>
+            {active.speaker && (
+              <div style={{ fontSize: '0.68rem', color: 'rgba(255,255,255,0.65)' }}>{active.speaker}</div>
+            )}
+          </div>
+        ) : null}
 
         {/* transport */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
